@@ -1,0 +1,27 @@
+{
+  "identifiant": "architecture-ma-v1",
+  "cible": "Architecture et suivi de chantier",
+  "fonctions": [
+    "architecte associé",
+    "architecte gérant"
+  ],
+  "secteurs": [
+    "Architecture and Planning"
+  ],
+  "pays": [
+    "MA"
+  ],
+  "volume": 20,
+  "brief": {
+    "offre": "Préparer un compte rendu et faire valider les décisions par l’architecte",
+    "public": "Architecture et suivi de chantier",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "la restitution des visites de chantier",
+    "structure": "Partir du suivi de chantier observé, illustrer une décision à valider, proposer un exemple."
+  }
+}

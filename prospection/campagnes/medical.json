@@ -1,0 +1,28 @@
+{
+  "identifiant": "medical-ma-v1",
+  "cible": "Cabinets médicaux et centres de consultation",
+  "fonctions": [
+    "médecin directeur",
+    "médecin gérant",
+    "directeur de centre"
+  ],
+  "secteurs": [
+    "Medical Practices"
+  ],
+  "pays": [
+    "MA"
+  ],
+  "volume": 20,
+  "brief": {
+    "offre": "Préparer les réponses pratiques à partir des consignes publiques du centre",
+    "public": "Cabinets médicaux et centres de consultation",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "les questions administratives répétitives",
+    "structure": "Citer le service de consultation, illustrer une question administrative, proposer un exemple fictif sans donnée patient."
+  }
+}

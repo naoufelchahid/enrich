@@ -1,0 +1,27 @@
+{
+  "identifiant": "maintenance-ma-v1",
+  "cible": "Installation et maintenance industrielle",
+  "fonctions": [
+    "responsable maintenance",
+    "directeur des opérations"
+  ],
+  "secteurs": [
+    "Industrial Machinery Manufacturing"
+  ],
+  "pays": [
+    "MA"
+  ],
+  "volume": 20,
+  "brief": {
+    "offre": "Préparer un rapport à partir d’une fiche technicien",
+    "public": "Installation et maintenance industrielle",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "la transmission des réserves après intervention",
+    "structure": "Citer une prestation de maintenance, montrer comment conserver une réserve, proposer un exemple."
+  }
+}

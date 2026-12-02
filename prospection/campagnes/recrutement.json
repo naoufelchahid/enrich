@@ -1,0 +1,27 @@
+{
+  "identifiant": "recrutement-ma-v1",
+  "cible": "Cabinets de recrutement",
+  "fonctions": [
+    "directeur de cabinet",
+    "consultant en recrutement"
+  ],
+  "secteurs": [
+    "Staffing and Recruiting"
+  ],
+  "pays": [
+    "MA"
+  ],
+  "volume": 20,
+  "brief": {
+    "offre": "Former les consultants à préparer les questions de cadrage",
+    "public": "Cabinets de recrutement",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "les précisions nécessaires au brief de recrutement",
+    "structure": "Relier une mission publiée à un brief fictif, illustrer une question utile, proposer l’exercice."
+  }
+}

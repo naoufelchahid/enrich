@@ -1,0 +1,35 @@
+{
+  "identifiant": "industrie-ma-direction-v2",
+  "cible": "Sociétés industrielles au Maroc",
+  "fonctions": [
+    "directeur industriel",
+    "directrice industrielle",
+    "directeur d’usine",
+    "directrice d’usine",
+    "directeur d'usine",
+    "directrice d'usine",
+    "directeur de production",
+    "directrice de production",
+    "plant director",
+    "manufacturing director",
+    "industrial director",
+    "factory director"
+  ],
+  "secteurs": [],
+  "pays": [
+    "MA"
+  ],
+  "volume": 50,
+  "brief": {
+    "offre": "Retrouver une instruction interne avec sa source et sa version",
+    "public": "Directions industrielles, d’usine et de production au Maroc",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "la recherche de la procédure applicable",
+    "structure": "Partir du procédé de fabrication observé, illustrer une recherche documentaire, proposer une démonstration."
+  }
+}

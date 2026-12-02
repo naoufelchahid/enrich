@@ -1,0 +1,27 @@
+{
+  "identifiant": "distribution-ma-v1",
+  "cible": "Distribution de matériel professionnel",
+  "fonctions": [
+    "directeur commercial",
+    "responsable commercial"
+  ],
+  "secteurs": [
+    "Wholesale"
+  ],
+  "pays": [
+    "MA"
+  ],
+  "volume": 20,
+  "brief": {
+    "offre": "Attribuer une demande et identifier la prochaine action commerciale",
+    "public": "Distribution de matériel professionnel",
+    "raison": "Vérifier si le processus mérite un échange.",
+    "langue": "français",
+    "ton": "direct et professionnel",
+    "signature": "Naoufel Chahid · Contexte Lab",
+    "question": "Cet exemple vous serait-il utile ?",
+    "philosophie": "Partir du travail réel, proposer une aide concrète et laisser le destinataire confirmer le besoin.",
+    "problematique": "le suivi des demandes de devis",
+    "structure": "Citer une gamme réellement distribuée, illustrer le suivi d’un devis, proposer un aperçu."
+  }
+}
