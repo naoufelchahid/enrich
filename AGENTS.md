@@ -1,17 +1,7 @@
-## Langue de la documentation
+# Consignes du projet
 
-Toute la documentation du dépôt doit être rédigée en français.
+Rédiger la documentation en français. Consulter la [constitution](.specify/memory/constitution.md) avant de planifier ou de revoir un changement. Centraliser le vocabulaire dans [CONTEXT.md](CONTEXT.md) et consigner les décisions d’architecture dans `docs/adr/`.
 
-## Consignes pour les agents
+Pour les tickets et les spécifications, utiliser les GitHub Issues du dépôt désigné par son remote `origin`. Tant que ce dépôt est local, préparer les spécifications avec Spec Kit dans l’arborescence du projet.
 
-### Suivi des tickets
-
-Consignez les tickets et les spécifications dans GitHub Issues pour le dépôt `naoufelchahid/enrich`. Consultez le [guide de suivi des tickets](docs/agents/issue-tracker.md).
-
-### Étiquettes de triage
-
-Utilisez les cinq [étiquettes de triage par défaut](docs/agents/triage-labels.md).
-
-### Documentation du domaine
-
-Centralisez le contexte du projet dans un seul fichier `CONTEXT.md` à la racine du dépôt. Consignez les décisions d’architecture dans `docs/adr/`. Consultez le [guide de documentation du domaine](docs/agents/domain.md).
+Étiquettes de triage : `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
