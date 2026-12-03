@@ -24,6 +24,20 @@ rm -- "$fichier_etat"
 
 Résultat attendu et observé pour chaque graphe : `{"valid":true}`. Cette étape contrôle la structure et les liaisons. Les comportements des agents, des fournisseurs et du module intégré se vérifient ci-dessous.
 
+### Relevé T001 du 3 décembre 2026
+
+Les cinq commandes ci-dessus ont été exécutées depuis la racine, sur `feat/couverture-kerix` à la révision `79069f6`, avant toute modification de l’application.
+
+| Commande (cible) | Code retour | Résultat observé |
+| --- | ---: | --- |
+| Suite du service (`prospection/tests`) | 0 | 16 tests réussis en 0,729 s |
+| Suite de couverture (`docs/propositions/zeroshot/couverture`) | 0 | 2 tests réussis en 0,004 s |
+| Suite de brouillons (`docs/propositions/zeroshot`) | 0 | 2 tests réussis en 0,002 s |
+| Validation statique de la couverture (`couverture/graphe.json`) | 0 | `{"valid":true}` |
+| Validation statique des brouillons (`zeroshot/graphe.json`) | 0 | `{"valid":true}` |
+
+Les suites de maquette ont utilisé Python 3.12.3 et les validations statiques Zeroshot 17.6.1. Pour la suite du service, uv 0.12.1 a utilisé `prospection/requirements.txt` (`langgraph==1.2.24`). Un premier appel à uv a quitté avec le code 2 avant les tests car son cache était en lecture seule. Après autorisation d’écriture dans le cache, la même commande a réussi. Aucune dépendance manquante ni aucun avertissement SQLite observé lors du rejeu.
+
 ## Recette de la fonctionnalité après implémentation
 
 **Préparation.** Dans un workspace Twenty de test, installer le module et raccorder un service avec une base SQLite de recette, les graphes versionnés, des fournisseurs simulés, un navigateur contrôlé et un transport qui enregistre les remises. Préparer une rubrique paginée déterministe et le jeu de 100 entreprises du parcours 3 de la spécification. Fixer le brief, l’horloge et les réponses par entreprise. Conserver les identifiants attendus de chaque groupe. Exécuter les nouveaux tests d’intégration avec la commande de découverte `unittest` du service ci-dessus. La livraison doit inclure ces jeux de recette et leurs adaptateurs.
