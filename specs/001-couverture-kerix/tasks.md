@@ -12,7 +12,7 @@ Pour chaque comportement, exécuter d’abord le test correspondant et constater
 
 - [x] T001 Rejouer les trois suites et les deux validations statiques de référence de `specs/001-couverture-kerix/quickstart.md` et relever les résultats avant modification de l’application.
 - [x] T002 [P] Préparer dans `prospection/tests/fixtures/kerix.py` les pages, les identifiants attendus des cinq groupes, l’horloge fixe et les réponses contrôlées Kerix, Apify, Twenty, agents, navigateur et transport nécessaires aux huit scénarios du guide.
-- [ ] T003 [P] Initialiser l’application TypeScript dans `modules/twenty/couverture-kerix/package.json`, épingler le SDK compatible avec le workspace de recette et configurer les commandes de compilation et de test.
+- [x] T003 [P] Initialiser l’application TypeScript dans `modules/twenty/couverture-kerix/package.json`, épingler le SDK compatible avec le workspace de recette et configurer les commandes de compilation et de test.
 
 ## Phase 2 — Mettre en place le journal et les frontières communes
 

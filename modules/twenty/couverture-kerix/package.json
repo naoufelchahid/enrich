@@ -1,0 +1,20 @@
+{
+  "name": "couverture-kerix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.13.0",
+  "engines": {
+    "node": "^24.5.0",
+    "twenty": "2.26.0"
+  },
+  "scripts": {
+    "build": "twenty dev:build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "twenty-sdk": "2.26.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.0"
+  }
+}
