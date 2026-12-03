@@ -17,9 +17,7 @@ class ImportTwenty:
                 return
             params["starting_after"] = page["pageInfo"]["endCursor"]
 
-    def __call__(self, url, profil, decision, controle):
-        if decision["verdict"] != "correspond" or controle["verdict"] != "accepte":
-            raise ValueError("Admission non confirmée")
+    def _personne(self, url, profil, decision):
         identite = url_personnelle(url)
         if not identite or identite != url_personnelle(profil.get("linkedinUrl")):
             raise ValueError("Identité LinkedIn incohérente")
@@ -36,6 +34,20 @@ class ImportTwenty:
                 personne = ligne
             elif email in [principal, *secondaires]:
                 raise ValueError("Adresse déjà affectée à une autre identité")
+        return identite, personne
+
+    def retrouver(self, url, profil, decision):
+        """Rapprocher en lecture seule une écriture Twenty dont le reçu manque."""
+        _, personne = self._personne(url, profil, decision)
+        if personne and ((personne.get("emails") or {}).get("primaryEmail") or "").casefold() == decision["email"]:
+            return personne["id"]
+        return None
+
+    def __call__(self, url, profil, decision, controle):
+        if decision["verdict"] != "correspond" or controle["verdict"] != "accepte":
+            raise ValueError("Admission non confirmée")
+        identite, personne = self._personne(url, profil, decision)
+        email = decision["email"]
         if personne:
             if personne.get("campaignStatus") or (personne.get("emails") or {}).get("primaryEmail"):
                 return personne["id"]

@@ -1,4 +1,10 @@
 """Migrations additives du journal. Chaque entrée de MIGRATIONS ajoute une version."""
+import hashlib
+import json
+import re
+import unicodedata
+from collections import defaultdict
+from contextlib import contextmanager
 
 # Version 1. Les journaux historiques peuvent contenir seulement les tables
 # des étapes déjà exécutées. Leurs clés et l'ordre des colonnes sont conservés.
@@ -27,6 +33,44 @@ MIGRATIONS = (
             recherche_metier TEXT NOT NULL CHECK(json_valid(recherche_metier)),
             creneau TEXT NOT NULL CHECK(json_valid(creneau)))""",
     ),
+    (
+        """CREATE TABLE lots_kerix(
+            id TEXT PRIMARY KEY NOT NULL, acteur TEXT NOT NULL,
+            etat TEXT NOT NULL CHECK(etat IN ('reserve', 'incertain', 'applique')))""",
+        """CREATE TABLE entrees_lots_kerix(
+            lot TEXT NOT NULL REFERENCES lots_kerix(id),
+            campagne TEXT NOT NULL, entreprise TEXT NOT NULL,
+            famille TEXT NOT NULL, passage INTEGER NOT NULL,
+            valeur TEXT NOT NULL, adresse TEXT, resultat TEXT CHECK(resultat IS NULL OR json_valid(resultat)),
+            PRIMARY KEY(campagne, entreprise, famille, passage),
+            CHECK((famille='serp' AND passage=1)
+               OR (famille='recherche' AND passage BETWEEN 1 AND 3)
+               OR (famille='verification' AND passage BETWEEN 1 AND 2)),
+            CHECK(famille!='verification' OR (adresse IS NOT NULL AND adresse=valeur)))""",
+        "CREATE UNIQUE INDEX membres_par_lot ON entrees_lots_kerix(lot, entreprise)",
+    ),
+    (
+        """CREATE TABLE collecte_historique_kerix(
+            campagne TEXT PRIMARY KEY NOT NULL, version_profils TEXT NOT NULL)""",
+    ),
+    (
+        """CREATE TABLE entrees_verification_historique(
+            campagne TEXT NOT NULL, cle TEXT NOT NULL, adresse TEXT NOT NULL,
+            PRIMARY KEY(campagne, cle, adresse))""",
+    ),
+    ("ALTER TABLE entrees_verification_historique ADD COLUMN entreprise TEXT",),
+    ("""CREATE TABLE imports_kerix(
+        campagne TEXT NOT NULL, identite TEXT NOT NULL, version TEXT NOT NULL,
+        etat TEXT NOT NULL CHECK(etat IN ('reserve','incertain')),
+        PRIMARY KEY(campagne,identite))""",),
+    (
+        "ALTER TABLE entrees_lots_kerix ADD COLUMN identite TEXT",
+        """CREATE TABLE rattachements_kerix(
+            campagne TEXT NOT NULL, entreprise TEXT NOT NULL, adresse TEXT NOT NULL, identite TEXT NOT NULL,
+            PRIMARY KEY(campagne,identite))""",
+    ),
+    ("""ALTER TABLE entrees_verification_historique ADD COLUMN resultat TEXT
+        CHECK(resultat IS NULL OR json_valid(resultat))""",),
 )
 
 
@@ -53,3 +97,155 @@ def initialiser(db):
         elif db.in_transaction:
             db.execute("ROLLBACK")
         raise
+
+
+@contextmanager
+def transaction_immediate(db):
+    """Valider sur disque avant de rendre la main au code qui démarre le run."""
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+        db.execute("COMMIT")
+    except BaseException:
+        if db.in_transaction:
+            db.execute("ROLLBACK")
+        raise
+
+
+def est_campagne_kerix(db, campagne):
+    """Reconnaître la configuration ou les traces d'un traitement Kerix."""
+    return db.execute("""SELECT 1 FROM campagnes_kerix WHERE identifiant=?
+        UNION ALL SELECT 1 FROM entrees_lots_kerix WHERE campagne=?
+        UNION ALL SELECT 1 FROM entrees_verification_historique WHERE campagne=?
+        AND resultat IS NOT NULL LIMIT 1""", (campagne, campagne, campagne)).fetchone() is not None
+
+
+def version_profils_campagne(db, campagne, version=None):
+    """Retrouver la collecte du fichier de campagne, y compris après réouverture."""
+    if version is not None:
+        db.execute("""INSERT INTO collecte_historique_kerix VALUES (?,?)
+            ON CONFLICT(campagne) DO UPDATE SET version_profils=excluded.version_profils
+            WHERE version_profils!=excluded.version_profils""", (campagne, version))
+        return version
+    collecte = db.execute("SELECT version_profils FROM collecte_historique_kerix WHERE campagne=?",
+                          (campagne,)).fetchone()
+    if collecte:
+        return collecte[0]
+    # Les journaux antérieurs peuvent ne connaître que la configuration identifiant + brief.
+    ligne = db.execute("SELECT brief FROM campagnes_kerix WHERE identifiant=?", (campagne,)).fetchone()
+    configuration = {"identifiant": campagne, "brief": json.loads(ligne[0]) if ligne else {}}
+    return hashlib.sha256(json.dumps(configuration, sort_keys=True).encode()).hexdigest()
+
+
+def profil_admission(db, version_campagne, identite, qualification, *, qualifier_archive=None):
+    """Résoudre le profil dans la collecte de cette campagne selon les preuves conservées."""
+    versions = db.execute("SELECT DISTINCT contenu FROM profils WHERE campagne=? AND url=?",
+                          (version_campagne, identite)).fetchall()
+    attendu = qualification.get("profil_sha256")
+    if attendu is not None:
+        for contenu, in versions:
+            try:
+                profil = json.loads(contenu)
+            except (TypeError, ValueError):
+                continue
+            canonique = json.dumps(profil, ensure_ascii=False, sort_keys=True).encode()
+            if isinstance(profil, dict) and hashlib.sha256(canonique).hexdigest() == attendu:
+                return profil
+    elif len(versions) == 1:
+        from ..verification import qualifier_profil_kerix
+        try:
+            profil = json.loads(versions[0][0])
+            preuve = (qualifier_archive or qualifier_profil_kerix)(profil)
+        except (TypeError, ValueError, AttributeError):
+            return None
+        if preuve["verdict"] == "correspond" and all(
+            preuve[k] == qualification.get(k) for k in ("email", "preuve_adresse", "preuve_employeur")
+        ):
+            return profil
+    return None
+
+
+def decisions_rattachees(db, campagne, version_profils, *, admises=False):
+    """Relire les qualifications de campagne et leur rattachement démontré."""
+    requete = """SELECT identite, qualification, verification, twenty_id FROM decisions
+        WHERE campagne=? AND json_extract(qualification, '$.verdict')='correspond'"""
+    if admises:
+        requete += " AND json_extract(verification, '$.verdict')='accepte'"
+    for identite, qualification, verification, crm in db.execute(requete, (campagne,)):
+        q = json.loads(qualification)
+        ref = q.get("entreprise")
+        if not ref:
+            profil = profil_admission(db, version_profils, identite, q)
+            ref = profil.get("entreprise") if profil else None
+        if isinstance(ref, str) and ref and isinstance(q.get("email"), str) and q["email"].strip():
+            yield ref, q["email"], json.loads(verification) if verification else None, identite, crm
+
+
+def boite_de_service(adresse):
+    local = adresse.strip().casefold().partition("@")[0].partition("+")[0]
+    return local in {"accueil", "admin", "assistance", "billing", "bonjour", "commercial",
+                     "comptabilite", "contact", "direction", "hello", "hr", "info", "jobs",
+                     "marketing", "no-reply", "noreply", "office", "postmaster", "reception",
+                     "recrutement", "rh", "sales", "secretariat", "service", "support", "ventes"}
+
+
+def _adresse_nominative(profil, adresse):
+    """Dans une archive brute, confirmer le lien entre l'adresse et le nom de la personne."""
+    def mots(texte):
+        normalise = unicodedata.normalize("NFKD", texte.casefold())
+        return re.findall(r"[^\W_]+", "".join(c for c in normalise if not unicodedata.combining(c)))
+
+    nom = profil.get("nom") or profil.get("fullName")
+    if not isinstance(nom, str):
+        nom = " ".join(n for n in (profil.get("firstName"), profil.get("lastName")) if isinstance(n, str))
+    identite = mots(nom)
+    if not identite or boite_de_service(adresse):
+        return False
+    alias = "".join(mots(adresse.partition("@")[0].partition("+")[0]))
+    prenom, famille = identite[0], identite[-1]
+    variantes = {prenom, famille, "".join(identite), famille + prenom, prenom[0] + famille, prenom + famille[0],
+                 famille + prenom[0], famille[0] + prenom}
+    return alias in variantes
+
+
+def candidats_archives(db, version_profils, *, nominatifs=False):
+    """Adresses dont la qualification reste démontrable dans la collecte."""
+    from ..verification import qualifier_profil_kerix
+    for identite, contenu in db.execute("""SELECT url, contenu FROM profils WHERE campagne=?
+            AND json_valid(contenu) AND json_type(contenu, '$.entreprise')='text'""", (version_profils,)):
+        profil = json.loads(contenu)
+        q = qualifier_profil_kerix(profil)
+        if q["verdict"] == "correspond" and (not nominatifs or _adresse_nominative(profil, q["email"])):
+            yield profil["entreprise"], q["email"], identite
+
+
+class Rattachement:
+    """Une réservation historique peut identifier l'entreprise seule."""
+    def __init__(self):
+        self.entreprises = set()
+        self.identites = set()
+
+    def ajouter(self, ref, identite=None):
+        self.entreprises.add(ref)
+        if identite is not None:
+            self.identites.add(identite)
+
+    @property
+    def univoque(self):
+        return len(self.entreprises) == 1 and len(self.identites) <= 1
+
+
+def references_par_adresse(db, campagne, archives, decisions):
+    """Réunir les entreprises et les identités attestées par adresse dans la campagne."""
+    references = defaultdict(Rattachement)
+    for ref, adresse, identite in db.execute("""SELECT entreprise, adresse, identite FROM entrees_lots_kerix
+            WHERE campagne=? AND famille='verification' UNION ALL
+            SELECT entreprise, adresse, identite FROM rattachements_kerix WHERE campagne=? UNION ALL
+            SELECT entreprise, adresse, NULL FROM entrees_verification_historique
+            WHERE campagne=? AND entreprise IS NOT NULL""", (campagne, campagne, campagne)):
+        references[adresse].ajouter(ref, identite)
+    for ref, adresse, _, identite, _ in decisions:
+        references[adresse.strip().casefold()].ajouter(ref, identite)
+    for ref, adresse, identite in archives:
+        references[adresse].ajouter(ref, identite)
+    return references

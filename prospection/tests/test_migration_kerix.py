@@ -8,7 +8,8 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from prospection.graphe import empreinte
+from prospection.graphe import charger, empreinte
+from prospection.verification import qualifier
 from prospection.worker import initialiser
 
 
@@ -84,6 +85,19 @@ def historique(base):
 
 
 class MigrationKerix(unittest.TestCase):
+    def test_charger_admission_historique_sans_empreinte_pour_boite_de_service(self):
+        config = {"identifiant": "historique", "brief": {}}
+        version = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+        profil = {"emails": [{"email": "direction@atelier.ma"}],
+                  "currentPosition": [{"company": {"website": "atelier.ma"}}]}
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.executescript(SCHEMA_HISTORIQUE)
+            db.execute("INSERT INTO profils VALUES (?,?,?,?)", (version, "direction", "1", json.dumps(profil)))
+            db.execute("INSERT INTO decisions VALUES (?,?,?,?,?)", ("historique", "direction",
+                       json.dumps(qualifier(profil)), '{"verdict":"accepte"}', "twenty-direction"))
+            entree = charger(db, config, "direction")
+            self.assertEqual((entree["twenty_id"], entree["profil"]), ("twenty-direction", profil))
+
     def setUp(self):
         dossier = TemporaryDirectory()
         self.addCleanup(dossier.cleanup)

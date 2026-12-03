@@ -38,6 +38,10 @@ class Apify:
         with urlopen(demande, timeout=90) as resultat:
             return json.load(resultat)
 
+    def entree_run(self, run):
+        """Relire l'entrée d'un run identifié dans son propre magasin Apify."""
+        return self.appeler(f"actor-runs/{run}/key-value-store/records/INPUT")
+
     def lignes(self, base, cle, acteur, entree):
         ligne = base.execute("SELECT run FROM runs WHERE cle=?", (cle,)).fetchone()
         if ligne:
