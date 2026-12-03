@@ -16,7 +16,7 @@ Pour chaque comportement, exécuter d’abord le test correspondant et constater
 
 ## Phase 2 — Mettre en place le journal et les frontières communes
 
-- [ ] T004 [P] Écrire les tests rouges de migration dans `prospection/tests/test_migration_kerix.py` sur base vide et journal historique, en exécutant deux fois la migration et en comparant identifiants CRM, empreintes, statuts, réservations et reçus.
+- [x] T004 [P] Écrire les tests rouges de migration dans `prospection/tests/test_migration_kerix.py` sur base vide et journal historique, en exécutant deux fois la migration et en comparant identifiants CRM, empreintes, statuts, réservations et reçus.
 - [ ] T005 [P] Écrire les tests rouges de réservation dans `prospection/tests/test_reservation_kerix.py` avec deux connexions SQLite, deux reprises, une admission concurrente, une soumission incertaine, un lot vide et un lot fractionné. Vérifier les membres et le nombre de démarrages.
 - [ ] T006 [P] Écrire le test rouge du périmètre de campagne dans `prospection/tests/test_service_campagne_kerix.py` pour les commandes authentifiées du workspace, le refus d’accès inter-workspaces et le routage historique d’une campagne existante.
 - [ ] T007 Versionner la migration additive dans `prospection/couverture/journal.py`, préserver les six tables historiques décrites dans data-model.md et rattacher la configuration à la définition de data-model.md pour `Campagne.Identifiant de campagne existant`, `Campagne.version de graphe`, `Campagne.Référence de rubrique`, `Campagne.brief et empreinte`, `Campagne.paramètres de recherche métier` et `Campagne.créneau`. Étendre ce même mécanisme lors des incréments suivants.
