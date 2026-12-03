@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from prospection.graphe import empreinte
 from prospection.worker import initialiser
 
 
@@ -100,6 +101,8 @@ class MigrationKerix(unittest.TestCase):
                 version, = lecture.execute("PRAGMA user_version").fetchone()
                 tables = {nom for nom, in lecture.execute(
                     "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'")}
+                with self.subTest(passage=passage, controle="six tables historiques"):
+                    self.assertTrue(COLONNES_HISTORIQUES.keys() <= tables)
                 instantanes.append((version, sorted(lecture.iterdump())))
                 with self.subTest(passage=passage, controle="version de migration"):
                     self.assertGreater(version, 0, "Le journal ouvert est encore à sa version historique 0")
@@ -116,3 +119,52 @@ class MigrationKerix(unittest.TestCase):
             journal_historique(base)
             attendu = historique(base)
         self.verifier_deux_passages(attendu)
+
+    def test_configuration_de_la_campagne_apres_reouverture(self):
+        brief = {"offre": "Étude d’atelier", "langue": "français"}
+        recherche = {"recherche_browsentic": False}
+        creneau = {"fuseau": "Africa/Casablanca", "jours_actifs": ["jeudi"],
+                   "heure_debut": "09:00", "heure_fin": "12:00", "intervalle_minutes": 20,
+                   "contacts_par_creneau": 2}
+        inserer = """INSERT INTO campagnes_kerix
+            (identifiant, version_graphe, rubrique, brief, empreinte_brief, recherche_metier, creneau)
+            VALUES (?, ?, ?, ?, ?, ?, ?)"""
+        config = ("industrie", "graphe-v1", "rubrique-42", json.dumps(brief), empreinte(brief),
+                  json.dumps(recherche), json.dumps(creneau))
+        with closing(sqlite3.connect(self.chemin)) as base, base:
+            journal_historique(base)
+            initialiser(base)
+            self.assertEqual(base.execute("SELECT count(*) FROM campagnes_kerix").fetchone(), (0,))
+            base.execute(inserer, config)
+            with self.assertRaises(sqlite3.IntegrityError):
+                base.execute(inserer, ("industrie", "graphe-v2", *config[2:]))
+        with closing(sqlite3.connect(self.chemin)) as base:
+            initialiser(base)
+            lignes = base.execute("""SELECT identifiant, version_graphe, rubrique, brief,
+                empreinte_brief, recherche_metier, creneau FROM campagnes_kerix""").fetchall()
+            self.assertEqual(lignes, [config])
+
+    def test_echec_de_migration_atomique(self):
+        with closing(sqlite3.connect(self.chemin)) as base:
+            base.execute("CREATE TABLE campagnes_kerix(autre TEXT)")
+            avant = list(base.iterdump())
+            with self.assertRaises(sqlite3.OperationalError):
+                initialiser(base)
+        with closing(sqlite3.connect(self.chemin)) as base:
+            self.assertEqual(base.execute("PRAGMA user_version").fetchone(), (0,))
+            self.assertEqual(list(base.iterdump()), avant)
+
+    def test_version_future_preservee(self):
+        with closing(sqlite3.connect(self.chemin)) as base:
+            base.execute("PRAGMA user_version = 9999")
+            with self.assertRaises(ValueError):
+                initialiser(base)
+            self.assertEqual(base.execute("PRAGMA user_version").fetchone(), (9999,))
+            self.assertEqual(list(base.execute("SELECT name FROM sqlite_schema")), [])
+
+    def test_rejeu_pendant_une_ecriture(self):
+        with closing(sqlite3.connect(self.chemin)) as base:
+            initialiser(base)
+            base.execute("INSERT INTO creneaux VALUES ('industrie', 'slot-1')")
+            with closing(sqlite3.connect(self.chemin, timeout=0)) as reprise:
+                initialiser(reprise)
