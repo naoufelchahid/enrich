@@ -9,6 +9,14 @@ def texte(valeur):
     return isinstance(valeur, str) and bool(valeur.strip())
 
 
+def mode_campagne(campagne):
+    """Les configurations antérieures à Kerix utilisent le mode historique."""
+    mode = campagne.get("mode", "historique")
+    if mode not in ("historique", "kerix"):
+        raise ValueError("Mode de campagne attendu : historique ou kerix")
+    return mode
+
+
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 

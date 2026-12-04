@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from prospection import service
+from prospection import campagne as configuration, service
+from prospection.couverture.journal import initialiser
 from prospection.tests.fixtures.kerix import campagne
 from prospection.tests.test_migration_kerix import SCHEMA_HISTORIQUE
 
@@ -26,7 +27,7 @@ class PerimetreCampagne(unittest.TestCase):
         }
         # Doubler les traitements après autorisation permet de tester la frontière
         # avant la livraison des collectes, des vues et de l'inspection.
-        self.kerix = self.enterContext(patch.object(service, "traiter_commande_kerix", create=True))
+        self.kerix = self.enterContext(patch.object(service, "traiter_commande_kerix", autospec=True))
         self.worker = self.enterContext(patch.object(service, "traiter", autospec=True))
 
     def commande(self, action):
@@ -71,7 +72,59 @@ class PerimetreCampagne(unittest.TestCase):
     def test_refus_depuis_un_autre_workspace(self):
         self.verifier_refus("atelier-ouest")
 
+    def test_refus_de_references_hors_perimetre_meme_avec_session_proprietaire(self):
+        ordinaire = self.commande("reprendre")
+        for surcharge in ({"identifiant": "autre-campagne"}, {"identifiant": None},
+                          {"workspace": "atelier-ouest"},
+                          {"workspace_authentifie": "atelier-ouest"}):
+            with self.subTest(surcharge=surcharge), self.assertRaises(PermissionError):
+                self.appeler_module("atelier-est", dict(ordinaire, **surcharge))
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
+    def test_refus_si_le_workspace_proprietaire_est_absent_ou_vide(self):
+        for workspace in (None, "", " "):
+            self.campagne["workspace"] = workspace
+            with self.subTest(workspace=workspace), self.assertRaises(PermissionError):
+                self.appeler_module(workspace, self.commande("lire_couverture"))
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
+    def test_refus_si_la_campagne_et_la_commande_sont_sans_identifiant(self):
+        del self.campagne["identifiant"]
+        with self.assertRaises(PermissionError):
+            self.appeler_module("atelier-est", {"action": "inspecter"})
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
+    def test_actions_inconnues_et_commandes_mal_formees(self):
+        for commande in (None, [], {}, dict(self.commande("inspecter"), action="autre")):
+            with self.subTest(commande=commande), self.assertRaises(ValueError):
+                self.appeler_module("atelier-est", commande)
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
+    def test_commande_module_sans_mode_kerix_ne_declenche_pas_l_ordonnanceur(self):
+        del self.campagne["mode"]
+        with self.assertRaises(PermissionError):
+            self.appeler_module(None, self.commande("lancer"))
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
+    def test_mode_de_campagne(self):
+        self.assertEqual(configuration.mode_campagne({}), "historique")
+        self.assertEqual(configuration.mode_campagne({"mode": "historique"}), "historique")
+        self.assertEqual(configuration.mode_campagne(self.campagne), "kerix")
+        for mode in (None, "", "inconnu", []):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                service.executer(self.base, dict(self.campagne, mode=mode))
+        self.kerix.assert_not_called()
+        self.worker.assert_not_called()
+
     def test_campagne_existante_suit_le_parcours_historique(self):
+        initialiser(self.base)
+        self.base.execute("INSERT INTO campagnes_kerix VALUES (?, ?, ?, ?, ?, ?, ?)",
+                          ("ateliers", "recette-v1", self.campagne["rubrique"], "{}", "test", "{}", "{}"))
         chemin = Path(service.__file__).parent / "campagnes" / "industrie.json"
         historique = json.loads(chemin.read_text(encoding="utf-8"))
         identite = "https://www.linkedin.com/in/profil-exemple"
@@ -94,3 +147,17 @@ class PerimetreCampagne(unittest.TestCase):
         simuler.assert_called_once_with(entree)
         self.assertEqual(remises, [(historique["identifiant"], [simulation])])
         self.kerix.assert_not_called()
+
+
+class ActivationKerix(unittest.TestCase):
+    def test_commande_valide_sans_moteur_raccorde_ne_declenche_aucun_traitement(self):
+        base = sqlite3.connect(":memory:")
+        self.addCleanup(base.close)
+        contexte = dict(campagne("ateliers"), workspace="atelier-est", mode="kerix",
+                        workspace_authentifie="atelier-est",
+                        commande={"action": "reprendre", "identifiant": "ateliers"})
+        with patch.object(service, "traiter", autospec=True) as worker:
+            with self.assertRaises(NotImplementedError):
+                service.executer(base, contexte)
+            worker.assert_not_called()
+        self.assertEqual(list(base.iterdump()), ["BEGIN TRANSACTION;", "COMMIT;"])
