@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 
 from langgraph.graph import END, START, StateGraph
 from .codex import tour
+from .couverture.journal import profil_admission
+from .verification import qualifier
 
 PATTERN = "Objet bref, salutation, un fait professionnel actuel, offre du brief, une question, signature."
 TEXTE = {"type": "string"}
@@ -130,21 +132,12 @@ def charger(base, campagne, identite):
     if not crm or q["verdict"]!="correspond" or v["verdict"]!="accepte":
         raise ValueError("Contact non admis")
     version = hashlib.sha256(json.dumps(campagne,sort_keys=True).encode()).hexdigest()
-    versions = base.execute("SELECT DISTINCT contenu FROM profils WHERE campagne=? AND url=?", (version,identite)).fetchall()
-    attendu = q.get("profil_sha256")
-    if attendu is None and len(versions) == 1:
-        from .verification import qualifier
-        historique = json.loads(versions[0][0])
-        preuve = qualifier(historique)
-        if all(preuve.get(k) == q[k] for k in ("email","preuve_adresse","preuve_employeur")):
-            attendu = empreinte(historique)
-    for contenu, in versions:
-        profil=json.loads(contenu)
-        if empreinte(profil)==attendu:
-            return {"profil":profil,"profil_version":empreinte(profil),"qualification":q,"twenty_id":crm,
-                    "verification":v,"brief":campagne["brief"],"brief_version":empreinte(campagne["brief"]),
-                    "recherche_browsentic":True,"pattern":campagne["brief"].get("structure", PATTERN),
-                    "pattern_version":empreinte(campagne["brief"].get("structure", PATTERN)),"identite":identite}
+    profil = profil_admission(base, version, identite, q, qualifier_archive=qualifier)
+    if profil is not None:
+        return {"profil":profil,"profil_version":empreinte(profil),"qualification":q,"twenty_id":crm,
+                "verification":v,"brief":campagne["brief"],"brief_version":empreinte(campagne["brief"]),
+                "recherche_browsentic":True,"pattern":campagne["brief"].get("structure", PATTERN),
+                "pattern_version":empreinte(campagne["brief"].get("structure", PATTERN)),"identite":identite}
     raise ValueError("Version du profil introuvable")
 
 if __name__=="__main__":

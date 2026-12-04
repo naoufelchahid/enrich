@@ -1,0 +1,130 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "nodes": {
+    "recherche_2_harvestapi": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "recherche_2_harvestapi"
+      ]
+    },
+    "recherche_3_coregent": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "recherche_3_coregent"
+      ]
+    },
+    "preparer_classement_2": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "preparer_classement_2"
+      ]
+    },
+    "hierarchiser_les_contacts_2": {
+      "kind": "agent",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "--sandbox",
+          "read-only",
+          "--config",
+          "web_search=\"disabled\""
+        ]
+      }
+    },
+    "verification_2_independante": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "verification_2_independante"
+      ]
+    },
+    "aucun_repli_necessaire": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "aucun_repli_necessaire"
+      ]
+    },
+    "figer_rubrique_kerix": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "figer_rubrique_kerix"
+      ]
+    },
+    "serp_domaines_manquants": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "serp_domaines_manquants"
+      ]
+    },
+    "recherche_1_pipelinelabs": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "recherche_1_pipelinelabs"
+      ]
+    },
+    "preparer_classement_1": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "preparer_classement_1"
+      ]
+    },
+    "hierarchiser_les_contacts_1": {
+      "kind": "agent",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "--sandbox",
+          "read-only",
+          "--config",
+          "web_search=\"disabled\""
+        ]
+      }
+    },
+    "verification_1_bounceverify": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "verification_1_bounceverify"
+      ]
+    },
+    "reste_a_traiter": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "reste_a_traiter"
+      ]
+    },
+    "bilan_et_vues_twenty": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "bilan_et_vues_twenty"
+      ]
+    }
+  }
+}

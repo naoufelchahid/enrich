@@ -1,0 +1,13 @@
+# Contrat du module Twenty
+
+| Action ou vue | Entrée | Effet et réponse |
+| --- | --- | --- |
+| Lancer | Identifiant de campagne, rubrique Kerix, brief et réglages de campagne | Retourner l’identifiant et l’état de collecte. Répéter la demande pour la même campagne retrouve le travail en cours ou l’instantané déjà figé. Une demande de changement de population après gel relève d’une nouvelle campagne. |
+| Reprendre | Campagne et, si nécessaire, dossier ou référence de run à rapprocher | Reprendre les effets en attente. Exposer le dernier passage, le motif et la prochaine action. Le service revalide le rattachement au lot avant d’accepter un run proposé. |
+| Lire la couverture | Campagne, version de projection | Effectif de départ, effectif couvert, pourcentage, cinq parts et état de synchronisation. Pendant la collecte afficher la progression. Pour un instantané vide afficher 0 entreprise, 0 couverte et un taux non calculable. |
+| Ouvrir une part | Même campagne, même version, une des cinq catégories | Liste paginée des entreprises distinctes de la catégorie, avec référence Kerix, catégorie, dernier passage, motif, prochaine action, destinataire et lien CRM s’il existe. L’effectif du filtre égale celui de la part. Si la version a changé, rafraîchir ensemble le bilan et la liste. |
+| Inspecter | Campagne, version du graphe et passage | Depuis le module, accéder au graphe correspondant dans l’éditeur Zeroshot. Rendre inspectables les instructions, les entrées, les sorties et la branche suivie. Exposer les paramètres du module et son état dans Twenty. |
+
+Le module projette un objet campagne–entreprise par clé stable, y compris sans domaine et sans personne. La boîte de service conserve le libellé « Adresse générique — hors envoi ». Un destinataire retenu référence une personne et son entreprise CRM. Rapprocher les liens existants et les alias prouvés avant toute écriture. Si un POST a pu aboutir, retrouver l’objet par clé externe avant réémission. En cas de correspondances multiples, conserver l’incident pour résolution. Ne jamais réinitialiser un statut commercial ou remplacer l’adresse d’un autre contact. Le journal rejoue les écritures CRM en attente dans l’ordre de version.
+
+**Exemple de lecture.** Les parts ordonnées « Décideur vérifié », « Contact de repli vérifié », « Adresse générique uniquement », « Aucun contact vérifié sur le domaine », « Aucun domaine confirmé » valent 32, 13, 10, 25 et 20. L’en-tête affiche « 45 entreprises enrichies sur 100 · 45 % ». Ouvrir la dernière part donne les 20 entreprises identifiées dans l’instantané, même sans fiche personne. [Référence visuelle de la maquette](../../../docs/propositions/zeroshot/couverture/tableau.html)
