@@ -71,6 +71,22 @@ MIGRATIONS = (
     ),
     ("""ALTER TABLE entrees_verification_historique ADD COLUMN resultat TEXT
         CHECK(resultat IS NULL OR json_valid(resultat))""",),
+    (
+        """CREATE TABLE pagination_kerix(
+            campagne TEXT PRIMARY KEY NOT NULL, rubrique TEXT NOT NULL,
+            curseur TEXT, date_gel TEXT, effectif INTEGER,
+            CHECK((date_gel IS NULL AND effectif IS NULL)
+               OR (date_gel IS NOT NULL AND effectif IS NOT NULL AND effectif >= 0 AND curseur IS NULL)))""",
+        """CREATE TABLE pages_kerix(
+            campagne TEXT NOT NULL REFERENCES pagination_kerix(campagne),
+            curseur TEXT NOT NULL, suivante TEXT, fiches TEXT NOT NULL CHECK(json_valid(fiches)),
+            PRIMARY KEY(campagne, curseur))""",
+        """CREATE TABLE entreprises_kerix(
+            campagne TEXT NOT NULL REFERENCES pagination_kerix(campagne),
+            reference TEXT NOT NULL, nom TEXT NOT NULL, ville TEXT NOT NULL,
+            activite TEXT NOT NULL, fiche TEXT NOT NULL, site TEXT,
+            PRIMARY KEY(campagne, reference))""",
+    ),
 )
 
 

@@ -12,6 +12,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
+from urllib.parse import urlencode
 
 from prospection.couverture.journal import initialiser
 from prospection.tests.fixtures.kerix import domaines, horloge, lecteur_kerix
@@ -157,6 +158,100 @@ class InstantaneKerix(unittest.TestCase):
         nouvelle_lecture.assert_not_called()
         with self.ouvrir() as base:
             self.assertEqual(lire_instantane(base, identifiant), vide)
+
+    def test_page_invalide_ou_cyclique_ne_deplace_pas_le_curseur(self):
+        from prospection.couverture.kerix import collecter, lire_instantane
+
+        identifiant = self.campagne["identifiant"]
+        fiche_intruse = dict(self.pages[1]["fiches"][0], id="HORS")
+        pages_invalides = (
+            {"fiches": [fiche_intruse]},
+            {"fiches": [fiche_intruse, {"id": "incomplete"}], "suivante": None},
+            {"fiches": [fiche_intruse], "suivante": True},
+            {"fiches": [fiche_intruse], "suivante": 1},
+        )
+        for numero, invalide in enumerate(pages_invalides):
+            with self.subTest(page=invalide), self.ouvrir() as base:
+                lire_page = Mock(side_effect=lambda _, curseur: {1: self.pages[1], 2: invalide}[curseur])
+                with self.assertRaises(ValueError):
+                    collecter(base, self.campagne, lire_page, horloge=horloge)
+                attendus = [call(self.rubrique, 2)]
+                if numero == 0:
+                    attendus.insert(0, call(self.rubrique, 1))
+                self.assertEqual(lire_page.call_args_list, attendus)
+                self.assertIsNone(lire_instantane(base, identifiant))
+
+        reprise = Mock(return_value=self.pages[2])
+        with self.ouvrir() as base:
+            collecter(base, self.campagne, reprise, horloge=horloge)
+            self.verifier_population(lire_instantane(base, identifiant))
+        reprise.assert_called_once_with(self.rubrique, 2)
+
+    def test_curseur_non_encodable_en_utf8_ne_bloque_pas_la_reprise(self):
+        from prospection.couverture.kerix import collecter, lire_instantane
+
+        identifiant = self.campagne["identifiant"]
+        pages = dict(self.pages)
+        pages[2] = dict(self.pages[2], suivante="suite\ud800")
+
+        def lire(rubrique, curseur):
+            urlencode({"curseur": curseur})
+            return pages[curseur]
+
+        lire_page = Mock(side_effect=lire)
+        with self.ouvrir() as base:
+            with self.assertRaises(ValueError):
+                collecter(base, self.campagne, lire_page, horloge=horloge)
+        self.assertEqual(lire_page.call_args_list, [call(self.rubrique, 1), call(self.rubrique, 2)])
+
+        suivante = "suite:Meknès"
+        pages[2] = dict(self.pages[2], suivante=suivante)
+        pages[suivante] = {"fiches": [], "suivante": None}
+        reprise = Mock(side_effect=lire)
+        with self.ouvrir() as base:
+            self.assertIsNone(lire_instantane(base, identifiant))
+            collecter(base, self.campagne, reprise, horloge=horloge)
+            self.verifier_population(lire_instantane(base, identifiant))
+        self.assertEqual(reprise.call_args_list, [call(self.rubrique, 2), call(self.rubrique, suivante)])
+
+    def test_fiche_non_encodable_en_utf8_ne_bloque_pas_la_reprise(self):
+        from prospection.couverture.kerix import collecter, lire_instantane
+
+        derniere = self.pages[2]
+        for champ in ("id", "nom", "ville", "activite", "fiche", "site"):
+            with self.subTest(champ=champ):
+                identifiant = f"{self.campagne['identifiant']}-{champ}"
+                campagne = dict(self.campagne, identifiant=identifiant)
+                fiche_invalide = dict(derniere["fiches"][-1], **{champ: "Atelier \ud800"})
+                invalide = dict(derniere, fiches=[*derniere["fiches"][:-1], fiche_invalide])
+                lire_page = Mock(side_effect=lambda _, curseur: {1: self.pages[1], 2: invalide}[curseur])
+                with self.ouvrir() as base:
+                    with self.assertRaisesRegex(ValueError, "UTF-8"):
+                        collecter(base, campagne, lire_page, horloge=horloge)
+                self.assertEqual(lire_page.call_args_list, [call(self.rubrique, 1), call(self.rubrique, 2)])
+
+                reprise = Mock(return_value=derniere)
+                with self.ouvrir() as base:
+                    self.assertIsNone(lire_instantane(base, identifiant))
+                    collecter(base, campagne, reprise, horloge=horloge)
+                    self.verifier_population(lire_instantane(base, identifiant))
+                reprise.assert_called_once_with(self.rubrique, 2)
+
+    def test_coupure_au_gel_conserve_la_derniere_page_sans_publier(self):
+        from prospection.couverture.kerix import collecter, lire_instantane
+
+        identifiant = self.campagne["identifiant"]
+        with self.ouvrir() as base:
+            with self.assertRaisesRegex(RuntimeError, "Gel interrompu"):
+                collecter(base, self.campagne, self.lecteur(),
+                          horloge=Mock(side_effect=RuntimeError("Gel interrompu")))
+
+        reprise = Mock(side_effect=AssertionError("Page déjà acquise"))
+        with self.ouvrir() as base:
+            self.assertIsNone(lire_instantane(base, identifiant))
+            collecter(base, self.campagne, reprise, horloge=horloge)
+            self.verifier_population(lire_instantane(base, identifiant))
+        reprise.assert_not_called()
 
     def test_refuse_une_autre_rubrique_pour_une_campagne_figee(self):
         from prospection.couverture.kerix import collecter, lire_instantane
