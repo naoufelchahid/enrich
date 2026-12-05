@@ -87,6 +87,37 @@ MIGRATIONS = (
             activite TEXT NOT NULL, fiche TEXT NOT NULL, site TEXT,
             PRIMARY KEY(campagne, reference))""",
     ),
+    (
+        """CREATE TABLE soumissions_serp(
+            lot TEXT PRIMARY KEY NOT NULL REFERENCES lots_kerix(id),
+            entree TEXT NOT NULL CHECK(json_valid(entree)),
+            debut TEXT NOT NULL, fin TEXT NOT NULL)""",
+    ),
+    (
+        """CREATE TABLE evaluations_serp(
+            id INTEGER PRIMARY KEY,
+            campagne TEXT NOT NULL, lot TEXT NOT NULL REFERENCES soumissions_serp(lot),
+            empreinte TEXT NOT NULL, entree TEXT NOT NULL CHECK(json_valid(entree)),
+            preuves_brutes TEXT NOT NULL CHECK(json_valid(preuves_brutes)),
+            modele TEXT NOT NULL, version_instructions TEXT NOT NULL, version_contrat TEXT NOT NULL,
+            sortie TEXT CHECK(json_valid(sortie)), incident TEXT, detail TEXT,
+            date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
+        """CREATE UNIQUE INDEX decision_serp_acquise
+            ON evaluations_serp(lot, empreinte) WHERE incident IS NULL""",
+        """CREATE INDEX decisions_serp_par_campagne
+            ON evaluations_serp(campagne, empreinte) WHERE incident IS NULL""",
+    ),
+    (
+        """ALTER TABLE evaluations_serp ADD COLUMN reference INTEGER NOT NULL DEFAULT 0
+            CHECK(reference IN (0, 1) AND (reference=0 OR (incident IS NULL AND sortie IS NOT NULL)))""",
+        """UPDATE evaluations_serp SET reference=1 WHERE id IN (
+            SELECT MIN(id) FROM evaluations_serp WHERE incident IS NULL AND sortie IS NOT NULL
+            GROUP BY campagne, empreinte)""",
+        "DROP INDEX decision_serp_acquise",
+        "DROP INDEX decisions_serp_par_campagne",
+        """CREATE UNIQUE INDEX decision_serp_de_reference
+            ON evaluations_serp(campagne, empreinte) WHERE reference=1""",
+    ),
 )
 
 

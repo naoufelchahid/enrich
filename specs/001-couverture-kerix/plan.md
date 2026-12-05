@@ -23,7 +23,7 @@ Figer la population Kerix avant la première dépense, puis travailler uniquemen
 | --- | --- | --- |
 | I · Twenty comme interface principale | Requis pour la configuration, le lancement, le bilan et la reprise. | Le contrat du module expose les actions et l’accès à l’inspection du graphe. L’acceptation se fait depuis Twenty. |
 | II · Intégrations en modules | Les adaptateurs externes doivent être isolés et configurables depuis Twenty. | Le module porte paramètres, état et vues. Les accès Kerix, Apify et CRM passent par des adaptateurs testables. |
-| IV · Développement avec Codex Server App | Applicable aux quatre rôles natifs. | Prévoir le développement avec Codex Server App, les instructions versionnées et les tests des sorties de chaque rôle. |
+| IV · Développement avec Codex Server App | Applicable aux rôles natifs, y compris la résolution de domaine. | Prévoir le développement avec Codex Server App, les instructions versionnées et les tests des sorties de chaque rôle. |
 | V · TDD | Applicable à chaque changement applicatif, migrations et interfaces comprises. | Chaque incrément ci-dessous débute par un test rouge à sa frontière, puis implémentation minimale et refactorisation. |
 | Architecture et gouvernance | Le principe III est retiré. La section « Architecture technique » attribue toujours les workflows en arrière-plan à LangGraph. La spécification demande de traiter cet écart avant intégration. | La conception isole le choix du moteur par campagne. **Intégration de Zeroshot bloquée** tant que la disposition concernée et la décision entre composants ne sont pas alignées. L’ADR est proposé, son adoption reste à obtenir. |
 
@@ -57,3 +57,8 @@ La [recherche](research.md) justifie les choix et alternatives. Le [modèle de d
 ## Écart architectural et bascule
 
 Activer le moteur par campagne après levée de la condition constitutionnelle. Garder la version du graphe avec l’instantané et les résultats. La validation commence avec fournisseurs et transport simulés, puis vérifie le module Twenty, les agents et le navigateur dans l’environnement d’intégration. En cas de retrait, suspendre les nouveaux lots Kerix et traiter les effets déjà engagés depuis le journal. L’unicité des réservations doit rester vérifiée sur une reprise et sur deux exécutions concurrentes. [Décision et alternatives](../../docs/adr/0001-orchestration-couverture-kerix.md)
+
+
+## Amendement T014 — Agent de résolution de domaine
+
+Décision du 5 décembre 2026 : confier le rattachement des résultats SERP à un agent dédié, plutôt que poursuivre les corrections des heuristiques textuelles sensibles à la ponctuation. Ce jugement doit être motivé et sourcé et permettre l’abstention ; il ne garantit pas à lui seul la justesse. Introduire un rôle dédié au rattachement SERP avec instructions versionnées et sortie structurée. Conserver dans le service la validation des sources et domaines fournis, les transitions, l’idempotence et les plafonds. Le site indiqué par Kerix conserve le parcours prévu. Mettre à jour le graphe et le contrat d’appel lors de l’implémentation de T014 ; aucun nouveau run n’est lancé par cet amendement documentaire. Prévoir les tests de contrat avec agent contrôlé et une évaluation réelle des contre-exemples FR-002 avant T015. L’ajout de ce rôle ne lève pas la condition d’intégration de Zeroshot décrite ci-dessus.

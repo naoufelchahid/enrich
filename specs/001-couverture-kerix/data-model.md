@@ -27,3 +27,8 @@ Le journal privé du service porte les décisions et les effets externes à repr
 ## Reprise des données antérieures
 
 Créer les nouvelles structures de façon additive, versionner la migration et tester deux exécutions sur une copie du journal. Lire les tables historiques `runs`, `profils`, `decisions`, `simulations`, `creneaux` et `expeditions` lorsqu’elles existent. Réutiliser les empreintes historiques et l’alias LinkedIn pour retrouver le profil exact. En l’absence d’empreinte, vérifier l’unique profil et les preuves comme dans le chargeur actuel. Une admission ancienne entre dans le bilan Kerix seulement après rapprochement démontré avec l’entreprise figée, l’employeur actuel et l’adresse. Une ambiguïté reste un dossier à résoudre. Préserver les identifiants Twenty, réservations, statuts et reçus. [Chargeur historique](../../prospection/graphe.py)
+
+
+## Décision de domaine SERP
+
+Associer à chaque décision l’identité de l’entreprise, les preuves brutes et leurs références, le domaine proposé (facultatif), le verdict (`confirme`, `ambigu`, `preuves_insuffisantes`), la justification, le modèle et la version des instructions. Lier la décision au passage SERP et à une empreinte des preuves et versions pour la reprise. Les incidents techniques restent distincts du verdict métier. Seule une décision confirmée avec contrat valide et preuves référencées permet la transition vers la recherche de personnes. Une source tierce peut justifier un domaine externe cité, mais son propre hôte ne vaut pas confirmation de l’entreprise.

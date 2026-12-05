@@ -1,6 +1,7 @@
+import json
 import unittest
 
-from apercu import categorie, choisir, cible_recherche, confirmer, bilan
+from apercu import categorie, choisir, cible_recherche, confirmer, bilan, operation
 
 
 class Couverture(unittest.TestCase):
@@ -28,3 +29,16 @@ class Couverture(unittest.TestCase):
         self.assertIsNone(choisir(self.e, 2))
         compte = bilan([self.e,dict(domaine=None)])
         self.assertEqual((compte["base"],compte["enrichies"]), (2,0))
+
+
+    def test_passage_serp_applique_une_decision_controlee_avant_la_recherche(self):
+        entree = {"etat": json.dumps({"entreprises": [
+            {"id": "A", "domaine": None, "exemple": {"serp_domaine_confirme": "atlas.ma"}},
+            {"id": "B", "domaine": None, "exemple": {}},
+        ]})}
+        lots = operation("serp_domaines_manquants", operation("figer_rubrique_kerix", entree))
+        etat = json.loads(lots["etat"])
+        self.assertEqual([e["domaine"] for e in etat["entreprises"]], [None, None])
+        self.assertEqual(etat["journal"], [{"passage": "serp_domaines_manquants", "lot": ["A", "B"]}])
+        decisions = json.loads(operation("rattacher_domaines_serp", lots)["etat"])
+        self.assertEqual([cible_recherche(e) for e in decisions["entreprises"]], [True, False])

@@ -59,6 +59,10 @@ class _EntreeRunManquante(Exception):
     """Le hachage local nécessite la lecture de l'entrée originale du run."""
 
 
+class EntreeRunHistoriqueNonRapprochee(ValueError):
+    """L'entrée historique n'a pas pu être rapprochée de son empreinte."""
+
+
 def _indexer_runs(db, campagne, references, proposees):
     from ..verification import LIMITE
     prefixe = campagne + ":"
@@ -204,7 +208,7 @@ def _choisir(db, campagne, famille, passage, acteur, proposer, limite, echecs, v
                     _relire_verdict(ref, valeur, controle, numero, famille, passage, selection,
                                     refs[valeur], exclus, acquis, relectures)
         if etat != "applique" and run and lot not in echecs and ref not in ambigus:
-            if meme_passage and acteur == fournisseur:
+            if meme_passage and (acteur == fournisseur or famille == "serp"):
                 reprise, lecture_native = lot, False
             elif famille == besoin == "verification" and peut_relire(fournisseur):
                 reprise, lecture_native = lot, True
@@ -252,13 +256,16 @@ def _choisir(db, campagne, famille, passage, acteur, proposer, limite, echecs, v
 
 
 def executer(db, campagne, famille, passage, acteur, proposer, limite, soumettre, *,
-             version_profils=None, lire_entree_run=None, lire_historique=None, acteur_lecture=None, rattachements=()):
+             version_profils=None, lire_entree_run=None, lire_historique=None, acteur_lecture=None, rattachements=(),
+             preparer=None, reconcilier_resultats=None):
     """Traiter un besoin homogène, aux limites de l'acteur.
 
     proposer(db) relit les entrées par référence d'entreprise dans la transaction.
     La connexion doit être disponible pour valider chaque réservation avant le POST.
     soumettre(lot, membres) utilise le lot comme clé du run et rend un résultat
-    par membre. lire_historique(cle, adresses) normalise le dataset déjà payé.
+    par membre. preparer(lot, membres) consigne l'entrée dans la transaction de
+    réservation, avant sa validation. lire_historique(cle, adresses) normalise le dataset déjà payé.
+    reconcilier_resultats(db, lot, resultats) intervient dans la transaction si le lot est déjà appliqué.
     acteur_lecture précise son acteur si le lecteur est spécialisé. Une exception conserve la réservation, y compris après un POST
     sans réponse. Seul un run identifié peut être relu.
     """
@@ -277,13 +284,16 @@ def executer(db, campagne, famille, passage, acteur, proposer, limite, soumettre
                 version = version_profils_campagne(db, campagne, version_profils)
                 acquis, fragment = _choisir(db, campagne, famille, passage, acteur, proposer, limite, echecs,
                                            version, rattachements, peut_relire)
+                if preparer and fragment and not isinstance(fragment, _LectureRun):
+                    if not db.execute("SELECT 1 FROM runs WHERE cle=?", (fragment[0],)).fetchone():
+                        preparer(*fragment)
         except _EntreeRunManquante as demande:
             cle, run = demande.args
             entree = lire_entree_run(run) if lire_entree_run else None
             adresses = entree.get("emails") if isinstance(entree, dict) else None
             if (not isinstance(adresses, list) or not adresses or not all(isinstance(a, str) for a in adresses)
                     or cle_historique(campagne, sorted(adresses)) != cle):
-                raise ValueError(f"Entrée du run historique {run} non rapprochée") from demande
+                raise EntreeRunHistoriqueNonRapprochee(f"Entrée du run historique {run} non rapprochée") from demande
             with transaction_immediate(db):
                 consigner_adresses(db, campagne, cle, adresses)
             continue
@@ -320,3 +330,5 @@ def executer(db, campagne, famille, passage, acteur, proposer, limite, soumettre
                           (lot,)).rowcount:
                 db.executemany("UPDATE entrees_lots_kerix SET resultat=? WHERE lot=? AND entreprise=?",
                                ((json.dumps(resultats.get(ref, absent)), lot, ref) for ref in membres))
+            elif reconcilier_resultats:
+                reconcilier_resultats(db, lot, resultats)

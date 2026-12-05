@@ -72,6 +72,14 @@
         "serp_domaines_manquants"
       ]
     },
+    "rattacher_domaines_serp": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/couverture/apercu.py",
+        "rattacher_domaines_serp"
+      ]
+    },
     "recherche_1_pipelinelabs": {
       "kind": "script",
       "command": [

@@ -84,8 +84,11 @@ def operation(nom, entree):
         for e in entreprises:
             if not e.get("domaine"):
                 lot.append(e["id"])
-                e["domaine"] = e["exemple"].get("serp_domaine_confirme")
                 e["dernier"] = nom
+    elif nom == "rattacher_domaines_serp":
+        for e in entreprises:
+            if e.get("dernier") == "serp_domaines_manquants":
+                e["domaine"] = e["exemple"].get("serp_domaine_confirme")
     elif nom.startswith("recherche_"):
         for e in entreprises:
             if cible_recherche(e) and (nom != "recherche_2_harvestapi" or e.get("profils_linkedin")):

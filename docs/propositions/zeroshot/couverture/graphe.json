@@ -183,6 +183,61 @@
       },
       {
         "kind": "step",
+        "name": "rattacher_domaines_serp",
+        "worker": "enrich.rattacher_domaines_serp@1",
+        "input": {
+          "kind": "record",
+          "fields": {
+            "etat": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "output": {
+          "kind": "record",
+          "fields": {
+            "etat": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "inputBindings": [
+          {
+            "target": [
+              "etat"
+            ],
+            "value": {
+              "source": "state",
+              "path": [
+                "etat"
+              ]
+            }
+          }
+        ],
+        "writeBindings": [
+          {
+            "target": [
+              "etat"
+            ],
+            "value": {
+              "node": "rattacher_domaines_serp",
+              "channel": "out",
+              "path": [
+                "etat"
+              ]
+            }
+          }
+        ],
+        "attempts": 1
+      },
+      {
+        "kind": "step",
         "name": "recherche_1_pipelinelabs",
         "worker": "enrich.recherche_1_pipelinelabs@1",
         "input": {
