@@ -38,24 +38,57 @@ class Apify:
         with urlopen(demande, timeout=90) as resultat:
             return json.load(resultat)
 
+    def entree_run(self, run):
+        """Relire l'entrée d'un run identifié dans son propre magasin Apify."""
+        return self.appeler(f"actor-runs/{run}/key-value-store/records/INPUT")
+
+    def demarrer(self, acteur, entree):
+        return self.appeler(f"acts/{acteur}/runs", entree)["data"]
+
+    def run(self, identifiant):
+        return self.appeler("actor-runs/" + identifiant)["data"]
+
+    def runs(self, acteur, *, debut, fin):
+        offset = 0
+        while True:
+            params = urlencode({"startedAfter": debut, "startedBefore": fin, "limit": 100, "offset": offset})
+            page = self.appeler(f"acts/{acteur}/runs?{params}")["data"]["items"]
+            if not isinstance(page, list):
+                raise ValueError("Liste des runs Apify invalide")
+            if not page:
+                return
+            yield from page
+            offset += len(page)
+
     def lignes(self, base, cle, acteur, entree):
         ligne = base.execute("SELECT run FROM runs WHERE cle=?", (cle,)).fetchone()
         if ligne:
-            run = self.appeler("actor-runs/" + ligne[0])["data"]
+            run = self.run(ligne[0])
         else:
-            run = self.appeler("acts/" + acteur + "/runs", entree)["data"]
+            run = self.demarrer(acteur, entree)
             with base:
                 base.execute("INSERT INTO runs VALUES (?,?,?)",
                              (cle, run["id"], run["defaultDatasetId"]))
+        yield from self.resultats(run)
+
+    def resultats(self, run, *, dataset=None):
+        identifiant = run["id"]
         while run["status"] in {"READY", "RUNNING", "TIMING-OUT", "ABORTING"}:
             time.sleep(5)
-            run = self.appeler("actor-runs/" + run["id"])["data"]
+            run = self.run(identifiant)
+            if dataset is not None and run["id"] != identifiant:
+                raise RuntimeError(f"Référence de run incohérente pour {identifiant}")
+            identifiant = run["id"]
         if run["status"] != "SUCCEEDED":
             raise RuntimeError(f"Run {run['id']} : {run['status']}")
+        if dataset is not None and run["defaultDatasetId"] != dataset:
+            raise RuntimeError(f"Dataset incohérent pour le run {run['id']}")
         offset = 0
         while True:
             params = urlencode({"offset": offset, "limit": 250, "format": "json"})
             page = self.appeler(f"datasets/{run['defaultDatasetId']}/items?{params}")
+            if not isinstance(page, list):
+                raise RuntimeError("Page du dataset Apify invalide")
             if not page:
                 return
             yield from page

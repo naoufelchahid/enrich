@@ -1,9 +1,9 @@
 """Expédition séquentielle par créneau avec réservation et reçu persistants."""
 import json
-import sqlite3
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from .campagne import JOURS, valider_horaires
+from .couverture.journal import initialiser
 from .graphe import empreinte
 
 
@@ -18,15 +18,6 @@ def creneau(campagne, instant):
     if JOURS[local.weekday()] not in campagne.get("jours_actifs",JOURS) or not debut<=minute<minutes(campagne.get("heure_fin","17:00")):
         return None
     return f"{local.date()}/{(minute-debut)//campagne.get('intervalle_minutes',10)}"
-
-
-def initialiser(db):
-    db.executescript("""
-    CREATE TABLE IF NOT EXISTS creneaux(campagne TEXT,slot TEXT,PRIMARY KEY(campagne,slot));
-    CREATE TABLE IF NOT EXISTS expeditions(campagne TEXT, personne TEXT, adresse TEXT,
-        charge TEXT, etat TEXT, recu TEXT, date TEXT,
-        PRIMARY KEY(campagne, personne), UNIQUE(campagne, adresse));
-    """)
 
 
 def traiter(db,campagne,etats,eligible,transmettre,synchroniser,horloge=lambda:datetime.now(timezone.utc), destinataire_test=None):

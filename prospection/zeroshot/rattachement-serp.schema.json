@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decisions"],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entreprise", "verdict", "domaine", "references", "justification"],
+        "properties": {
+          "entreprise": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["confirme", "ambigu", "preuves_insuffisantes"]},
+          "domaine": {"type": ["string", "null"]},
+          "references": {"type": "array", "items": {"type": "string"}},
+          "justification": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "nodes": {
+    "recherche_metier": {
+      "kind": "agent",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "--sandbox",
+          "read-only",
+          "--config",
+          "web_search=\"disabled\"",
+          "--config",
+          "mcp_servers.browsentic.command=\"browsentic\"",
+          "--config",
+          "mcp_servers.browsentic.args=[\"mcp\"]",
+          "--config",
+          "mcp_servers.browsentic.enabled_tools=[\"page_getPageInfo\",\"page_openTab\",\"page_extractText\",\"page_closeTab\"]"
+        ]
+      }
+    },
+    "rediger_ou_corriger": {
+      "kind": "agent",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": [
+          "--sandbox",
+          "read-only",
+          "--config",
+          "web_search=\"disabled\""
+        ]
+      }
+    },
+    "relire_le_brouillon": {
+      "kind": "agent",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "--sandbox",
+          "read-only",
+          "--config",
+          "web_search=\"disabled\""
+        ]
+      }
+    },
+    "controler_les_preuves": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "docs/propositions/zeroshot/preuves.py"
+      ]
+    }
+  }
+}

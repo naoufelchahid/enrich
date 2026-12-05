@@ -23,10 +23,6 @@ l’intégration et exposer à l’utilisateur ses paramètres et son état depu
 frontière permet d’ajouter ou de faire évoluer une intégration sans mêler son comportement
 à celui des autres.
 
-### III. Workflows en graphes LangGraph
-Les workflows exécutés en arrière-plan MUST être organisés comme des graphes LangGraph.
-Leurs étapes et leurs transitions MUST être explicites dans le graphe afin que le flux
-d’exécution puisse être compris, maintenu et validé étape par étape.
 
 ### IV. Développement des agents avec Codex Server App
 Lorsqu’une fonctionnalité nécessite un agent, son développement MUST être réalisé en
