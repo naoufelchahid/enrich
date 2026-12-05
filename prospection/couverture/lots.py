@@ -62,6 +62,10 @@ class _EntreeRunManquante(Exception):
 class EntreeRunHistoriqueNonRapprochee(ValueError):
     """L'entrée historique n'a pas pu être rapprochée de son empreinte."""
 
+    def __init__(self, cle, run):
+        super().__init__(f"Entrée du run historique {run} non rapprochée")
+        self.cle = cle
+
 
 def _indexer_runs(db, campagne, references, proposees):
     from ..verification import LIMITE
@@ -293,7 +297,7 @@ def executer(db, campagne, famille, passage, acteur, proposer, limite, soumettre
             adresses = entree.get("emails") if isinstance(entree, dict) else None
             if (not isinstance(adresses, list) or not adresses or not all(isinstance(a, str) for a in adresses)
                     or cle_historique(campagne, sorted(adresses)) != cle):
-                raise EntreeRunHistoriqueNonRapprochee(f"Entrée du run historique {run} non rapprochée") from demande
+                raise EntreeRunHistoriqueNonRapprochee(cle, run) from demande
             with transaction_immediate(db):
                 consigner_adresses(db, campagne, cle, adresses)
             continue

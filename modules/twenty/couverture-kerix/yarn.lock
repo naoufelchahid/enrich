@@ -893,6 +893,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/react@npm:19.2.17":
+  version: 19.2.17
+  resolution: "@types/react@npm:19.2.17"
+  dependencies:
+    csstype: "npm:^3.2.2"
+  checksum: 10c0/bc2c4af96b3e480604424de70d5ebda90c5f4b485df471858c0bc2d7d70364b606ec3c4d8579f94f01aa0c6c0591f56bcf14cba5689f5eea4b74250ccdc3a232
+  languageName: node
+  linkType: hard
+
 "@types/ws@npm:^6.0.1":
   version: 6.0.4
   resolution: "@types/ws@npm:6.0.4"
@@ -1206,11 +1215,19 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "couverture-kerix@workspace:."
   dependencies:
+    "@types/react": "npm:19.2.17"
     twenty-sdk: "npm:2.26.0"
     typescript: "npm:5.9.3"
     vitest: "npm:^4.0.0"
   languageName: unknown
   linkType: soft
+
+"csstype@npm:^3.2.2":
+  version: 3.2.4
+  resolution: "csstype@npm:3.2.4"
+  checksum: 10c0/29568f520e1e47b2e6e88e2cffe3b5369f08c1245c73e69595623cafb38816bd353387e0d665ce4330cfe2c9244f2a4671abe761cbd0b535bc27fab12b6b8a25
+  languageName: node
+  linkType: hard
 
 "debug@npm:4":
   version: 4.4.3

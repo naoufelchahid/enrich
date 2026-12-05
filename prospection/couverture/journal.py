@@ -118,6 +118,9 @@ MIGRATIONS = (
         """CREATE UNIQUE INDEX decision_serp_de_reference
             ON evaluations_serp(campagne, empreinte) WHERE reference=1""",
     ),
+    ("""CREATE TABLE incidents_serp_historiques(
+        campagne TEXT NOT NULL, entreprise TEXT NOT NULL, cle_run TEXT NOT NULL REFERENCES runs(cle),
+        PRIMARY KEY(campagne, entreprise))""",),
 )
 
 

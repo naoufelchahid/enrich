@@ -1,7 +1,8 @@
-/// <reference types="vite/client" />
-
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createElement, type ReactNode } from 'react';
 import { expect, it, vi } from 'vitest';
+import { Campagne, creerActionsCampagne, envoyerCommandeTwenty, ReglagesCollecte, ResultatCollecte } from '../src/Campagne';
 
 const identifiant = 'kerix-ateliers-meknes';
 const parametres = {
@@ -14,7 +15,7 @@ const parametres = {
   heure_fin: '11:15',
 };
 
-type Parametres = typeof parametres;
+type Parametres = Parameters<ReturnType<typeof creerActionsCampagne>['lancer']>[0];
 type Commande =
   | ({ action: 'lancer'; identifiant: string } & Parametres)
   | { action: 'lire_couverture'; identifiant: string };
@@ -38,21 +39,7 @@ type Collecte =
   | { identifiant: string; etat_collecte: 'figee'; effectif_depart: number; dossiers: Dossier[] };
 
 type EnvoyerCommande = (commande: Commande) => Promise<Collecte>;
-type ActionsCampagne = {
-  lancer(parametres: Parametres): Promise<Collecte>;
-  lireCouverture(): Promise<Collecte>;
-};
-
-// T015 raccordera ces actions de Campagne.tsx au service authentifié.
-// La découverte permet à Vitest d'exécuter chaque scénario avant la création du composant.
-const modulesCampagne = import.meta.glob<{
-  creerActionsCampagne: (identifiant: string, envoyer: EnvoyerCommande) => ActionsCampagne;
-}>('../src/Campagne.tsx');
-
-async function ouvrirCampagne(envoyer: EnvoyerCommande) {
-  const charger = modulesCampagne['../src/Campagne.tsx'];
-  expect(charger, 'Les actions de campagne Twenty manquent dans src/Campagne.tsx').toBeTypeOf('function');
-  const { creerActionsCampagne } = await charger();
+function ouvrirCampagne(envoyer: EnvoyerCommande) {
   return creerActionsCampagne(identifiant, envoyer);
 }
 
@@ -101,7 +88,7 @@ const figee = {
 
 it('transmet la rubrique, le brief et les réglages saisis au lancement', async () => {
   const envoyer = vi.fn<EnvoyerCommande>().mockResolvedValue(enCours);
-  const campagne = await ouvrirCampagne(envoyer);
+  const campagne = ouvrirCampagne(envoyer);
 
   await campagne.lancer(structuredClone(parametres));
 
@@ -122,13 +109,13 @@ it.each([
       }
       return resultat;
     });
-  const premiereOuverture = await ouvrirCampagne(envoyer);
+  const premiereOuverture = ouvrirCampagne(envoyer);
   const premierLancement = await premiereOuverture.lancer(structuredClone(parametres));
   expect(premierLancement).toMatchObject({ identifiant, etat_collecte: 'en_cours' });
   expect(envoyer).toHaveBeenCalledWith({ action: 'lancer', identifiant, ...parametres });
   envoyer.mockClear();
 
-  const secondeOuverture = await ouvrirCampagne(envoyer);
+  const secondeOuverture = ouvrirCampagne(envoyer);
   const repetition = await secondeOuverture.lancer(structuredClone(parametres));
 
   expect(envoyer).toHaveBeenCalled();
@@ -143,7 +130,7 @@ it('actualise la progression de la collecte avant le gel', async () => {
       etat_collecte: 'en_cours',
       progression: { pages_lues: 2, entreprises_recensees: 3 },
     });
-  const campagne = await ouvrirCampagne(envoyer);
+  const campagne = ouvrirCampagne(envoyer);
 
   const premierEtat = await campagne.lireCouverture();
   const secondEtat = await campagne.lireCouverture();
@@ -162,7 +149,7 @@ it('actualise la progression de la collecte avant le gel', async () => {
 
 it('conserve les deux dossiers sans domaine et distingue le motif et la suite de chacun', async () => {
   const envoyer = vi.fn<EnvoyerCommande>().mockResolvedValue(structuredClone(figee));
-  const campagne = await ouvrirCampagne(envoyer);
+  const campagne = ouvrirCampagne(envoyer);
 
   const couverture = await campagne.lireCouverture();
 
@@ -193,4 +180,77 @@ it('conserve les deux dossiers sans domaine et distingue le motif et la suite de
       }),
     ]),
   );
+});
+
+it('adresse la campagne au service avec le jeton de session fourni par Twenty', async () => {
+  const rafraichir = vi.fn().mockResolvedValue('jeton-de-recette');
+  const transport = vi.fn().mockResolvedValue(Response.json(figee));
+  vi.stubGlobal('frontComponentHostCommunicationApi', { requestAccessTokenRefresh: rafraichir });
+  vi.stubGlobal('fetch', transport);
+  vi.stubEnv('applicationVariables', JSON.stringify({ URL_SERVICE_KERIX: 'https://service.example/kerix' }));
+  try {
+    const commande = { action: 'lire_couverture', identifiant } as const;
+    await expect(envoyerCommandeTwenty(commande)).resolves.toEqual(figee);
+    expect(transport).toHaveBeenCalledExactlyOnceWith('https://service.example/kerix', expect.objectContaining({
+      method: 'POST',
+      credentials: 'omit',
+      redirect: 'error',
+      headers: { Authorization: 'Bearer jeton-de-recette', 'Content-Type': 'application/json' },
+      body: JSON.stringify(commande),
+    }));
+    rafraichir.mockResolvedValue('');
+    await expect(envoyerCommandeTwenty(commande)).rejects.toThrow(/session Twenty/i);
+    expect(transport).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  }
+});
+
+it('affiche les paramètres, la progression et toutes les entreprises sans domaine', () => {
+  const { renderToStaticMarkup }: { renderToStaticMarkup: (element: ReactNode) => string } =
+    createRequire(import.meta.url)('react-dom/server');
+  const formulaire = renderToStaticMarkup(createElement(Campagne));
+  for (const libelle of ['Rubrique Kerix', 'Brief de campagne', 'Recherche métier', 'Jours actifs',
+    'Fuseau horaire', 'Lancer la collecte', 'Actualiser la collecte']) {
+    expect(formulaire).toContain(libelle);
+  }
+  const progression = renderToStaticMarkup(createElement(ResultatCollecte, { collecte: enCours }));
+  expect(progression).toContain('1 page(s) lue(s) · 2 entreprise(s) recensée(s)');
+  const tableau = renderToStaticMarkup(createElement(ResultatCollecte, { collecte: figee }));
+  expect(tableau).toContain('atelier-atlas.example');
+  expect(tableau.match(/Aucun domaine confirmé/g)).toHaveLength(2);
+  expect(tableau).toContain('Homonymes sans site officiel confirmé');
+  expect(tableau).toContain('Reprendre la recherche de domaine');
+});
+
+it('affiche le brief conservé sans raison et permet de relancer la collecte', async () => {
+  const { renderToStaticMarkup }: { renderToStaticMarkup: (element: ReactNode) => string } =
+    createRequire(import.meta.url)('react-dom/server');
+  const configuration = { ...parametres, brief: { offre: 'Étude d’atelier', langue: 'français' } };
+  const lecture = { ...enCours, parametres: configuration };
+  const lire = vi.fn<(commande: Commande) => Promise<typeof lecture>>().mockResolvedValue(lecture);
+  const collecte = await creerActionsCampagne(identifiant, lire).lireCouverture();
+  expect(lire).toHaveBeenCalledExactlyOnceWith({ action: 'lire_couverture', identifiant });
+
+  const formulaire = renderToStaticMarkup(createElement(ReglagesCollecte, {
+    identifiant, parametres: collecte.parametres, conserve: true, modifier: vi.fn(), lancer: vi.fn(),
+  }));
+  expect(formulaire).toContain('Étude d’atelier');
+  expect(formulaire).toContain('français');
+  expect(formulaire).toMatch(/<input type="checkbox"\/> Recherche métier/);
+  expect(formulaire).toContain('<button type="button">Relancer la collecte</button>');
+});
+
+it('affiche la rubrique déjà collectée et laisse saisir le brief absent du journal', () => {
+  const { renderToStaticMarkup }: { renderToStaticMarkup: (element: ReactNode) => string } =
+    createRequire(import.meta.url)('react-dom/server');
+  const reglages = {
+    identifiant, parametres: { ...parametres, rubrique: '', brief: {} },
+    rubriqueCollectee: parametres.rubrique, conserve: false, modifier: vi.fn(), lancer: vi.fn(),
+  };
+  const formulaire = renderToStaticMarkup(createElement(ReglagesCollecte, reglages));
+  expect(formulaire).toContain(`readOnly="" value="${parametres.rubrique}"`);
+  expect(formulaire).toContain('<textarea></textarea>');
+  expect(formulaire).toContain('<button type="button" disabled="">Lancer la collecte</button>');
 });

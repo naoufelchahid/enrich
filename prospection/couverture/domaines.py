@@ -526,7 +526,8 @@ def _finaliser_groupes(base, campagne, groupes, identites, agent):
             observations = courant
 
 
-def _dossiers(base, campagne, fiches):
+def lire_dossiers(base, campagne, fiches):
+    """Projeter les sites Kerix et les résultats SERP persistés sans appel fournisseur."""
     dossiers = {fiche["id"]: _site_kerix(fiche) for fiche in fiches}
     for ref, resultat, run in base.execute("""SELECT e.entreprise, e.resultat, r.run
         FROM entrees_lots_kerix e LEFT JOIN runs r ON e.lot=r.cle
@@ -539,7 +540,24 @@ def _dossiers(base, campagne, fiches):
             dossiers[ref] = _incident("dataset_serp_a_relire")
         else:
             dossiers[ref] = _incident("soumission_serp_a_rapprocher", action="rapprocher")
+    for ref, in base.execute("""SELECT i.entreprise FROM incidents_serp_historiques i
+        WHERE i.campagne=? AND NOT EXISTS (
+            SELECT 1 FROM entrees_verification_historique e WHERE e.campagne=i.campagne AND e.cle=i.cle_run)
+        AND NOT EXISTS (SELECT 1 FROM entrees_lots_kerix e
+            WHERE e.campagne=i.campagne AND e.entreprise=i.entreprise AND e.famille='serp')""", (campagne,)):
+        if ref in dossiers and dossiers[ref]["etat_resolution"] == "a_confirmer":
+            dossiers[ref] = _incident("entree_run_historique_indisponible")
     return dossiers
+
+
+def _enregistrer_incident_historique(base, campagne, cle_run, dossiers, references):
+    base.executemany("""INSERT INTO incidents_serp_historiques
+        SELECT ?, ?, ? WHERE NOT EXISTS (
+            SELECT 1 FROM entrees_verification_historique WHERE campagne=? AND cle=?)
+        ON CONFLICT(campagne, entreprise) DO UPDATE SET cle_run=excluded.cle_run""",
+        ((campagne, ref, cle_run, campagne, cle_run) for ref in references
+         if dossiers[ref]["etat_resolution"] == "a_confirmer"
+         or dossiers[ref]["motif"] == "entree_run_historique_indisponible"))
 
 
 def resoudre(base, campagne, fiches, fournisseur, *, acteur=ACTEUR, horloge=None, limite=None, agent=None):
@@ -579,13 +597,13 @@ def resoudre(base, campagne, fiches, fournisseur, *, acteur=ACTEUR, horloge=None
                 and all(_mots(f[c]) for c in CHAMPS)}
 
     def proposer(db):
-        return requetes_a_traiter(_dossiers(db, identifiant, fiches))
+        return requetes_a_traiter(lire_dossiers(db, identifiant, fiches))
 
     def lire_entree_historique(run):
         try:
             return fournisseur.entree_run(run)
-        except ERREURS_FOURNISSEUR as erreur:
-            raise EntreeRunHistoriqueNonRapprochee(f"Entrée du run historique {run} inaccessible") from erreur
+        except ERREURS_FOURNISSEUR:
+            return None
 
     def preparer(lot, membres):
         requetes = {ref: json.loads(valeur) for ref, valeur in membres.items()}
@@ -613,20 +631,16 @@ def resoudre(base, campagne, fiches, fournisseur, *, acteur=ACTEUR, horloge=None
             raise _IncidentSerp(f"Lecture ou soumission du lot SERP {lot} interrompue") from erreur
 
     _reprendre(base, identifiant, fournisseur, lire_resultats, evaluer, agent, termes_ambigus)
-    eligibilite_inconnue = False
     try:
         executer(base, identifiant, "serp", 1, acteur, proposer,
                  len(fiches) if limite is None else limite, traiter, preparer=preparer,
                  reconcilier_resultats=_publier_jugements_acquis,
                  lire_entree_run=lire_entree_historique if isinstance(fournisseur, Apify) else None)
-    except EntreeRunHistoriqueNonRapprochee:
-        eligibilite_inconnue = True
+    except EntreeRunHistoriqueNonRapprochee as incident:
+        with transaction_immediate(base):
+            dossiers = lire_dossiers(base, identifiant, fiches)
+            _enregistrer_incident_historique(base, identifiant, incident.cle, dossiers, requetes_a_traiter(dossiers))
     except _IncidentSerp:
         pass
     _finaliser_groupes(base, identifiant, (groupes[terme] for terme in sorted(termes_ambigus)), identites, agent)
-    dossiers = _dossiers(base, identifiant, fiches)
-    if eligibilite_inconnue:
-        for ref in requetes_a_traiter(dossiers):
-            if dossiers[ref]["etat_resolution"] == "a_confirmer":
-                dossiers[ref] = _incident("entree_run_historique_indisponible")
-    return dossiers
+    return lire_dossiers(base, identifiant, fiches)

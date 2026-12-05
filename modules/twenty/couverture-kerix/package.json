@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@types/react": "19.2.17",
     "twenty-sdk": "2.26.0",
     "typescript": "5.9.3",
     "vitest": "^4.0.0"
