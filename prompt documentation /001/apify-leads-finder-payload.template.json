@@ -1,0 +1,22 @@
+{
+  "fetch_count": 100,
+  "file_name": "Prospects Maroc",
+  "contact_job_title": [],
+  "contact_not_job_title": [],
+  "seniority_level": [],
+  "functional_level": [],
+  "contact_location": ["morocco"],
+  "contact_city": [],
+  "contact_not_location": [],
+  "contact_not_city": [],
+  "email_status": [],
+  "company_domain": [],
+  "size": [],
+  "company_industry": [],
+  "company_not_industry": [],
+  "company_keywords": [],
+  "company_not_keywords": [],
+  "min_revenue": "100K",
+  "max_revenue": "10B",
+  "funding": []
+}

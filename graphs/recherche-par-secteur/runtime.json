@@ -1,0 +1,66 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "workspaceCheckpoints": false,
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "nodes": {
+    "collecte": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.nodes.collect"
+      ],
+      "connections": {
+        "enrich-run": [
+          "APIFY_TOKEN",
+          "ENRICH_ARCHIVE_DIR"
+        ]
+      }
+    },
+    "normalisation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.nodes.filter_emails"
+      ]
+    },
+    "qualite": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.nodes.verify"
+      ],
+      "connections": {
+        "enrich-run": [
+          "APIFY_TOKEN"
+        ]
+      }
+    },
+    "importation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.nodes.import_contacts"
+      ],
+      "connections": {
+        "enrich-run": [
+          "ENRICH_RUN_TOKEN_FILE",
+          "ENRICH_INTERNAL_URL",
+          "ENRICH_START_DEADLINE"
+        ]
+      }
+    }
+  }
+}

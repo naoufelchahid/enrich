@@ -1,0 +1,1717 @@
+{
+  "profile": "openengine.graph.full/v1",
+  "initialInput": {
+    "kind": "record",
+    "fields": {
+      "campaign_id": {
+        "type": {
+          "kind": "string"
+        },
+        "required": true
+      },
+      "criteria_ref": {
+        "type": {
+          "kind": "string"
+        },
+        "required": true
+      },
+      "previous": {
+        "type": {
+          "kind": "record",
+          "fields": {
+            "campaign_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": false
+            },
+            "stage": {
+              "type": {
+                "kind": "string"
+              },
+              "required": false
+            },
+            "artifacts": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "db": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "required": false
+            },
+            "archive_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": false
+            },
+            "counters": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "rows": {
+                    "type": {
+                      "kind": "integer"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "required": false
+            }
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "policy": {
+    "policy": "policy.native-v2@1",
+    "default": "deny"
+  },
+  "root": {
+    "kind": "seq",
+    "name": "run",
+    "state": {
+      "kind": "record",
+      "fields": {
+        "campaign_id": {
+          "type": {
+            "kind": "string"
+          },
+          "required": true
+        },
+        "criteria_ref": {
+          "type": {
+            "kind": "string"
+          },
+          "required": true
+        },
+        "previous": {
+          "type": {
+            "kind": "record",
+            "fields": {
+              "campaign_id": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": false
+              },
+              "stage": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": false
+              },
+              "artifacts": {
+                "type": {
+                  "kind": "record",
+                  "fields": {
+                    "db": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "required": false
+              },
+              "archive_id": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": false
+              },
+              "counters": {
+                "type": {
+                  "kind": "record",
+                  "fields": {
+                    "rows": {
+                      "type": {
+                        "kind": "integer"
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "required": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "children": [
+      {
+        "kind": "step",
+        "name": "collecte",
+        "worker": "enrich.script.collecte@1",
+        "input": {
+          "kind": "record",
+          "fields": {
+            "campaign_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "criteria_ref": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "output": {
+          "kind": "record",
+          "fields": {
+            "campaign_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "stage": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "artifacts": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "db": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "required": true
+            },
+            "archive_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "counters": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "rows": {
+                    "type": {
+                      "kind": "integer"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "required": true
+            }
+          }
+        },
+        "inputBindings": [
+          {
+            "target": [
+              "campaign_id"
+            ],
+            "value": {
+              "source": "state",
+              "path": [
+                "campaign_id"
+              ]
+            }
+          },
+          {
+            "target": [
+              "criteria_ref"
+            ],
+            "value": {
+              "source": "state",
+              "path": [
+                "criteria_ref"
+              ]
+            }
+          }
+        ],
+        "writeBindings": [
+          {
+            "target": [
+              "previous",
+              "campaign_id"
+            ],
+            "value": {
+              "node": "collecte",
+              "channel": "out",
+              "path": [
+                "campaign_id"
+              ]
+            }
+          },
+          {
+            "target": [
+              "previous",
+              "stage"
+            ],
+            "value": {
+              "node": "collecte",
+              "channel": "out",
+              "path": [
+                "stage"
+              ]
+            }
+          },
+          {
+            "target": [
+              "previous",
+              "artifacts"
+            ],
+            "value": {
+              "node": "collecte",
+              "channel": "out",
+              "path": [
+                "artifacts"
+              ]
+            }
+          },
+          {
+            "target": [
+              "previous",
+              "archive_id"
+            ],
+            "value": {
+              "node": "collecte",
+              "channel": "out",
+              "path": [
+                "archive_id"
+              ]
+            }
+          },
+          {
+            "target": [
+              "previous",
+              "counters"
+            ],
+            "value": {
+              "node": "collecte",
+              "channel": "out",
+              "path": [
+                "counters"
+              ]
+            }
+          }
+        ],
+        "attempts": 1
+      },
+      {
+        "kind": "choice",
+        "name": "collecte_result",
+        "state": {
+          "kind": "record",
+          "fields": {
+            "campaign_id": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "criteria_ref": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            },
+            "previous": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": false
+                  },
+                  "stage": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": false
+                  },
+                  "artifacts": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "db": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": false
+                  },
+                  "archive_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": false
+                  },
+                  "counters": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "rows": {
+                          "type": {
+                            "kind": "integer"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": false
+                  }
+                }
+              },
+              "required": true
+            }
+          }
+        },
+        "branches": [
+          {
+            "when": {
+              "kind": "in",
+              "value": {
+                "name": "collecte",
+                "source": "error",
+                "field": null
+              },
+              "labels": [
+                "crash",
+                "malformed",
+                "refusal",
+                "timeout"
+              ]
+            },
+            "node": {
+              "kind": "fail",
+              "name": "collecte_failed",
+              "reason": "collecte_failed"
+            }
+          }
+        ],
+        "otherwise": {
+          "kind": "seq",
+          "name": "after_collecte",
+          "state": {
+            "kind": "record",
+            "fields": {
+              "campaign_id": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": true
+              },
+              "criteria_ref": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": true
+              },
+              "previous": {
+                "type": {
+                  "kind": "record",
+                  "fields": {
+                    "campaign_id": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": false
+                    },
+                    "stage": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": false
+                    },
+                    "artifacts": {
+                      "type": {
+                        "kind": "record",
+                        "fields": {
+                          "db": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "required": false
+                    },
+                    "archive_id": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": false
+                    },
+                    "counters": {
+                      "type": {
+                        "kind": "record",
+                        "fields": {
+                          "rows": {
+                            "type": {
+                              "kind": "integer"
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "required": false
+                    }
+                  }
+                },
+                "required": true
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "step",
+              "name": "normalisation",
+              "worker": "enrich.script.normalisation@1",
+              "input": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "criteria_ref": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "previous": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "campaign_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "stage": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "artifacts": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "db": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": false
+                        },
+                        "archive_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "counters": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "rows": {
+                                "type": {
+                                  "kind": "integer"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": false
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "output": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "stage": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "artifacts": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "db": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "archive_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "counters": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "rows": {
+                          "type": {
+                            "kind": "integer"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "inputBindings": [
+                {
+                  "target": [
+                    "campaign_id"
+                  ],
+                  "value": {
+                    "source": "state",
+                    "path": [
+                      "campaign_id"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "criteria_ref"
+                  ],
+                  "value": {
+                    "source": "state",
+                    "path": [
+                      "criteria_ref"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "previous"
+                  ],
+                  "value": {
+                    "source": "state",
+                    "path": [
+                      "previous"
+                    ]
+                  }
+                }
+              ],
+              "writeBindings": [
+                {
+                  "target": [
+                    "previous",
+                    "campaign_id"
+                  ],
+                  "value": {
+                    "node": "normalisation",
+                    "channel": "out",
+                    "path": [
+                      "campaign_id"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "previous",
+                    "stage"
+                  ],
+                  "value": {
+                    "node": "normalisation",
+                    "channel": "out",
+                    "path": [
+                      "stage"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "previous",
+                    "artifacts"
+                  ],
+                  "value": {
+                    "node": "normalisation",
+                    "channel": "out",
+                    "path": [
+                      "artifacts"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "previous",
+                    "archive_id"
+                  ],
+                  "value": {
+                    "node": "normalisation",
+                    "channel": "out",
+                    "path": [
+                      "archive_id"
+                    ]
+                  }
+                },
+                {
+                  "target": [
+                    "previous",
+                    "counters"
+                  ],
+                  "value": {
+                    "node": "normalisation",
+                    "channel": "out",
+                    "path": [
+                      "counters"
+                    ]
+                  }
+                }
+              ],
+              "attempts": 1
+            },
+            {
+              "kind": "choice",
+              "name": "normalisation_result",
+              "state": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "criteria_ref": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  },
+                  "previous": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "campaign_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "stage": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "artifacts": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "db": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": false
+                        },
+                        "archive_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": false
+                        },
+                        "counters": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "rows": {
+                                "type": {
+                                  "kind": "integer"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": false
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "branches": [
+                {
+                  "when": {
+                    "kind": "in",
+                    "value": {
+                      "name": "normalisation",
+                      "source": "error",
+                      "field": null
+                    },
+                    "labels": [
+                      "crash",
+                      "malformed",
+                      "refusal",
+                      "timeout"
+                    ]
+                  },
+                  "node": {
+                    "kind": "fail",
+                    "name": "normalisation_failed",
+                    "reason": "normalisation_failed"
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "seq",
+                "name": "after_normalisation",
+                "state": {
+                  "kind": "record",
+                  "fields": {
+                    "campaign_id": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": true
+                    },
+                    "criteria_ref": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": true
+                    },
+                    "previous": {
+                      "type": {
+                        "kind": "record",
+                        "fields": {
+                          "campaign_id": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": false
+                          },
+                          "stage": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": false
+                          },
+                          "artifacts": {
+                            "type": {
+                              "kind": "record",
+                              "fields": {
+                                "db": {
+                                  "type": {
+                                    "kind": "string"
+                                  },
+                                  "required": true
+                                }
+                              }
+                            },
+                            "required": false
+                          },
+                          "archive_id": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": false
+                          },
+                          "counters": {
+                            "type": {
+                              "kind": "record",
+                              "fields": {
+                                "rows": {
+                                  "type": {
+                                    "kind": "integer"
+                                  },
+                                  "required": true
+                                }
+                              }
+                            },
+                            "required": false
+                          }
+                        }
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "step",
+                    "name": "qualite",
+                    "worker": "enrich.script.qualite@1",
+                    "input": {
+                      "kind": "record",
+                      "fields": {
+                        "campaign_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "criteria_ref": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "previous": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "campaign_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "stage": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "artifacts": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "db": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": false
+                              },
+                              "archive_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "counters": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "rows": {
+                                      "type": {
+                                        "kind": "integer"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": false
+                              }
+                            }
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "output": {
+                      "kind": "record",
+                      "fields": {
+                        "campaign_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "stage": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "artifacts": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "db": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": true
+                        },
+                        "archive_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "counters": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "rows": {
+                                "type": {
+                                  "kind": "integer"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "inputBindings": [
+                      {
+                        "target": [
+                          "campaign_id"
+                        ],
+                        "value": {
+                          "source": "state",
+                          "path": [
+                            "campaign_id"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "criteria_ref"
+                        ],
+                        "value": {
+                          "source": "state",
+                          "path": [
+                            "criteria_ref"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "previous"
+                        ],
+                        "value": {
+                          "source": "state",
+                          "path": [
+                            "previous"
+                          ]
+                        }
+                      }
+                    ],
+                    "writeBindings": [
+                      {
+                        "target": [
+                          "previous",
+                          "campaign_id"
+                        ],
+                        "value": {
+                          "node": "qualite",
+                          "channel": "out",
+                          "path": [
+                            "campaign_id"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "previous",
+                          "stage"
+                        ],
+                        "value": {
+                          "node": "qualite",
+                          "channel": "out",
+                          "path": [
+                            "stage"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "previous",
+                          "artifacts"
+                        ],
+                        "value": {
+                          "node": "qualite",
+                          "channel": "out",
+                          "path": [
+                            "artifacts"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "previous",
+                          "archive_id"
+                        ],
+                        "value": {
+                          "node": "qualite",
+                          "channel": "out",
+                          "path": [
+                            "archive_id"
+                          ]
+                        }
+                      },
+                      {
+                        "target": [
+                          "previous",
+                          "counters"
+                        ],
+                        "value": {
+                          "node": "qualite",
+                          "channel": "out",
+                          "path": [
+                            "counters"
+                          ]
+                        }
+                      }
+                    ],
+                    "attempts": 1
+                  },
+                  {
+                    "kind": "choice",
+                    "name": "qualite_result",
+                    "state": {
+                      "kind": "record",
+                      "fields": {
+                        "campaign_id": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "criteria_ref": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        },
+                        "previous": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "campaign_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "stage": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "artifacts": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "db": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": false
+                              },
+                              "archive_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": false
+                              },
+                              "counters": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "rows": {
+                                      "type": {
+                                        "kind": "integer"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": false
+                              }
+                            }
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "branches": [
+                      {
+                        "when": {
+                          "kind": "in",
+                          "value": {
+                            "name": "qualite",
+                            "source": "error",
+                            "field": null
+                          },
+                          "labels": [
+                            "crash",
+                            "malformed",
+                            "refusal",
+                            "timeout"
+                          ]
+                        },
+                        "node": {
+                          "kind": "fail",
+                          "name": "qualite_failed",
+                          "reason": "qualite_failed"
+                        }
+                      }
+                    ],
+                    "otherwise": {
+                      "kind": "seq",
+                      "name": "after_qualite",
+                      "state": {
+                        "kind": "record",
+                        "fields": {
+                          "campaign_id": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": true
+                          },
+                          "criteria_ref": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": true
+                          },
+                          "previous": {
+                            "type": {
+                              "kind": "record",
+                              "fields": {
+                                "campaign_id": {
+                                  "type": {
+                                    "kind": "string"
+                                  },
+                                  "required": false
+                                },
+                                "stage": {
+                                  "type": {
+                                    "kind": "string"
+                                  },
+                                  "required": false
+                                },
+                                "artifacts": {
+                                  "type": {
+                                    "kind": "record",
+                                    "fields": {
+                                      "db": {
+                                        "type": {
+                                          "kind": "string"
+                                        },
+                                        "required": true
+                                      }
+                                    }
+                                  },
+                                  "required": false
+                                },
+                                "archive_id": {
+                                  "type": {
+                                    "kind": "string"
+                                  },
+                                  "required": false
+                                },
+                                "counters": {
+                                  "type": {
+                                    "kind": "record",
+                                    "fields": {
+                                      "rows": {
+                                        "type": {
+                                          "kind": "integer"
+                                        },
+                                        "required": true
+                                      }
+                                    }
+                                  },
+                                  "required": false
+                                }
+                              }
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "children": [
+                        {
+                          "kind": "step",
+                          "name": "importation",
+                          "worker": "enrich.script.importation@1",
+                          "input": {
+                            "kind": "record",
+                            "fields": {
+                              "campaign_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "criteria_ref": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "previous": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "campaign_id": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "stage": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "artifacts": {
+                                      "type": {
+                                        "kind": "record",
+                                        "fields": {
+                                          "db": {
+                                            "type": {
+                                              "kind": "string"
+                                            },
+                                            "required": true
+                                          }
+                                        }
+                                      },
+                                      "required": false
+                                    },
+                                    "archive_id": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "counters": {
+                                      "type": {
+                                        "kind": "record",
+                                        "fields": {
+                                          "rows": {
+                                            "type": {
+                                              "kind": "integer"
+                                            },
+                                            "required": true
+                                          }
+                                        }
+                                      },
+                                      "required": false
+                                    }
+                                  }
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "output": {
+                            "kind": "record",
+                            "fields": {
+                              "campaign_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "stage": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "artifacts": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "db": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": true
+                              },
+                              "archive_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "counters": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "rows": {
+                                      "type": {
+                                        "kind": "integer"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "inputBindings": [
+                            {
+                              "target": [
+                                "campaign_id"
+                              ],
+                              "value": {
+                                "source": "state",
+                                "path": [
+                                  "campaign_id"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "criteria_ref"
+                              ],
+                              "value": {
+                                "source": "state",
+                                "path": [
+                                  "criteria_ref"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "previous"
+                              ],
+                              "value": {
+                                "source": "state",
+                                "path": [
+                                  "previous"
+                                ]
+                              }
+                            }
+                          ],
+                          "writeBindings": [
+                            {
+                              "target": [
+                                "previous",
+                                "campaign_id"
+                              ],
+                              "value": {
+                                "node": "importation",
+                                "channel": "out",
+                                "path": [
+                                  "campaign_id"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "previous",
+                                "stage"
+                              ],
+                              "value": {
+                                "node": "importation",
+                                "channel": "out",
+                                "path": [
+                                  "stage"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "previous",
+                                "artifacts"
+                              ],
+                              "value": {
+                                "node": "importation",
+                                "channel": "out",
+                                "path": [
+                                  "artifacts"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "previous",
+                                "archive_id"
+                              ],
+                              "value": {
+                                "node": "importation",
+                                "channel": "out",
+                                "path": [
+                                  "archive_id"
+                                ]
+                              }
+                            },
+                            {
+                              "target": [
+                                "previous",
+                                "counters"
+                              ],
+                              "value": {
+                                "node": "importation",
+                                "channel": "out",
+                                "path": [
+                                  "counters"
+                                ]
+                              }
+                            }
+                          ],
+                          "attempts": 1
+                        },
+                        {
+                          "kind": "choice",
+                          "name": "importation_result",
+                          "state": {
+                            "kind": "record",
+                            "fields": {
+                              "campaign_id": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "criteria_ref": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              },
+                              "previous": {
+                                "type": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "campaign_id": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "stage": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "artifacts": {
+                                      "type": {
+                                        "kind": "record",
+                                        "fields": {
+                                          "db": {
+                                            "type": {
+                                              "kind": "string"
+                                            },
+                                            "required": true
+                                          }
+                                        }
+                                      },
+                                      "required": false
+                                    },
+                                    "archive_id": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": false
+                                    },
+                                    "counters": {
+                                      "type": {
+                                        "kind": "record",
+                                        "fields": {
+                                          "rows": {
+                                            "type": {
+                                              "kind": "integer"
+                                            },
+                                            "required": true
+                                          }
+                                        }
+                                      },
+                                      "required": false
+                                    }
+                                  }
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "branches": [
+                            {
+                              "when": {
+                                "kind": "in",
+                                "value": {
+                                  "name": "importation",
+                                  "source": "error",
+                                  "field": null
+                                },
+                                "labels": [
+                                  "crash",
+                                  "malformed",
+                                  "refusal",
+                                  "timeout"
+                                ]
+                              },
+                              "node": {
+                                "kind": "fail",
+                                "name": "importation_failed",
+                                "reason": "importation_failed"
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "kind": "succeed",
+                            "name": "done",
+                            "output": {
+                              "kind": "record",
+                              "fields": {
+                                "previous": {
+                                  "type": {
+                                    "kind": "record",
+                                    "fields": {
+                                      "campaign_id": {
+                                        "type": {
+                                          "kind": "string"
+                                        },
+                                        "required": false
+                                      },
+                                      "stage": {
+                                        "type": {
+                                          "kind": "string"
+                                        },
+                                        "required": false
+                                      },
+                                      "artifacts": {
+                                        "type": {
+                                          "kind": "record",
+                                          "fields": {
+                                            "db": {
+                                              "type": {
+                                                "kind": "string"
+                                              },
+                                              "required": true
+                                            }
+                                          }
+                                        },
+                                        "required": false
+                                      },
+                                      "archive_id": {
+                                        "type": {
+                                          "kind": "string"
+                                        },
+                                        "required": false
+                                      },
+                                      "counters": {
+                                        "type": {
+                                          "kind": "record",
+                                          "fields": {
+                                            "rows": {
+                                              "type": {
+                                                "kind": "integer"
+                                              },
+                                              "required": true
+                                            }
+                                          }
+                                        },
+                                        "required": false
+                                      }
+                                    }
+                                  },
+                                  "required": true
+                                }
+                              }
+                            },
+                            "bindings": [
+                              {
+                                "target": [
+                                  "previous"
+                                ],
+                                "value": {
+                                  "source": "state",
+                                  "path": [
+                                    "previous"
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          "promotedStatePaths": []
+                        }
+                      ],
+                      "promotedStatePaths": []
+                    },
+                    "promotedStatePaths": []
+                  }
+                ],
+                "promotedStatePaths": []
+              },
+              "promotedStatePaths": []
+            }
+          ],
+          "promotedStatePaths": []
+        },
+        "promotedStatePaths": []
+      }
+    ],
+    "promotedStatePaths": []
+  }
+}

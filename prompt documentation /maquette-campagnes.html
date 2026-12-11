@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campagnes sectorielles · Contexte Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#182d2e;font:15px/1.5 "DM Sans",system-ui,sans-serif}header{background:#123b38;color:white;padding:16px max(5vw,20px);display:flex;align-items:center;gap:12px;font-weight:650}header span:last-child{margin-left:auto;font-weight:400;color:#cee2de}.brand{display:grid;place-items:center;width:32px;height:32px;background:#ceef8e;border-radius:9px;color:#123b38}main{max-width:1120px;margin:auto;padding:24px 22px 44px}nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ccd8d4;padding-bottom:13px}a{color:#14594f;text-decoration:underline;text-underline-offset:3px;font-weight:650}nav a{padding:8px 13px;border-radius:8px;text-decoration:none}nav a:hover,.action:hover{background:#ddebe5}nav a[aria-current]{background:#164b42;color:white}a:focus-visible{outline:3px solid #ad6312;outline-offset:3px}.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin:28px 0 22px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,44px);line-height:1.13;letter-spacing:-.05em}h2{font-size:18px;letter-spacing:-.025em}.sub{color:#526764;margin-top:5px}.status{border-radius:20px;background:#e1ece7;color:#214f40;padding:5px 12px;font-weight:650;font-size:13px}.warn{background:#fff0d3;color:#774800}.card{background:white;border:1px solid #d4dfda;border-radius:16px;padding:22px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card:first-child{grid-column:1/-1}.stats{display:flex;gap:28px;margin:11px 0 18px;flex-wrap:wrap}.stat strong{font-size:28px;line-height:1.2;letter-spacing:-.04em;display:block}.stat small,.legend{font-size:14px}.chart{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.ring{border-radius:50%;width:116px;height:116px;display:grid;place-items:center;flex:none}.ring b{width:84px;height:84px;border-radius:50%;background:white;display:grid;place-items:center;font-size:20px}.legend{flex:1;min-width:190px;list-style:none;padding:0;margin:0}.legend li{display:flex;align-items:center;gap:8px;padding:3px 0}.legend strong{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}.dot{height:10px;width:10px;border-radius:3px;flex:none}.hero{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:24px}.hero .stats{margin-bottom:0}.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid #dbe4df}.row:last-child{border:0}.action{display:inline-block;background:#edf4f0;border:1px solid #bfcec7;border-radius:8px;padding:7px 12px;text-decoration:none}.note{margin-top:15px;color:#51645f}.detail p{max-width:75ch;margin:10px 0 18px}@media(max-width:760px){.cards,.hero{grid-template-columns:1fr}.hero{gap:18px}main{padding:18px 14px}.card{padding:17px}.heading{margin:20px 0}nav a{padding:8px}.chart{gap:12px}}
+</style>
+<header><span class="brand">C</span> Contexte Lab <span>Recherche par secteur</span></header><main><nav aria-label="Campagnes"></nav><div id="view"></div></main>
+<script>
+const campaigns={
+ ELECTRICAL:{start:1796999370,state:'Import interrompu',rows:100,emails:60,created:2,verdict:[20,12,5,23,0,0],criteria:'Fabrication de matériel électrique et électronique au Maroc. Fondateurs, propriétaires, directeurs et membres de la direction. Entreprises de 1 à 200 salariés. E-mails validés demandés. Volume demandé : 100 contacts.'},
+ Prospects:{start:1796998420,state:'Terminée',rows:91,emails:11,created:2,verdict:[2,4,2,3,0,0],criteria:'Construction au Maroc. Fondateurs et propriétaires. Volume demandé : 100 contacts.'},
+ BTP:{start:1796997579,state:'Échec de collecte',rows:0,emails:0,created:0,verdict:[0,0,0,0,0,0],criteria:'Construction à Casablanca, Maroc. Fondateurs, propriétaires et membres de la direction. Entreprises de 1 à 100 salariés. Volume demandé : 200 contacts.'}
+};
+const colors=['#147a65','#e2ac4e','#c85c56','#8190af','#957db0','#a8b8b0'];
+const date=c=>new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Casablanca',dateStyle:'long',timeStyle:'short'}).format(c.start*1000);
+const pct=(n,d)=>(100*n/d).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+const href=(tab,name)=>'#'+tab+'/'+name;
+const status=c=>'<span class="status '+(c.state==='Terminée'?'':'warn')+'">'+c.state+'</span>';
+function chart(parts,total){
+ if(!total)return '<p class="note">Aucune donnée pour calculer ce taux.</p>';
+ let end=0;
+ const stops=parts.map(([label,n,color])=>{const start=end;end+=100*n/total;return color+' '+start+'% '+end+'%'}).join(',');
+ const legend=parts.filter(p=>p[1]).map(([label,n,color])=>'<li><i class="dot" style="background:'+color+'"></i>'+label+'<strong>'+n+' · '+pct(n,total)+'</strong></li>').join('');
+ return '<div class="chart"><div aria-hidden="true" class="ring" style="background:conic-gradient('+stops+')"><b>'+pct(parts[0][1],total)+'</b></div><ul class="legend">'+legend+'</ul></div>';
+}
+function card(title,stats,parts,total,hero=false){
+ return '<article class="card '+(hero?'hero':'')+'"><div><h2>'+title+'</h2><div class="stats">'+stats.map(([label,n])=>'<div class="stat"><strong>'+n+'</strong><small>'+label+'</small></div>').join('')+'</div></div>'+chart(parts,total)+'</article>';
+}
+function render(){
+ let [tab,name]=location.hash.slice(1).split('/');
+ if(!Object.hasOwn(campaigns,name))name='ELECTRICAL';
+ if(!['liste','fiche','bilan'].includes(tab))tab='bilan';
+ const c=campaigns[name],valid=c.verdict[0];
+ document.querySelector('nav').innerHTML=[['liste','Campagnes sectorielles'],['fiche','Fiche campagne'],['bilan','Bilan']].map(([key,label])=>'<a '+(tab===key?'aria-current="page"':'')+' href="'+href(key,name)+'">'+label+'</a>').join('');
+ const view=document.querySelector('#view');
+ if(tab==='liste'){
+ view.innerHTML='<div class="heading"><h1>Campagnes sectorielles</h1></div><section class="card">'+Object.entries(campaigns).map(([key,item])=>'<div class="row"><div><h2>'+key+'</h2><p class="sub">'+date(item)+'</p></div>'+status(item)+'<a class="action" href="'+href('bilan',key)+'">Ouvrir le bilan →</a></div>').join('')+'</section>';return;
+ }
+ const head='<div class="heading"><div><h1>'+name+'</h1><p class="sub">Exécution du '+date(c)+' · Casablanca</p></div>'+status(c)+'</div>';
+ if(tab==='fiche'){view.innerHTML=head+'<section class="card detail"><h2>Critères de recherche</h2><p>'+c.criteria+'</p><a class="action" href="'+href('bilan',name)+'">Voir le bilan →</a></section>';return;}
+ view.innerHTML=head+'<div class="cards">'+card('Taux de contacts exploitables',[['Contacts reçus',c.rows],['Avec e-mail valide',valid]],[['E-mail valide',valid,colors[0]],['E-mail non validé',c.emails-valid,colors[1]],['Sans e-mail',c.rows-c.emails,'#acb8b4']],c.rows,true)+card('Bilan d’import',[['Contacts reçus',c.rows],['Contacts importés',c.created]],[['Importés',c.created,colors[0]],['Sans nouvelle fiche',c.rows-c.created,'#d1dad5']],c.rows)+card('Couverture e-mail',[['Avec e-mail',c.emails],['Avec e-mail valide',valid]],['Valides','Catch-all','Invalides','Inconnus','Autres','Non vérifiés'].map((label,i)=>[label,c.verdict[i],colors[i]]),c.emails)+'</div>'+(name==='ELECTRICAL'?'<p class="note">Bilan provisoire · 18 contacts avec e-mail valide restent à importer.</p>':'');
+}
+window.addEventListener('hashchange',render);render();
+</script></html>

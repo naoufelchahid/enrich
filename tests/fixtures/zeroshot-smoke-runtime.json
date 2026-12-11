@@ -1,0 +1,48 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "workspaceCheckpoints": false,
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "nodes": {
+    "collecte": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "probe.py",
+        "collecte"
+      ]
+    },
+    "normalisation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "probe.py",
+        "normalisation"
+      ]
+    },
+    "qualite": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "probe.py",
+        "qualite"
+      ]
+    },
+    "importation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "probe.py",
+        "importation"
+      ]
+    }
+  }
+}
