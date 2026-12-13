@@ -1,0 +1,80 @@
+.campaign-history-actions button {
+  cursor: pointer;
+  min-height: 44px;
+  color: #14594f;
+  border: 1px solid #71847c;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 16px;
+}
+.campaign-history button:focus-visible {
+  outline: 3px solid #14594f;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.campaign-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #774800;
+  background: #fff0d3;
+}
+.campaign-status:is(
+  [data-state="running"],
+  [data-state="starting"],
+  [data-state="queued"]
+) {
+  color: #34495e;
+  background: #eaf0f5;
+}
+.campaign-status[data-state="succeeded"] {
+  color: #214f40;
+  background: #e1ece7;
+}
+.campaign-status[data-state="failed"] {
+  color: #8c2525;
+  background: #fce9e8;
+}
+.campaign-history h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.campaign-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.campaign-history-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.campaign-history-scroll {
+  overflow-x: auto;
+}
+.campaign-history table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.campaign-history th,
+.campaign-history td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #cbd6d0;
+  vertical-align: middle;
+}
+.campaign-history th {
+  font-weight: 600;
+}
+.campaign-history .campaign-name {
+  color: #164e94;
+  background: #e4efff;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.campaign-history .campaign-name:hover {
+  text-decoration: underline;
+}

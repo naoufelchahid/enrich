@@ -48,13 +48,13 @@ it("relit les pages autorisées, distingue les homonymes et ouvre le bon bilan",
   );
   try {
     await act(async () => root.render(<History />));
-    expect(host.querySelectorAll("li")).toHaveLength(2);
-    expect(host.querySelector("li")?.textContent).toContain(
+    expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
+    expect(host.querySelector("tbody tr")?.textContent).toContain(
       "Vérification des écritures",
     );
     await act(async () =>
       host
-        .querySelectorAll("li button")[1]
+        .querySelectorAll("tbody tr button")[1]
         .dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
     expect(api.open).toHaveBeenCalledWith(

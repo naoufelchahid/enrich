@@ -1,4 +1,4 @@
-import schema from "../../../prompt documentation /apify-leads-finder-input.schema.json";
+import schema from "../../../prompt documentation /001/apify-leads-finder-input.schema.json";
 
 export type Criteria = Record<string, string | number | string[]>;
 type Field = {

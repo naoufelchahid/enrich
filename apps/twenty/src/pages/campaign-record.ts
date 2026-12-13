@@ -18,14 +18,13 @@ export default definePageLayout({
       universalIdentifier: "b499bb78-0717-40d8-8515-53d2c248b522",
       title: "Fiche campagne",
       position: 0,
-      layoutMode: PageLayoutTabLayoutMode.GRID,
+      layoutMode: PageLayoutTabLayoutMode.VERTICAL_LIST,
       widgets: [
         {
           universalIdentifier: "a14b1ef0-4ce7-4bef-a6bf-dac6a87e9974",
           title: "Suivi de la campagne",
           type: "FIELD",
           objectUniversalIdentifier: CAMPAIGN_OBJECT,
-          gridPosition: { row: 0, column: 0, rowSpan: 3, columnSpan: 12 },
           configuration: {
             configurationType: "FIELD",
             fieldMetadataId: "aa09effe-158e-4d03-a65f-000fd5b6a420",
@@ -37,7 +36,6 @@ export default definePageLayout({
           title: "Critères de recherche",
           type: "FIELD",
           objectUniversalIdentifier: CAMPAIGN_OBJECT,
-          gridPosition: { row: 3, column: 0, rowSpan: 3, columnSpan: 12 },
           configuration: {
             configurationType: "FIELD",
             fieldMetadataId: "266e7691-16d2-44a8-aa70-77aab17f725c",
@@ -49,7 +47,6 @@ export default definePageLayout({
           title: "Exécution",
           type: "FIELD",
           objectUniversalIdentifier: CAMPAIGN_OBJECT,
-          gridPosition: { row: 6, column: 0, rowSpan: 3, columnSpan: 12 },
           configuration: {
             configurationType: "FIELD",
             fieldMetadataId: "fea412ef-91a9-4c08-be60-065a6a26c497",
@@ -61,7 +58,6 @@ export default definePageLayout({
           title: "Compteurs",
           type: "FIELD",
           objectUniversalIdentifier: CAMPAIGN_OBJECT,
-          gridPosition: { row: 9, column: 0, rowSpan: 3, columnSpan: 12 },
           configuration: {
             configurationType: "FIELD",
             fieldMetadataId: "0bdc36b1-a666-41cb-806e-c71fa725895c",
@@ -73,7 +69,6 @@ export default definePageLayout({
           title: "Motif",
           type: "FIELD",
           objectUniversalIdentifier: CAMPAIGN_OBJECT,
-          gridPosition: { row: 12, column: 0, rowSpan: 3, columnSpan: 12 },
           configuration: {
             configurationType: "FIELD",
             fieldMetadataId: "f05b5b20-eaf3-448a-86a3-e6c69c6b9f08",
@@ -86,13 +81,12 @@ export default definePageLayout({
       universalIdentifier: "1ab4239f-d35d-44dc-98d8-01323e58573b",
       title: "Bilan",
       position: 1,
-      layoutMode: PageLayoutTabLayoutMode.GRID,
+      layoutMode: PageLayoutTabLayoutMode.VERTICAL_LIST,
       widgets: [
         {
           universalIdentifier: "37bc92de-32e7-4679-bdcf-a02e15d29bd6",
           title: "Résultats de la campagne",
           type: "FRONT_COMPONENT",
-          gridPosition: { row: 0, column: 0, rowSpan: 16, columnSpan: 12 },
           configuration: {
             configurationType: "FRONT_COMPONENT",
             frontComponentUniversalIdentifier: RECORD_COMPONENT,

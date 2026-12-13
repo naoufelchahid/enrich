@@ -14,15 +14,14 @@ export default definePageLayout({
   tabs: [
     {
       universalIdentifier: "cbbeaa50-30c7-4c41-8ec9-f866f4b40e18",
-      title: "Recherche par secteur",
+      title: "Campagnes sectorielles",
       position: 0,
-      layoutMode: PageLayoutTabLayoutMode.GRID,
+      layoutMode: PageLayoutTabLayoutMode.VERTICAL_LIST,
       widgets: [
         {
           universalIdentifier: "be860965-3110-4257-8b27-b0347a9ab02e",
-          title: "Recherche par secteur",
+          title: "\u00a0", // Twenty requires a nonempty widget title.
           type: "FRONT_COMPONENT",
-          gridPosition: { row: 0, column: 0, rowSpan: 8, columnSpan: 12 },
           configuration: {
             configurationType: "FRONT_COMPONENT",
             frontComponentUniversalIdentifier: LIST_COMPONENT,
