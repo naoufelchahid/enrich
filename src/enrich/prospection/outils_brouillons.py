@@ -9,6 +9,7 @@ from .journal import encoder
 
 LECTURE_PERSONA = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses. Les deux étapes partagent la même lecture."""
 MISSIONS = {
+    "angle": "Appelle classer_angles avec les quatre candidats puis restitue exactement les candidats évalués. L'identifiant est fourni automatiquement par le serveur. Le graphe vérifie le classement.",
     "identification": LECTURE_PERSONA,
     "persona": LECTURE_PERSONA,
     "recherche": """Appelle obligatoirement search (étape site, recrutement ou presse) et fetch_content pour les pages disponibles via le régulateur local. Choisis une étape du programme marocain, sans transmettre de données personnelles. Lis les pages utiles. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
@@ -85,6 +86,19 @@ def creer(role, travail):
         service = LinkedIn(travail, fiche)
         serveur_mcp.tool()(service.search_people)
         serveur_mcp.tool()(service.get_person_profile)
+    elif role == "angle":
+        from .classement import ANGLES, classer_angles
+        from .ressources_brouillons import Candidat
+
+        @serveur_mcp.tool(name="classer_angles")
+        def classer(candidats: list[Candidat]) -> dict:
+            """Classe une piste de chaque type, selon les preuves, le poste et les hypothèses."""
+            if sorted(x.angle for x in candidats) != sorted(ANGLES):
+                raise ValueError("Quatre angles distincts requis")
+            choix = [c.model_dump() for c in candidats]
+            resultat = classer_angles(choix, parcours_id=fiche["id"])
+            (travail / "classement.json").write_text(encoder(resultat))
+            return resultat
     else:
         raise PermissionError("Aucune capacité pour ce rôle")
     return serveur_mcp

@@ -71,3 +71,9 @@ Essai de connectivité hors campagne sur la documentation publique TinyFish. Les
 Identification et Persona disposent de search_people et get_person_profile par le serveur local. La recherche est construite à partir du nom et de la société Twenty. Un lien individuel renseigné dans Twenty est prioritaire. Les résultats sont partagés uniquement dans le répertoire temporaire du parcours. Les lectures sont limitées à un profil et sa section experience. Les publications, invitations et messages ne sont pas accessibles. Une indisponibilité du connecteur ne constitue aucune preuve d’un départ.
 
 Le pont utilise le serveur installé mcp-server-linkedin 4.32.0 via uvx en mode hors ligne pour la résolution du paquet. Les lectures du réseau social nécessitent une session connectée. Le contrôle de session local et les essais sur doubles ne valident pas une consultation réelle.
+
+### ANO-005 · Étape 4 · Outil de classement
+
+Le nœud Angle dispose exclusivement de classer_angles. Le serveur lit l’identifiant depuis la fiche du parcours et impose un candidat pour chacun des quatre bénéfices. À la sortie, le graphe recalcule le verdict pour les candidats restitués. Si le classement est absent ou différent, la rédaction ne démarre pas. Aucune pondération ni rotation supplémentaire.
+
+Contrôle hors réseau avec les serveurs MCP locaux, un dossier fictif et un fournisseur de réponses simulé. Les vérifications portent sur la liste effective des capacités, le refus d’un profil hors cible, l’attente sans quota, le calcul local et les instructions transmises aux sessions. La collecte Web est simulée dans le parcours de bout en bout. Seule une campagne lancée par l’utilisateur peut confirmer l’usage autonome de ces outils par les modèles et la qualité des angles.

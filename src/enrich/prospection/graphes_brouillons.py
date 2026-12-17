@@ -248,6 +248,8 @@ def noeud(nom, d, raw):
             if sorted(x["angle"] for x in c) != sorted(ANGLES):
                 raise ValueError(role)
             v = classer_angles(c, parcours_id=fiche["id"])
+            if not (d / "classement.json").exists() or lire("classement") != v:
+                raise ValueError("Classement absent ou incohérent")
             if not v["gagnant"]:
                 raise ValueError("Aucun angle pertinent")
         if role == "writer":

@@ -54,6 +54,8 @@ def test_instructions_figees_par_role(tmp_path):
             assert 'enabled_tools=["fetch_content","search"]' in args[-1]
         elif role in ("identification", "persona"):
             assert 'enabled_tools=["get_person_profile","search_people"]' in args[-1]
+        elif role == "angle":
+            assert 'enabled_tools=["classer_angles"]' in args[-1]
         else:
             assert "mcp_servers={}" in args
 
@@ -127,6 +129,14 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         }
         for code in ("capacite", "charges", "ventes", "valeur")
     ]
+    import asyncio
+
+    from enrich.prospection.outils_brouillons import creer
+
+    with pytest.raises(ValueError, match="Classement absent"):
+        agent("angle", candidats=candidats)
+    serveur = creer("angle", tmp_path)
+    asyncio.run(serveur.call_tool("classer_angles", {"candidats": candidats}))
     agent("angle", candidats=candidats)
     script("ouvrir")
     premier = agent("writer", objet="Essai", corps="Question ?")
