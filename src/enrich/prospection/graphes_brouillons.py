@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .classement import ANGLES, classer_angles
 from .journal import encoder
-from .outils_brouillons import serveur, verifier_collecte
+from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     EntreeBrouillon,
     extraire_resultat,
@@ -126,6 +126,7 @@ def preparer(settings, ligne, plan, maintenant):
                 "nom",
                 "societe",
                 "site",
+                "linkedin",
                 "poste",
                 "secteur",
                 "description",
@@ -147,6 +148,10 @@ def preparer(settings, ligne, plan, maintenant):
         try:
             individuel = lancer("individuelle", d, fiche["id"])
         except (subprocess.SubprocessError, RuntimeError):
+            if (d / "collecte_interrompue.json").exists():
+                verifier_collecte(
+                    d, json.loads((d / "collecte_interrompue.json").read_text())
+                )
             if (d / "web.json").exists():
                 verifier_collecte(d, "recherche")
             raise
@@ -209,6 +214,8 @@ def noeud(nom, d, raw):
         role = nom[7:]
         plan = lire("plan")
         req = {"fiche": fiche, "date_reference": plan["instant"]}
+        if role not in ("identification", "persona"):
+            fiche.pop("linkedin", None)
         if role == "persona":
             req["fonction"] = lire("identification")
         if role in ("angle", "writer", "reviewer"):
@@ -228,7 +235,11 @@ def noeud(nom, d, raw):
         )
     if nom.startswith("sortie_"):
         role = nom[7:]
-        verifier_collecte(d, role)
+        try:
+            verifier_collecte(d, role)
+        except CollecteInterrompue:
+            garder("collecte_interrompue", role)
+            raise
         v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
         if not isinstance(v, dict) or not v:
             raise ValueError(role)

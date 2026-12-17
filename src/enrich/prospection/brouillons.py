@@ -165,6 +165,7 @@ def catalogue(settings):
                     "poste": p["jobTitle"],
                     "entreprise": p["companyId"],
                     "societe": co.get("name") or "",
+                    "linkedin": (p.get("linkedinLink") or {}).get("primaryLinkUrl"),
                     "site": (co.get("domainName") or {}).get("primaryLinkUrl"),
                     "description": (co.get("apifyCompanyDescription") or "")[:3500],
                     "secteur": (p.get("sectorPersonSource") or {}).get("industry"),

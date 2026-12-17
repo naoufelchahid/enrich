@@ -7,7 +7,10 @@ from pathlib import Path
 from .capacites import OUTILS
 from .journal import encoder
 
+LECTURE_PERSONA = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses. Les deux étapes partagent la même lecture."""
 MISSIONS = {
+    "identification": LECTURE_PERSONA,
+    "persona": LECTURE_PERSONA,
     "recherche": """Appelle obligatoirement search (étape site, recrutement ou presse) et fetch_content pour les pages disponibles via le régulateur local. Choisis une étape du programme marocain, sans transmettre de données personnelles. Lis les pages utiles. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
 }
 
@@ -17,6 +20,18 @@ class CollecteInterrompue(RuntimeError):
 
 
 def verifier_collecte(travail, role):
+    if role == "persona":
+        fiche = json.loads((travail / "prise.json").read_text())
+        if (
+            fiche.get("nom")
+            and fiche.get("societe")
+            and not any(
+                (travail / f"{outil}.json").exists() for outil in OUTILS["persona"]
+            )
+        ):
+            raise CollecteInterrompue(
+                "Identification interrompue. Aucune lecture LinkedIn observée."
+            )
     if role == "recherche":
         path = travail / "web.json"
         if not path.exists():
@@ -48,7 +63,7 @@ def serveur(role, travail):
         + ",args="
         + encoder(args)
         + ",enabled_tools="
-        + encoder(sorted(OUTILS[role]))
+        + encoder(sorted(OUTILS["persona" if role == "identification" else role]))
         + ",required=true,startup_timeout_sec=60,tool_timeout_sec=150}}"
     )
 
@@ -64,6 +79,12 @@ def creer(role, travail):
         service = Web(travail, fiche)
         serveur_mcp.tool()(service.search)
         serveur_mcp.tool()(service.fetch_content)
+    elif role in ("identification", "persona"):
+        from .linkedin_brouillons import LinkedIn
+
+        service = LinkedIn(travail, fiche)
+        serveur_mcp.tool()(service.search_people)
+        serveur_mcp.tool()(service.get_person_profile)
     else:
         raise PermissionError("Aucune capacité pour ce rôle")
     return serveur_mcp

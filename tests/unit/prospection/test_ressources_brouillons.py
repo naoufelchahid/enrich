@@ -52,6 +52,8 @@ def test_instructions_figees_par_role(tmp_path):
         args = runtime["nodes"][role]["harnessConfig"]["args"]
         if role == "recherche":
             assert 'enabled_tools=["fetch_content","search"]' in args[-1]
+        elif role in ("identification", "persona"):
+            assert 'enabled_tools=["get_person_profile","search_people"]' in args[-1]
         else:
             assert "mcp_servers={}" in args
 

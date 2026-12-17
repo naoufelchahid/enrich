@@ -65,3 +65,9 @@ Le chercheur utilise un serveur MCP local restreint à search et fetch_content. 
 Le service lit la clé dans ~/.config/enrich/tinyfish.key (fichier privé) et vérifie son empreinte dans tinyfish-hobby.sha256 après confirmation du forfait Hobby dans le portefeuille. Cette empreinte vérifie la clé, pas un changement de tarif sur le même compte. Suspendre la collecte avant de changer de forfait ou de prendre un FastPass. Les plafonds Hobby vérifiés le 17 décembre 2026 sont 500 recherches par heure et 1 000 URL par jour. Le relevé de consommation peut être retardé. Le régulateur conserve les réservations par contact et les délais entre appels dans quota-web.sqlite. Aucun passage automatique à une offre payante.
 
 Essai de connectivité hors campagne sur la documentation publique TinyFish. Les deux opérations de lecture ont renvoyé du contenu.
+
+### ANO-005 · Étape 3 · LinkedIn
+
+Identification et Persona disposent de search_people et get_person_profile par le serveur local. La recherche est construite à partir du nom et de la société Twenty. Un lien individuel renseigné dans Twenty est prioritaire. Les résultats sont partagés uniquement dans le répertoire temporaire du parcours. Les lectures sont limitées à un profil et sa section experience. Les publications, invitations et messages ne sont pas accessibles. Une indisponibilité du connecteur ne constitue aucune preuve d’un départ.
+
+Le pont utilise le serveur installé mcp-server-linkedin 4.32.0 via uvx en mode hors ligne pour la résolution du paquet. Les lectures du réseau social nécessitent une session connectée. Le contrôle de session local et les essais sur doubles ne valident pas une consultation réelle.

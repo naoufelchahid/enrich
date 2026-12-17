@@ -101,3 +101,46 @@ def test_compteur_ignore_les_lectures_anciennes(dossier, monkeypatch):
     assert asyncio.run(web.quota(reg, instant, "fetch_content"))
     with reg.store.transaction() as db:
         assert db.execute("SELECT solde FROM pr_quota").fetchone()[0] == 999
+
+
+def test_linkedin_lecture_seule(dossier, monkeypatch):
+    from enrich.prospection import linkedin_brouillons as li
+
+    appels = []
+
+    async def lecture(outil, args):
+        appels.append((outil, args))
+        return {
+            "sections": {"experience": "Test"},
+            "url": "https://www.linkedin.com/in/exemple/",
+        }
+
+    monkeypatch.setattr(li, "lire_linkedin", lecture)
+    for role in ("identification", "persona"):
+        assert {t.name for t in asyncio.run(creer(role, dossier).list_tools())} == {
+            "get_person_profile",
+            "search_people",
+        }
+        service = li.LinkedIn(dossier, json.loads((dossier / "prise.json").read_text()))
+        asyncio.run(service.search_people())
+        with pytest.raises(PermissionError):
+            asyncio.run(service.get_person_profile("autre"))
+        asyncio.run(service.get_person_profile("exemple"))
+    assert appels == [
+        ("search_people", {"keywords": "Nom Privé Entreprise"}),
+        (
+            "get_person_profile",
+            {"linkedin_username": "exemple", "sections": "experience"},
+        ),
+    ]
+
+
+def test_lien_twenty(dossier):
+    from enrich.prospection.linkedin_brouillons import LinkedIn
+
+    service = LinkedIn(
+        dossier, {"linkedin": "https://www.linkedin.com/in/nom/?trk=test"}
+    )
+    assert asyncio.run(service.search_people())["linkedin_username"] == "nom"
+    with pytest.raises(PermissionError):
+        asyncio.run(service.get_person_profile("inconnu"))
