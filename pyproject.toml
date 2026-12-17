@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "enrich"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2,<3", "fastapi", "uvicorn", "apify-client", "jsonschema", "httpx"]
+dependencies = ["pydantic>=2,<3", "fastapi", "uvicorn", "apify-client", "jsonschema", "httpx", "mcp==1.30.0"]
 
 [project.optional-dependencies]
 test = ["pytest"]

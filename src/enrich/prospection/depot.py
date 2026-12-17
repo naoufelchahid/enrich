@@ -12,6 +12,7 @@ from enrich.storage import Store
 
 from .brouillons import BOITE, catalogue, ecrire, empreinte, lire, motif, prochaine
 from .graphes_brouillons import preparer
+from .outils_brouillons import CollecteInterrompue
 
 
 def thunderbird(nom, **arguments):
@@ -206,11 +207,15 @@ if __name__ == "__main__":
     store = Store(settings.database_path)
     try:
         passage(store, settings)
-    except Exception:  # noqa: BLE001 - mettre en pause après toute panne du contrôle
+    except Exception as exc:  # noqa: BLE001 - mettre en pause après toute panne du contrôle
         with store.transaction() as db:
             e = lire(db, settings.workspace_id)
             if e.actif:
                 e.actif = False
-                e.incident = "Contrôle interrompu. Vérifiez Twenty et Thunderbird avant de reprendre."
+                e.incident = (
+                    str(exc)
+                    if isinstance(exc, CollecteInterrompue)
+                    else "Contrôle interrompu. Vérifiez Twenty et Thunderbird avant de reprendre."
+                )
                 ecrire(db, settings.workspace_id, e)
         raise SystemExit(1) from None

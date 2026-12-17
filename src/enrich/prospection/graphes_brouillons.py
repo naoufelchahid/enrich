@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from .classement import ANGLES, classer_angles
 from .journal import encoder
+from .outils_brouillons import serveur, verifier_collecte
 from .ressources_brouillons import (
     EntreeBrouillon,
     extraire_resultat,
@@ -60,7 +61,7 @@ def configuration(nom, travail):
                 "-c",
                 'sandbox_mode="read-only"',
                 "-c",
-                "mcp_servers={}",
+                serveur(k, travail),
             ]
         else:
             node["command"] = [sys.executable, "-m", __spec__.name, k, str(travail)]
@@ -124,6 +125,7 @@ def preparer(settings, ligne, plan, maintenant):
                 "origine",
                 "nom",
                 "societe",
+                "site",
                 "poste",
                 "secteur",
                 "description",
@@ -142,7 +144,12 @@ def preparer(settings, ligne, plan, maintenant):
         pilote = lancer("pilotage", d, "debut")
         if json.loads((d / "prise.json").read_text()) != fiche:
             raise RuntimeError("Passage incomplet")
-        individuel = lancer("individuelle", d, fiche["id"])
+        try:
+            individuel = lancer("individuelle", d, fiche["id"])
+        except (subprocess.SubprocessError, RuntimeError):
+            if (d / "web.json").exists():
+                verifier_collecte(d, "recherche")
+            raise
         retour = lancer("pilotage", d, "retour")
         resultat = json.loads((d / "termine.json").read_text())
         return {**resultat, "runs": [pilote, individuel, retour]}
@@ -221,6 +228,7 @@ def noeud(nom, d, raw):
         )
     if nom.startswith("sortie_"):
         role = nom[7:]
+        verifier_collecte(d, role)
         v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
         if not isinstance(v, dict) or not v:
             raise ValueError(role)

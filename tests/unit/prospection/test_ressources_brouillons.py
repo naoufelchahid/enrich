@@ -49,7 +49,11 @@ def test_instructions_figees_par_role(tmp_path):
             blob = (RACINE / DOSSIER / chemin).read_bytes()
             piece = f"{chemin} sha256={sha256(blob).hexdigest()}\n{blob.decode()}"
             position = texte.index(piece, position) + len(piece)
-        assert "mcp_servers={}" in runtime["nodes"][role]["harnessConfig"]["args"]
+        args = runtime["nodes"][role]["harnessConfig"]["args"]
+        if role == "recherche":
+            assert 'enabled_tools=["fetch_content","search"]' in args[-1]
+        else:
+            assert "mcp_servers={}" in args
 
 
 def test_donnees_separees_du_prompt(tmp_path):
@@ -106,6 +110,7 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         script("sortie_" + role, **{"out_" + role: reponse})
         return donnees
 
+    (tmp_path / "web.json").write_text(json.dumps({"etat": "ok"}))
     agent("recherche", faits=[], incertitudes=["Secteur"])
     agent("identification", fonction="Direction", limites="Déclarée")
     agent("persona", enjeux=[], hypotheses=[])

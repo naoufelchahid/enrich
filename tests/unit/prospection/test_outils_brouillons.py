@@ -1,0 +1,84 @@
+import asyncio
+import json
+
+import pytest
+
+from enrich.prospection import web_brouillons as web
+from enrich.prospection.outils_brouillons import (
+    CollecteInterrompue,
+    creer,
+    verifier_collecte,
+)
+
+
+@pytest.fixture
+def dossier(tmp_path):
+    d = tmp_path / "essai"
+    d.mkdir()
+    (d / "prise.json").write_text(
+        json.dumps(
+            {
+                "id": "p",
+                "nom": "Nom Privé",
+                "societe": "Entreprise",
+                "site": "https://exemple.ma",
+            }
+        )
+    )
+    return d
+
+
+def test_outils_web(dossier):
+    srv = creer("recherche", dossier)
+    assert {t.name for t in asyncio.run(srv.list_tools())} == {
+        "search",
+        "fetch_content",
+    }
+    for role in ("writer", "reviewer", "sender"):
+        with pytest.raises(PermissionError):
+            creer(role, dossier)
+
+
+def test_web(dossier, monkeypatch):
+    appels = []
+
+    async def appel(produit, args):
+        appels.append((produit, args))
+        if produit == "get_search_usage":
+            return {"owner": "me", "has_more": False, "items": []}
+        return {"etat": "ok", "contenu": "https://exemple.ma/offres"}
+
+    monkeypatch.setattr(web, "tinyfish", appel)
+    w = web.Web(dossier, json.loads((dossier / "prise.json").read_text()))
+    with pytest.raises(CollecteInterrompue):
+        verifier_collecte(dossier, "recherche")
+    with pytest.raises(ValueError):
+        asyncio.run(w.fetch_content("https://autre.ma/"))
+    for _ in range(2):
+        assert asyncio.run(w.search("presse"))["etat"] == "ok"
+    assert "https://exemple.ma/offres" in w.urls
+    assert sum(k == "search" for k, _ in appels) == 1
+    assert "Privé" not in str(appels)
+    verifier_collecte(dossier, "recherche")
+    assert (
+        asyncio.run(w.fetch_content("https://exemple.ma/offres"))["etat"] == "attente"
+    )
+    with pytest.raises(CollecteInterrompue, match="quota"):
+        verifier_collecte(dossier, "recherche")
+    assert not any(k == "fetch_content" for k, _ in appels)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1",
+        "https://u@exemple.ma",
+        "https://www.linkedin.com/in/test",
+        "https://localhost",
+        "https://exemple.ma/?email=a",
+        "https://exemple.ma/a%40b",
+    ],
+)
+def test_url_hors_perimetre(url):
+    with pytest.raises(ValueError):
+        web.url_publique(url)

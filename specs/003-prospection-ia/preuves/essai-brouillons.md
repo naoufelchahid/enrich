@@ -57,3 +57,11 @@ Avant chaque dépôt, le service relit la fiche et la campagne, vérifie le jour
 ## Contrôles avant ouverture
 
 Le service interne retourne les 28 lignes. Les métadonnées Twenty associent la page Prospection et son entrée de navigation. Avec la seule clé API, la fonction protégée retourne 403. Le rendu en session membre reste à vérifier. En simulation sur base temporaire, 25 dépôts séparés de 600 secondes, contrôle du plafond et du week-end, pause, accès restreint et perte d’accusé. Aucun dépôt dans la boîte pendant ces tests.
+
+### ANO-005 · Étape 2 · TinyFish
+
+Le chercheur utilise un serveur MCP local restreint à search et fetch_content. Le serveur prépare les requêtes avec la raison sociale et une étape du programme marocain. Une page doit provenir du site déclaré ou des liens trouvés. Les adresses avec paramètres et les URL LinkedIn sont refusées. La sortie est bloquée en l’absence de trace de collecte.
+
+Le service lit la clé dans ~/.config/enrich/tinyfish.key (fichier privé) et vérifie son empreinte dans tinyfish-hobby.sha256 après confirmation du forfait Hobby dans le portefeuille. Cette empreinte vérifie la clé, pas un changement de tarif sur le même compte. Suspendre la collecte avant de changer de forfait ou de prendre un FastPass. Les plafonds Hobby vérifiés le 17 décembre 2026 sont 500 recherches par heure et 1 000 URL par jour. Le relevé de consommation peut être retardé. Le régulateur conserve les réservations par contact et les délais entre appels dans quota-web.sqlite. Aucun passage automatique à une offre payante.
+
+Essai de connectivité hors campagne sur la documentation publique TinyFish. Les deux opérations de lecture ont renvoyé du contenu.
