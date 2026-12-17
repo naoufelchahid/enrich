@@ -1,3 +1,5 @@
+import "./daisy.css";
+import "./controls.css";
 import { useState, useEffect } from "react";
 import { crm } from "./campaign-client";
 
@@ -110,16 +112,9 @@ export function Pilotage({ id }: { id?: string }) {
     alignItems: "center",
     flexWrap: "wrap" as const,
   };
-  const bouton = {
-    background: "#155a53",
-    color: "white",
-    border: 0,
-    padding: "10px 16px",
-    borderRadius: 7,
-    cursor: "pointer",
-  };
   return (
     <main
+      className="prospect-drafts"
       style={{
         maxWidth: 960,
         margin: "auto",
@@ -130,7 +125,11 @@ export function Pilotage({ id }: { id?: string }) {
     >
       <div style={{ ...barre, justifyContent: "space-between" }}>
         <h2>Prospection</h2>
-        <button disabled={busy} onClick={() => void action("lire")}>
+        <button
+          className="ev-btn"
+          disabled={busy}
+          onClick={() => void action("lire")}
+        >
           Actualiser
         </button>
       </div>
@@ -149,7 +148,12 @@ export function Pilotage({ id }: { id?: string }) {
         Aucun envoi, aucune invitation LinkedIn. Les brouillons sont rédigés
         après le lancement.
       </div>
-      {busy && <p>Chargement…</p>}
+      {busy && (
+        <p role="status">
+          <span aria-hidden="true" className="ev-loading ev-loading-spinner" />
+          Chargement…
+        </p>
+      )}
       {info && <p role="status">{info}</p>}
       {etat && options && (
         <>
@@ -201,7 +205,7 @@ export function Pilotage({ id }: { id?: string }) {
             )}
             {(etat.actif || etat.verrou) && (
               <button
-                style={bouton}
+                className="ev-btn ev-btn-primary"
                 disabled={busy}
                 onClick={() => void action("pause")}
               >
@@ -209,7 +213,11 @@ export function Pilotage({ id }: { id?: string }) {
               </button>
             )}
           </div>
-          {etat.incident && <p role="alert">{etat.incident}</p>}
+          {etat.incident && (
+            <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+              {etat.incident}
+            </p>
+          )}
           {!id && (
             <fieldset
               style={{ ...carte, marginTop: 16 }}
@@ -220,6 +228,7 @@ export function Pilotage({ id }: { id?: string }) {
                 {jours.map((j, i) => (
                   <label key={j}>
                     <input
+                      className="ev-checkbox ev-checkbox-primary"
                       type="checkbox"
                       checked={options.jours.includes(i + 1)}
                       onChange={() =>
@@ -234,6 +243,7 @@ export function Pilotage({ id }: { id?: string }) {
                 <label>
                   De{" "}
                   <input
+                    className="ev-input"
                     type="time"
                     value={options.debut}
                     onChange={(e) => regler({ debut: e.target.value })}
@@ -242,6 +252,7 @@ export function Pilotage({ id }: { id?: string }) {
                 <label>
                   à{" "}
                   <input
+                    className="ev-input"
                     type="time"
                     value={options.fin}
                     onChange={(e) => regler({ fin: e.target.value })}
@@ -250,7 +261,7 @@ export function Pilotage({ id }: { id?: string }) {
                 <label>
                   Intervalle (min){" "}
                   <input
-                    style={{ width: 64 }}
+                    className="ev-input"
                     type="number"
                     min={1}
                     max={1440}
@@ -263,7 +274,7 @@ export function Pilotage({ id }: { id?: string }) {
                 <label>
                   Maximum par jour{" "}
                   <input
-                    style={{ width: 60 }}
+                    className="ev-input"
                     type="number"
                     min={1}
                     max={1000}
@@ -283,6 +294,7 @@ export function Pilotage({ id }: { id?: string }) {
           {!id && visibles.length > 0 && (
             <div style={{ ...barre, marginBottom: 18 }}>
               <button
+                className="ev-btn"
                 disabled={etat.actif || etat.verrou || busy}
                 onClick={() =>
                   regler({
@@ -293,12 +305,14 @@ export function Pilotage({ id }: { id?: string }) {
                 Tout sélectionner
               </button>
               <button
+                className="ev-btn"
                 disabled={etat.actif || etat.verrou || busy}
                 onClick={() => regler({ choix: [] })}
               >
                 Tout décocher
               </button>
               <button
+                className="ev-btn"
                 disabled={etat.actif || etat.verrou || busy}
                 onClick={() => void action("sauver")}
               >
@@ -311,16 +325,18 @@ export function Pilotage({ id }: { id?: string }) {
                   <>
                     <button
                       disabled={busy}
-                      style={bouton}
+                      className="ev-btn ev-btn-primary"
                       onClick={() => void action("demarrer")}
                     >
                       Confirmer le dépôt de {prets.length} brouillon(s)
                     </button>
-                    <button onClick={() => confirmer(false)}>Annuler</button>
+                    <button className="ev-btn" onClick={() => confirmer(false)}>
+                      Annuler
+                    </button>
                   </>
                 ) : (
                   <button
-                    style={bouton}
+                    className="ev-btn ev-btn-primary"
                     disabled={busy}
                     onClick={() => confirmer(true)}
                   >
@@ -332,6 +348,7 @@ export function Pilotage({ id }: { id?: string }) {
           {visibles.length > 0 && (
             <div style={{ overflowX: "auto" }}>
               <table
+                className="ev-table"
                 style={{
                   width: "100%",
                   textAlign: "left",
@@ -355,6 +372,7 @@ export function Pilotage({ id }: { id?: string }) {
                           title={l.motif || "Inclure dans la campagne"}
                         >
                           <input
+                            className="ev-checkbox ev-checkbox-primary"
                             type="checkbox"
                             aria-label={"Inclure " + l.nom}
                             checked={options.choix.includes(l.id)}

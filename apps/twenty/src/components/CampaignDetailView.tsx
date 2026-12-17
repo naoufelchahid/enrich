@@ -97,16 +97,18 @@ function CampaignContent({
     <section className="campaign-detail">
       {panel && (
         <nav aria-label="Vues de campagne" className="campaign-tabs">
-          <button onClick={() => void closeSidePanel()}>
+          <button className="ev-btn" onClick={() => void closeSidePanel()}>
             Campagnes sectorielles
           </button>
           <button
+            className="ev-btn"
             aria-current={view === "fiche" ? "page" : undefined}
             onClick={() => setView("fiche")}
           >
             Fiche
           </button>
           <button
+            className="ev-btn"
             aria-current={view === "bilan" ? "page" : undefined}
             onClick={() => setView("bilan")}
           >
@@ -136,7 +138,7 @@ function CampaignContent({
           )}
           <p role="status">
             <span
-              className="campaign-status"
+              className="ev-badge campaign-status"
               data-state={
                 record.failureReason === "launch" ||
                 (feedback === "Échec au lancement" && !state)
@@ -195,6 +197,7 @@ function CampaignContent({
               les contacts restants.
             </p>
             <button
+              className="ev-btn"
               aria-describedby="resume-help"
               disabled={
                 busy ||
@@ -239,6 +242,7 @@ function CampaignContent({
               enregistrés pour cette même campagne.
             </p>
             <button
+              className="ev-btn"
               aria-describedby="retry-help"
               disabled={busy}
               onClick={async () => {

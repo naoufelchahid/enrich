@@ -7,9 +7,12 @@
     "twenty": "2.26.0"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
     "@types/react": "^19.2.17",
+    "daisyui": "5.8.3",
     "happy-dom": "^20.14.5",
     "playwright-core": "1.60.0",
+    "tailwindcss": "4.3.5",
     "twenty-sdk": "2.26.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
@@ -17,6 +20,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "build": "twenty dev:build"
+    "build": "twenty dev:build",
+    "build:ui": "tailwindcss -i styles/daisy.css -o src/components/daisy.css --minify",
+    "prebuild": "npm run build:ui"
   }
 }

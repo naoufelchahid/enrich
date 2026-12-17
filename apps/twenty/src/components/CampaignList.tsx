@@ -1,3 +1,5 @@
+import "./daisy.css";
+import "./controls.css";
 import { useEffect, useRef, useState } from "react";
 import { defineFrontComponent } from "twenty-sdk/define";
 import {
@@ -108,7 +110,7 @@ function CampaignHistory() {
           </span>
         )}
         <button
-          className="campaign-create"
+          className="ev-btn ev-btn-primary"
           onClick={() => {
             submission.current = createSubmission();
             setEditing(true);
@@ -116,19 +118,30 @@ function CampaignHistory() {
         >
           Nouvelle campagne
         </button>
-        <button disabled={loading} onClick={() => setRefresh((n) => n + 1)}>
+        <button
+          className="ev-btn"
+          disabled={loading}
+          onClick={() => setRefresh((n) => n + 1)}
+        >
           Actualiser
         </button>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+          {error}
+        </p>
+      )}
       {loading ? (
-        <p role="status">Chargement…</p>
+        <p role="status">
+          <span aria-hidden="true" className="ev-loading ev-loading-spinner" />
+          Chargement…
+        </p>
       ) : (
         !error && !rows.length && <p>Aucune campagne.</p>
       )}
       {rows.length > 0 && (
         <div className="campaign-history-scroll">
-          <table aria-labelledby="campaign-history-title">
+          <table className="ev-table" aria-labelledby="campaign-history-title">
             <thead>
               <tr>
                 <th scope="col">Campagne</th>
@@ -142,7 +155,7 @@ function CampaignHistory() {
                 <tr key={row.id}>
                   <td>
                     <button
-                      className="campaign-status campaign-name"
+                      className="ev-btn ev-btn-ghost campaign-name"
                       id={"sector-campaign-" + row.id}
                       data-twenty-panel-origin="true"
                       onClick={() => {
@@ -161,7 +174,7 @@ function CampaignHistory() {
                   </td>
                   <td>
                     <span
-                      className="campaign-status"
+                      className="ev-badge campaign-status"
                       data-state={
                         row.failureReason === "launch"
                           ? "failed"

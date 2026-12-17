@@ -1,3 +1,5 @@
+import "./daisy.css";
+import "./controls.css";
 import { useRef, useState } from "react";
 import { direction, fields, groups, type Criteria } from "../criteria";
 export type { Criteria } from "../criteria";
@@ -146,6 +148,7 @@ export function CampaignForm({
                     {direction(label) && <small>{direction(label)}</small>}
                     {field.enum ? (
                       <select
+                        className="ev-select"
                         {...attrs}
                         onChange={(e) => change(key, e.currentTarget.value)}
                       >
@@ -156,12 +159,14 @@ export function CampaignForm({
                       </select>
                     ) : field.type === "array" ? (
                       <textarea
+                        className="ev-textarea"
                         {...attrs}
                         rows={2}
                         onInput={(e) => change(key, e.currentTarget.value)}
                       />
                     ) : (
                       <input
+                        className="ev-input"
                         {...attrs}
                         type={key === "fetch_count" ? "number" : "text"}
                         required={key === "fetch_count"}
@@ -190,7 +195,11 @@ export function CampaignForm({
         {result?.code && (
           <p
             role="alert"
-            className={refused ? "campaign-refused" : "campaign-unknown"}
+            className={
+              refused
+                ? "ev-alert ev-alert-error ev-alert-soft"
+                : "ev-alert campaign-unknown"
+            }
           >
             {refused
               ? "Échec au lancement · Admission refusée. " +
@@ -202,7 +211,7 @@ export function CampaignForm({
           {!refused && (
             <button
               type="submit"
-              className="campaign-primary"
+              className="ev-btn ev-btn-primary"
               id="launch-campaign"
               disabled={busy}
               aria-live="polite"
@@ -218,7 +227,7 @@ export function CampaignForm({
           {onBack && (
             <button
               type="button"
-              className="campaign-quiet"
+              className="ev-btn ev-btn-ghost campaign-quiet"
               disabled={busy}
               onClick={onBack}
             >

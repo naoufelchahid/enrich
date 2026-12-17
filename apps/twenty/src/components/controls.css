@@ -1,0 +1,97 @@
+/* Variables limited to daisyUI controls, including standalone Twenty panels. */
+:is(
+  .ev-btn,
+  .ev-checkbox,
+  .ev-input,
+  .ev-select,
+  .ev-textarea,
+  .ev-badge,
+  .ev-table,
+  .ev-alert,
+  .ev-loading
+) {
+  --color-base-100: var(--t-background-primary, #fff);
+  --color-base-200: var(--t-background-secondary, #f1f5f3);
+  --color-base-content: var(--t-font-color-primary, #182d2e);
+  --color-primary: #155a50;
+  --color-primary-content: #fff;
+  --color-neutral: var(--color-base-content);
+  --color-neutral-content: var(--color-base-100);
+  --color-error: #ae3936;
+  --color-error-content: #fff;
+  --radius-box: 12px;
+  --radius-field: 8px;
+  --radius-selector: 5px;
+  --size-field: 4px;
+  --size-selector: 3.5px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.ev-btn {
+  height: auto;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 14px;
+  white-space: normal;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.ev-btn:not(.ev-btn-primary, .ev-btn-ghost):not(:disabled) {
+  border-color: var(--t-border-color-medium, #c7d4cf);
+}
+.ev-btn[aria-controls] {
+  justify-content: space-between;
+  text-align: start;
+  background-color: var(--color-base-100);
+}
+.ev-btn[aria-expanded="true"][aria-controls] {
+  border-color: var(--color-primary);
+}
+.ev-btn[aria-expanded="true"] > span[aria-hidden="true"] {
+  transform: rotate(180deg);
+}
+.ev-checkbox {
+  vertical-align: middle;
+  flex: none;
+  margin: 0;
+}
+.ev-badge {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ev-table {
+  border-spacing: 0;
+  color: inherit;
+}
+.ev-table th {
+  font-weight: 600;
+  color: var(--t-font-color-secondary, #526764);
+}
+.ev-table tbody tr:hover {
+  background-color: var(--color-base-200);
+}
+.ev-loading {
+  vertical-align: middle;
+  margin-inline-end: 8px;
+}
+.prospect-drafts fieldset label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.prospect-drafts .campaign-form label {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.prospect-drafts input[type="time"] {
+  width: 9rem;
+}
+.prospect-drafts input[type="number"] {
+  width: 6rem;
+}

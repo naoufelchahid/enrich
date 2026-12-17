@@ -67,12 +67,7 @@
   min-width: 0;
   max-width: 100%;
   min-height: 44px;
-  padding: 8px 12px;
-  color: var(--t-font-color-primary, #182d2e);
-  background: var(--t-background-primary, white);
-  border: 1px solid var(--t-border-color-strong, #809589);
-  border-radius: 8px;
-  font: inherit;
+  font-size: 15px;
 }
 .campaign-form input:not([type="checkbox"]),
 .campaign-form textarea,
@@ -81,14 +76,6 @@
 }
 .campaign-form textarea {
   resize: vertical;
-}
-.campaign-form button {
-  cursor: pointer;
-  color: #14594f;
-  font-weight: 600;
-}
-.campaign-form button:hover {
-  background: #ddebe5;
 }
 .campaign-form :focus-visible,
 .campaign-option:focus-within {
@@ -116,7 +103,7 @@
   cursor: pointer;
 }
 .campaign-option input {
-  accent-color: #164b42;
+  margin: 0;
   width: 18px;
   height: 18px;
   flex: none;
@@ -133,8 +120,8 @@
   gap: 4px;
   max-width: 100%;
   padding-left: 8px;
-  background: #edf4f0;
-  border-radius: 8px;
+  background: var(--color-base-200);
+  padding-right: 0;
 }
 .campaign-tags span button,
 .campaign-form .campaign-quiet {
@@ -153,38 +140,11 @@
 .campaign-actions {
   flex-direction: column;
 }
-.campaign-form .campaign-primary {
-  background: #164b42;
-  color: white;
-  padding-inline: 16px;
-  border-color: transparent;
-}
-.campaign-form .campaign-primary:hover {
-  background: #123b38;
-}
-.campaign-form button:disabled {
-  background: #e7ece9;
-  color: #52615b;
-  cursor: default;
-}
 .campaign-form [aria-invalid="true"] {
   border: 2px solid #8c2525;
 }
 .campaign-form small[role="alert"] {
   color: #8c2525;
-}
-.campaign-refused,
-.campaign-unknown {
-  justify-self: start;
-  margin: 0;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.campaign-refused {
-  color: #8c2525;
-  background: #fce9e8;
 }
 .campaign-unknown {
   color: #774800;

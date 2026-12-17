@@ -1,3 +1,5 @@
+import "./daisy.css";
+import "./controls.css";
 import { openRecord, type Campaign } from "./campaign-client";
 import "./campaign-results.css";
 
@@ -185,6 +187,7 @@ export function CampaignResults({ record }: { record: Campaign }) {
             {record.createdPeople.map((id) => (
               <li key={id}>
                 <button
+                  className="ev-btn"
                   aria-label={"Ouvrir le contact " + id}
                   onClick={() => void openRecord(id, "person")}
                 >

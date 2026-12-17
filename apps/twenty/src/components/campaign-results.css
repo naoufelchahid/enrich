@@ -77,17 +77,6 @@
   align-items: stretch;
   flex-wrap: wrap;
 }
-.campaign-history-actions button,
-.campaign-tabs button,
-.campaign-detail button {
-  cursor: pointer;
-  min-height: 44px;
-  color: #14594f;
-  border: 1px solid #71847c;
-  border-radius: 8px;
-  background: white;
-  padding: 8px 16px;
-}
 .campaign-tabs button[aria-current="page"] {
   background: #214f40;
   color: #fff;
@@ -344,24 +333,6 @@
   color: var(--history-muted);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-.campaign-history-actions button {
-  border-color: var(--history-line);
-  color: var(--history-ink);
-  background: var(--history-surface);
-  font-weight: 600;
-}
-.campaign-history-actions .campaign-create {
-  color: white;
-  background: #205548;
-  border-color: #205548;
-}
-.campaign-history-actions button:not(:disabled):hover {
-  filter: brightness(0.93);
-}
-.campaign-history-actions button:disabled {
-  opacity: 0.55;
-  cursor: default;
 }
 .campaign-history-scroll {
   overflow-x: auto;

@@ -1,0 +1,8 @@
+/* Only prefixed components. No Tailwind reset or global theme in Twenty. */
+@import "tailwindcss/utilities" source(none);
+@source inline("ev-btn ev-btn-primary ev-btn-ghost ev-checkbox ev-checkbox-primary ev-input ev-select ev-textarea ev-badge ev-table ev-alert ev-alert-error ev-alert-soft ev-loading ev-loading-spinner");
+@plugin "daisyui" {
+  themes: false;
+  prefix: "ev-";
+  include: button, checkbox, input, select, textarea, badge, table, alert, loading;
+}

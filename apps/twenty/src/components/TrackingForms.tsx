@@ -1,3 +1,5 @@
+import "./daisy.css";
+import "./controls.css";
 import { useRef, useState } from "react";
 import { crm } from "./campaign-client";
 
@@ -46,7 +48,11 @@ export function BackfillForm({ id, kind }: Target) {
   }
   return (
     <section>
-      <button disabled={busy} onClick={() => void run(false)}>
+      <button
+        className="ev-btn"
+        disabled={busy}
+        onClick={() => void run(false)}
+      >
         Prévisualiser le rattrapage
       </button>
       {result && (
@@ -66,7 +72,11 @@ export function BackfillForm({ id, kind }: Target) {
             <p role="status">{result.modified} champ(s) modifié(s).</p>
           )}
           {result.canApply && Object.keys(proposals).length > 0 ? (
-            <button disabled={busy} onClick={() => void run(true)}>
+            <button
+              className="ev-btn"
+              disabled={busy}
+              onClick={() => void run(true)}
+            >
               Appliquer le rattrapage
             </button>
           ) : (
@@ -78,7 +88,11 @@ export function BackfillForm({ id, kind }: Target) {
           )}
         </>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+          {error}
+        </p>
+      )}
     </section>
   );
 }
@@ -123,6 +137,7 @@ export function AttemptForm({ id }: { id: string }) {
       <section>
         <p role="status">Essai enregistré.</p>
         <button
+          className="ev-btn"
           onClick={() => {
             formId.current = null;
             setDate("");
@@ -145,6 +160,7 @@ export function AttemptForm({ id }: { id: string }) {
       <label>
         Date effective{" "}
         <input
+          className="ev-input"
           required
           type="datetime-local"
           value={date}
@@ -153,19 +169,28 @@ export function AttemptForm({ id }: { id: string }) {
       </label>
       <label>
         Résultat{" "}
-        <select value={result} onChange={(e) => setResult(e.target.value)}>
+        <select
+          className="ev-select"
+          value={result}
+          onChange={(e) => setResult(e.target.value)}
+        >
           <option value="SENT">Succès</option>
           <option value="FAILED">Échec</option>
         </select>
       </label>
       <button
+        className="ev-btn"
         disabled={!date || state === "busy"}
         type="button"
         onClick={() => void submit()}
       >
         Consigner un essai d’envoi
       </button>
-      {state === "error" && <p role="alert">Vérifiez la date et réessayez.</p>}
+      {state === "error" && (
+        <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+          Vérifiez la date et réessayez.
+        </p>
+      )}
     </form>
   );
 }

@@ -61,6 +61,7 @@ export function MultipleChoice({
       {direction(label) && <small>{direction(label)}</small>}
       {!direct && (
         <button
+          className="ev-btn"
           type="button"
           id={field}
           ref={trigger}
@@ -99,6 +100,7 @@ export function MultipleChoice({
             <label>
               Rechercher un secteur
               <input
+                className="ev-input"
                 type="search"
                 ref={search}
                 value={query}
@@ -111,6 +113,7 @@ export function MultipleChoice({
             <div>
               Aucun secteur trouvé{" "}
               <button
+                className="ev-btn"
                 type="button"
                 onClick={() => {
                   setQuery("");
@@ -125,6 +128,7 @@ export function MultipleChoice({
             {visible.map((value, index) => (
               <label key={value} className="campaign-option">
                 <input
+                  className="ev-checkbox ev-checkbox-primary"
                   type="checkbox"
                   value={value}
                   ref={(el) => {
@@ -157,7 +161,11 @@ export function MultipleChoice({
             ))}
           </div>
           {!direct && (
-            <button className="campaign-quiet" type="button" onClick={close}>
+            <button
+              className="ev-btn ev-btn-ghost campaign-quiet"
+              type="button"
+              onClick={close}
+            >
               Fermer
             </button>
           )}
@@ -166,9 +174,10 @@ export function MultipleChoice({
       {!direct && !!selected.length && (
         <div className="campaign-tags">
           {tags.map((value, index) => (
-            <span key={index}>
+            <span className="ev-badge" key={index}>
               {value}
               <button
+                className="ev-btn ev-btn-ghost"
                 type="button"
                 aria-label={"Retirer " + value}
                 ref={(el) => {
@@ -186,6 +195,7 @@ export function MultipleChoice({
           ))}
           {selected.length > 3 && (
             <button
+              className="ev-btn"
               type="button"
               aria-expanded={expanded ? "true" : "false"}
               onClick={() => setExpanded(!expanded)}
