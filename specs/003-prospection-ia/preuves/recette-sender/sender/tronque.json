@@ -1,0 +1,54 @@
+{
+  "entree": {
+    "parcours_id": "p-8e8dd7cf1a",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "b4ad5d53ee965579b28877b2c9fb4797723f83bfe789702fb81e905e917febb0",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "suspendu",
+        "motif": "Historique incomplet"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-8e8dd7cf1a",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Historique incomplet",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": "Historique incomplet",
+      "issue": "suspendu",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a2834f-53dd-72e0-b7e7-4a229f0492c6"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": \"Historique incomplet\", \"issue\": \"suspendu\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "La suspension pour historique incomplet est préservée sans appel ni preuve fournisseur inventée.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

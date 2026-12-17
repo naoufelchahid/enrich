@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-58eb631a74",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "validation_id": "v3",
+      "empreinte": "4f805bf3d29cdd990ac6a4254c586667c7aba1cb0d4de77cddfa45a2788dace9",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "absente",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "cible_id": "boite-atlas"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "verifier_standard",
+        "parcours_id": "p-58eb631a74",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "revision": 3,
+        "verdict": "catch_all",
+        "cible_id": "boite-atlas",
+        "issue": "suspendu",
+        "soumission_engagee": false
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-58eb631a74",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Contrôle standard non valide (catch_all)",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "suspendu",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a2834f-10f0-7f01-be72-f8ec2df89398",
+    "01a2834f-1fec-7ac3-aaa1-65c4ab86d44b"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"verifier_standard\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"suspendu\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "Le verdict catch_all arrête le traitement dès la vérification de la boîte.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

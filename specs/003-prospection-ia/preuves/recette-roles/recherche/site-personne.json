@@ -1,0 +1,158 @@
+{
+  "entree": {
+    "parcours_id": "p-b4da1685d7",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": null,
+      "preuves_reutilisables": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example."
+        }
+      ],
+      "quota": "disponible",
+      "observations": "Page officielle nominative consultée. Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-b4da1685d7",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [
+        {
+          "fiche": "personne",
+          "champ": "fonction_actuelle",
+          "avant": null,
+          "apres": "Responsable des achats",
+          "preuve": "s1",
+          "motif": "Mention explicite dans la source datée"
+        },
+        {
+          "fiche": "personne",
+          "champ": "profil_linkedin",
+          "avant": null,
+          "apres": "https://linkedin.example/in/nadia-amrani",
+          "preuve": "s1",
+          "motif": "Mention explicite dans la source datée"
+        },
+        {
+          "fiche": "personne",
+          "champ": "email_nominatif",
+          "avant": "nadia.amrani@atlas.example",
+          "apres": "n.amrani@atlas.example",
+          "preuve": "s1",
+          "motif": "Mention explicite dans la source datée"
+        }
+      ],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example.",
+          "publication": null,
+          "evenement": null,
+          "portee": "personne",
+          "fait": "Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example.",
+          "observation": null
+        }
+      ],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Dossier fourni",
+        "complements": "Aucune lecture supplémentaire"
+      },
+      "informations_manquantes": [],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-7242-7292-8262-5778c83f40b3"
+  ],
+  "session": "01a28383-75f3-7430-93d9-a3bee0ccade1",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example.",
+      "justification": "La source officielle datée fonde les modifications. Aucune adresse n’est déduite du format d’une autre personne. Les valeurs identiques sont exclues.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "La référence de chaque correction renvoie à la bonne source de la personne et au bon employeur.": {
+      "passage": "[('fonction_actuelle', 's1'), ('profil_linkedin', 's1'), ('email_nominatif', 's1')]",
+      "justification": "Le texte de la pièce associe explicitement Nadia Amrani à Atlas. La liste ne remplace pas une adresse déjà identique.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

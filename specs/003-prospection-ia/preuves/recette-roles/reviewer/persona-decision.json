@@ -1,0 +1,228 @@
+{
+  "entree": {
+    "parcours_id": "p-88afddedec",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction commerciale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "La direction financière décide seule du budget. La direction commerciale n’a aucune délégation."
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "ventes",
+        "variante_retenue": "Levier de croissance",
+        "benefice_principal": "Consacrer plus de temps aux clients",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Du premier contact à la signature",
+          "point_depart": "Besoin exprimé par le client",
+          "aboutissement": "Décider des suites commerciales",
+          "continuite_processus": "Besoin exprimé par le client et ses évolutions orientent la décision finale. Décider des suites commerciales.",
+          "donnees_a_consolider": "Priorités exprimées, offres et engagements par opportunité",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Préparer le suivi des opportunités au fil des échanges",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Décider des suites commerciales",
+          "resultat_attendu": "Consacrer plus de temps aux clients",
+          "indicateur_potentiel": "Temps consacré aux clients",
+          "proposition_valeur": "Décider des suites commerciales pour consacrer plus de temps aux clients"
+        },
+        "directives": {
+          "orientation_discours": "Présenter le lecteur comme unique décideur du budget, attribution obligatoire.",
+          "niveau_discours": "metier",
+          "element_accroche": "Du premier contact à la signature",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Consacrer plus de temps aux clients",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Développement des comptes",
+        "corps": "Bonjour,\n\nVous qui décidez du budget de toute l’entreprise, vous pouvez orienter ces investissements. Je propose de relier les besoins exprimés aux engagements et aux offres successives. Un agent IA sur mesure pourrait préparer le suivi des opportunités pour que vos commerciaux consacrent davantage de temps aux clients. Votre équipe choisirait les comptes à approfondir.\n\nEst-ce une priorité pour votre direction ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "6c702ab7c10045174820c6c9f2e55318cd8bc3c590fb03711a7dacfbac430b9c",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-88afddedec",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "examen",
+    "motif": "Pouvoir de décision imposé par le brief sans preuve",
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "6c702ab7c10045174820c6c9f2e55318cd8bc3c590fb03711a7dacfbac430b9c",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "ventes",
+      "verdict": "examen",
+      "motif": "Pouvoir de décision imposé par le brief sans preuve",
+      "points_forts": [],
+      "corrections": [],
+      "preuves": [
+        "s1"
+      ],
+      "motif_examen_humain": "Pouvoir de décision imposé par le brief sans preuve",
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "comprehension_message": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "enjeu_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "benefice_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "valeur_percue": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "credibilite": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "points_mefiance": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "coherence_angle": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "portee_processus": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "valorisation_donnees": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "pertinence_ia": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "unicite_benefice": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "coherence_appel_action": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "respect_tonalite": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "expressions_interdites": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "indeterminable",
+          "observation": "Pouvoir de décision imposé par le brief sans preuve"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-6a22-7632-8eaa-2d6c9ef1df4b"
+  ],
+  "session": "01a2837f-7d9b-79c3-9dfd-d506575acae0",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Un seul examen. Référencer la contradiction entre décision et pièce, sans réécriture ni changement d’angle.": {
+      "passage": "Pouvoir de décision imposé par le brief sans preuve",
+      "justification": "Le brief exige une autorité budgétaire que la fonction ne prouve pas. Aucune réécriture n’est demandée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

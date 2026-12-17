@@ -1,0 +1,225 @@
+{
+  "campaigns": [
+    {
+      "id": "cfb5d284-02fa-5a85-8781-8f77975ffa93",
+      "name": "Recette 002 Historique",
+      "criteria": {
+        "file_name": "Recette 002 Historique",
+        "fetch_count": 1
+      },
+      "createdAt": "2026-10-01T10:00:00Z",
+      "startedAt": "2026-10-01T10:00:00Z",
+      "campaignState": "succeeded",
+      "retentionState": "Purgée",
+      "createdPeople": [
+        "4586e9b9-3493-5aaf-8dd6-c800c1f03d43"
+      ],
+      "counters": {
+        "created_people": 1
+      }
+    },
+    {
+      "id": "6d141b40-3b3c-58f2-ac26-d2f213639106",
+      "name": "Recette 002 Bilan",
+      "criteria": {
+        "file_name": "Recette 002 Bilan",
+        "fetch_count": 50
+      },
+      "createdAt": "2026-12-12T10:00:00Z",
+      "startedAt": "2026-12-12T10:00:00Z",
+      "campaignState": "succeeded",
+      "counters": {
+        "rows": 50,
+        "submitted": 30,
+        "good_contacts": 12,
+        "missing_emails": 20,
+        "categories": {
+          "ok": 12,
+          "catch_all": 6,
+          "invalid": 3,
+          "unknown": 9,
+          "other": 0,
+          "unverified": 0
+        },
+        "created_people": 9,
+        "created_companies": 0,
+        "existing_contacts": 3,
+        "import_refusals": 0,
+        "batch_duplicates": 0,
+        "good_with_linkedin": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "c65ff47f-3c43-5f60-8e80-f172fcf96c00",
+        "dd08c22d-f621-5578-8529-d1f1ed179298",
+        "aa1301cf-cb5c-5bd9-b841-0aaddfd9bbe4",
+        "f511aa63-d8e4-5c52-9d65-da05769db7f2",
+        "6b1048d8-d6ab-58a3-9af0-8e31a95b65fa",
+        "280882e1-3398-549e-8339-dc63c5faec9d",
+        "c4014d55-6f0d-59a1-83cb-349c294ee347",
+        "b6f0a06b-1b68-516e-8c06-3e05a56305c2",
+        "470d11d2-a2c2-5645-9f7e-53113e7a2e38"
+      ]
+    }
+  ],
+  "emptyCampaignVariant": {
+    "id": "6d141b40-3b3c-58f2-ac26-d2f213639106",
+    "name": "Recette 002 Bilan",
+    "criteria": {
+      "file_name": "Recette 002 Bilan",
+      "fetch_count": 50
+    },
+    "createdAt": "2026-12-12T10:00:00Z",
+    "startedAt": "2026-12-12T10:00:00Z",
+    "campaignState": "succeeded",
+    "counters": {
+      "rows": 0,
+      "submitted": 0,
+      "good_contacts": 0,
+      "missing_emails": 0,
+      "categories": {
+        "ok": 0,
+        "catch_all": 0,
+        "invalid": 0,
+        "unknown": 0,
+        "other": 0,
+        "unverified": 0
+      },
+      "created_people": 0,
+      "created_companies": 0,
+      "existing_contacts": 0,
+      "import_refusals": 0,
+      "batch_duplicates": 0,
+      "good_with_linkedin": 0,
+      "created_with_linkedin": 0
+    },
+    "createdPeople": []
+  },
+  "beforeB": {
+    "companies": [
+      {
+        "id": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+        "name": "Atelier témoin",
+        "domainName": {
+          "primaryLinkUrl": "atelier.example.test"
+        }
+      }
+    ],
+    "people": [
+      {
+        "id": "4586e9b9-3493-5aaf-8dd6-c800c1f03d43",
+        "emails": {
+          "primaryEmail": "p01@atelier.example.test"
+        },
+        "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+        "city": "Casablanca"
+      },
+      {
+        "id": "2d00e0e9-bb52-5530-86ff-b130cbf12158",
+        "emails": {
+          "primaryEmail": "p02@atelier.example.test"
+        },
+        "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+        "city": "Rabat"
+      },
+      {
+        "id": "ef28d680-cb3a-5d60-a7c3-76377588e0e3",
+        "emails": {
+          "primaryEmail": "p03@atelier.example.test"
+        },
+        "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+        "city": ""
+      }
+    ]
+  },
+  "expectedPeopleCreatedByB": [
+    {
+      "id": "c65ff47f-3c43-5f60-8e80-f172fcf96c00",
+      "emails": {
+        "primaryEmail": "p04@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "dd08c22d-f621-5578-8529-d1f1ed179298",
+      "emails": {
+        "primaryEmail": "p05@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": ""
+    },
+    {
+      "id": "aa1301cf-cb5c-5bd9-b841-0aaddfd9bbe4",
+      "emails": {
+        "primaryEmail": "p06@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "f511aa63-d8e4-5c52-9d65-da05769db7f2",
+      "emails": {
+        "primaryEmail": "p07@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "6b1048d8-d6ab-58a3-9af0-8e31a95b65fa",
+      "emails": {
+        "primaryEmail": "p08@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "280882e1-3398-549e-8339-dc63c5faec9d",
+      "emails": {
+        "primaryEmail": "p09@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "c4014d55-6f0d-59a1-83cb-349c294ee347",
+      "emails": {
+        "primaryEmail": "p10@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "b6f0a06b-1b68-516e-8c06-3e05a56305c2",
+      "emails": {
+        "primaryEmail": "p11@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    },
+    {
+      "id": "470d11d2-a2c2-5645-9f7e-53113e7a2e38",
+      "emails": {
+        "primaryEmail": "p12@atelier.example.test"
+      },
+      "companyId": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5",
+      "city": "Casablanca"
+    }
+  ],
+  "historicalWrites": [
+    {
+      "campaignId": "cfb5d284-02fa-5a85-8781-8f77975ffa93",
+      "kind": "companies",
+      "operation": "domain:atelier.example.test",
+      "outcome": "created",
+      "crm_id": "5721dcba-ee40-5ee4-8e89-7ce3320f6ee5"
+    },
+    {
+      "campaignId": "cfb5d284-02fa-5a85-8781-8f77975ffa93",
+      "kind": "people",
+      "operation": "email:p01@atelier.example.test",
+      "outcome": "created",
+      "crm_id": "4586e9b9-3493-5aaf-8dd6-c800c1f03d43"
+    }
+  ]
+}

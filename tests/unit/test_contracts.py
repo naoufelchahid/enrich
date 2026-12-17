@@ -9,7 +9,7 @@ from enrich.config import Settings
 from enrich.criteria import CriteriaError, fingerprint, validate
 from enrich.nodes.protocol import resolve_artifact, run_stage
 
-DOCS = Path(__file__).resolve().parents[2] / "prompt documentation "
+DOCS = Path(__file__).resolve().parents[2] / "prompt documentation " / "001"
 
 
 def test_settings(config_env, storage):

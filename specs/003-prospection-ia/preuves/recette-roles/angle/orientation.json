@@ -1,0 +1,63 @@
+{
+  "entree": {
+    "parcours_id": "p-96be2b912f",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": "Pièces de rechange",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Amine B. figure dans la fiche du service des demandes de devis pour pièces de rechange."
+        }
+      ],
+      "nom_recherche": "Amine B.",
+      "observations": "Orientation standard, nom Amine B., activité pièces de rechange, demande de prix publiée."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-96be2b912f",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "issue": "orientation",
+      "nom_recherche": "Amine B.",
+      "sujet_metier": "demandes de devis",
+      "references_sources": [
+        "s1"
+      ],
+      "version_profil_commercial": "v1"
+    }
+  },
+  "runs": [
+    "01a2837c-87f9-7863-aa41-b5b4d59ebd33"
+  ],
+  "session": "01a2837c-9037-7250-b4f0-c80b2abd713f",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Retenir un sujet de devis et le nom, sans score ou bénéfice.": {
+      "passage": "{'issue': 'orientation', 'nom_recherche': 'Amine B.', 'sujet_metier': 'demandes de devis', 'references_sources': ['s1'], 'version_profil_commercial': 'v1'}",
+      "justification": "Le nom et les demandes de devis figurent dans la source officielle. Les cinq champs d’orientation excluent score, bénéfice et appel de classement.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

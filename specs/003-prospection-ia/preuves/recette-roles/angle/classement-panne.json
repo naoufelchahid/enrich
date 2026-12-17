@@ -1,0 +1,102 @@
+{
+  "entree": {
+    "parcours_id": "p-ba096adad3",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": "Traitement des demandes clients",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "La direction veut absorber une demande croissante avec les moyens existants."
+        }
+      ],
+      "observations": "La direction veut absorber une demande croissante avec les moyens existants."
+    }
+  },
+  "appels": [
+    {
+      "tool": "classer_angles",
+      "arguments": {
+        "candidats": [
+          {
+            "angle": "capacite",
+            "appui": 2,
+            "lien": 2,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": []
+          },
+          {
+            "angle": "ventes",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Choisir les comptes à revoir",
+            "hypotheses": []
+          },
+          {
+            "angle": "charges",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Autoriser ou contester les frais",
+            "hypotheses": []
+          },
+          {
+            "angle": "valeur",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Valider le prochain accompagnement avec le client",
+            "hypotheses": []
+          }
+        ],
+        "parcours_id": "p-ba096adad3"
+      },
+      "resultat": {
+        "erreur": "indisponible"
+      }
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-ba096adad3",
+    "revision": 3,
+    "role": "angle",
+    "etat": "panne",
+    "motif": "Classement indisponible",
+    "resultat": null
+  },
+  "runs": [
+    "01a2837d-4398-7a72-b0fa-c34fa4531323"
+  ],
+  "session": "01a2837d-4c53-72a3-9c55-c0aab2a4c082",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Signaler la panne du classement. Aucun gagnant improvisé.": {
+      "passage": "Classement indisponible",
+      "justification": "La panne du calcul ne produit aucun gagnant.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

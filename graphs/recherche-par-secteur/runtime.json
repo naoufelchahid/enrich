@@ -61,6 +61,21 @@
           "ENRICH_START_DEADLINE"
         ]
       }
+    },
+    "verification_import": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.nodes.verification_import"
+      ],
+      "connections": {
+        "enrich-run": [
+          "ENRICH_RUN_TOKEN_FILE",
+          "ENRICH_INTERNAL_URL",
+          "ENRICH_START_DEADLINE"
+        ]
+      }
     }
   }
 }

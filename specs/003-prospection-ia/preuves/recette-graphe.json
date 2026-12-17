@@ -1,0 +1,78 @@
+{
+  "graphes": [
+    "01a28367-8682-7af2-8f12-fc158cb9f6f6",
+    "01a28367-ebbb-72c3-9c8c-25843087a567",
+    "01a2836a-2ef5-76f3-8ae0-25e43c0c05b9"
+  ],
+  "sessions": 8,
+  "appels_simules": 1,
+  "tentative": "t1",
+  "reference": "simulation-1",
+  "motif": "Acceptation simulée",
+  "operation": "95c55aeb15914f7fb1643ec1a6c2bb14",
+  "report": "reussie",
+  "actif": false,
+  "empreinte": "eca488edc2f6ffde953ed6efab7a6b940fc889294b907ce63cd162f2cf5aa98b",
+  "ordre": [
+    "lire_journal",
+    "lire_plan",
+    "choisir",
+    "reserver",
+    "transmettre",
+    "entree_identification",
+    "entree_recherche",
+    "sortie_identification",
+    "invitation",
+    "invitation_simulee",
+    "reprise_recherche",
+    "quota_repris",
+    "entree_persona",
+    "reprise_persona",
+    "sortie_recherche",
+    "sortie_persona",
+    "fin_entreprise",
+    "fin_analyse",
+    "consolider",
+    "arbitrer",
+    "appliquer",
+    "entree_angle",
+    "sortie_angle",
+    "ouvrir",
+    "auteur",
+    "entree_writer",
+    "sortie_writer",
+    "correction",
+    "auteur",
+    "entree_reviewer",
+    "sortie_reviewer",
+    "correction",
+    "validation",
+    "entree_sender",
+    "depart_controle",
+    "validation_resolue",
+    "sortie_sender",
+    "lire_journal",
+    "synchroniser",
+    "confirmer",
+    "liberer"
+  ],
+  "reprises_worker": [
+    {
+      "operation": "debut",
+      "secondes": 18.499
+    },
+    {
+      "operation": "transmettre",
+      "secondes": 141.833
+    },
+    {
+      "operation": "retour:2fc7caafe9974a91a6941a0523acb52b",
+      "secondes": 12.374
+    }
+  ],
+  "version_plan": 1,
+  "fuseau": "UTC",
+  "statut_initial": "Prêt à envoyer",
+  "statut_final": "Envoyé",
+  "generation": 1
+}

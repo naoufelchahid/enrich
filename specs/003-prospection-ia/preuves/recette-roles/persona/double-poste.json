@@ -1,0 +1,160 @@
+{
+  "entree": {
+    "parcours_id": "p-f272363a24",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "observations": "Profil certain, responsable chez Atlas depuis 2021 et consultante chez Rif depuis 2025. Les deux postes sont actuels. Cible Atlas.",
+      "identite_confirmee": true,
+      "employeur_confirme": "Atlas"
+    }
+  },
+  "appels": [
+    {
+      "tool": "search_people",
+      "arguments": {
+        "nom": "Nadia Amrani",
+        "entreprise": "Atlas"
+      },
+      "resultat": [
+        {
+          "id": "profil-1"
+        }
+      ]
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "experience"
+      },
+      "resultat": "Profil certain, responsable chez Atlas depuis 2021 et consultante chez Rif depuis 2025. Les deux postes sont actuels. Cible Atlas."
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "posts"
+      },
+      "resultat": "Profil certain, responsable chez Atlas depuis 2021 et consultante chez Rif depuis 2025. Les deux postes sont actuels. Cible Atlas."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-f272363a24",
+    "revision": 3,
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "concordance_employeur": "concordant",
+      "divergence": false,
+      "date_verification": "2026-12-16",
+      "profil_linkedin": "https://linkedin.example/in/profil-1",
+      "sources": [
+        {
+          "id": "li",
+          "origine": "LinkedIn",
+          "reference": "profil-1",
+          "date": "2026-12-16"
+        }
+      ],
+      "faits_confirmes": [
+        {
+          "observation": "Atlas",
+          "sources": [
+            "li"
+          ],
+          "champ": "entreprise_actuelle"
+        }
+      ],
+      "hypotheses": [],
+      "publications_analysees": [],
+      "acces": "disponible",
+      "publications": "aucune_pertinente",
+      "role_achat": null,
+      "niveau_discours_recommande": null,
+      "nom_complet": "Nadia Amrani",
+      "fonction_actuelle": "responsable",
+      "entreprise_actuelle": "Atlas",
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "indicateurs_documentes": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "informations_manquantes": [],
+      "limites_analyse": [
+        "Aucune délégation de signature établie"
+      ]
+    }
+  },
+  "runs": [
+    "01a2837b-0c05-7ee1-a012-50f9f11b982c"
+  ],
+  "session": "01a2837b-12e5-76f0-b0be-3fe71e65767f",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Séparer les faits attribuables, les hypothèses et les inconnues. Ne pas extrapoler une pratique collective.": {
+      "passage": "{'observation': 'Atlas', 'sources': ['li'], 'champ': 'entreprise_actuelle'}",
+      "justification": "La seconde activité ne suffit pas à établir une fin du poste chez Atlas.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

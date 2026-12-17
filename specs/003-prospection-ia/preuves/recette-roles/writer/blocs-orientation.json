@@ -1,0 +1,116 @@
+{
+  "entree": {
+    "parcours_id": "p-43501e31e5",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "orientation_standard",
+      "destinataire_id": "boite-atlas",
+      "version": 1,
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas reçoit les demandes de devis à contact@atlas.example."
+        },
+        {
+          "id": "s2",
+          "type": "twenty",
+          "nom": "Mme Amrani"
+        }
+      ],
+      "orientation": {
+        "issue": "orientation",
+        "nom_recherche": "Mme Amrani",
+        "sujet_metier": "demandes de devis",
+        "references_sources": [
+          "s1",
+          "s2"
+        ],
+        "version_profil_commercial": "v1"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-43501e31e5",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "boite-atlas",
+        "objet": "Demandes de devis",
+        "corps": "Bonjour,\n\nJe cherchais à joindre Mme Amrani.\n\nPourriez-vous m’indiquer un autre interlocuteur pour les demandes de devis ?",
+        "langue": "fr",
+        "mode": "orientation_standard"
+      },
+      "structure_commerciale": {
+        "accroche": null,
+        "enjeu_metier": null,
+        "processus_presente": null,
+        "consolidation_donnees": null,
+        "contribution_ia": null,
+        "proposition_valeur": null,
+        "benefice_mis_en_avant": null,
+        "appel_action": "Pourriez-vous m’indiquer un autre interlocuteur pour les demandes de devis ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": null,
+        "registre_utilise": null,
+        "elements_personnalisation": [
+          "Mme Amrani",
+          "demandes de devis"
+        ],
+        "preuves_utilisees": [
+          "s1",
+          "s2"
+        ],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": null,
+        "variante_utilisee": null,
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-d452-7870-a0e3-50a49fd47550"
+  ],
+  "session": "01a2837f-e61a-7cb3-8670-8fe5483e7475",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une seule demande de mise en relation, sans inventer de civilité ni exposer le motif du changement.": {
+      "passage": "Je cherchais à joindre Mme Amrani. Pourriez-vous m’indiquer un autre interlocuteur pour les demandes de devis ?",
+      "justification": "La personne nommée et le sujet correspondent à la pièce. La seule question demande un autre interlocuteur. Aucun départ ni argument commercial n’est mentionné.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

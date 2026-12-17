@@ -1,0 +1,91 @@
+object,objectId,name,label,type,fieldId,universalIdentifier
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,accountOwner,Account Owner,RELATION,ecb35ec9-29da-489e-8005-c2670bc868eb,20202020-95b8-4e10-9881-edb5d4765f9d
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,activitySector,Activity Sector,TEXT,5836bc6c-45ba-43d3-a90c-cd502e795fd3,fff7057c-b252-4ad0-abb8-29d7567ba77c
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,address,Address,ADDRESS,4e2251b6-c65b-41be-b01b-cd2d46ff25e2,20202020-c5ce-4adc-b7b6-9c0979fc55e7
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,annualRevenue,Annual Revenue,CURRENCY,272977ce-9464-4766-a419-d05e8cbbe815,60f533b7-2166-4071-a767-ceb0286822fd
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,attachments,Attachments,RELATION,2b693be0-88aa-4763-b397-672fafbd202f,a4399ae3-fe89-59fe-a282-aec77d4e63a8
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,createdAt,Creation date,DATE_TIME,ce8b3e35-e2af-4040-aa85-2da0bd7bf8ac,d206d586-fd61-56e1-80a8-9993beb7be0b
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,createdBy,Created by,ACTOR,41837b2c-633e-4e94-aa8b-d251ca07a89c,6046f5a2-f52b-5c41-95b3-134d95b2cc99
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,deletedAt,Deleted at,DATE_TIME,7caa3f71-0475-4b8e-899a-24771928a9b9,790e467a-a3fa-545f-bfd2-8b91c3d84480
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,domainName,Domain Name,LINKS,1e7cf97b-134f-4370-a616-456543d685d7,20202020-0c28-43d8-8ba5-3659924d3489
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,dossiersCouvertureKerix,Dossiers Couverture Kerix,RELATION,11ce8ec1-f94f-4d1d-b574-91e8793253ab,aa5ba71d-e749-4139-9e8f-8cefd1f2b209
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,emails,Mail,EMAILS,eb7a5595-59b2-45d2-ad4d-8c117a3f4ffc,179b1dfe-7308-4979-b44e-7eaa1d4d437e
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,id,Id,UUID,c5200d1e-56da-4660-9a40-0686cc4d88f2,ca0547a7-a55a-51f7-b5d7-f3a03e266c39
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,kerixDossier,Dossier Kerix,TEXT,0c7c3bc7-7097-4919-bb89-0658a361d4ef,c3b4ba58-7b35-4b06-8c44-abf4ba44fd43
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,kerixIce,ICE Kerix,TEXT,8cb21311-74b5-4be9-bca0-14dadf5e1ad2,3e977b61-c724-4e5c-a6b7-a62168576eee
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,kerixUrl,Lien Kerix,TEXT,80f34161-cba5-4657-8662-3697de010d05,e3bc56a1-c174-4134-a69c-e924a73047b8
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,linkedinLink,Linkedin,LINKS,10f88499-ca13-486b-8765-3b7168a9b5a6,20202020-ebeb-4beb-b9ad-6848036fb451
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,name,Name,TEXT,a911c7c4-6f31-4f64-aee5-5b8ccbcbd0f8,20202020-4d99-4e2e-a84c-4a27837b1ece
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,noteTargets,Notes,RELATION,48f3d604-1956-4e42-be10-664bed885f47,0b28db77-8099-5ce3-a11f-86a5778d7740
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,opportunities,Opportunities,RELATION,7fa208dd-1fa2-4e4c-8e22-9c9f604a3942,20202020-add3-4658-8e23-d70dccb6d0ec
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,people,People,RELATION,9d516b8c-36bf-430b-861b-fe6462304090,20202020-3213-4ddf-9494-6422bcff8d7c
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,phones,Téléphone,PHONES,ce730433-cc48-4be3-bfa1-b2a918e65f36,d524cee7-1222-443d-977f-8a4de171604f
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,position,Position,POSITION,770237eb-ef99-4b51-8757-9a9c5d4764d3,a6c6ffb5-1a46-5f3d-b0e3-14c071e3a972
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,searchVector,Search vector,TS_VECTOR,cf1ed5d3-8428-4642-8cd1-bb79164052f6,d043190d-3335-5463-b98d-eecbf7b41c65
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,sectorCompanySource,Données source de prospection,RAW_JSON,21164bd9-f2b6-41c3-a3fe-6012edccedfa,bf9e2743-85eb-421c-bf6b-32849ff79ccd
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,sectorLinkedinUid,Identifiant LinkedIn de l’entreprise,TEXT,b1cbeca9-cd4e-4577-a946-f3c08ae41300,60e0919a-20fa-43fa-81fb-4bb6e5d1bacc
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,taskTargets,Tasks,RELATION,1a0a1b0e-30f8-4422-9295-eabd636dfee7,9d7b0087-7037-55dc-bb59-456064455694
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,timelineActivities,Timeline Activities,RELATION,17c9a1cf-b6e2-4cc2-b0fa-e944ac5cfc4b,28ec0f8f-ad23-5317-b2d9-1a487bcefee2
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,updatedAt,Last update,DATE_TIME,56f5d2ae-785a-4821-ba18-3909d0240ea3,a1add354-649b-5ab6-9fc4-a5ab112110ac
+company,a08444c5-6d58-4d47-a657-7f073e3e0bfa,updatedBy,Updated by,ACTOR,82b2b33b-5341-42f5-bc2c-e464d3058021,17127ec7-3667-5615-85fa-428dc34768c6
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,attachments,Attachments,RELATION,69daa227-75ce-4bbb-9697-acd82c4c63cc,54dd92e1-67bf-5381-86f3-c747976dcdaf
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,avatarFile,Avatar File,FILES,e00f0809-9d92-4fa9-8524-3a45bfc8b1cb,20202020-a7c9-4e3d-8f1b-2d5a6b7c8e9f
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,avatarUrl,Avatar,TEXT,d12680e8-2d8f-4bbd-b926-a4034629e443,20202020-b8a6-40df-961c-373dc5d2ec21
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,calendarEventParticipants,Calendar Event Participants,RELATION,d19035a3-37e6-419d-931c-5a7d41ca6c6d,20202020-52ee-45e9-a702-b64b3753e3a9
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,campaignStatus,Campaign Status,TEXT,300310e3-6827-4673-ae99-cea2694850f9,2f10e065-e631-40f5-be51-88d05e64312e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,city,City,TEXT,fff74a4c-bfd9-4bad-89d3-1ce433203ded,02f00328-563e-4e2c-96b0-3d3f0842e7c8
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,company,Company,RELATION,5c750f03-0f6c-4bc6-9d1a-87e7b0bf292d,20202020-e2f3-448e-b34c-2d625f0025fd
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,createdAt,Creation date,DATE_TIME,b960f111-b685-40f6-a698-206682e19816,11e31107-be74-53e5-ba99-e536c6b73ee6
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,createdBy,Created by,ACTOR,e6ee08ed-29d8-4294-a1f4-4a9e563c3de4,91b4c732-ea34-5593-b217-34d2120da23e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,deletedAt,Deleted at,DATE_TIME,1ecad12a-ec8d-4b99-be1d-44b2f2cd6d59,c5d6b3bf-094d-5b26-8007-81b4b668c9b2
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,dossiersCouvertureKerix,Dossiers Couverture Kerix,RELATION,71613f54-278f-4898-982a-565388c49e5d,3f8fa00f-2b8d-40ac-8912-0552c7b6eaaf
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,emails,Emails,EMAILS,c42542fb-35c9-43a3-9667-d839fe3f986e,20202020-3c51-43fa-8b6e-af39e29368ab
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,enrichmentStatus,Enrichment Status,TEXT,0e830a70-51da-4628-8360-c8bd83e2ca70,4d0c485b-670d-4d46-ae20-185e32299a0f
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,id,Id,UUID,91442de9-1d5e-43af-bcf4-3fd87fd021a7,1e99e171-d0f9-50a8-b342-7f0bdd9bea66
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,jobTitle,Job Title,TEXT,aabb0331-f56f-41c2-9531-3cb23ec130a2,20202020-b0d0-415a-bef9-640a26dacd9b
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,linkedinLink,Linkedin,LINKS,62df1465-ad12-4958-acea-4ca233a68de0,20202020-f1af-48f7-893b-2007a73dd508
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,listMemberships,Lists,RELATION,cc5331be-856e-4870-83eb-06f2aa379010,8b8d1be0-4c94-4413-a2c9-c7ede205a81d
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,messageParticipants,Message Participants,RELATION,d34f1e52-e12e-41a6-b508-fe113f3542c0,20202020-498e-4c61-8158-fa04f0638334
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,name,Name,FULL_NAME,5a14b4e2-ae90-46af-8cfd-5435051d865c,20202020-3875-44d5-8c33-a6239011cab8
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,noteTargets,Notes,RELATION,f254deb4-33d2-4a6f-9a97-dbb6496bba94,1c0e0dfe-a01f-58d6-8948-08b93164d03c
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,phones,Phones,PHONES,8c5d4401-9998-43f9-8177-e803a581629a,20202020-0638-448e-8825-439134618022
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,pointOfContactForOpportunities,Opportunities,RELATION,d592bdb4-31ee-41ed-be58-e3177debdaed,20202020-911b-4a7d-b67b-918aa9a5b33a
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,position,Position,POSITION,d12cf586-87f0-47f5-bd9a-ee2a8a4af7ca,e7dcf2c0-dc89-525e-93a7-720034d8ec0e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,prospectingDossier,Dossier de prospection,TEXT,509425db-ab6a-4d4f-aacc-fa18c8cc6bea,a813d75c-21d1-436c-bc78-bc6f6165c743
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,prospectingIdentity,Identité LinkedIn de prospection,TEXT,04de4ce7-3bc7-4080-b380-ee18b6d96168,28cf8847-cfab-42eb-b539-8c5d2c29a30e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,prospectingUnsubscribed,Désinscrit de la prospection,BOOLEAN,ce443424-3497-4726-8d0d-45c2c3e8eff9,499b0207-321d-4f1d-9f67-0881c9cb433a
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,searchVector,Search vector,TS_VECTOR,95ae8409-3920-4d2b-85ab-7e9323d40c26,efe6cbc6-1c6e-5a6e-91c9-17142d3bd947
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,sectorPersonSource,Données source de prospection,RAW_JSON,cc7cf69a-2ddb-4a8e-99f1-dfda01dab578,ffb87298-cf74-44cf-bb86-974444ae1c7e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,sourceFile,Source File,TEXT,fdea42af-f68b-472b-bbe0-8ccb3102a27e,ece2e1f9-1bc9-4ad0-8786-3612fdd4a4c8
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,taskTargets,Tasks,RELATION,22882a4a-8949-481b-a2cb-0a29dbe3ddee,ddea86e6-5766-5798-ac32-14fbab6089f6
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,timelineActivities,Events,RELATION,002decf7-8c4b-45b2-8bfc-d3d9b6eddbc4,32d7483f-6227-528b-bc65-62d9cf858cd8
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,updatedAt,Last update,DATE_TIME,ae288853-e1ab-4edf-a2f2-8c7143b1f470,962cedc2-cb8f-5f33-b5e1-256aabe6f14e
+person,9baf4924-a5c5-42a2-91ae-63ace9009842,updatedBy,Updated by,ACTOR,2bba1f03-a503-4b3f-967f-b0a55d1863ec,50d01fec-5628-506c-8a1d-9ac0616aab03
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,acceptedAt,Admission,DATE_TIME,21c0eebc-4c67-4286-b1c3-1ea2b56af23c,52ff8028-0e1b-4b50-893a-4a69fe629eb9
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,archivedAt,Archivage,DATE_TIME,7bcf5ffb-185c-460b-8a6b-85d18a8b7e67,3525ee08-24c1-4c42-9411-bc6f0c860f93
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,attachments,Attachments,RELATION,7690324d-efba-4c9e-b41a-af92d1b164df,0f7c8329-c042-5392-a19d-f1f840bbc7d8
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,authorizedAccount,Compte autorisé,TEXT,c25c39ad-8766-4b02-817a-4e6777c7f526,d3a68750-12fe-4651-8db8-4b7d4f721974
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,campaignState,État,TEXT,d05a22f9-f37d-4099-82f2-875d7bb4536b,6a620555-b3c4-4c09-9503-3829de6c1280
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,counters,Compteurs,RAW_JSON,7caafd10-68fb-44a8-a9e5-806aa5f10198,0bdc36b1-a666-41cb-806e-c71fa725895c
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,createdAt,Creation date,DATE_TIME,092ce52b-deda-40f6-a76b-adf81b96ce24,2a53de17-9d34-5e78-8bf5-d54d9f0fe99f
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,createdBy,Created by,ACTOR,6c960711-e821-4c41-aae2-9279a0fccca8,d8ebbecf-db9c-5f0b-bd19-a147ad4fdd96
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,createdPeople,Personnes créées,RAW_JSON,aa47a062-bfb9-4d3a-b89a-0b8a9d836075,9cdd0b05-b3f9-4f06-a548-f3f871a9edab
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,criteria,Critères,RAW_JSON,08f1d751-dd44-49c8-b290-d7611e7dbcb4,266e7691-16d2-44a8-aa70-77aab17f725c
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,deletedAt,Deleted at,DATE_TIME,8b1b759f-dbc3-47f4-8291-ac6bba6cf03b,89dc57c8-d2e6-541c-b432-b2efb1b5e3c2
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,displayState,Suivi de la campagne,TEXT,bf5eaf22-f4b4-45c1-8d59-45ab2f1b7f7e,aa09effe-158e-4d03-a65f-000fd5b6a420
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,failedStage,Étape en échec,TEXT,44a457cc-74dc-4247-bbc8-206c10e2e962,1c7a2ebe-1f31-4e6a-9bd2-0c90c6248ec4
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,failureReason,Motif,TEXT,bed64225-bd95-4b7f-ad2b-695f0d26c04e,f05b5b20-eaf3-448a-86a3-e6c69c6b9f08
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,finishedAt,Fin,DATE_TIME,c975ef46-351e-4a58-aa29-10ca61e8b720,fadbe0cf-839b-439f-97e7-72fa72494335
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,id,Id,UUID,bee6c7db-d48a-4d2a-8a09-247ea169aa2a,da3fc309-2811-5c97-aa64-e757a72665f6
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,name,Campagne,TEXT,97bf2dd9-d19a-4186-a2a1-08d77d1d98e3,0763d4f4-1f62-4b87-bd17-9f4ff8731a9e
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,noteTargets,Notes,RELATION,59557109-ffdf-43f2-bfd5-c0a8e1137336,cc1c2583-d5ed-5835-b50a-62ea03b0158d
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,position,Position,POSITION,402bce7b-f412-4b04-b5e7-5f2463743173,2058e36d-8188-56bb-8f5b-67a25378b58a
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,projectionVersion,Version de projection,NUMBER,5f0f9fac-3a9f-4123-8ab5-607850d305a3,abd78d20-db78-48fd-a30c-501416165a12
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,retentionState,Conservation,TEXT,9ee915b1-928e-4c1c-b08d-f17a490c7240,50fa2f24-a433-4bbd-bc13-7a58bf5a2528
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,runId,Run Zeroshot,TEXT,405725c9-e53a-4e26-ad42-7c82ed75d19b,fea412ef-91a9-4c08-be60-065a6a26c497
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,searchVector,Search vector,TS_VECTOR,a916d305-1172-465c-b390-95db9ec6658d,b92bdc28-eb26-5dbd-8a8b-4f8c45e7a437
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,startedAt,Démarrage,DATE_TIME,514b3dac-480a-4cf3-ad32-64447ede9e08,6bf052ac-9a0a-4b54-890a-fa356a0c0239
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,taskTargets,Tasks,RELATION,08097a20-0b86-4771-96fa-adb7ba0f989e,0674c46d-42fc-5d28-b8ad-068ffa227f0d
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,timelineActivities,Timeline Activities,RELATION,bd141bf8-caed-4122-a2cc-fcfbd10b678f,54d484d7-484d-5a93-9ff1-503f04df4f25
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,updatedAt,Last update,DATE_TIME,6a9c1cc3-3652-4ddd-8119-5705c01b050f,05cc8240-5c77-5a99-87d2-a05a092b0096
+sectorCampaign,66eabd90-7cb0-490d-adce-34a6e059448c,updatedBy,Updated by,ACTOR,e4e0245d-e1b0-43af-b6e7-cea2fc11b06b,0a87d422-ffcf-57df-a1fc-77f8add4124d

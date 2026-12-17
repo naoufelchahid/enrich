@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-02764f63e2",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "validation_id": "v3",
+      "empreinte": "dc93afd24755d3e018f9af46d97722519e03691a62af72085fb5813abb2eb77a",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "absente",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "cible_id": "boite-atlas"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "verifier_standard",
+        "parcours_id": "p-02764f63e2",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "revision": 3,
+        "verdict": "panne",
+        "cible_id": "boite-atlas",
+        "issue": "suspendu",
+        "soumission_engagee": false
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-02764f63e2",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Contrôle standard non valide (panne)",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "suspendu",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a28351-38c5-7e63-874f-6e4bdd663c51",
+    "01a28351-4c78-7a80-ad2a-970ce2fb9a22"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"verifier_standard\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"suspendu\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "La panne du contrôle suspend le dossier sans seconde demande.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

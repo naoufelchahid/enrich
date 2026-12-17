@@ -10,3 +10,13 @@ __pycache__/
 *.egg-info/
 /build/
 /apps/twenty/.twenty/
+dist/
+*.log
+venv/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+.deepeval/

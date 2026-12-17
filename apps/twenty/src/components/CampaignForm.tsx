@@ -1,219 +1,232 @@
 import { useRef, useState } from "react";
-import { fields, type Criteria } from "../criteria";
+import { direction, fields, groups, type Criteria } from "../criteria";
 export type { Criteria } from "../criteria";
-export const groups = [
-  [
-    "Recherche",
-    { file_name: "Nom de la campagne", fetch_count: "Nombre de contacts" },
-  ],
-  [
-    "Contact",
-    {
-      contact_job_title: "Postes à inclure",
-      contact_not_job_title: "Postes à exclure",
-      seniority_level: "Ancienneté",
-      functional_level: "Fonctions",
-      email_status: "Statuts e-mail",
-    },
-  ],
-  [
-    "Localisation",
-    {
-      contact_location: "Pays et régions à inclure",
-      contact_not_location: "Pays et régions à exclure",
-      contact_city: "Villes à inclure",
-      contact_not_city: "Villes à exclure",
-    },
-  ],
-  [
-    "Entreprise",
-    {
-      company_industry: "Secteurs à inclure",
-      company_not_industry: "Secteurs à exclure",
-      company_domain: "Domaines",
-      size: "Effectif",
-      company_keywords: "Mots-clés à inclure",
-      company_not_keywords: "Mots-clés à exclure",
-      min_revenue: "Revenu minimum",
-      max_revenue: "Revenu maximum",
-      funding: "Financement",
-    },
-  ],
-] as const;
+import { MultipleChoice } from "./CampaignMultipleChoice";
+import "./campaign-form.css";
+
+export type SubmissionResult = {
+  campaign_id: string;
+  state?: string;
+  code?: string;
+  reason?: string;
+};
+function validate(values: Record<string, string>) {
+  const issues: Record<string, string> = {};
+  if (
+    !Number.isSafeInteger(Number(values.fetch_count)) ||
+    Number(values.fetch_count) < 1
+  )
+    issues.fetch_count = "Saisissez un nombre entier positif";
+  const bounds = fields.min_revenue.enum!;
+  if (
+    values.min_revenue &&
+    values.max_revenue &&
+    bounds.indexOf(values.min_revenue) > bounds.indexOf(values.max_revenue)
+  )
+    issues.max_revenue = "Le maximum doit être supérieur ou égal au minimum";
+  return issues;
+}
 
 export function CampaignForm({
   submit,
+  onBack,
 }: {
-  submit: (criteria: Criteria) => Promise<void>;
+  submit: (criteria: Criteria) => Promise<SubmissionResult | void>;
+  onBack?: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
-  const [filter, setFilter] = useState<Record<string, string>>({});
-  const [error, setError] = useState("");
-
+  const [result, setResult] = useState<SubmissionResult>();
   const [values, setValues] = useState<Record<string, string>>({
     file_name: "Prospects",
     fetch_count: "100",
   });
   const [choices, setChoices] = useState<Record<string, string[]>>({});
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [validated, setValidated] = useState(false);
+  const controls = useRef<Record<string, HTMLElement | null>>({});
+  const issues = validate(values);
   function change(key: string, value: string) {
     setValues((previous) => ({ ...previous, [key]: value }));
-    setErrors({});
   }
+  const refused = result?.code === "admission_refused";
   async function send() {
-    if (sending.current) return;
+    if (sending.current || refused) return;
+    setValidated(true);
+    const invalid = Object.keys(issues)[0];
+    if (invalid) {
+      controls.current[invalid]?.focus?.();
+      return;
+    }
     const criteria: Criteria = {};
     for (const [key, field] of Object.entries(fields)) {
       const raw = values[key] ?? "";
       if (field.type === "array")
         criteria[key] = field.items?.enum
           ? (choices[key] ?? [])
-          : raw.split("\n").filter((value) => value.trim());
+          : raw.split("\n").filter((line) => line.trim());
       else if (field.type === "integer") criteria[key] = Number(raw);
       else if (raw) criteria[key] = raw;
     }
-    const issues: Record<string, string> = {};
-    if (
-      !Number.isSafeInteger(criteria.fetch_count) ||
-      Number(criteria.fetch_count) < 1
-    )
-      issues.fetch_count = "Saisissez un nombre entier positif.";
-    const bounds = fields.min_revenue.enum!;
-    if (
-      criteria.min_revenue &&
-      criteria.max_revenue &&
-      bounds.indexOf(String(criteria.min_revenue)) >
-        bounds.indexOf(String(criteria.max_revenue))
-    )
-      issues.max_revenue = "Le maximum doit être supérieur ou égal au minimum.";
-    setErrors(issues);
-    if (Object.keys(issues).length) return;
-    if (!criteria.file_name) criteria.file_name = "Prospects";
+    criteria.file_name ||= "Prospects";
     sending.current = true;
     setBusy(true);
-    setError("");
     try {
-      await submit(criteria);
+      setResult((await submit(criteria)) || undefined);
     } catch {
-      setError("Lancement à vérifier. Réessayez avec cette demande.");
+      setResult({ campaign_id: "", code: "admission_unknown" });
     } finally {
       sending.current = false;
       setBusy(false);
     }
   }
   return (
-    <section aria-label="Critères de recherche">
-      {groups.map(([group, labels]) => (
-        <fieldset key={group}>
-          <legend>{group}</legend>
-          {Object.entries(labels).map(([key, label]) => {
-            const field = fields[key];
-            const message = errors[key];
-            const attributes = {
-              id: key,
-              name: key,
-              "aria-invalid": !!message,
-              "aria-describedby": message ? key + "-error" : undefined,
-            };
-            const options = field.items?.enum;
-            if (options)
-              return (
-                <details key={key}>
-                  <summary>
-                    {label} ({choices[key]?.length ?? 0})
-                  </summary>
-                  {options.length > 20 && (
-                    <label>
-                      Filtrer les secteurs
-                      <input
-                        type="search"
-                        value={filter[key] ?? ""}
-                        onChange={(event) => {
-                          const term = event.target.value;
-                          setFilter((prev) => ({ ...prev, [key]: term }));
-                        }}
-                      />
-                    </label>
-                  )}
-                  {options
-                    .filter((option) =>
-                      option
-                        .toLowerCase()
-                        .includes((filter[key] ?? "").toLowerCase()),
-                    )
-                    .map((option) => (
-                      <label
-                        key={option}
-                        style={{ display: "block", padding: 4 }}
+    <div className="campaign-module">
+      <form
+        className="campaign-form"
+        aria-label="Critères de recherche"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <h1>Nouvelle campagne</h1>
+        {groups.map(([group, labels]) => (
+          <fieldset
+            className="campaign-card"
+            key={group}
+            disabled={busy || !!result}
+          >
+            <legend>{group}</legend>
+            <div className="campaign-grid">
+              {Object.entries(labels).map(([key, label]) => {
+                const field = fields[key];
+                if (field.items?.enum)
+                  return (
+                    <MultipleChoice
+                      key={key}
+                      field={key}
+                      label={label}
+                      options={field.items.enum}
+                      selected={choices[key] ?? []}
+                      toggle={(value) =>
+                        setChoices((prev) => {
+                          const list = prev[key] ?? [];
+                          return {
+                            ...prev,
+                            [key]: list.includes(value)
+                              ? list.filter((v) => v !== value)
+                              : [...list, value],
+                          };
+                        })
+                      }
+                    />
+                  );
+                const message = validated ? issues[key] : undefined;
+                const help =
+                  field.type === "array"
+                    ? "Une valeur par ligne"
+                    : key === "fetch_count"
+                      ? "Entier positif, à partir de 1"
+                      : "";
+                const attrs = {
+                  id: key,
+                  name: key,
+                  value: values[key] ?? "",
+                  "aria-invalid": message
+                    ? ("true" as const)
+                    : ("false" as const),
+                  "aria-describedby":
+                    [help && key + "-help", message && key + "-error"]
+                      .filter(Boolean)
+                      .join(" ") || undefined,
+                  ref: (el: HTMLElement | null) => {
+                    controls.current[key] = el;
+                  },
+                };
+                return (
+                  <div className="campaign-field" key={key}>
+                    <label htmlFor={key}>{label}</label>
+                    {direction(label) && <small>{direction(label)}</small>}
+                    {field.enum ? (
+                      <select
+                        {...attrs}
+                        onChange={(e) => change(key, e.currentTarget.value)}
                       >
-                        <input
-                          type="checkbox"
-                          checked={choices[key]?.includes(option) ?? false}
-                          onChange={(event) => {
-                            const checked = event.target.checked;
-                            setChoices((prev) => ({
-                              ...prev,
-                              [key]: checked
-                                ? [...(prev[key] ?? []), option]
-                                : (prev[key] ?? []).filter((x) => x !== option),
-                            }));
-                          }}
-                        />
-                        {option}
-                      </label>
-                    ))}
-                </details>
-              );
-            return (
-              <div
-                key={key}
-                style={{ display: "grid", gap: 4, marginBlock: 12 }}
-              >
-                <label htmlFor={key}>{label}</label>
-                {field.enum ? (
-                  <select
-                    {...attributes}
-                    value={values[key] ?? ""}
-                    onChange={(e) => change(key, e.target.value)}
-                  >
-                    <option value="">Sans limite</option>
-                    {field.enum.map((v) => (
-                      <option key={v}>{v}</option>
-                    ))}
-                  </select>
-                ) : field.type === "array" ? (
-                  <textarea
-                    {...attributes}
-                    aria-label={label + " (une valeur par ligne)"}
-                    placeholder="Une valeur par ligne"
-                    rows={2}
-                    value={values[key] ?? ""}
-                    onChange={(e) => change(key, e.target.value)}
-                  />
-                ) : (
-                  <input
-                    {...attributes}
-                    type={key === "fetch_count" ? "number" : "text"}
-                    min={key === "fetch_count" ? 1 : undefined}
-                    value={values[key] ?? ""}
-                    onChange={(e) => change(key, e.target.value)}
-                  />
-                )}
-                {message && (
-                  <small id={key + "-error"} role="alert">
-                    {message}
-                  </small>
-                )}
-              </div>
-            );
-          })}
-        </fieldset>
-      ))}
-      {error && <p role="alert">{error}</p>}
-      <button type="button" disabled={busy} onClick={() => void send()}>
-        {busy ? "Lancement en cours…" : "Lancer la campagne"}
-      </button>
-    </section>
+                        <option value="">Sans limite</option>
+                        {field.enum.map((v) => (
+                          <option key={v}>{v}</option>
+                        ))}
+                      </select>
+                    ) : field.type === "array" ? (
+                      <textarea
+                        {...attrs}
+                        rows={2}
+                        onInput={(e) => change(key, e.currentTarget.value)}
+                      />
+                    ) : (
+                      <input
+                        {...attrs}
+                        type={key === "fetch_count" ? "number" : "text"}
+                        required={key === "fetch_count"}
+                        min={key === "fetch_count" ? 1 : undefined}
+                        max={
+                          key === "fetch_count"
+                            ? Number.MAX_SAFE_INTEGER
+                            : undefined
+                        }
+                        step={key === "fetch_count" ? 1 : undefined}
+                        onInput={(e) => change(key, e.currentTarget.value)}
+                      />
+                    )}
+                    {help && <small id={key + "-help"}>{help}</small>}
+                    {message && (
+                      <small id={key + "-error"} role="alert">
+                        Erreur · {message}
+                      </small>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))}
+        {result?.code && (
+          <p
+            role="alert"
+            className={refused ? "campaign-refused" : "campaign-unknown"}
+          >
+            {refused
+              ? "Échec au lancement · Admission refusée. " +
+                (result.reason ?? "Le service a refusé la demande.")
+              : "Lancement à vérifier · Admission à confirmer. Réessayez le lancement de cette demande."}
+          </p>
+        )}
+        <div className="campaign-actions">
+          {!refused && (
+            <button
+              type="submit"
+              className="campaign-primary"
+              id="launch-campaign"
+              disabled={busy}
+              aria-live="polite"
+              onClick={() => void send()}
+            >
+              {busy
+                ? "Lancement en cours…"
+                : result
+                  ? "Réessayer le lancement"
+                  : "Lancer la campagne"}
+            </button>
+          )}
+          {onBack && (
+            <button
+              type="button"
+              className="campaign-quiet"
+              disabled={busy}
+              onClick={onBack}
+            >
+              Retour à l’historique
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
   );
 }

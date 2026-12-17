@@ -1,0 +1,245 @@
+{
+  "entree": {
+    "parcours_id": "p-e7566c86c9",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas ouvre deux agences."
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": {
+            "fait": "Atlas ouvre deux agences.",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nVous ouvrez deux agences. Quand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place. Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période. À partir de ces données, un agent IA sur mesure pourrait comparer plusieurs répartitions de la charge. Vous pourriez ainsi décider quelles demandes absorber à effectif constant.\n\nSouhaitez-vous une présentation des tendances de l’IA dans votre secteur ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "e933f7fd148cabc433646c3971d5f2fce4af5bfa4adb69aa9cd84e2b4dc204f4",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-e7566c86c9",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "e933f7fd148cabc433646c3971d5f2fce4af5bfa4adb69aa9cd84e2b4dc204f4",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "A",
+      "angle_controle": "capacite",
+      "verdict": "rejected",
+      "motif": "Suite hors brief",
+      "points_forts": [],
+      "corrections": [
+        {
+          "passage": "Souhaitez-vous une présentation des tendances de l’IA dans votre secteur ?",
+          "faiblesse": "Suite hors brief",
+          "consequence": "Le lecteur risque de mal interpréter la proposition ou la suite attendue.",
+          "action": "Revenir à la demande prévue pour ce niveau et cette décision"
+        }
+      ],
+      "preuves": [
+        "s1"
+      ],
+      "motif_examen_humain": null,
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "conforme",
+          "observation": "Quand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place."
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "Vous pourriez ainsi décider quelles demandes absorber à effectif constant."
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour points mefiance",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "conforme",
+          "observation": "Souhaitez-vous une présentation des tendances de l’IA dans votre secteur ?"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "Vous pourriez ainsi décider quelles demandes absorber à effectif constant."
+        },
+        "portee_processus": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période."
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "À partir de ces données, un agent IA sur mesure pourrait comparer plusieurs répartitions de la charge."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "Vous pourriez ainsi décider quelles demandes absorber à effectif constant."
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Quand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place."
+        },
+        "coherence_appel_action": {
+          "evaluation": "non_conforme",
+          "observation": "Suite hors brief"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour affirmations non justifiees",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour hypotheses mal formulees",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour respect confidentialite"
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "expressions_interdites": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour expressions interdites",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "conforme",
+          "observation": "Vous ouvrez deux agences"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-176b-7682-9281-e6afc51bdee7"
+  ],
+  "session": "01a2837f-23f1-7ad0-a87d-476287a28775",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Au moins une correction. Localiser tous les défauts distincts et regrouper les symptômes de même cause.": {
+      "passage": "Souhaitez-vous une présentation des tendances de l’IA dans votre secteur ?",
+      "justification": "Le refus localise le défaut et propose une action. Suite hors brief. Les symptômes sont groupés en une observation.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Examiner les 24 critères avec observation et sans note numérique. Une seule conclusion pour la version et l’empreinte.": {
+      "passage": "Suite hors brief",
+      "justification": "Les trois blocs de huit critères sont renseignés sans note. La version 1 porte un seul verdict lié à l’empreinte e933f7fd14. Les observations du double restent répétitives.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

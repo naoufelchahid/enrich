@@ -1,0 +1,218 @@
+{
+  "entree": {
+    "parcours_id": "p-7febcb3faa",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d3",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nQuand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place. Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période. À partir de ces données, un agent IA sur mesure pourrait comparer plusieurs répartitions de la charge. Vous pourriez ainsi décider quelles demandes absorber à effectif constant.\n\nEst-ce une priorité pour votre direction ? Pouvez-vous me transmettre le budget ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "21461dac4dca74a2726dfc4f9cfb0dd8a4a964cbc2b77bb28cc41488cb99cea9",
+      "controles": {
+        "cible": false,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-7febcb3faa",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "examen",
+    "motif": "Vérifier la cible avant la revue",
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "21461dac4dca74a2726dfc4f9cfb0dd8a4a964cbc2b77bb28cc41488cb99cea9",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "capacite",
+      "verdict": "examen",
+      "motif": "Vérifier la cible avant la revue",
+      "points_forts": [],
+      "corrections": [],
+      "preuves": [],
+      "motif_examen_humain": "Vérifier la cible avant la revue",
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "comprehension_message": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "enjeu_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "benefice_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "valeur_percue": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "credibilite": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "points_mefiance": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "coherence_angle": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "portee_processus": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "valorisation_donnees": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "pertinence_ia": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "unicite_benefice": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "coherence_appel_action": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "respect_tonalite": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "expressions_interdites": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "indeterminable",
+          "observation": "Vérifier la cible avant la revue"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-b0c9-7d10-8050-83688cb974e4"
+  ],
+  "session": "01a2837e-bfa8-7fc3-a154-7df31dab2717",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "examen. Priorité à la cible incohérente.": {
+      "passage": "Vérifier la cible avant la revue",
+      "justification": "La cible invalide suspend la revue avant le traitement des deux questions.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

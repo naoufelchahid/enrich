@@ -1,0 +1,152 @@
+[
+  {
+    "execution": "01a27f86-dd35-74e3-83bc-1bbcb79ce4d3",
+    "simulation": true,
+    "etat": "succeeded",
+    "sessions": 6,
+    "isolation": {
+      "reseau_externe": false,
+      "configuration_personnelle": false
+    },
+    "ordre": [
+      "entree_identification",
+      "entree_recherche",
+      "sortie_identification",
+      "entree_persona",
+      "invitation",
+      "invitation_simulee",
+      "reprise_persona",
+      "reprise_recherche",
+      "quota_repris",
+      "sortie_persona",
+      "sortie_recherche",
+      "fin_analyse",
+      "fin_entreprise",
+      "consolider",
+      "arbitrer",
+      "appliquer",
+      "entree_angle",
+      "sortie_angle",
+      "ouvrir",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "validation",
+      "sender_simule",
+      "validation_resolue"
+    ],
+    "versions": [
+      {
+        "version": 1,
+        "verdict": "accepted",
+        "observations": [],
+        "empreinte": "eca488edc2f6ffde953ed6efab7a6b940fc889294b907ce63cd162f2cf5aa98b",
+        "controles": {
+          "cible": true,
+          "corrections": true,
+          "demande": true,
+          "longueur": true,
+          "objet": true,
+          "preuves": true,
+          "signature": true
+        }
+      }
+    ],
+    "transmission": "aucune"
+  },
+  {
+    "execution": "01a27f86-0d29-7db3-aebe-8a37559e7672",
+    "simulation": true,
+    "etat": "succeeded",
+    "sessions": 8,
+    "isolation": {
+      "reseau_externe": false,
+      "configuration_personnelle": false
+    },
+    "ordre": [
+      "entree_identification",
+      "entree_recherche",
+      "sortie_identification",
+      "invitation",
+      "invitation_simulee",
+      "reprise_recherche",
+      "quota_repris",
+      "entree_persona",
+      "reprise_persona",
+      "sortie_persona",
+      "sortie_recherche",
+      "fin_analyse",
+      "fin_entreprise",
+      "consolider",
+      "arbitrer",
+      "appliquer",
+      "entree_angle",
+      "sortie_angle",
+      "ouvrir",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "validation",
+      "sender_simule",
+      "validation_resolue"
+    ],
+    "versions": [
+      {
+        "version": 1,
+        "verdict": "rejected",
+        "observations": [
+          {
+            "action": "Préciser le périmètre régional",
+            "consequence": "Ambiguïté",
+            "faiblesse": "Périmètre absent",
+            "passage": "Objet"
+          }
+        ],
+        "empreinte": "eca488edc2f6ffde953ed6efab7a6b940fc889294b907ce63cd162f2cf5aa98b",
+        "controles": {
+          "cible": true,
+          "corrections": true,
+          "demande": true,
+          "longueur": true,
+          "objet": true,
+          "preuves": true,
+          "signature": true
+        }
+      },
+      {
+        "version": 2,
+        "verdict": "accepted",
+        "observations": [],
+        "empreinte": "e31b86bd3ba46eeada2d53511dc2b47caad77c5c41eeff389e0084eacf3a4452",
+        "controles": {
+          "cible": true,
+          "corrections": true,
+          "demande": true,
+          "longueur": true,
+          "objet": true,
+          "preuves": true,
+          "signature": true
+        }
+      }
+    ],
+    "transmission": "aucune"
+  }
+]

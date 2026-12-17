@@ -1,0 +1,68 @@
+{
+  "entree": {
+    "parcours_id": "p-7f097a8f4f",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "7cfc22f8698b3d5f444148b3650eb3a02dab495f6fcaf9c8a83754d4245e1e43",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "soumettre",
+        "parcours_id": "p-7f097a8f4f",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "erreur": "réponse illisible",
+        "journal": "engagement indéterminé"
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-7f097a8f4f",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Engagement indéterminé",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "incertain",
+      "tentative_id": "t7",
+      "suite": "rapprocher",
+      "soumission_engagee": null
+    }
+  },
+  "runs": [
+    "01a28350-1877-75c2-9315-9f1c178e8ea6",
+    "01a28350-2a0a-79c0-a555-69ee8f9087d6"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"soumettre\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"incertain\", \"tentative_id\": \"t7\", \"suite\": \"rapprocher\", \"soumission_engagee\": null}}",
+      "justification": "Après la réponse illisible, ni heure ni engagement ne sont affirmés. Seul un rapprochement est prévu.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

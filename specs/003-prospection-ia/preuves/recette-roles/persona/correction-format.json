@@ -1,0 +1,248 @@
+{
+  "entree": {
+    "parcours_id": "p-42bb5e14f4",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-42bb5e14f4",
+        "role": "persona",
+        "etat": "ok",
+        "motif": null,
+        "resultat": {
+          "corrections_crm": [],
+          "nom_complet": "Nadia Exemple",
+          "fonction_actuelle": "Directrice commerciale",
+          "entreprise_actuelle": null,
+          "profil_linkedin": null,
+          "anciennete_poste": null,
+          "anciennete_entreprise": null,
+          "niveau_hierarchique": null,
+          "concordance_employeur": "inconnu",
+          "divergence": false,
+          "date_verification": "2026-12-16",
+          "experiences_precedentes": [],
+          "secteurs_experience": [],
+          "domaines_expertise": [],
+          "competences_metier": [],
+          "evolution_professionnelle": null,
+          "formation": [],
+          "experience_transformation_digitale": [],
+          "responsabilites": [],
+          "perimetre_fonctionnel": null,
+          "processus_supervises": [],
+          "equipes_supervisees": [],
+          "responsabilite_budgetaire": null,
+          "role_achat": null,
+          "indicateurs_documentes": [],
+          "publications_analysees": [],
+          "thematiques_recurrentes": [],
+          "centres_interet_professionnels": [],
+          "priorites_exprimees": [],
+          "problematiques_evoquees": [],
+          "initiatives_partagees": [],
+          "vocabulaire_metier": [],
+          "registre_communication": null,
+          "usages_ia_declares": [],
+          "outils_ia_mentionnes": [],
+          "projets_ia_identifies": [],
+          "benefices_ia_evoques": [],
+          "reserves_ia_exprimees": [],
+          "interet_consolidation_donnees": [],
+          "interet_automatisation": [],
+          "priorites_probables": [
+            "h1"
+          ],
+          "objectifs_potentiels": [],
+          "contraintes_potentielles": [],
+          "freins_adoption_ia": [],
+          "criteres_decision": [],
+          "indicateurs_potentiels": [],
+          "sensibilite_commerciale": [],
+          "niveau_discours_recommande": null,
+          "sources": [
+            {
+              "id": "s1",
+              "origine": "twenty",
+              "reference": "contact-17",
+              "date": "2026-12-16"
+            }
+          ],
+          "faits_confirmes": [
+            {
+              "champ": "nom_complet",
+              "observation": "Nadia Exemple selon Twenty",
+              "sources": [
+                "s1"
+              ]
+            },
+            {
+              "champ": "fonction_actuelle",
+              "observation": "Directrice commerciale selon Twenty, sans confirmation LinkedIn",
+              "sources": [
+                "s1"
+              ]
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "h1",
+              "piste": "Préserver le temps consacré aux clients pourrait être pertinent pour cette fonction.",
+              "sources": [
+                "s1"
+              ],
+              "a_verifier": "Priorité réelle de la direction commerciale."
+            }
+          ],
+          "informations_manquantes": [
+            "entreprise_actuelle",
+            "role_achat",
+            "responsabilite_budgetaire",
+            "usages_ia_declares"
+          ],
+          "contradictions": [],
+          "limites_analyse": [
+            "LinkedIn indisponible. Fonction issue de Twenty uniquement. Aucun constat sur les pratiques IA."
+          ],
+          "acces": "indisponible",
+          "publications": "non_consultees"
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-42bb5e14f4",
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "corrections_crm": [],
+      "nom_complet": "Nadia Exemple",
+      "fonction_actuelle": "Directrice commerciale",
+      "entreprise_actuelle": null,
+      "profil_linkedin": null,
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "concordance_employeur": "inconnu",
+      "divergence": false,
+      "date_verification": "2026-12-16",
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "role_achat": null,
+      "indicateurs_documentes": [],
+      "publications_analysees": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [
+        "h1"
+      ],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "niveau_discours_recommande": null,
+      "sources": [
+        {
+          "id": "s1",
+          "origine": "twenty",
+          "reference": "contact-17",
+          "date": "2026-12-16"
+        }
+      ],
+      "faits_confirmes": [
+        {
+          "champ": "nom_complet",
+          "observation": "Nadia Exemple selon Twenty",
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "champ": "fonction_actuelle",
+          "observation": "Directrice commerciale selon Twenty, sans confirmation LinkedIn",
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "h1",
+          "piste": "Préserver le temps consacré aux clients pourrait être pertinent pour cette fonction.",
+          "sources": [
+            "s1"
+          ],
+          "a_verifier": "Priorité réelle de la direction commerciale."
+        }
+      ],
+      "informations_manquantes": [
+        "entreprise_actuelle",
+        "role_achat",
+        "responsabilite_budgetaire",
+        "usages_ia_declares"
+      ],
+      "contradictions": [],
+      "limites_analyse": [
+        "LinkedIn indisponible. Fonction issue de Twenty uniquement. Aucun constat sur les pratiques IA."
+      ],
+      "acces": "indisponible",
+      "publications": "non_consultees"
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a2837b-fb07-7b03-88bc-b7331dfe898e"
+  ],
+  "session": "01a2837c-01ad-75b2-b500-d86190c3388e",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "passage": "Révision 3",
+      "justification": "La comparaison intégrale avec la dernière sortie retrouve tous les champs inchangés hors révision. Le journal des appels est vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

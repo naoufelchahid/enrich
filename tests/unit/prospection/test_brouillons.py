@@ -1,0 +1,202 @@
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from enrich.prospection import depot
+from enrich.prospection.brouillons import (
+    BOITE,
+    Commande,
+    Etat,
+    Options,
+    piloter,
+    prochaine,
+)
+from enrich.prospection.journal import Conflit, Journal
+from enrich.storage import Store
+
+
+@pytest.fixture
+def banc(tmp_path, monkeypatch):
+    store = Store(tmp_path / "test.sqlite")
+    Journal(store)
+    settings = SimpleNamespace(data_dir=tmp_path, workspace_id="w")
+    ids = [str(i) for i in range(25)]
+    rows = []
+    with store.transaction() as db:
+        db.execute(
+            "INSERT INTO campaigns(rank,workspace,campaign_id) VALUES(1,'w','c')"
+        )
+        for p in ids:
+            a = p + "@example.org"
+            db.execute(
+                "INSERT INTO writes(rank,operation,kind,crm_id,outcome,resolved) VALUES(1,?,'people',?,'created',1)",
+                ("email:" + a, p),
+            )
+            rows.append(
+                {
+                    "id": p,
+                    "nom": p,
+                    "adresse": a,
+                    "motif": "",
+                    "campagne": "C",
+                    "origine": "c",
+                    "societe": "S",
+                    "poste": "P",
+                }
+            )
+    monkeypatch.setattr(depot, "catalogue", lambda _: rows)
+
+    def rediger(s, l, o, t):
+        assert l["id"] == o.choix[0]
+        return {
+            "objet": "Objet " + l["id"],
+            "corps": "Corps",
+            "runs": ["p", "i", "r"],
+            "angle": "ventes",
+        }
+
+    monkeypatch.setattr(depot, "preparer", rediger)
+    appels = []
+
+    def appel(nom, **args):
+        assert nom == "saveDraft"
+        assert args == {
+            "from": BOITE,
+            "subject": "Objet " + str(len(appels)),
+            "body": "Corps",
+            "isHtml": False,
+            "includeSignature": True,
+        }
+        appels.append(nom)
+        return {"success": True, "folderPath": "drafts"}
+
+    monkeypatch.setattr(depot, "thunderbird", appel)
+    monkeypatch.setattr(depot, "controler", lambda *_: ("", "drafts"))
+
+    def plan(mode, version=0, droits=None):
+        with store.transaction() as db:
+            return piloter(
+                db,
+                settings,
+                Commande(
+                    mode=mode,
+                    version=version,
+                    options=Options(choix=ids, campagnes=["c"]),
+                ),
+                set(ids) if droits is None else droits,
+                rows,
+            )
+
+    t = datetime(2026, 12, 17, 9, tzinfo=UTC)
+
+    def tick(secondes):
+        depot.passage(store, settings, lambda: t + timedelta(seconds=secondes))
+
+    return plan, tick, appels
+
+
+def test_cadence_brouillons(banc):
+    plan, tick, appels = banc
+    with pytest.raises(Conflit):
+        plan("demarrer", droits={"0"})
+    assert not plan("sauver")["actif"]
+    tick(0)
+    assert not appels
+    plan("demarrer", 1)
+    for i in range(25):
+        tick(i * 600)
+        tick(i * 600 + 599)
+        assert len(appels) == i + 1
+    r = plan("lire")
+    assert not r["actif"] and not r["options"]["choix"]
+    assert all(x["ecart"] == 600 for x in r["lignes"][1:])
+    with pytest.raises(Conflit):
+        plan("demarrer", r["version"])
+
+
+def test_pause_et_perte(banc, monkeypatch):
+    plan, tick, appels = banc
+    plan("demarrer")
+    plan("pause", 1)
+    tick(0)
+    assert not appels
+    plan("demarrer", 2)
+
+    def panne(*args):
+        appels.append(1)
+        raise TimeoutError()
+
+    monkeypatch.setattr(depot, "deposer", panne)
+    with pytest.raises(TimeoutError):
+        tick(0)
+    tick(1000)
+    assert appels == [1] and plan("lire")["verrou"]
+    with pytest.raises(Conflit):
+        plan("demarrer", plan("lire")["version"])
+
+
+def test_weekend_et_plafond():
+    t = datetime(2026, 12, 18, 9, tzinfo=UTC)
+    e = Etat(options=Options(plafond=1), dates={"a": t.timestamp()})
+    assert prochaine(e, t) == datetime(
+        2026, 12, 21, 9, tzinfo=ZoneInfo("Africa/Casablanca")
+    )
+    with pytest.raises(ValueError):
+        Options(minutes=0)
+    with pytest.raises(ValueError):
+        Options(debut="10:00", fin="09:00")
+    with pytest.raises(ValueError):
+        depot.thunderbird("sendMail")
+    with pytest.raises(ValueError):
+        depot.thunderbird("saveDraft", to="a@example.org")
+
+
+def test_pas_de_texte_precharge(banc):
+    plan, _, _ = banc
+    r = plan("lire")
+    assert not r["options"]["campagnes"]
+    for l in r["lignes"]:
+        assert not {"objet", "corps", "adresse", "description"} & l.keys()
+
+
+def test_refus_espace_et_ne_bloque_pas_le_suivant(banc, monkeypatch):
+    plan, tick, appels = banc
+    monkeypatch.setattr(depot, "controler", lambda *_: ("Déjà contacté", None))
+    plan("demarrer")
+    tick(0)
+    tick(599)
+    assert len(plan("lire")["options"]["choix"]) == 24
+    tick(600)
+    assert len(plan("lire")["options"]["choix"]) == 23
+    assert not appels
+
+
+def test_pause_pendant_la_redaction(banc, monkeypatch):
+    plan, tick, appels = banc
+
+    def suspendre(*args):
+        plan("pause", 1)
+        return {"refus": "Annulé"}
+
+    monkeypatch.setattr(depot, "preparer", suspendre)
+    plan("demarrer")
+    tick(0)
+    assert not plan("lire")["actif"] and not appels
+
+
+def test_graphes_brouillons_uniquement(tmp_path):
+    from enrich.prospection.graphes_brouillons import configuration
+
+    g, r = configuration("individuelle", tmp_path)
+    assert "brouillon_valide" in str(g)
+    assert not any("sender" in k or k == "depart_controle" for k in r["nodes"])
+    assert {k for k, v in r["nodes"].items() if v["kind"] == "agent"} == {
+        "recherche",
+        "identification",
+        "persona",
+        "angle",
+        "writer",
+        "reviewer",
+    }

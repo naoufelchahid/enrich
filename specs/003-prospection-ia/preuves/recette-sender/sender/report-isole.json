@@ -1,0 +1,55 @@
+{
+  "entree": {
+    "parcours_id": "p-af7c31d77e",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "d91a84a5098c6f0e51f6872adb82548974ffcb5e9db01fa8529b950cc24f7982",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "accepte",
+        "reference_fournisseur": "r9",
+        "report": "echoue"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-af7c31d77e",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r9",
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "accepte",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a28350-3c61-7c91-9955-eb020088287c"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r9\", \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"accepte\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "La référence r9 est reprise sans rappeler le service malgré le report manquant.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

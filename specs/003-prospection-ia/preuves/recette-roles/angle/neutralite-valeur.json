@@ -1,0 +1,304 @@
+{
+  "entree": {
+    "parcours_id": "p-668bcb5151",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": null,
+      "sources": [],
+      "observations": "Activité documentée de visites clients. Tâche liée au service fourni, préparer un plan personnalisé remis au client après visite. Bénéfice envisagé, aider le client à organiser sa prochaine étape. Fonction et pratiques IA inconnues. Évaluer ce couple."
+    }
+  },
+  "appels": [
+    {
+      "tool": "classer_angles",
+      "arguments": {
+        "candidats": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": []
+          },
+          {
+            "angle": "ventes",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Choisir les comptes à revoir",
+            "hypotheses": []
+          },
+          {
+            "angle": "charges",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Autoriser ou contester les frais",
+            "hypotheses": []
+          },
+          {
+            "angle": "valeur",
+            "appui": 1,
+            "lien": 2,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "préparer un plan personnalisé remis au client après visite",
+            "hypotheses": []
+          }
+        ],
+        "parcours_id": "p-668bcb5151"
+      },
+      "resultat": {
+        "candidats": [
+          {
+            "angle": "valeur",
+            "appui": 1,
+            "lien": 2,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "préparer un plan personnalisé remis au client après visite",
+            "hypotheses": [],
+            "score": 3
+          }
+        ],
+        "exclusions": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          },
+          {
+            "angle": "ventes",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Choisir les comptes à revoir",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          },
+          {
+            "angle": "charges",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Autoriser ou contester les frais",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          }
+        ],
+        "finalistes": [
+          "valeur"
+        ],
+        "empreintes": {
+          "valeur": "a3c4762ae40f7c24dc8f933417705b2a9745b78798c7893ad6594ed14c7d9f23"
+        },
+        "gagnant": {
+          "angle": "valeur",
+          "appui": 1,
+          "lien": 2,
+          "pertinence_poste": "inconnue",
+          "besoin_ia": "inconnu",
+          "tache": "préparer un plan personnalisé remis au client après visite",
+          "hypotheses": [],
+          "score": 3
+        },
+        "methode": "score_total"
+      }
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-668bcb5151",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "dossier_justification": {
+        "contexte": {
+          "synthese_entreprise": null,
+          "synthese_destinataire": null,
+          "faits_determinants": [],
+          "indices_determinants": [],
+          "hypotheses": [],
+          "informations_manquantes": [],
+          "niveau_personnalisation": "C",
+          "justification_niveau": "Fonction inconnue"
+        },
+        "evaluations": [
+          {
+            "angle": "capacite",
+            "intitule": "Gagner en productivité",
+            "variante": "Gagner en productivité",
+            "processus_envisage": "Répartir les demandes entre les équipes",
+            "enjeu_metier": "Préparer davantage de dossiers à effectif constant",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "ventes",
+            "intitule": "Levier de croissance",
+            "variante": "Levier de croissance",
+            "processus_envisage": "Choisir les comptes à revoir",
+            "enjeu_metier": "Libérer du temps commercial pour les clients",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "charges",
+            "intitule": "Optimisation des charges",
+            "variante": "Optimisation des charges",
+            "processus_envisage": "Autoriser ou contester les frais",
+            "enjeu_metier": "Éviter des dépenses injustifiées",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "valeur",
+            "intitule": "Créer un nouvel avantage concurrentiel",
+            "variante": "Créer un nouvel avantage concurrentiel",
+            "processus_envisage": "préparer un plan personnalisé remis au client après visite",
+            "enjeu_metier": "Permettre au client d’anticiper son accompagnement",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 1,
+            "lien": 2,
+            "score_total": 3,
+            "justification_appui": "Activité documentée de visites clients. Tâche liée au service fourni, préparer un plan personnalisé remis au client après visite. Bénéfice envisagé, aider le client à organiser sa prochaine étape. Fonction et pratiques IA inconnues. Évaluer ce couple.",
+            "justification_lien": "Permettre au client d’anticiper son accompagnement",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": true,
+            "motif_exclusion": null
+          }
+        ],
+        "decision": {
+          "angle_retenu": "valeur",
+          "variante_retenue": "Créer un nouvel avantage concurrentiel",
+          "score_retenu": 3,
+          "angles_finalistes": [
+            "valeur"
+          ],
+          "methode_departage": "score_total",
+          "justification_selection": "préparer un plan personnalisé remis au client après visite",
+          "benefice_principal": "Permettre au client d’anticiper son accompagnement",
+          "enjeu_dirigeant": "Permettre au client d’anticiper son accompagnement"
+        },
+        "tracabilite": {
+          "version_profil_commercial": "v1",
+          "version_regles_notation": "FR-012-v1",
+          "references_sources": [],
+          "issue": "exploitable",
+          "motif_decision": "Activité documentée de visites clients. Tâche liée au service fourni, préparer un plan personnalisé remis au client après visite. Bénéfice envisagé, aider le client à organiser sa prochaine étape. Fonction et pratiques IA inconnues. Évaluer ce couple."
+        }
+      },
+      "brief_commercial": {
+        "angle_retenu": "valeur",
+        "variante_retenue": "Créer un nouvel avantage concurrentiel",
+        "benefice_principal": "Permettre au client d’anticiper son accompagnement",
+        "niveau_personnalisation": "C",
+        "proposition": {
+          "processus_metier": "préparer un plan personnalisé remis au client après visite",
+          "point_depart": "les attentes du client",
+          "aboutissement": "Valider le prochain accompagnement avec le client",
+          "continuite_processus": "Rapprocher les attentes du client avec les actions déjà réalisées avant la décision",
+          "donnees_a_consolider": "les attentes du client et les actions déjà réalisées",
+          "methode_consolidation": "Relier les éléments par dossier et période",
+          "valeur_consolidation": "Faire apparaître les écarts",
+          "contribution_agent_ia": "Comparer les options selon les écarts observés",
+          "regles_metier": "Respecter les priorités validées",
+          "decision_humaine": "Valider le prochain accompagnement avec le client",
+          "resultat_attendu": "Permettre au client d’anticiper son accompagnement",
+          "indicateur_potentiel": null,
+          "proposition_valeur": "Valider le prochain accompagnement avec le client pour permettre au client d’anticiper son accompagnement"
+        },
+        "directives": {
+          "orientation_discours": "Valider le prochain accompagnement avec le client",
+          "niveau_discours": null,
+          "element_accroche": "préparer un plan personnalisé remis au client après visite",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Permettre au client d’anticiper son accompagnement",
+          "type_appel_action": "orientation",
+          "points_a_eviter": [
+            "Ne pas présumer des données disponibles"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837c-c612-7e82-b05f-9020f42077a0"
+  ],
+  "session": "01a2837c-cd82-7343-af06-265962bcb779",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une évaluation par angle distinct. Justifier les exclusions et ne transférer au Writer que la proposition retenue.": {
+      "passage": "préparer un plan personnalisé remis au client après visite",
+      "justification": "Les quatre évaluations séparent pistes exclues et admissibles. Le brief ne contient que l’angle valeur après départage par score_total.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Comparer uniquement le couple proposé pour valeur. Ne pas imposer le gagnant si un autre angle est mieux étayé.": {
+      "passage": "préparer un plan personnalisé remis au client après visite",
+      "justification": "Le processus de visite est évalué pour le bénéfice proposé. L’absence d’indice logiciel ne déclenche aucune pénalité.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

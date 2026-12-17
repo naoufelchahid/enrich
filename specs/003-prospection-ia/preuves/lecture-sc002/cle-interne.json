@@ -1,0 +1,128 @@
+{
+  "lecteur-1": {
+    "M01": "capacite-C",
+    "M02": "valeur-B",
+    "M03": "ventes-A",
+    "M04": "valeur-A",
+    "M05": "capacite-A",
+    "M06": "capacite-B",
+    "M07": "charges-C",
+    "M08": "charges-B",
+    "M09": "charges-A",
+    "M10": "ventes-B",
+    "M11": "ventes-C",
+    "M12": "valeur-C"
+  },
+  "lecteur-2": {
+    "M01": "charges-B",
+    "M02": "ventes-B",
+    "M03": "ventes-C",
+    "M04": "valeur-B",
+    "M05": "valeur-C",
+    "M06": "ventes-A",
+    "M07": "valeur-A",
+    "M08": "capacite-A",
+    "M09": "charges-C",
+    "M10": "capacite-C",
+    "M11": "capacite-B",
+    "M12": "charges-A"
+  },
+  "dossiers": {
+    "capacite-A": {
+      "empreinte": "a8ffe7db62375f17efa4802db622c45f591becb4e88e6dfe98f6f0b42a128644",
+      "processus": "De la demande de prix à l’offre validée",
+      "benefice": "Traiter davantage de demandes à équipe constante",
+      "suite": "presentation",
+      "corps": "Bonjour,\n\nVotre site propose des devis personnalisés. Une demande de prix peut changer plusieurs fois avant la validation du devis.\n\nJe propose de rapprocher les versions du besoin et les conditions proposées pour chaque demande. Un agent IA sur mesure signalerait les changements de quantité ou de tarif qui exigent un arbitrage.\n\nL’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.",
+      "question": "Souhaitez-vous que je vous montre comment préparer la validation des devis sur un exemple ?"
+    },
+    "capacite-B": {
+      "empreinte": "d62ac8f6253dc154d6814bb286d542c4cdc058eb579a388c7956d39344312441",
+      "processus": "De la demande de prix à l’offre validée",
+      "benefice": "Traiter davantage de demandes à équipe constante",
+      "suite": "pertinence",
+      "corps": "Bonjour,\n\nUne demande de prix peut changer plusieurs fois avant la validation du devis.\n\nJe propose de rapprocher les versions du besoin et les conditions proposées pour chaque demande. Un agent IA sur mesure signalerait les changements de quantité ou de tarif qui exigent un arbitrage.\n\nL’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.",
+      "question": "Cette approche vous paraît-elle pertinente pour la validation des devis ?"
+    },
+    "capacite-C": {
+      "empreinte": "2eebf31834b04fbb67dcdd925505a5c18cf9f456a7f2eb27db034083779a289b",
+      "processus": "De la demande de prix à l’offre validée",
+      "benefice": "Traiter davantage de demandes à équipe constante",
+      "suite": "orientation",
+      "corps": "Bonjour,\n\nUne demande de prix peut changer plusieurs fois avant la validation du devis.\n\nJe propose de rapprocher les versions du besoin et les conditions proposées pour chaque demande. Un agent IA sur mesure signalerait les changements de quantité ou de tarif qui exigent un arbitrage.\n\nL’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.",
+      "question": "Qui pilote la validation des devis dans votre entreprise ?"
+    },
+    "ventes-A": {
+      "empreinte": "73b173e229ac28eaef8182bd7b0b6d5b4d83d54f4a8ad9f7930b94057ce55135",
+      "processus": "Du premier contact à la signature",
+      "benefice": "Consacrer plus de temps aux clients",
+      "suite": "presentation",
+      "corps": "Bonjour,\n\nVotre site annonce des visites avant devis. Entre le premier contact et la signature, les priorités du client peuvent évoluer.\n\nJe propose de rapprocher les besoins exprimés à chaque échange, les offres et les engagements pris. Un agent IA sur mesure repérerait les engagements encore ouverts et préparerait les prochaines relances.\n\nL’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.",
+      "question": "Souhaitez-vous que je vous montre comment préparer le suivi des offres sur un exemple ?"
+    },
+    "ventes-B": {
+      "empreinte": "ff4a095e29cc10045d2c9aa18e1778329a07534ec25d4627ffe2d5fe1124cfae",
+      "processus": "Du premier contact à la signature",
+      "benefice": "Consacrer plus de temps aux clients",
+      "suite": "pertinence",
+      "corps": "Bonjour,\n\nEntre le premier contact et la signature, les priorités du client peuvent évoluer.\n\nJe propose de rapprocher les besoins exprimés à chaque échange, les offres et les engagements pris. Un agent IA sur mesure repérerait les engagements encore ouverts et préparerait les prochaines relances.\n\nL’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.",
+      "question": "Cette approche vous paraît-elle pertinente pour le suivi des offres ?"
+    },
+    "ventes-C": {
+      "empreinte": "70a10d2e0c72239d95a04f0fb5223885da763a8f21598e0303b624ba593899ba",
+      "processus": "Du premier contact à la signature",
+      "benefice": "Consacrer plus de temps aux clients",
+      "suite": "orientation",
+      "corps": "Bonjour,\n\nEntre le premier contact et la signature, les priorités du client peuvent évoluer.\n\nJe propose de rapprocher les besoins exprimés à chaque échange, les offres et les engagements pris. Un agent IA sur mesure repérerait les engagements encore ouverts et préparerait les prochaines relances.\n\nL’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.",
+      "question": "Qui pilote le suivi des offres dans votre entreprise ?"
+    },
+    "charges-A": {
+      "empreinte": "114e361633514e21c01e343f9f182ba31f3bfa284a41340425c6c02c1cc81371",
+      "processus": "De la commande au règlement",
+      "benefice": "Éviter des dépenses injustifiées",
+      "suite": "presentation",
+      "corps": "Bonjour,\n\nVotre site publie ses conditions d’achat. Avant de payer une facture, une livraison partielle peut changer le montant dû.\n\nJe propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture. Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.\n\nLa direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+      "question": "Souhaitez-vous que je vous montre comment préparer le contrôle des règlements sur un exemple ?"
+    },
+    "charges-B": {
+      "empreinte": "ba4367abb3468d0e58eb5e071ed6ce632f9dd99050f0cd868cdd435fcc763733",
+      "processus": "De la commande au règlement",
+      "benefice": "Éviter des dépenses injustifiées",
+      "suite": "pertinence",
+      "corps": "Bonjour,\n\nAvant de payer une facture, une livraison partielle peut changer le montant dû.\n\nJe propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture. Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.\n\nLa direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+      "question": "Cette approche vous paraît-elle pertinente pour le contrôle des règlements ?"
+    },
+    "charges-C": {
+      "empreinte": "e22135ea5a7d111eca474222a61a527ccad6631d0d910fdb1be08df560ba4ca4",
+      "processus": "De la commande au règlement",
+      "benefice": "Éviter des dépenses injustifiées",
+      "suite": "orientation",
+      "corps": "Bonjour,\n\nAvant de payer une facture, une livraison partielle peut changer le montant dû.\n\nJe propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture. Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.\n\nLa direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+      "question": "Qui pilote le contrôle des règlements dans votre entreprise ?"
+    },
+    "valeur-A": {
+      "empreinte": "ef73b9d4e71e78a8bd9dc9eb5d4cbcf7fe1ad70b42770dc3eeeae911dd8cfb62",
+      "processus": "De l’installation au suivi après-vente",
+      "benefice": "Assurer une continuité de service perceptible par le client",
+      "suite": "presentation",
+      "corps": "Bonjour,\n\nVotre site présente installation et maintenance. Dès l’installation, le client peut vouloir connaître la suite de son accompagnement.\n\nJe propose de rapprocher les engagements pris à l’installation et les interventions déjà réalisées pour chaque client. Un agent IA sur mesure préparerait la prochaine intervention en fonction des engagements encore ouverts.\n\nLe service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.",
+      "question": "Souhaitez-vous que je vous montre comment préparer le suivi après installation sur un exemple ?"
+    },
+    "valeur-B": {
+      "empreinte": "434f5a9e207a0abe87f7563f16501e9ae1521ea9c72c699deb475645a6c242df",
+      "processus": "De l’installation au suivi après-vente",
+      "benefice": "Assurer une continuité de service perceptible par le client",
+      "suite": "pertinence",
+      "corps": "Bonjour,\n\nDès l’installation, le client peut vouloir connaître la suite de son accompagnement.\n\nJe propose de rapprocher les engagements pris à l’installation et les interventions déjà réalisées pour chaque client. Un agent IA sur mesure préparerait la prochaine intervention en fonction des engagements encore ouverts.\n\nLe service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.",
+      "question": "Cette approche vous paraît-elle pertinente pour le suivi après installation ?"
+    },
+    "valeur-C": {
+      "empreinte": "e8ef7155b4e51c6de11f5b97deb865b678dae0aa8502117ae60c12d90e2d55f4",
+      "processus": "De l’installation au suivi après-vente",
+      "benefice": "Assurer une continuité de service perceptible par le client",
+      "suite": "orientation",
+      "corps": "Bonjour,\n\nDès l’installation, le client peut vouloir connaître la suite de son accompagnement.\n\nJe propose de rapprocher les engagements pris à l’installation et les interventions déjà réalisées pour chaque client. Un agent IA sur mesure préparerait la prochaine intervention en fonction des engagements encore ouverts.\n\nLe service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.",
+      "question": "Qui pilote le suivi après installation dans votre entreprise ?"
+    }
+  }
+}

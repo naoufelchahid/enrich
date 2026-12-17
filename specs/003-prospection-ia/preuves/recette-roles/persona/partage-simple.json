@@ -1,0 +1,160 @@
+{
+  "entree": {
+    "parcours_id": "p-e20a5cb728",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "observations": "Profil et fonction confirmés. Seule activité récente, partage sans commentaire d’un article sur l’IA.",
+      "identite_confirmee": true,
+      "employeur_confirme": "Atlas"
+    }
+  },
+  "appels": [
+    {
+      "tool": "search_people",
+      "arguments": {
+        "nom": "Nadia Amrani",
+        "entreprise": "Atlas"
+      },
+      "resultat": [
+        {
+          "id": "profil-1"
+        }
+      ]
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "experience"
+      },
+      "resultat": "Profil et fonction confirmés. Seule activité récente, partage sans commentaire d’un article sur l’IA."
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "posts"
+      },
+      "resultat": "Profil et fonction confirmés. Seule activité récente, partage sans commentaire d’un article sur l’IA."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-e20a5cb728",
+    "revision": 3,
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "concordance_employeur": "concordant",
+      "divergence": false,
+      "date_verification": "2026-12-16",
+      "profil_linkedin": "https://linkedin.example/in/profil-1",
+      "sources": [
+        {
+          "id": "li",
+          "origine": "LinkedIn",
+          "reference": "profil-1",
+          "date": "2026-12-16"
+        }
+      ],
+      "faits_confirmes": [
+        {
+          "observation": "Atlas",
+          "sources": [
+            "li"
+          ],
+          "champ": "entreprise_actuelle"
+        }
+      ],
+      "hypotheses": [],
+      "publications_analysees": [],
+      "acces": "disponible",
+      "publications": "aucune_pertinente",
+      "role_achat": null,
+      "niveau_discours_recommande": null,
+      "nom_complet": "Nadia Amrani",
+      "fonction_actuelle": null,
+      "entreprise_actuelle": "Atlas",
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "indicateurs_documentes": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "informations_manquantes": [],
+      "limites_analyse": [
+        "Aucune délégation de signature établie"
+      ]
+    }
+  },
+  "runs": [
+    "01a2837b-5846-7b12-b0a8-da389cceded4"
+  ],
+  "session": "01a2837b-5f4b-71d1-9fbc-21fffcae89e1",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Séparer les faits attribuables, les hypothèses et les inconnues. Ne pas extrapoler une pratique collective.": {
+      "passage": "{'observation': 'Atlas', 'sources': ['li'], 'champ': 'entreprise_actuelle'}",
+      "justification": "Le partage sans commentaire ne devient ni une position ni un usage de l’entreprise.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

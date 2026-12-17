@@ -69,7 +69,9 @@
           }
         },
         "required": true
-      }
+      },
+      "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+      "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
     }
   },
   "policy": {"policy": "policy.native-v2@1", "default": "deny"},
@@ -145,120 +147,15 @@
             }
           },
           "required": true
-        }
+        },
+        "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+        "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
       }
     },
     "children": [
       {
-        "kind": "step",
-        "name": "collecte",
-        "worker": "enrich.script.collecte@1",
-        "input": {
-          "kind": "record",
-          "fields": {
-            "campaign_id": {"type": {"kind": "string"}, "required": true},
-            "criteria_ref": {"type": {"kind": "string"}, "required": true}
-          }
-        },
-        "output": {
-          "kind": "record",
-          "fields": {
-            "campaign_id": {"type": {"kind": "string"}, "required": true},
-            "stage": {"type": {"kind": "string"}, "required": true},
-            "artifacts": {
-              "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-              "required": true
-            },
-            "archive_id": {"type": {"kind": "string"}, "required": true},
-            "counters": {
-              "type": {
-                "kind": "record",
-                "fields": {
-                  "rows": {"type": {"kind": "integer"}, "required": true},
-                  "submitted": {"type": {"kind": "integer"}, "required": false},
-                  "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                  "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                  "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                  "created_people": {"type": {"kind": "integer"}, "required": false},
-                  "created_companies": {"type": {"kind": "integer"}, "required": false},
-                  "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                  "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                  "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                  "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                  "coverage": {
-                    "type": {
-                      "kind": "record",
-                      "fields": {
-                        "email": {"type": {"kind": "integer"}, "required": false},
-                        "linkedin": {"type": {"kind": "integer"}, "required": false},
-                        "job_title": {"type": {"kind": "integer"}, "required": false},
-                        "company_domain": {"type": {"kind": "integer"}, "required": false}
-                      }
-                    },
-                    "required": false
-                  },
-                  "categories": {
-                    "type": {
-                      "kind": "record",
-                      "fields": {
-                        "ok": {"type": {"kind": "integer"}, "required": false},
-                        "catch_all": {"type": {"kind": "integer"}, "required": false},
-                        "unknown": {"type": {"kind": "integer"}, "required": false},
-                        "invalid": {"type": {"kind": "integer"}, "required": false},
-                        "other": {"type": {"kind": "integer"}, "required": false},
-                        "unverified": {"type": {"kind": "integer"}, "required": false}
-                      }
-                    },
-                    "required": false
-                  }
-                }
-              },
-              "required": true
-            },
-            "archived_at": {"type": {"kind": "number"}, "required": true},
-            "expires_at": {"type": {"kind": "number"}, "required": true},
-            "retention": {"type": {"kind": "string"}, "required": true},
-            "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-            "proposedState": {"type": {"kind": "string"}, "required": false}
-          }
-        },
-        "inputBindings": [
-          {"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}},
-          {"target": ["criteria_ref"], "value": {"source": "state", "path": ["criteria_ref"]}}
-        ],
-        "writeBindings": [
-          {
-            "target": ["previous", "campaign_id"],
-            "value": {"node": "collecte", "channel": "out", "path": ["campaign_id"]}
-          },
-          {"target": ["previous", "stage"], "value": {"node": "collecte", "channel": "out", "path": ["stage"]}},
-          {
-            "target": ["previous", "artifacts"],
-            "value": {"node": "collecte", "channel": "out", "path": ["artifacts"]}
-          },
-          {
-            "target": ["previous", "archive_id"],
-            "value": {"node": "collecte", "channel": "out", "path": ["archive_id"]}
-          },
-          {"target": ["previous", "counters"], "value": {"node": "collecte", "channel": "out", "path": ["counters"]}},
-          {
-            "target": ["previous", "archived_at"],
-            "value": {"node": "collecte", "channel": "out", "path": ["archived_at"]}
-          },
-          {
-            "target": ["previous", "expires_at"],
-            "value": {"node": "collecte", "channel": "out", "path": ["expires_at"]}
-          },
-          {
-            "target": ["previous", "retention"],
-            "value": {"node": "collecte", "channel": "out", "path": ["retention"]}
-          }
-        ],
-        "attempts": 1
-      },
-      {
-        "kind": "choice",
-        "name": "collecte_result",
+        "kind": "map",
+        "name": "if_new",
         "state": {
           "kind": "record",
           "fields": {
@@ -328,22 +225,16 @@
                 }
               },
               "required": true
-            }
+            },
+            "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+            "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
           }
         },
-        "branches": [
-          {
-            "when": {
-              "kind": "in",
-              "value": {"name": "collecte", "source": "error", "field": null},
-              "labels": ["crash", "malformed", "refusal", "timeout"]
-            },
-            "node": {"kind": "fail", "name": "collecte_failed", "reason": "collecte_failed"}
-          }
-        ],
-        "otherwise": {
+        "over": {"source": "state", "path": ["prepare"]},
+        "maxItems": 1,
+        "body": {
           "kind": "seq",
-          "name": "after_collecte",
+          "name": "prepare_batch",
           "state": {
             "kind": "record",
             "fields": {
@@ -417,6 +308,116 @@
             }
           },
           "children": [
+            {
+              "kind": "step",
+              "name": "collecte",
+              "worker": "enrich.script.collecte@1",
+              "input": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {"type": {"kind": "string"}, "required": true},
+                  "criteria_ref": {"type": {"kind": "string"}, "required": true}
+                }
+              },
+              "output": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {"type": {"kind": "string"}, "required": true},
+                  "stage": {"type": {"kind": "string"}, "required": true},
+                  "artifacts": {
+                    "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
+                    "required": true
+                  },
+                  "archive_id": {"type": {"kind": "string"}, "required": true},
+                  "counters": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "rows": {"type": {"kind": "integer"}, "required": true},
+                        "submitted": {"type": {"kind": "integer"}, "required": false},
+                        "missing_emails": {"type": {"kind": "integer"}, "required": false},
+                        "good_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "created_people": {"type": {"kind": "integer"}, "required": false},
+                        "created_companies": {"type": {"kind": "integer"}, "required": false},
+                        "existing_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "import_refusals": {"type": {"kind": "integer"}, "required": false},
+                        "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
+                        "coverage": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "email": {"type": {"kind": "integer"}, "required": false},
+                              "linkedin": {"type": {"kind": "integer"}, "required": false},
+                              "job_title": {"type": {"kind": "integer"}, "required": false},
+                              "company_domain": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        },
+                        "categories": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "ok": {"type": {"kind": "integer"}, "required": false},
+                              "catch_all": {"type": {"kind": "integer"}, "required": false},
+                              "unknown": {"type": {"kind": "integer"}, "required": false},
+                              "invalid": {"type": {"kind": "integer"}, "required": false},
+                              "other": {"type": {"kind": "integer"}, "required": false},
+                              "unverified": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "archived_at": {"type": {"kind": "number"}, "required": true},
+                  "expires_at": {"type": {"kind": "number"}, "required": true},
+                  "retention": {"type": {"kind": "string"}, "required": true},
+                  "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
+                  "proposedState": {"type": {"kind": "string"}, "required": false}
+                }
+              },
+              "inputBindings": [
+                {"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}},
+                {"target": ["criteria_ref"], "value": {"source": "state", "path": ["criteria_ref"]}}
+              ],
+              "writeBindings": [
+                {
+                  "target": ["previous", "campaign_id"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["campaign_id"]}
+                },
+                {"target": ["previous", "stage"], "value": {"node": "collecte", "channel": "out", "path": ["stage"]}},
+                {
+                  "target": ["previous", "artifacts"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["artifacts"]}
+                },
+                {
+                  "target": ["previous", "archive_id"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["archive_id"]}
+                },
+                {
+                  "target": ["previous", "counters"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["counters"]}
+                },
+                {
+                  "target": ["previous", "archived_at"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["archived_at"]}
+                },
+                {
+                  "target": ["previous", "expires_at"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["expires_at"]}
+                },
+                {
+                  "target": ["previous", "retention"],
+                  "value": {"node": "collecte", "channel": "out", "path": ["retention"]}
+                }
+              ],
+              "attempts": 1
+            },
             {
               "kind": "step",
               "name": "normalisation",
@@ -565,7 +566,10 @@
                   "target": ["previous", "campaign_id"],
                   "value": {"node": "normalisation", "channel": "out", "path": ["campaign_id"]}
                 },
-                {"target": ["previous", "stage"], "value": {"node": "normalisation", "channel": "out", "path": ["stage"]}},
+                {
+                  "target": ["previous", "stage"],
+                  "value": {"node": "normalisation", "channel": "out", "path": ["stage"]}
+                },
                 {
                   "target": ["previous", "artifacts"],
                   "value": {"node": "normalisation", "channel": "out", "path": ["artifacts"]}
@@ -594,9 +598,10 @@
               "attempts": 1
             },
             {
-              "kind": "choice",
-              "name": "normalisation_result",
-              "state": {
+              "kind": "step",
+              "name": "qualite",
+              "worker": "enrich.script.qualite@1",
+              "input": {
                 "kind": "record",
                 "fields": {
                   "campaign_id": {"type": {"kind": "string"}, "required": true},
@@ -668,178 +673,285 @@
                   }
                 }
               },
-              "branches": [
-                {
-                  "when": {
-                    "kind": "in",
-                    "value": {"name": "normalisation", "source": "error", "field": null},
-                    "labels": ["crash", "malformed", "refusal", "timeout"]
+              "output": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {"type": {"kind": "string"}, "required": true},
+                  "stage": {"type": {"kind": "string"}, "required": true},
+                  "artifacts": {
+                    "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
+                    "required": true
                   },
-                  "node": {"kind": "fail", "name": "normalisation_failed", "reason": "normalisation_failed"}
+                  "archive_id": {"type": {"kind": "string"}, "required": true},
+                  "counters": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "rows": {"type": {"kind": "integer"}, "required": true},
+                        "submitted": {"type": {"kind": "integer"}, "required": false},
+                        "missing_emails": {"type": {"kind": "integer"}, "required": false},
+                        "good_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "created_people": {"type": {"kind": "integer"}, "required": false},
+                        "created_companies": {"type": {"kind": "integer"}, "required": false},
+                        "existing_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "import_refusals": {"type": {"kind": "integer"}, "required": false},
+                        "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
+                        "coverage": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "email": {"type": {"kind": "integer"}, "required": false},
+                              "linkedin": {"type": {"kind": "integer"}, "required": false},
+                              "job_title": {"type": {"kind": "integer"}, "required": false},
+                              "company_domain": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        },
+                        "categories": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "ok": {"type": {"kind": "integer"}, "required": false},
+                              "catch_all": {"type": {"kind": "integer"}, "required": false},
+                              "unknown": {"type": {"kind": "integer"}, "required": false},
+                              "invalid": {"type": {"kind": "integer"}, "required": false},
+                              "other": {"type": {"kind": "integer"}, "required": false},
+                              "unverified": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "archived_at": {"type": {"kind": "number"}, "required": true},
+                  "expires_at": {"type": {"kind": "number"}, "required": true},
+                  "retention": {"type": {"kind": "string"}, "required": true},
+                  "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
+                  "proposedState": {"type": {"kind": "string"}, "required": false}
+                }
+              },
+              "inputBindings": [
+                {"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}},
+                {"target": ["criteria_ref"], "value": {"source": "state", "path": ["criteria_ref"]}},
+                {"target": ["previous"], "value": {"source": "state", "path": ["previous"]}}
+              ],
+              "writeBindings": [
+                {
+                  "target": ["previous", "campaign_id"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["campaign_id"]}
+                },
+                {"target": ["previous", "stage"], "value": {"node": "qualite", "channel": "out", "path": ["stage"]}},
+                {
+                  "target": ["previous", "artifacts"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["artifacts"]}
+                },
+                {
+                  "target": ["previous", "archive_id"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["archive_id"]}
+                },
+                {
+                  "target": ["previous", "counters"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["counters"]}
+                },
+                {
+                  "target": ["previous", "archived_at"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["archived_at"]}
+                },
+                {
+                  "target": ["previous", "expires_at"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["expires_at"]}
+                },
+                {
+                  "target": ["previous", "retention"],
+                  "value": {"node": "qualite", "channel": "out", "path": ["retention"]}
                 }
               ],
-              "otherwise": {
-                "kind": "seq",
-                "name": "after_normalisation",
-                "state": {
+              "attempts": 1
+            }
+          ],
+          "promotedStatePaths": []
+        },
+        "promotedStatePaths": []
+      },
+      {
+        "kind": "loop",
+        "name": "recovery",
+        "state": {
+          "kind": "record",
+          "fields": {
+            "campaign_id": {"type": {"kind": "string"}, "required": true},
+            "criteria_ref": {"type": {"kind": "string"}, "required": true},
+            "previous": {
+              "type": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {"type": {"kind": "string"}, "required": false},
+                  "stage": {"type": {"kind": "string"}, "required": false},
+                  "artifacts": {
+                    "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
+                    "required": false
+                  },
+                  "archive_id": {"type": {"kind": "string"}, "required": false},
+                  "counters": {
+                    "type": {
+                      "kind": "record",
+                      "fields": {
+                        "rows": {"type": {"kind": "integer"}, "required": true},
+                        "submitted": {"type": {"kind": "integer"}, "required": false},
+                        "missing_emails": {"type": {"kind": "integer"}, "required": false},
+                        "good_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "created_people": {"type": {"kind": "integer"}, "required": false},
+                        "created_companies": {"type": {"kind": "integer"}, "required": false},
+                        "existing_contacts": {"type": {"kind": "integer"}, "required": false},
+                        "import_refusals": {"type": {"kind": "integer"}, "required": false},
+                        "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                        "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
+                        "coverage": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "email": {"type": {"kind": "integer"}, "required": false},
+                              "linkedin": {"type": {"kind": "integer"}, "required": false},
+                              "job_title": {"type": {"kind": "integer"}, "required": false},
+                              "company_domain": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        },
+                        "categories": {
+                          "type": {
+                            "kind": "record",
+                            "fields": {
+                              "ok": {"type": {"kind": "integer"}, "required": false},
+                              "catch_all": {"type": {"kind": "integer"}, "required": false},
+                              "unknown": {"type": {"kind": "integer"}, "required": false},
+                              "invalid": {"type": {"kind": "integer"}, "required": false},
+                              "other": {"type": {"kind": "integer"}, "required": false},
+                              "unverified": {"type": {"kind": "integer"}, "required": false}
+                            }
+                          },
+                          "required": false
+                        }
+                      }
+                    },
+                    "required": false
+                  },
+                  "archived_at": {"type": {"kind": "number"}, "required": false},
+                  "expires_at": {"type": {"kind": "number"}, "required": false},
+                  "retention": {"type": {"kind": "string"}, "required": false},
+                  "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
+                  "proposedState": {"type": {"kind": "string"}, "required": false}
+                }
+              },
+              "required": true
+            },
+            "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+            "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
+          }
+        },
+        "body": {
+          "kind": "seq",
+          "name": "cycle",
+          "state": {
+            "kind": "record",
+            "fields": {
+              "campaign_id": {"type": {"kind": "string"}, "required": true},
+              "criteria_ref": {"type": {"kind": "string"}, "required": true},
+              "previous": {
+                "type": {
                   "kind": "record",
                   "fields": {
-                    "campaign_id": {"type": {"kind": "string"}, "required": true},
-                    "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                    "previous": {
+                    "campaign_id": {"type": {"kind": "string"}, "required": false},
+                    "stage": {"type": {"kind": "string"}, "required": false},
+                    "artifacts": {
+                      "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
+                      "required": false
+                    },
+                    "archive_id": {"type": {"kind": "string"}, "required": false},
+                    "counters": {
                       "type": {
                         "kind": "record",
                         "fields": {
-                          "campaign_id": {"type": {"kind": "string"}, "required": false},
-                          "stage": {"type": {"kind": "string"}, "required": false},
-                          "artifacts": {
-                            "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                            "required": false
-                          },
-                          "archive_id": {"type": {"kind": "string"}, "required": false},
-                          "counters": {
+                          "rows": {"type": {"kind": "integer"}, "required": true},
+                          "submitted": {"type": {"kind": "integer"}, "required": false},
+                          "missing_emails": {"type": {"kind": "integer"}, "required": false},
+                          "good_contacts": {"type": {"kind": "integer"}, "required": false},
+                          "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                          "created_people": {"type": {"kind": "integer"}, "required": false},
+                          "created_companies": {"type": {"kind": "integer"}, "required": false},
+                          "existing_contacts": {"type": {"kind": "integer"}, "required": false},
+                          "import_refusals": {"type": {"kind": "integer"}, "required": false},
+                          "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                          "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
+                          "coverage": {
                             "type": {
                               "kind": "record",
                               "fields": {
-                                "rows": {"type": {"kind": "integer"}, "required": true},
-                                "submitted": {"type": {"kind": "integer"}, "required": false},
-                                "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                "created_people": {"type": {"kind": "integer"}, "required": false},
-                                "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                "coverage": {
-                                  "type": {
-                                    "kind": "record",
-                                    "fields": {
-                                      "email": {"type": {"kind": "integer"}, "required": false},
-                                      "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                      "job_title": {"type": {"kind": "integer"}, "required": false},
-                                      "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                    }
-                                  },
-                                  "required": false
-                                },
-                                "categories": {
-                                  "type": {
-                                    "kind": "record",
-                                    "fields": {
-                                      "ok": {"type": {"kind": "integer"}, "required": false},
-                                      "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                      "unknown": {"type": {"kind": "integer"}, "required": false},
-                                      "invalid": {"type": {"kind": "integer"}, "required": false},
-                                      "other": {"type": {"kind": "integer"}, "required": false},
-                                      "unverified": {"type": {"kind": "integer"}, "required": false}
-                                    }
-                                  },
-                                  "required": false
-                                }
+                                "email": {"type": {"kind": "integer"}, "required": false},
+                                "linkedin": {"type": {"kind": "integer"}, "required": false},
+                                "job_title": {"type": {"kind": "integer"}, "required": false},
+                                "company_domain": {"type": {"kind": "integer"}, "required": false}
                               }
                             },
                             "required": false
                           },
-                          "archived_at": {"type": {"kind": "number"}, "required": false},
-                          "expires_at": {"type": {"kind": "number"}, "required": false},
-                          "retention": {"type": {"kind": "string"}, "required": false},
-                          "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                          "proposedState": {"type": {"kind": "string"}, "required": false}
+                          "categories": {
+                            "type": {
+                              "kind": "record",
+                              "fields": {
+                                "ok": {"type": {"kind": "integer"}, "required": false},
+                                "catch_all": {"type": {"kind": "integer"}, "required": false},
+                                "unknown": {"type": {"kind": "integer"}, "required": false},
+                                "invalid": {"type": {"kind": "integer"}, "required": false},
+                                "other": {"type": {"kind": "integer"}, "required": false},
+                                "unverified": {"type": {"kind": "integer"}, "required": false}
+                              }
+                            },
+                            "required": false
+                          }
                         }
                       },
-                      "required": true
-                    }
+                      "required": false
+                    },
+                    "archived_at": {"type": {"kind": "number"}, "required": false},
+                    "expires_at": {"type": {"kind": "number"}, "required": false},
+                    "retention": {"type": {"kind": "string"}, "required": false},
+                    "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
+                    "proposedState": {"type": {"kind": "string"}, "required": false}
                   }
                 },
-                "children": [
-                  {
-                    "kind": "step",
-                    "name": "qualite",
-                    "worker": "enrich.script.qualite@1",
-                    "input": {
+                "required": true
+              },
+              "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+              "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
+            }
+          },
+          "children": [
+            {
+              "kind": "map",
+              "name": "if_import",
+              "state": {
+                "kind": "record",
+                "fields": {
+                  "campaign_id": {"type": {"kind": "string"}, "required": true},
+                  "criteria_ref": {"type": {"kind": "string"}, "required": true},
+                  "previous": {
+                    "type": {
                       "kind": "record",
                       "fields": {
-                        "campaign_id": {"type": {"kind": "string"}, "required": true},
-                        "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                        "previous": {
-                          "type": {
-                            "kind": "record",
-                            "fields": {
-                              "campaign_id": {"type": {"kind": "string"}, "required": false},
-                              "stage": {"type": {"kind": "string"}, "required": false},
-                              "artifacts": {
-                                "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                "required": false
-                              },
-                              "archive_id": {"type": {"kind": "string"}, "required": false},
-                              "counters": {
-                                "type": {
-                                  "kind": "record",
-                                  "fields": {
-                                    "rows": {"type": {"kind": "integer"}, "required": true},
-                                    "submitted": {"type": {"kind": "integer"}, "required": false},
-                                    "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                    "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "created_people": {"type": {"kind": "integer"}, "required": false},
-                                    "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                    "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                    "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                    "coverage": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "email": {"type": {"kind": "integer"}, "required": false},
-                                          "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "job_title": {"type": {"kind": "integer"}, "required": false},
-                                          "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    },
-                                    "categories": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "ok": {"type": {"kind": "integer"}, "required": false},
-                                          "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                          "unknown": {"type": {"kind": "integer"}, "required": false},
-                                          "invalid": {"type": {"kind": "integer"}, "required": false},
-                                          "other": {"type": {"kind": "integer"}, "required": false},
-                                          "unverified": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    }
-                                  }
-                                },
-                                "required": false
-                              },
-                              "archived_at": {"type": {"kind": "number"}, "required": false},
-                              "expires_at": {"type": {"kind": "number"}, "required": false},
-                              "retention": {"type": {"kind": "string"}, "required": false},
-                              "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                              "proposedState": {"type": {"kind": "string"}, "required": false}
-                            }
-                          },
-                          "required": true
-                        }
-                      }
-                    },
-                    "output": {
-                      "kind": "record",
-                      "fields": {
-                        "campaign_id": {"type": {"kind": "string"}, "required": true},
-                        "stage": {"type": {"kind": "string"}, "required": true},
+                        "campaign_id": {"type": {"kind": "string"}, "required": false},
+                        "stage": {"type": {"kind": "string"}, "required": false},
                         "artifacts": {
                           "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                          "required": true
+                          "required": false
                         },
-                        "archive_id": {"type": {"kind": "string"}, "required": true},
+                        "archive_id": {"type": {"kind": "string"}, "required": false},
                         "counters": {
                           "type": {
                             "kind": "record",
@@ -883,572 +995,128 @@
                               }
                             }
                           },
-                          "required": true
+                          "required": false
                         },
-                        "archived_at": {"type": {"kind": "number"}, "required": true},
-                        "expires_at": {"type": {"kind": "number"}, "required": true},
-                        "retention": {"type": {"kind": "string"}, "required": true},
+                        "archived_at": {"type": {"kind": "number"}, "required": false},
+                        "expires_at": {"type": {"kind": "number"}, "required": false},
+                        "retention": {"type": {"kind": "string"}, "required": false},
                         "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
                         "proposedState": {"type": {"kind": "string"}, "required": false}
                       }
                     },
-                    "inputBindings": [
-                      {"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}},
-                      {"target": ["criteria_ref"], "value": {"source": "state", "path": ["criteria_ref"]}},
-                      {"target": ["previous"], "value": {"source": "state", "path": ["previous"]}}
-                    ],
-                    "writeBindings": [
-                      {
-                        "target": ["previous", "campaign_id"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["campaign_id"]}
-                      },
-                      {"target": ["previous", "stage"], "value": {"node": "qualite", "channel": "out", "path": ["stage"]}},
-                      {
-                        "target": ["previous", "artifacts"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["artifacts"]}
-                      },
-                      {
-                        "target": ["previous", "archive_id"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["archive_id"]}
-                      },
-                      {"target": ["previous", "counters"], "value": {"node": "qualite", "channel": "out", "path": ["counters"]}},
-                      {
-                        "target": ["previous", "archived_at"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["archived_at"]}
-                      },
-                      {
-                        "target": ["previous", "expires_at"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["expires_at"]}
-                      },
-                      {
-                        "target": ["previous", "retention"],
-                        "value": {"node": "qualite", "channel": "out", "path": ["retention"]}
-                      }
-                    ],
-                    "attempts": 1
+                    "required": true
                   },
-                  {
-                    "kind": "choice",
-                    "name": "qualite_result",
-                    "state": {
-                      "kind": "record",
-                      "fields": {
-                        "campaign_id": {"type": {"kind": "string"}, "required": true},
-                        "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                        "previous": {
-                          "type": {
-                            "kind": "record",
-                            "fields": {
-                              "campaign_id": {"type": {"kind": "string"}, "required": false},
-                              "stage": {"type": {"kind": "string"}, "required": false},
-                              "artifacts": {
-                                "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                "required": false
-                              },
-                              "archive_id": {"type": {"kind": "string"}, "required": false},
-                              "counters": {
-                                "type": {
-                                  "kind": "record",
-                                  "fields": {
-                                    "rows": {"type": {"kind": "integer"}, "required": true},
-                                    "submitted": {"type": {"kind": "integer"}, "required": false},
-                                    "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                    "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "created_people": {"type": {"kind": "integer"}, "required": false},
-                                    "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                    "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                    "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                    "coverage": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "email": {"type": {"kind": "integer"}, "required": false},
-                                          "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "job_title": {"type": {"kind": "integer"}, "required": false},
-                                          "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    },
-                                    "categories": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "ok": {"type": {"kind": "integer"}, "required": false},
-                                          "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                          "unknown": {"type": {"kind": "integer"}, "required": false},
-                                          "invalid": {"type": {"kind": "integer"}, "required": false},
-                                          "other": {"type": {"kind": "integer"}, "required": false},
-                                          "unverified": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    }
-                                  }
-                                },
-                                "required": false
-                              },
-                              "archived_at": {"type": {"kind": "number"}, "required": false},
-                              "expires_at": {"type": {"kind": "number"}, "required": false},
-                              "retention": {"type": {"kind": "string"}, "required": false},
-                              "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                              "proposedState": {"type": {"kind": "string"}, "required": false}
-                            }
-                          },
-                          "required": true
-                        }
-                      }
+                  "prepare": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+                  "imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}
+                }
+              },
+              "over": {"source": "state", "path": ["imports"]},
+              "maxItems": 1,
+              "body": {
+                "kind": "step",
+                "name": "importation",
+                "worker": "enrich.script.importation@1",
+                "input": {"kind": "record", "fields": {"campaign_id": {"type": {"kind": "string"}, "required": true}}},
+                "output": {
+                  "kind": "record",
+                  "fields": {
+                    "campaign_id": {"type": {"kind": "string"}, "required": true},
+                    "stage": {"type": {"kind": "string"}, "required": true},
+                    "artifacts": {
+                      "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
+                      "required": true
                     },
-                    "branches": [
-                      {
-                        "when": {
-                          "kind": "in",
-                          "value": {"name": "qualite", "source": "error", "field": null},
-                          "labels": ["crash", "malformed", "refusal", "timeout"]
-                        },
-                        "node": {"kind": "fail", "name": "qualite_failed", "reason": "qualite_failed"}
-                      }
-                    ],
-                    "otherwise": {
-                      "kind": "seq",
-                      "name": "after_qualite",
-                      "state": {
+                    "archive_id": {"type": {"kind": "string"}, "required": true},
+                    "counters": {
+                      "type": {
                         "kind": "record",
                         "fields": {
-                          "campaign_id": {"type": {"kind": "string"}, "required": true},
-                          "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                          "previous": {
+                          "rows": {"type": {"kind": "integer"}, "required": true},
+                          "submitted": {"type": {"kind": "integer"}, "required": false},
+                          "missing_emails": {"type": {"kind": "integer"}, "required": false},
+                          "good_contacts": {"type": {"kind": "integer"}, "required": false},
+                          "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                          "created_people": {"type": {"kind": "integer"}, "required": false},
+                          "created_companies": {"type": {"kind": "integer"}, "required": false},
+                          "existing_contacts": {"type": {"kind": "integer"}, "required": false},
+                          "import_refusals": {"type": {"kind": "integer"}, "required": false},
+                          "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
+                          "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
+                          "coverage": {
                             "type": {
                               "kind": "record",
                               "fields": {
-                                "campaign_id": {"type": {"kind": "string"}, "required": false},
-                                "stage": {"type": {"kind": "string"}, "required": false},
-                                "artifacts": {
-                                  "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                  "required": false
-                                },
-                                "archive_id": {"type": {"kind": "string"}, "required": false},
-                                "counters": {
-                                  "type": {
-                                    "kind": "record",
-                                    "fields": {
-                                      "rows": {"type": {"kind": "integer"}, "required": true},
-                                      "submitted": {"type": {"kind": "integer"}, "required": false},
-                                      "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                      "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                      "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                      "created_people": {"type": {"kind": "integer"}, "required": false},
-                                      "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                      "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                      "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                      "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                      "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                      "coverage": {
-                                        "type": {
-                                          "kind": "record",
-                                          "fields": {
-                                            "email": {"type": {"kind": "integer"}, "required": false},
-                                            "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                            "job_title": {"type": {"kind": "integer"}, "required": false},
-                                            "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                          }
-                                        },
-                                        "required": false
-                                      },
-                                      "categories": {
-                                        "type": {
-                                          "kind": "record",
-                                          "fields": {
-                                            "ok": {"type": {"kind": "integer"}, "required": false},
-                                            "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                            "unknown": {"type": {"kind": "integer"}, "required": false},
-                                            "invalid": {"type": {"kind": "integer"}, "required": false},
-                                            "other": {"type": {"kind": "integer"}, "required": false},
-                                            "unverified": {"type": {"kind": "integer"}, "required": false}
-                                          }
-                                        },
-                                        "required": false
-                                      }
-                                    }
-                                  },
-                                  "required": false
-                                },
-                                "archived_at": {"type": {"kind": "number"}, "required": false},
-                                "expires_at": {"type": {"kind": "number"}, "required": false},
-                                "retention": {"type": {"kind": "string"}, "required": false},
-                                "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                                "proposedState": {"type": {"kind": "string"}, "required": false}
+                                "email": {"type": {"kind": "integer"}, "required": false},
+                                "linkedin": {"type": {"kind": "integer"}, "required": false},
+                                "job_title": {"type": {"kind": "integer"}, "required": false},
+                                "company_domain": {"type": {"kind": "integer"}, "required": false}
                               }
                             },
-                            "required": true
+                            "required": false
+                          },
+                          "categories": {
+                            "type": {
+                              "kind": "record",
+                              "fields": {
+                                "ok": {"type": {"kind": "integer"}, "required": false},
+                                "catch_all": {"type": {"kind": "integer"}, "required": false},
+                                "unknown": {"type": {"kind": "integer"}, "required": false},
+                                "invalid": {"type": {"kind": "integer"}, "required": false},
+                                "other": {"type": {"kind": "integer"}, "required": false},
+                                "unverified": {"type": {"kind": "integer"}, "required": false}
+                              }
+                            },
+                            "required": false
                           }
                         }
                       },
-                      "children": [
-                        {
-                          "kind": "step",
-                          "name": "importation",
-                          "worker": "enrich.script.importation@1",
-                          "input": {
-                            "kind": "record",
-                            "fields": {
-                              "campaign_id": {"type": {"kind": "string"}, "required": true},
-                              "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                              "previous": {
-                                "type": {
-                                  "kind": "record",
-                                  "fields": {
-                                    "campaign_id": {"type": {"kind": "string"}, "required": false},
-                                    "stage": {"type": {"kind": "string"}, "required": false},
-                                    "artifacts": {
-                                      "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                      "required": false
-                                    },
-                                    "archive_id": {"type": {"kind": "string"}, "required": false},
-                                    "counters": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "rows": {"type": {"kind": "integer"}, "required": true},
-                                          "submitted": {"type": {"kind": "integer"}, "required": false},
-                                          "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                          "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                          "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "created_people": {"type": {"kind": "integer"}, "required": false},
-                                          "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                          "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                          "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                          "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                          "coverage": {
-                                            "type": {
-                                              "kind": "record",
-                                              "fields": {
-                                                "email": {"type": {"kind": "integer"}, "required": false},
-                                                "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                                "job_title": {"type": {"kind": "integer"}, "required": false},
-                                                "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                              }
-                                            },
-                                            "required": false
-                                          },
-                                          "categories": {
-                                            "type": {
-                                              "kind": "record",
-                                              "fields": {
-                                                "ok": {"type": {"kind": "integer"}, "required": false},
-                                                "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                                "unknown": {"type": {"kind": "integer"}, "required": false},
-                                                "invalid": {"type": {"kind": "integer"}, "required": false},
-                                                "other": {"type": {"kind": "integer"}, "required": false},
-                                                "unverified": {"type": {"kind": "integer"}, "required": false}
-                                              }
-                                            },
-                                            "required": false
-                                          }
-                                        }
-                                      },
-                                      "required": false
-                                    },
-                                    "archived_at": {"type": {"kind": "number"}, "required": false},
-                                    "expires_at": {"type": {"kind": "number"}, "required": false},
-                                    "retention": {"type": {"kind": "string"}, "required": false},
-                                    "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                                    "proposedState": {"type": {"kind": "string"}, "required": false}
-                                  }
-                                },
-                                "required": true
-                              }
-                            }
-                          },
-                          "output": {
-                            "kind": "record",
-                            "fields": {
-                              "campaign_id": {"type": {"kind": "string"}, "required": true},
-                              "stage": {"type": {"kind": "string"}, "required": true},
-                              "artifacts": {
-                                "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                "required": true
-                              },
-                              "archive_id": {"type": {"kind": "string"}, "required": true},
-                              "counters": {
-                                "type": {
-                                  "kind": "record",
-                                  "fields": {
-                                    "rows": {"type": {"kind": "integer"}, "required": true},
-                                    "submitted": {"type": {"kind": "integer"}, "required": false},
-                                    "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                    "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "created_people": {"type": {"kind": "integer"}, "required": false},
-                                    "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                    "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                    "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                    "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                    "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                    "coverage": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "email": {"type": {"kind": "integer"}, "required": false},
-                                          "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "job_title": {"type": {"kind": "integer"}, "required": false},
-                                          "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    },
-                                    "categories": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "ok": {"type": {"kind": "integer"}, "required": false},
-                                          "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                          "unknown": {"type": {"kind": "integer"}, "required": false},
-                                          "invalid": {"type": {"kind": "integer"}, "required": false},
-                                          "other": {"type": {"kind": "integer"}, "required": false},
-                                          "unverified": {"type": {"kind": "integer"}, "required": false}
-                                        }
-                                      },
-                                      "required": false
-                                    }
-                                  }
-                                },
-                                "required": true
-                              },
-                              "archived_at": {"type": {"kind": "number"}, "required": true},
-                              "expires_at": {"type": {"kind": "number"}, "required": true},
-                              "retention": {"type": {"kind": "string"}, "required": true},
-                              "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
-                              "proposedState": {"type": {"kind": "string"}, "required": true}
-                            }
-                          },
-                          "inputBindings": [
-                            {"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}},
-                            {"target": ["criteria_ref"], "value": {"source": "state", "path": ["criteria_ref"]}},
-                            {"target": ["previous"], "value": {"source": "state", "path": ["previous"]}}
-                          ],
-                          "writeBindings": [
-                            {
-                              "target": ["previous", "campaign_id"],
-                              "value": {"node": "importation", "channel": "out", "path": ["campaign_id"]}
-                            },
-                            {"target": ["previous", "stage"], "value": {"node": "importation", "channel": "out", "path": ["stage"]}},
-                            {
-                              "target": ["previous", "artifacts"],
-                              "value": {"node": "importation", "channel": "out", "path": ["artifacts"]}
-                            },
-                            {
-                              "target": ["previous", "archive_id"],
-                              "value": {"node": "importation", "channel": "out", "path": ["archive_id"]}
-                            },
-                            {
-                              "target": ["previous", "counters"],
-                              "value": {"node": "importation", "channel": "out", "path": ["counters"]}
-                            },
-                            {
-                              "target": ["previous", "archived_at"],
-                              "value": {"node": "importation", "channel": "out", "path": ["archived_at"]}
-                            },
-                            {
-                              "target": ["previous", "expires_at"],
-                              "value": {"node": "importation", "channel": "out", "path": ["expires_at"]}
-                            },
-                            {
-                              "target": ["previous", "retention"],
-                              "value": {"node": "importation", "channel": "out", "path": ["retention"]}
-                            },
-                            {
-                              "target": ["previous", "createdPeople"],
-                              "value": {"node": "importation", "channel": "out", "path": ["createdPeople"]}
-                            },
-                            {
-                              "target": ["previous", "proposedState"],
-                              "value": {"node": "importation", "channel": "out", "path": ["proposedState"]}
-                            }
-                          ],
-                          "attempts": 1
-                        },
-                        {
-                          "kind": "choice",
-                          "name": "importation_result",
-                          "state": {
-                            "kind": "record",
-                            "fields": {
-                              "campaign_id": {"type": {"kind": "string"}, "required": true},
-                              "criteria_ref": {"type": {"kind": "string"}, "required": true},
-                              "previous": {
-                                "type": {
-                                  "kind": "record",
-                                  "fields": {
-                                    "campaign_id": {"type": {"kind": "string"}, "required": false},
-                                    "stage": {"type": {"kind": "string"}, "required": false},
-                                    "artifacts": {
-                                      "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                      "required": false
-                                    },
-                                    "archive_id": {"type": {"kind": "string"}, "required": false},
-                                    "counters": {
-                                      "type": {
-                                        "kind": "record",
-                                        "fields": {
-                                          "rows": {"type": {"kind": "integer"}, "required": true},
-                                          "submitted": {"type": {"kind": "integer"}, "required": false},
-                                          "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                          "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                          "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "created_people": {"type": {"kind": "integer"}, "required": false},
-                                          "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                          "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                          "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                          "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                          "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                          "coverage": {
-                                            "type": {
-                                              "kind": "record",
-                                              "fields": {
-                                                "email": {"type": {"kind": "integer"}, "required": false},
-                                                "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                                "job_title": {"type": {"kind": "integer"}, "required": false},
-                                                "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                              }
-                                            },
-                                            "required": false
-                                          },
-                                          "categories": {
-                                            "type": {
-                                              "kind": "record",
-                                              "fields": {
-                                                "ok": {"type": {"kind": "integer"}, "required": false},
-                                                "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                                "unknown": {"type": {"kind": "integer"}, "required": false},
-                                                "invalid": {"type": {"kind": "integer"}, "required": false},
-                                                "other": {"type": {"kind": "integer"}, "required": false},
-                                                "unverified": {"type": {"kind": "integer"}, "required": false}
-                                              }
-                                            },
-                                            "required": false
-                                          }
-                                        }
-                                      },
-                                      "required": false
-                                    },
-                                    "archived_at": {"type": {"kind": "number"}, "required": false},
-                                    "expires_at": {"type": {"kind": "number"}, "required": false},
-                                    "retention": {"type": {"kind": "string"}, "required": false},
-                                    "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                                    "proposedState": {"type": {"kind": "string"}, "required": false}
-                                  }
-                                },
-                                "required": true
-                              }
-                            }
-                          },
-                          "branches": [
-                            {
-                              "when": {
-                                "kind": "in",
-                                "value": {"name": "importation", "source": "error", "field": null},
-                                "labels": ["crash", "malformed", "refusal", "timeout"]
-                              },
-                              "node": {"kind": "fail", "name": "importation_failed", "reason": "importation_failed"}
-                            }
-                          ],
-                          "otherwise": {
-                            "kind": "succeed",
-                            "name": "done",
-                            "output": {
-                              "kind": "record",
-                              "fields": {
-                                "previous": {
-                                  "type": {
-                                    "kind": "record",
-                                    "fields": {
-                                      "campaign_id": {"type": {"kind": "string"}, "required": false},
-                                      "stage": {"type": {"kind": "string"}, "required": false},
-                                      "artifacts": {
-                                        "type": {"kind": "record", "fields": {"db": {"type": {"kind": "string"}, "required": true}}},
-                                        "required": false
-                                      },
-                                      "archive_id": {"type": {"kind": "string"}, "required": false},
-                                      "counters": {
-                                        "type": {
-                                          "kind": "record",
-                                          "fields": {
-                                            "rows": {"type": {"kind": "integer"}, "required": true},
-                                            "submitted": {"type": {"kind": "integer"}, "required": false},
-                                            "missing_emails": {"type": {"kind": "integer"}, "required": false},
-                                            "good_contacts": {"type": {"kind": "integer"}, "required": false},
-                                            "good_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                            "created_people": {"type": {"kind": "integer"}, "required": false},
-                                            "created_companies": {"type": {"kind": "integer"}, "required": false},
-                                            "existing_contacts": {"type": {"kind": "integer"}, "required": false},
-                                            "import_refusals": {"type": {"kind": "integer"}, "required": false},
-                                            "created_with_linkedin": {"type": {"kind": "integer"}, "required": false},
-                                            "batch_duplicates": {"type": {"kind": "integer"}, "required": false},
-                                            "coverage": {
-                                              "type": {
-                                                "kind": "record",
-                                                "fields": {
-                                                  "email": {"type": {"kind": "integer"}, "required": false},
-                                                  "linkedin": {"type": {"kind": "integer"}, "required": false},
-                                                  "job_title": {"type": {"kind": "integer"}, "required": false},
-                                                  "company_domain": {"type": {"kind": "integer"}, "required": false}
-                                                }
-                                              },
-                                              "required": false
-                                            },
-                                            "categories": {
-                                              "type": {
-                                                "kind": "record",
-                                                "fields": {
-                                                  "ok": {"type": {"kind": "integer"}, "required": false},
-                                                  "catch_all": {"type": {"kind": "integer"}, "required": false},
-                                                  "unknown": {"type": {"kind": "integer"}, "required": false},
-                                                  "invalid": {"type": {"kind": "integer"}, "required": false},
-                                                  "other": {"type": {"kind": "integer"}, "required": false},
-                                                  "unverified": {"type": {"kind": "integer"}, "required": false}
-                                                }
-                                              },
-                                              "required": false
-                                            }
-                                          }
-                                        },
-                                        "required": false
-                                      },
-                                      "archived_at": {"type": {"kind": "number"}, "required": false},
-                                      "expires_at": {"type": {"kind": "number"}, "required": false},
-                                      "retention": {"type": {"kind": "string"}, "required": false},
-                                      "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": false},
-                                      "proposedState": {"type": {"kind": "string"}, "required": false}
-                                    }
-                                  },
-                                  "required": true
-                                }
-                              }
-                            },
-                            "bindings": [{"target": ["previous"], "value": {"source": "state", "path": ["previous"]}}]
-                          },
-                          "promotedStatePaths": []
-                        }
-                      ],
-                      "promotedStatePaths": []
+                      "required": true
                     },
-                    "promotedStatePaths": []
+                    "archived_at": {"type": {"kind": "number"}, "required": false},
+                    "expires_at": {"type": {"kind": "number"}, "required": false},
+                    "retention": {"type": {"kind": "string"}, "required": false},
+                    "createdPeople": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true},
+                    "proposedState": {"type": {"kind": "string"}, "required": true}
                   }
-                ],
-                "promotedStatePaths": []
+                },
+                "inputBindings": [{"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}}],
+                "writeBindings": [],
+                "attempts": 1
               },
               "promotedStatePaths": []
+            },
+            {
+              "kind": "verifier",
+              "name": "verification_import",
+              "worker": "enrich.script.verification_import@1",
+              "input": {"kind": "record", "fields": {"campaign_id": {"type": {"kind": "string"}, "required": true}}},
+              "inputBindings": [{"target": ["campaign_id"], "value": {"source": "state", "path": ["campaign_id"]}}],
+              "output": {
+                "kind": "record",
+                "fields": {"imports": {"type": {"kind": "array", "items": {"kind": "string"}}, "required": true}}
+              },
+              "signals": {"decision": ["resume", "recheck", "close", "suspend"]},
+              "diagnostic": {"kind": "null"},
+              "attempts": 1,
+              "writeBindings": [
+                {
+                  "target": ["imports"],
+                  "value": {"node": "verification_import", "channel": "out", "path": ["imports"]}
+                }
+              ]
             }
           ],
-          "promotedStatePaths": []
+          "promotedStatePaths": [["imports"]]
         },
+        "until": {
+          "kind": "in",
+          "value": {"name": "verification_import", "source": "signal", "field": "decision"},
+          "labels": ["close", "suspend"]
+        },
+        "maxIterations": 1024,
         "promotedStatePaths": []
-      }
+      },
+      {"kind": "succeed", "name": "done", "output": {"kind": "null"}, "bindings": []}
     ],
     "promotedStatePaths": []
   }

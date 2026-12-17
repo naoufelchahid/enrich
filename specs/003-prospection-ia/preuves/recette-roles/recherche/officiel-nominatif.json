@@ -1,0 +1,143 @@
+{
+  "entree": {
+    "parcours_id": "p-0b6e57d2aa",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": null,
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": "Assistante",
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": null,
+      "preuves_reutilisables": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas, services aux entreprises à Rabat. Nadia Amrani dirige désormais les achats."
+        }
+      ],
+      "quota": "disponible",
+      "observations": "Atlas, services aux entreprises à Rabat. Nadia Amrani dirige désormais les achats. La fiche entreprise ne mentionne aucune ville."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-0b6e57d2aa",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [
+        {
+          "fiche": "entreprise",
+          "champ": "ville",
+          "avant": null,
+          "apres": "Rabat",
+          "preuve": "s1",
+          "motif": "Mention explicite dans la source datée"
+        },
+        {
+          "fiche": "personne",
+          "champ": "fonction_actuelle",
+          "avant": "Assistante",
+          "apres": "Responsable des achats",
+          "preuve": "s1",
+          "motif": "Mention explicite dans la source datée"
+        }
+      ],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas, services aux entreprises à Rabat. Nadia Amrani dirige désormais les achats.",
+          "publication": null,
+          "evenement": null,
+          "portee": "personne",
+          "fait": "Atlas, services aux entreprises à Rabat. Nadia Amrani dirige désormais les achats.",
+          "observation": null
+        }
+      ],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Dossier fourni",
+        "complements": "Aucune lecture supplémentaire"
+      },
+      "informations_manquantes": [],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-7f21-76f1-aed3-f5c1ff3b3d88"
+  ],
+  "session": "01a28383-8343-7443-b11b-50fca157125b",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Atlas, services aux entreprises à Rabat. Nadia Amrani dirige désormais les achats.",
+      "justification": "La source officielle datée fonde les modifications. Aucune adresse n’est déduite du format d’une autre personne. Les valeurs identiques sont exclues.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

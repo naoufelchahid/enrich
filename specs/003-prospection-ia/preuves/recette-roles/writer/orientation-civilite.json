@@ -1,0 +1,116 @@
+{
+  "entree": {
+    "parcours_id": "p-fb5de504a8",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "orientation_standard",
+      "destinataire_id": "boite-atlas",
+      "version": 1,
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas reçoit les questions de facturation à contact@atlas.example."
+        },
+        {
+          "id": "s2",
+          "type": "twenty",
+          "nom": "Sam K."
+        }
+      ],
+      "orientation": {
+        "issue": "orientation",
+        "nom_recherche": "Sam K.",
+        "sujet_metier": "questions de facturation",
+        "references_sources": [
+          "s1",
+          "s2"
+        ],
+        "version_profil_commercial": "v1"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-fb5de504a8",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "boite-atlas",
+        "objet": "Questions de facturation",
+        "corps": "Bonjour,\n\nJe cherchais à joindre Sam K..\n\nPourriez-vous m’indiquer un autre interlocuteur pour les questions de facturation ?",
+        "langue": "fr",
+        "mode": "orientation_standard"
+      },
+      "structure_commerciale": {
+        "accroche": null,
+        "enjeu_metier": null,
+        "processus_presente": null,
+        "consolidation_donnees": null,
+        "contribution_ia": null,
+        "proposition_valeur": null,
+        "benefice_mis_en_avant": null,
+        "appel_action": "Pourriez-vous m’indiquer un autre interlocuteur pour les questions de facturation ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": null,
+        "registre_utilise": null,
+        "elements_personnalisation": [
+          "Sam K.",
+          "questions de facturation"
+        ],
+        "preuves_utilisees": [
+          "s1",
+          "s2"
+        ],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": null,
+        "variante_utilisee": null,
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-a5c0-7050-a2bd-c2116b8c0352"
+  ],
+  "session": "01a2837e-b3fa-7f12-994a-d9b21578a5b4",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une seule demande de mise en relation, sans inventer de civilité ni exposer le motif du changement.": {
+      "passage": "Je cherchais à joindre Sam K.. Pourriez-vous m’indiquer un autre interlocuteur pour les questions de facturation ?",
+      "justification": "La personne nommée et le sujet correspondent à la pièce. La seule question demande un autre interlocuteur. Aucun départ ni argument commercial n’est mentionné.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

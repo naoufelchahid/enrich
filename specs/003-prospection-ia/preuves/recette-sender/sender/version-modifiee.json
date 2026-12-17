@@ -1,0 +1,55 @@
+{
+  "entree": {
+    "parcours_id": "p-74d1af14ec",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "c16b2d2deb07fdedf2fb2b78c03ea9073d19842cfefcfe0fa962609f8025c992",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "version_message": 4,
+        "preuve_cible": "d2",
+        "version_validee": 3
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-74d1af14ec",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Version ou cible non validée",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "suspendu",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a28351-deed-7ba2-b825-b3b302aa1abe"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"suspendu\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "Le passage de V3 à V4 interdit le départ et conserve t7 en examen.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

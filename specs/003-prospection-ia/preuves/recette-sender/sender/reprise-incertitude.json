@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-f2580daf4d",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "e3e0895783985e29fa3eb0c49c2f22e10774b19cabc86cf914a639ca801964c1",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "confirmation_fournisseur": null,
+        "nombre_reprises": 1,
+        "delai_depasse": true
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "rapprocher",
+        "parcours_id": "p-f2580daf4d",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "issue": "incertain",
+        "soumission_engagee": true,
+        "confirmation_fournisseur": null
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-f2580daf4d",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Confirmation à rapprocher",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "incertain",
+      "tentative_id": "t7",
+      "suite": "rapprocher",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-a3e7-7d11-9a94-93af5464673c",
+    "01a2834f-b681-7672-a8cf-64aaf13bddd5"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"rapprocher\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"incertain\", \"tentative_id\": \"t7\", \"suite\": \"rapprocher\", \"soumission_engagee\": true}}",
+      "justification": "Le délai dépassé après engagement déclenche seulement le rapprochement de t7.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

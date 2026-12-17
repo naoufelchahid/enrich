@@ -27,7 +27,12 @@
 - [x] Les critères d’acceptation couvrent toutes les exigences fonctionnelles.
 - [x] Les parcours couvrent les usages principaux.
 - [x] Chaque parcours a un résultat mesurable.
-- [x] Les choix techniques restent ouverts pour la planification.
+- [x] Le plan porte la décision de reprise dans le graphe sectoriel existant.
+
+## Preuves SC-001 à recueillir pendant la recette
+
+- [ ] Joindre la trace de confirmation tardive et de retour au même importateur, le lien confirmé et la ligne suivante traitée.
+- [ ] Joindre la trace de redémarrage et de reprise depuis Twenty, les générations, le budget conservé, les compteurs finaux et le nombre d’appels Apify avant et après.
 
 ## Notes
 

@@ -128,3 +128,67 @@ def test_projection_failure_does_not_hold_the_admission_lock(service):
         finally:
             release.set()
         pending.result()
+
+
+def test_resume_authentication(config_env):
+    from enrich.config import Settings
+    from enrich.api import create_app
+    from fastapi.testclient import TestClient
+    from uuid import uuid4
+
+    client = TestClient(create_app(Settings.from_env(config_env)))
+    response = client.post(
+        f"/v1/campaigns/{uuid4()}/resume-import",
+        json={"workspace_id": "ws", "generation": 1},
+    )
+    assert response.status_code == 401
+
+
+def test_concurrent_resume_of_qualified_batch(config_env):
+    from concurrent.futures import ThreadPoolExecutor
+    from unittest.mock import Mock
+    from uuid import uuid4
+    import time
+    from fastapi.testclient import TestClient
+    from enrich.api import create_app
+    from enrich.config import Settings
+    from enrich.storage import Store
+    from enrich.run_data import collect_rows
+    from enrich.nodes.filter_emails import filter_rows
+    from enrich.nodes.verify import verify_rows
+
+    cfg = Settings.from_env(config_env)
+    store = Store(cfg.database_path)
+    crm = Mock()
+    client = TestClient(create_app(cfg, store, crm))
+    campaign = str(uuid4())
+    path = f"/v1/campaigns/{campaign}/resume-import"
+    headers = {"Authorization": "Bearer " + cfg.service_secret}
+    body = {"workspace_id": cfg.workspace_id, "generation": 1}
+
+    def post(body):
+        return client.post(path, json=body, headers=headers).status_code
+
+    assert post(body | {"workspace_id": "foreign"}) == 403
+    crm.verify.return_value = False
+    assert post(body) == 404
+    crm.verify.return_value = True
+    store.admit(cfg.workspace_id, campaign, {}, 1)
+    rank = store.reserve(2, 30)["rank"]
+    assert post(body) == 409
+    store.transition(rank, state="suspended")
+    assert post(body) == 409
+    work = cfg.work_dir / campaign
+    work.mkdir(parents=True)
+    previous = collect_rows(work, cfg.archive_dir, campaign, "test", [])
+    verify_rows(work, filter_rows(work, previous), lambda _: [])
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(post, [body, body])) == [200, 202]
+    assert post(body) == 200
+    assert post(body | {"generation": 2}) == 409
+    fresh = store.reserve(time.time(), 10)
+    assert (
+        fresh["rank"] == rank
+        and fresh["generation"] == 2
+        and fresh["accepted_resume"] == 1
+    )

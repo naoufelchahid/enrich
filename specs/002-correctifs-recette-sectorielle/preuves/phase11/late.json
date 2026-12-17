@@ -1,0 +1,310 @@
+{
+  "campaign": "3061b8fc-6640-46ea-a47e-7cd0d3dcdd08",
+  "runs": {
+    "1": "01a26c84-16c2-7563-b4ce-e955021bb692"
+  },
+  "executions": {
+    "1": [
+      {
+        "startedAt": 1797116949067,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-52d7c2784f8d5d2535e148afd79c809bb41a5a9082004591cc9808ea6a0ae09b",
+        "node": "collecte"
+      },
+      {
+        "startedAt": 1797116956081,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-81b2c0310c66f9d8f78457d2f98a340bac5ebe959bddd3febbbfb4d0a93e8fc9",
+        "node": "normalisation"
+      },
+      {
+        "startedAt": 1797116957362,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-483dcac64a5d82639d7337500f1955f70ac632e07dbd7c6382ff0285a04a9a22",
+        "node": "qualite"
+      },
+      {
+        "startedAt": 1797116961539,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-bffec2e22eedcf746ef22e148c7821bb5e2e00450005582744c8fb11b32167ea",
+        "node": "importation"
+      },
+      {
+        "startedAt": 1797116963615,
+        "execution": "nv2-daede5da1977f9f09575dfa968c45c40cd3a6c6cda723343a77d4f54b858a1c3",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797116967054,
+        "execution": "nv2-d38a747876c7d53bffd3c3d60f8a208081aff920b4ff00497561f549acc37f0f",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797116971546,
+        "execution": "nv2-e92479035c805f08801fcc6bbd4e5a0cd8c7df82577db41a868723762bef8f9a",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797116973275,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-583aa9522ff3deb1eb09b610cf208cd96f4a04dfe6386a5809afbde114008b36",
+        "node": "importation"
+      },
+      {
+        "startedAt": 1797116975258,
+        "execution": "nv2-ed206a4fc05a56e5eb83cac180f5cda4c0cf583a40e575da9e29035fb019d709",
+        "node": "verification_import"
+      }
+    ]
+  },
+  "events": [
+    {
+      "time": 1797116962.7623763,
+      "event": "create",
+      "kind": "companies",
+      "id": "b4884010-5d4f-4b9a-a920-f0305900c7d0",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company1.example.test"
+      }
+    },
+    {
+      "time": 1797116962.7745533,
+      "event": "create",
+      "kind": "people",
+      "id": "9e345959-4c43-4cc6-a38e-aa0987eba538",
+      "email": "person1@example.test",
+      "companyId": "b4884010-5d4f-4b9a-a920-f0305900c7d0",
+      "domain": null
+    },
+    {
+      "time": 1797116962.8246083,
+      "event": "create",
+      "kind": "companies",
+      "id": "339f0478-ad7b-4385-aa14-9558c7e8b611",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company2.example.test"
+      }
+    },
+    {
+      "time": 1797116962.8531182,
+      "event": "create",
+      "kind": "people",
+      "id": "b86d5e32-575f-4746-8e28-6cf54910be89",
+      "email": "person2@example.test",
+      "companyId": "339f0478-ad7b-4385-aa14-9558c7e8b611",
+      "domain": null
+    },
+    {
+      "time": 1797116962.943472,
+      "event": "create",
+      "kind": "companies",
+      "id": "caf5280f-2cbd-4e14-8b03-47fb71ea8a67",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company3.example.test"
+      }
+    },
+    {
+      "time": 1797116964.8011012,
+      "event": "read",
+      "id": "caf5280f-2cbd-4e14-8b03-47fb71ea8a67",
+      "visible": false,
+      "cycle": 1
+    },
+    {
+      "time": 1797116964.825683,
+      "event": "verification",
+      "decision": "recheck",
+      "checks": 1,
+      "remaining": 2,
+      "operation": "domain:company3.example.test",
+      "reason": "\u00c9criture CRM \u00e0 confirmer",
+      "delay": 1,
+      "generation": 1,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 2,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "9e345959-4c43-4cc6-a38e-aa0987eba538",
+        "b86d5e32-575f-4746-8e28-6cf54910be89"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797116968.859813,
+      "event": "read",
+      "id": "caf5280f-2cbd-4e14-8b03-47fb71ea8a67",
+      "visible": false,
+      "cycle": 2
+    },
+    {
+      "time": 1797116968.8809228,
+      "event": "verification",
+      "decision": "recheck",
+      "checks": 2,
+      "remaining": 2,
+      "operation": "domain:company3.example.test",
+      "reason": "\u00c9criture CRM \u00e0 confirmer",
+      "delay": 2,
+      "generation": 1,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 2,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "9e345959-4c43-4cc6-a38e-aa0987eba538",
+        "b86d5e32-575f-4746-8e28-6cf54910be89"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797116972.7812362,
+      "event": "read",
+      "id": "caf5280f-2cbd-4e14-8b03-47fb71ea8a67",
+      "visible": true,
+      "cycle": 3
+    },
+    {
+      "time": 1797116972.7923353,
+      "event": "verification",
+      "decision": "resume",
+      "checks": 0,
+      "remaining": 2,
+      "operation": "domain:company3.example.test",
+      "reason": "",
+      "delay": 0,
+      "generation": 1,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 3,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "9e345959-4c43-4cc6-a38e-aa0987eba538",
+        "b86d5e32-575f-4746-8e28-6cf54910be89"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797116974.5399792,
+      "event": "create",
+      "kind": "people",
+      "id": "b319e078-ca5a-4ef3-8680-0561bb83596d",
+      "email": "person3@example.test",
+      "companyId": "caf5280f-2cbd-4e14-8b03-47fb71ea8a67",
+      "domain": null
+    },
+    {
+      "time": 1797116974.6216435,
+      "event": "create",
+      "kind": "companies",
+      "id": "3629f6d3-3ad0-47f7-80f4-a94cda42832b",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company4.example.test"
+      }
+    },
+    {
+      "time": 1797116974.6381435,
+      "event": "create",
+      "kind": "people",
+      "id": "b53b7905-d4f5-43a4-9fef-bf8079e6dc42",
+      "email": "person4@example.test",
+      "companyId": "3629f6d3-3ad0-47f7-80f4-a94cda42832b",
+      "domain": null
+    },
+    {
+      "time": 1797116976.333233,
+      "event": "verification",
+      "decision": "close",
+      "checks": 0,
+      "remaining": 0,
+      "operation": null,
+      "reason": "",
+      "delay": 0,
+      "generation": 1,
+      "counters": {
+        "created_people": 4,
+        "created_companies": 4,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "9e345959-4c43-4cc6-a38e-aa0987eba538",
+        "b86d5e32-575f-4746-8e28-6cf54910be89",
+        "b319e078-ca5a-4ef3-8680-0561bb83596d",
+        "b53b7905-d4f5-43a4-9fef-bf8079e6dc42"
+      ],
+      "refusals": []
+    }
+  ],
+  "actorsBefore": [
+    "code_crafter/leads-finder",
+    "account56/email-verifier"
+  ],
+  "actorsAfter": [
+    "code_crafter/leads-finder",
+    "account56/email-verifier"
+  ],
+  "finalCounters": {
+    "coverage": {
+      "company_domain": 4,
+      "email": 4,
+      "job_title": 0,
+      "linkedin": 0
+    },
+    "missing_emails": 0,
+    "rows": 4,
+    "submitted": 4,
+    "categories": {
+      "ok": 4,
+      "catch_all": 0,
+      "unknown": 0,
+      "invalid": 0,
+      "other": 0,
+      "unverified": 0
+    },
+    "good_contacts": 4,
+    "good_with_linkedin": 0,
+    "uncertain_operations": 0,
+    "created_people": 4,
+    "created_companies": 4,
+    "existing_contacts": 0,
+    "import_refusals": 0,
+    "created_with_linkedin": 0,
+    "remaining": 0,
+    "batch_duplicates": 0
+  },
+  "createdPeople": [
+    "9e345959-4c43-4cc6-a38e-aa0987eba538",
+    "b86d5e32-575f-4746-8e28-6cf54910be89",
+    "b319e078-ca5a-4ef3-8680-0561bb83596d",
+    "b53b7905-d4f5-43a4-9fef-bf8079e6dc42"
+  ]
+}

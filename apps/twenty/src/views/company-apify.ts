@@ -1,0 +1,141 @@
+import { defineView, STANDARD_OBJECT } from "twenty-sdk/define";
+
+export default defineView({
+  universalIdentifier: "71cab37f-e0f7-59c8-9b52-493443744312",
+  objectUniversalIdentifier: STANDARD_OBJECT.company.universalIdentifier,
+  name: "Apify",
+  fields: [
+    {
+      universalIdentifier: "acda66f2-000f-5cc9-ad81-057afb6ba859",
+      fieldMetadataUniversalIdentifier: "3776025f-8020-59a2-9896-313aad12949e",
+      position: 0,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "e6351632-efc0-5577-9e65-9ce688703a72",
+      fieldMetadataUniversalIdentifier: "14b9f22f-4584-5711-b27d-1007c96b278f",
+      position: 1,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "8fa8c327-75e1-57e6-a2ce-c6334b87f199",
+      fieldMetadataUniversalIdentifier: "85f0a842-64f6-572f-a83c-80581b9af1a3",
+      position: 2,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "eda380f2-397f-58a2-9902-4e6c43610155",
+      fieldMetadataUniversalIdentifier: "8e06cf4c-fb8e-51e2-adff-24c4f3d284b7",
+      position: 3,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "b6779659-b7ed-5225-83d9-0e9580234c2b",
+      fieldMetadataUniversalIdentifier: "97c96b67-c9b3-5809-929a-967559454476",
+      position: 4,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "1aa71ac1-7bf9-5525-be18-51ef38bdbaab",
+      fieldMetadataUniversalIdentifier: "40890cac-fc90-5c2b-9a43-8f85ab2ff11d",
+      position: 5,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "ee512a02-ba85-5096-b483-017c9d4c87d9",
+      fieldMetadataUniversalIdentifier: "6d144932-e7c1-55a3-8553-15d2ccc69005",
+      position: 6,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "3f9af19d-d5f0-5734-9af4-355433d1d9e2",
+      fieldMetadataUniversalIdentifier: "d1fad6ae-6253-524b-9b55-a2b4d7484b06",
+      position: 7,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "fd14c69e-8e57-5259-83a6-0db373c0dd4b",
+      fieldMetadataUniversalIdentifier: "62760fbe-c7b9-53f9-977e-b545728e23f0",
+      position: 8,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "4f6f8376-753a-5156-b0b0-0c02cfda573f",
+      fieldMetadataUniversalIdentifier: "4218b253-270e-5def-bc44-84eea409d2ad",
+      position: 9,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "4d4cedb1-603f-5777-aa08-b40b6f86d774",
+      fieldMetadataUniversalIdentifier: "630022d0-40b7-581e-9c47-c352c8d0f9c3",
+      position: 10,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "3a693a13-04ad-56cf-827f-6f9021805e50",
+      fieldMetadataUniversalIdentifier: "4e957192-352c-50c0-91f2-2bffdd42789a",
+      position: 11,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "14cd26a7-0598-5d64-832e-f62affbc556a",
+      fieldMetadataUniversalIdentifier: "888e6821-8c6a-59c3-8bb8-2441686e2d72",
+      position: 12,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "cbd7f887-f67e-573d-985b-6d6b63024b7f",
+      fieldMetadataUniversalIdentifier: "ac842dc7-3c20-5194-bb0b-01ce84365bef",
+      position: 13,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "b0fa4cd4-044a-544b-a24d-ea61ec4ae100",
+      fieldMetadataUniversalIdentifier: "45908613-03b8-5402-b26a-5101b2e1add5",
+      position: 14,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "f2024228-91a8-57bb-b606-66ed3c85e01f",
+      fieldMetadataUniversalIdentifier: "af744e25-9d47-56eb-a67c-85b10abae618",
+      position: 15,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "1025dbd9-5ce6-5a70-a099-9b5fd3d50687",
+      fieldMetadataUniversalIdentifier: "822d03c4-adef-5cd5-bc1a-25966bafd342",
+      position: 16,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "b4505b62-7853-519e-8688-416801351027",
+      fieldMetadataUniversalIdentifier: "eaa6ff7b-741d-51b4-bc3f-0c8c0a26b8ee",
+      position: 17,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "9e0e8651-d743-58ca-83c4-c7a09f8f0de7",
+      fieldMetadataUniversalIdentifier: "7e5f70e8-a378-557c-b51b-93f45d91057e",
+      position: 18,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "4d05df23-b6db-51fe-9035-cf90971ed4eb",
+      fieldMetadataUniversalIdentifier: "c92c1b98-ed67-5af3-93d6-1529c6f46d3c",
+      position: 19,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "6311648c-f7b0-5182-911e-0caac3ca062a",
+      fieldMetadataUniversalIdentifier: "035b67e2-580b-5f42-924b-99f1c115fe94",
+      position: 20,
+      isVisible: true,
+    },
+    {
+      universalIdentifier: "274df626-463b-50f9-b6c7-2b416e3647cb",
+      fieldMetadataUniversalIdentifier: "e2140393-713f-5974-a796-60831a897614",
+      position: 21,
+      isVisible: true,
+    },
+  ],
+});

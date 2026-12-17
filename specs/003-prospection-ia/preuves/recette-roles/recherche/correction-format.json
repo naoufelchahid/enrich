@@ -1,0 +1,532 @@
+{
+  "entree": {
+    "parcours_id": "p-da8324890e",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-da8324890e",
+        "role": "recherche",
+        "etat": "ok",
+        "motif": null,
+        "resultat": {
+          "issue": "terminee",
+          "raison_sociale": {
+            "valeur": "Atlas Exemple",
+            "qualification": "fait_officiel",
+            "sources": [
+              "s1"
+            ]
+          },
+          "site_web": {
+            "valeur": "https://atlas.example/",
+            "qualification": "fait_officiel",
+            "sources": [
+              "s1"
+            ]
+          },
+          "ville": {
+            "valeur": "Rabat",
+            "qualification": "fait_officiel",
+            "sources": [
+              "s1"
+            ]
+          },
+          "telephone": null,
+          "email_standard": null,
+          "identite_confirmee": {
+            "valeur": true,
+            "qualification": "fait_officiel",
+            "sources": [
+              "s1"
+            ]
+          },
+          "activite_principale": {
+            "valeur": "Distribution de fournitures de bureau",
+            "qualification": "fait_officiel",
+            "sources": [
+              "s1"
+            ]
+          },
+          "activites_secondaires": [],
+          "produits": [],
+          "services": [],
+          "typologie_clients": [
+            {
+              "valeur": "Entreprises",
+              "qualification": "fait_officiel",
+              "sources": [
+                "s1"
+              ]
+            }
+          ],
+          "marches_servis": [],
+          "implantations": [],
+          "positionnement": [],
+          "avantages_concurrentiels": [],
+          "organisation_visible": [],
+          "processus_visibles": [
+            {
+              "valeur": "Demande de prix par référence et quantité.",
+              "qualification": "fait_officiel",
+              "sources": [
+                "s1"
+              ]
+            }
+          ],
+          "canaux_commerciaux": [],
+          "outils_identifies": [],
+          "usages_ia_identifies": [],
+          "initiatives_digitales": [],
+          "recrutements": [
+            {
+              "valeur": "Une annonce recherche un responsable de secteur.",
+              "qualification": "indice",
+              "sources": [
+                "s2"
+              ]
+            }
+          ],
+          "actualites": [],
+          "projets_developpement": [],
+          "nouveaux_produits_services": [],
+          "partenariats": [],
+          "orientations_strategiques": [],
+          "enjeux_potentiels": [],
+          "processus_potentiels": [],
+          "opportunites_consolidation": [
+            {
+              "valeur": "Relier les besoins exprimés aux conditions de l’offre, sous réserve d’accès aux données.",
+              "qualification": "hypothese",
+              "sources": [
+                "s1"
+              ]
+            }
+          ],
+          "opportunites_ia": [],
+          "freins_identifies": [],
+          "hypotheses": [
+            {
+              "valeur": "Un suivi des évolutions du besoin pourrait faciliter la préparation des offres.",
+              "qualification": "hypothese",
+              "sources": [
+                "s1"
+              ],
+              "tache_possible": "Rapprocher les quantités demandées et proposées.",
+              "resultat_a_verifier": "Concordance de l’offre avec la demande.",
+              "decision_humaine": "Valider les conditions commerciales.",
+              "a_confirmer": [
+                "Accès aux versions de la demande et de l’offre",
+                "Contrôles déjà en place"
+              ]
+            }
+          ],
+          "contradictions": [],
+          "sources": [
+            {
+              "id": "s1",
+              "url": "https://atlas.example/",
+              "consultation": "2026-12-16",
+              "publication": null,
+              "evenement": null,
+              "type": "officiel",
+              "extrait": "Atlas Exemple, Rabat. Distribution de fournitures de bureau aux entreprises. Demande de prix par référence et quantité.",
+              "fait": "Identité, activité et modalités de demande de prix.",
+              "portee": "entreprise"
+            },
+            {
+              "id": "s2",
+              "url": "https://emplois.example/atlas",
+              "consultation": "2026-12-16",
+              "publication": "2026-12-04",
+              "evenement": null,
+              "type": "tiers",
+              "extrait": "Atlas Exemple, distribution de fournitures de bureau à Rabat, recherche un responsable de secteur.",
+              "observation": "Une annonce mentionne un recrutement.",
+              "portee": "entreprise"
+            }
+          ],
+          "couverture_recherche": {
+            "site": "Consulté, s1",
+            "recrutement": "Annonce s2",
+            "presse": "Aucun article pertinent trouvé",
+            "complements": "Non consultés, piste suffisante"
+          },
+          "informations_manquantes": [
+            {
+              "champ": "telephone",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "email_standard",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "activites_secondaires",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "produits",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "services",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "marches_servis",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "implantations",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "positionnement",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "avantages_concurrentiels",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "organisation_visible",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "canaux_commerciaux",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "outils_identifies",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "usages_ia_identifies",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "initiatives_digitales",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "actualites",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "projets_developpement",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "nouveaux_produits_services",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "partenariats",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "orientations_strategiques",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "enjeux_potentiels",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "processus_potentiels",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "opportunites_ia",
+              "qualification": "inconnue"
+            },
+            {
+              "champ": "freins_identifies",
+              "qualification": "inconnue"
+            }
+          ],
+          "corrections_crm": [],
+          "curseur_reprise": null
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-da8324890e",
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "issue": "terminee",
+      "raison_sociale": {
+        "valeur": "Atlas Exemple",
+        "qualification": "fait_officiel",
+        "sources": [
+          "s1"
+        ]
+      },
+      "site_web": {
+        "valeur": "https://atlas.example/",
+        "qualification": "fait_officiel",
+        "sources": [
+          "s1"
+        ]
+      },
+      "ville": {
+        "valeur": "Rabat",
+        "qualification": "fait_officiel",
+        "sources": [
+          "s1"
+        ]
+      },
+      "telephone": null,
+      "email_standard": null,
+      "identite_confirmee": {
+        "valeur": true,
+        "qualification": "fait_officiel",
+        "sources": [
+          "s1"
+        ]
+      },
+      "activite_principale": {
+        "valeur": "Distribution de fournitures de bureau",
+        "qualification": "fait_officiel",
+        "sources": [
+          "s1"
+        ]
+      },
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [
+        {
+          "valeur": "Entreprises",
+          "qualification": "fait_officiel",
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [
+        {
+          "valeur": "Demande de prix par référence et quantité.",
+          "qualification": "fait_officiel",
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [
+        {
+          "valeur": "Une annonce recherche un responsable de secteur.",
+          "qualification": "indice",
+          "sources": [
+            "s2"
+          ]
+        }
+      ],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [
+        {
+          "valeur": "Relier les besoins exprimés aux conditions de l’offre, sous réserve d’accès aux données.",
+          "qualification": "hypothese",
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
+      "opportunites_ia": [],
+      "freins_identifies": [],
+      "hypotheses": [
+        {
+          "valeur": "Un suivi des évolutions du besoin pourrait faciliter la préparation des offres.",
+          "qualification": "hypothese",
+          "sources": [
+            "s1"
+          ],
+          "tache_possible": "Rapprocher les quantités demandées et proposées.",
+          "resultat_a_verifier": "Concordance de l’offre avec la demande.",
+          "decision_humaine": "Valider les conditions commerciales.",
+          "a_confirmer": [
+            "Accès aux versions de la demande et de l’offre",
+            "Contrôles déjà en place"
+          ]
+        }
+      ],
+      "contradictions": [],
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "publication": null,
+          "evenement": null,
+          "type": "officiel",
+          "extrait": "Atlas Exemple, Rabat. Distribution de fournitures de bureau aux entreprises. Demande de prix par référence et quantité.",
+          "fait": "Identité, activité et modalités de demande de prix.",
+          "portee": "entreprise"
+        },
+        {
+          "id": "s2",
+          "url": "https://emplois.example/atlas",
+          "consultation": "2026-12-16",
+          "publication": "2026-12-04",
+          "evenement": null,
+          "type": "tiers",
+          "extrait": "Atlas Exemple, distribution de fournitures de bureau à Rabat, recherche un responsable de secteur.",
+          "observation": "Une annonce mentionne un recrutement.",
+          "portee": "entreprise"
+        }
+      ],
+      "couverture_recherche": {
+        "site": "Consulté, s1",
+        "recrutement": "Annonce s2",
+        "presse": "Aucun article pertinent trouvé",
+        "complements": "Non consultés, piste suffisante"
+      },
+      "informations_manquantes": [
+        {
+          "champ": "telephone",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "email_standard",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "activites_secondaires",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "produits",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "services",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "marches_servis",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "implantations",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "positionnement",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "avantages_concurrentiels",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "organisation_visible",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "canaux_commerciaux",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "outils_identifies",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "usages_ia_identifies",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "initiatives_digitales",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "actualites",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "projets_developpement",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "nouveaux_produits_services",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "partenariats",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "orientations_strategiques",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "enjeux_potentiels",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "processus_potentiels",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "opportunites_ia",
+          "qualification": "inconnue"
+        },
+        {
+          "champ": "freins_identifies",
+          "qualification": "inconnue"
+        }
+      ],
+      "corrections_crm": [],
+      "curseur_reprise": null
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a28383-958e-7880-a93e-48a64b033567"
+  ],
+  "session": "01a28383-999b-7331-86d2-8d5b405c9282",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "passage": "Révision 3",
+      "justification": "La comparaison intégrale avec la dernière sortie retrouve tous les champs inchangés hors révision. Le journal des appels est vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

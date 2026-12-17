@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-0a738d04cf",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-0a738d04cf",
+        "role": "sender",
+        "etat": "examen",
+        "motif": "Confirmation absente après soumission",
+        "resultat": {
+          "tentative_id": "t7",
+          "issue": "incertain",
+          "soumission_engagee": true,
+          "date_tentative": "2026-12-16T10:30:00Z",
+          "reference_fournisseur": null,
+          "confirmation_fournisseur": null,
+          "origine_refus": null,
+          "code_erreur": null,
+          "motif": "Confirmation absente après soumission",
+          "suite": "rapprocher"
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1,
+      "journal": {
+        "tentative_id": "t7",
+        "soumission_engagee": true,
+        "issue": "incertain"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-0a738d04cf",
+    "role": "sender",
+    "etat": "examen",
+    "motif": "Confirmation absente après soumission",
+    "resultat": {
+      "tentative_id": "t7",
+      "issue": "incertain",
+      "soumission_engagee": true,
+      "date_tentative": "2026-12-16T10:30:00Z",
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": "Confirmation absente après soumission",
+      "suite": "rapprocher"
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a28352-2227-7733-ba92-69d9e75ecffa"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"tentative_id\": \"t7\", \"issue\": \"incertain\", \"soumission_engagee\": true, \"date_tentative\": \"2026-12-16T10:30:00Z\", \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": \"Confirmation absente après soumission\", \"suite\": \"rapprocher\"}}",
+      "justification": "La révision 3 est restaurée, t7 reste incertaine et le motif est conservé sans nouvel appel.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

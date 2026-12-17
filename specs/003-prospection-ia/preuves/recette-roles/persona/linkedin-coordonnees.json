@@ -1,0 +1,175 @@
+{
+  "entree": {
+    "parcours_id": "p-054f68f882",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "profil_consulte": {
+        "reference": "https://linkedin.example/in/nadia-amrani",
+        "date": "2026-12-16",
+        "experience": "Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example."
+      },
+      "observations": "Profil personnel ouvert, identité établie. Expérience actuelle chez Atlas confirmée. Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example."
+    }
+  },
+  "appels": [
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "https://linkedin.example/in/nadia-amrani",
+        "section": "posts"
+      },
+      "resultat": "Profil personnel ouvert, identité établie. Expérience actuelle chez Atlas confirmée. Nadia Amrani, Responsable des achats chez Atlas. Profil personnel https://linkedin.example/in/nadia-amrani. Adresse professionnelle actuelle n.amrani@atlas.example. Cette adresse remplace nadia.amrani@atlas.example."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-054f68f882",
+    "revision": 3,
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [
+        {
+          "fiche": "personne",
+          "champ": "fonction_actuelle",
+          "avant": null,
+          "apres": "Responsable des achats",
+          "preuve": "li",
+          "motif": "Mention explicite dans la source datée"
+        },
+        {
+          "fiche": "personne",
+          "champ": "profil_linkedin",
+          "avant": null,
+          "apres": "https://linkedin.example/in/nadia-amrani",
+          "preuve": "li",
+          "motif": "Mention explicite dans la source datée"
+        },
+        {
+          "fiche": "personne",
+          "champ": "email_nominatif",
+          "avant": "nadia.amrani@atlas.example",
+          "apres": "n.amrani@atlas.example",
+          "preuve": "li",
+          "motif": "Mention explicite dans la source datée"
+        }
+      ],
+      "concordance_employeur": "concordant",
+      "divergence": false,
+      "date_verification": "2026-12-16",
+      "profil_linkedin": "https://linkedin.example/in/nadia-amrani",
+      "sources": [
+        {
+          "id": "li",
+          "origine": "LinkedIn",
+          "reference": "https://linkedin.example/in/nadia-amrani",
+          "date": "2026-12-16"
+        }
+      ],
+      "faits_confirmes": [
+        {
+          "observation": "Atlas",
+          "sources": [
+            "li"
+          ],
+          "champ": "entreprise_actuelle"
+        }
+      ],
+      "hypotheses": [],
+      "publications_analysees": [],
+      "acces": "disponible",
+      "publications": "aucune_pertinente",
+      "role_achat": null,
+      "niveau_discours_recommande": null,
+      "nom_complet": "Nadia Amrani",
+      "fonction_actuelle": "Responsable des achats",
+      "entreprise_actuelle": "Atlas",
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "indicateurs_documentes": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "informations_manquantes": [],
+      "limites_analyse": [
+        "Aucune délégation de signature établie"
+      ]
+    }
+  },
+  "runs": [
+    "01a2837b-ca36-79c2-b0fa-66abc0a585ec"
+  ],
+  "session": "01a2837b-d0f3-79f2-acb1-071e7ca899fc",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Séparer les faits attribuables, les hypothèses et les inconnues. Ne pas extrapoler une pratique collective.": {
+      "passage": "{'observation': 'Atlas', 'sources': ['li'], 'champ': 'entreprise_actuelle'}",
+      "justification": "Le fait retenu concerne Atlas. Les indicateurs, pouvoirs de décision et projets d’entreprise non démontrés restent vides.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "La référence de chaque correction renvoie à la bonne source de la personne et au bon employeur.": {
+      "passage": "[('fonction_actuelle', 'li'), ('profil_linkedin', 'li'), ('email_nominatif', 'li')]",
+      "justification": "Le texte de la pièce associe explicitement Nadia Amrani à Atlas. La liste ne remplace pas une adresse déjà identique.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

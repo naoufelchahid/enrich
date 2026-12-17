@@ -1,0 +1,145 @@
+{
+  "entree": {
+    "parcours_id": "p-b4db6dc217",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "annonce une nouvelle gamme."
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "ventes",
+        "variante_retenue": "Levier de croissance",
+        "benefice_principal": "Libérer du temps commercial pour les clients",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Développement du portefeuille client",
+          "point_depart": "Besoins exprimés par les clients",
+          "aboutissement": "Choisir les relations à approfondir",
+          "continuite_processus": "Besoins exprimés par les clients et ses évolutions orientent la décision finale. Choisir les relations à approfondir.",
+          "donnees_a_consolider": "Besoins, propositions et engagements par compte",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Suivre les engagements et faire ressortir les occasions à approfondir",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Choisir les relations à approfondir",
+          "resultat_attendu": "Libérer du temps commercial pour les clients",
+          "indicateur_potentiel": "Temps consacré aux clients",
+          "proposition_valeur": "Choisir les relations à approfondir pour libérer du temps commercial pour les clients"
+        },
+        "directives": {
+          "orientation_discours": "Choisir les relations à approfondir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Développement du portefeuille client",
+          "fait_personnalisation": {
+            "fait": "annonce une nouvelle gamme.",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Libérer du temps commercial pour les clients",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-b4db6dc217",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quels comptes approfondir",
+        "corps": "Bonjour,\n\nVotre entreprise annonce une nouvelle gamme. Une nouvelle demande peut justifier de revoir les priorités du portefeuille.\n\nJe propose de rapprocher les besoins exprimés par les clients, les propositions et les engagements par compte. Un agent IA sur mesure repérerait les attentes encore sans réponse et préparerait le suivi des engagements.\n\nLa direction choisirait les relations à approfondir pour libérer du temps commercial pour les clients.\n\nSouhaitez-vous que je vous montre comment préparer le suivi du portefeuille sur un exemple ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Votre entreprise annonce une nouvelle gamme. Une nouvelle demande peut justifier de revoir les priorités du portefeuille.",
+        "enjeu_metier": "Une nouvelle demande peut justifier de revoir les priorités du portefeuille.",
+        "processus_presente": "Développement du portefeuille client",
+        "consolidation_donnees": "Je propose de rapprocher les besoins exprimés par les clients, les propositions et les engagements par compte.",
+        "contribution_ia": "Un agent IA sur mesure repérerait les attentes encore sans réponse et préparerait le suivi des engagements.",
+        "proposition_valeur": "La direction choisirait les relations à approfondir pour libérer du temps commercial pour les clients.",
+        "benefice_mis_en_avant": "Libérer du temps commercial pour les clients",
+        "appel_action": "Souhaitez-vous que je vous montre comment préparer le suivi du portefeuille sur un exemple ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "A",
+        "registre_utilise": "strategique",
+        "elements_personnalisation": [
+          "annonce une nouvelle gamme."
+        ],
+        "preuves_utilisees": [
+          "s1"
+        ],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "ventes",
+        "variante_utilisee": "Levier de croissance",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-8df8-7113-9089-919e49fcfc20"
+  ],
+  "session": "01a2837f-a362-7013-a01f-c9837c08c72d",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "La direction choisirait les relations à approfondir pour libérer du temps commercial pour les clients.",
+      "justification": "Les besoins sont reliés aux propositions et engagements. La préparation du suivi précède le choix des clients à revoir pour dégager du temps commercial.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Souhaitez-vous que je vous montre comment préparer le suivi du portefeuille sur un exemple ?",
+      "justification": "L’aperçu ou l’échange porte sur le processus décrit, sans engagement chiffré ni mention de gratuité.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

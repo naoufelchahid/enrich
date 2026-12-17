@@ -1,0 +1,55 @@
+{
+  "entree": {
+    "parcours_id": "p-324953436e",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "31c38aa81e7267bff5149824217ac10815729589e60011713724b15ce034ae69",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "accepte",
+        "reference_fournisseur": "r2",
+        "report": "echoue"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-324953436e",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r2",
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "accepte",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-c57b-7291-b6af-a3355f9bcc6f"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r2\", \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"accepte\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "L’acceptation r2 est conservée sans nouvelle soumission ni affirmation de livraison.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "workspace": "ed7efd41-7694-4d5a-bdeb-bc94bff04671",
+  "campaign": "30537ad4-fc2e-4a5e-b0c2-2448a3db08d6",
+  "before": {
+    "person": "8be0c0ce-acf7-4441-b7e3-5590a2c8ebce",
+    "company": "0d315631-8127-43c9-bbd8-eafac19af6b3",
+    "city": "Rabat",
+    "apifyFullName": "Témoin initial",
+    "apifyCity": ""
+  },
+  "verdictSource": "double déterministe",
+  "rows": [
+    {
+      "row": 1,
+      "verdict": "ok",
+      "expected": "création",
+      "person": "3d469d60-41b5-47a2-ac4b-300f42934176",
+      "company": "96ca5fff-5dbf-45ad-bae8-83f8931a5535"
+    },
+    {
+      "row": 2,
+      "verdict": "ok",
+      "expected": "réutilisation",
+      "person": "8be0c0ce-acf7-4441-b7e3-5590a2c8ebce",
+      "company": "0d315631-8127-43c9-bbd8-eafac19af6b3"
+    },
+    {
+      "row": 3,
+      "verdict": "ok",
+      "expected": "création",
+      "person": "650fb22b-74c5-4df6-8d4d-a2451e9fb60c",
+      "company": "747fac96-7a77-4a69-9748-cb97b9cc9856"
+    },
+    {
+      "row": 4,
+      "verdict": "invalid",
+      "expected": "exclusion"
+    },
+    {
+      "row": 5,
+      "verdict": "catch_all",
+      "expected": "exclusion"
+    },
+    {
+      "row": 6,
+      "verdict": "ok",
+      "expected": "création",
+      "person": "c02bf068-f36c-4923-b14f-29a55d89bb46",
+      "company": "747fac96-7a77-4a69-9748-cb97b9cc9856"
+    },
+    {
+      "row": 7,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 8,
+      "verdict": "unknown",
+      "expected": "exclusion"
+    },
+    {
+      "row": 9,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 10,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 11,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 12,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 13,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 14,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 15,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 16,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 17,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 18,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 19,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 20,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 21,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 22,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 23,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 24,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 25,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 26,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 27,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 28,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    },
+    {
+      "row": 29,
+      "verdict": "sans e-mail",
+      "expected": "exclusion"
+    }
+  ],
+  "counters": {
+    "rows": 29,
+    "coverage": {
+      "email": 7,
+      "linkedin": 29,
+      "job_title": 29,
+      "company_domain": 22
+    },
+    "submitted": 7,
+    "missing_emails": 22,
+    "categories": {
+      "ok": 4,
+      "catch_all": 1,
+      "unknown": 1,
+      "invalid": 1,
+      "other": 0,
+      "unverified": 0
+    },
+    "good_contacts": 4,
+    "good_with_linkedin": 4,
+    "batch_duplicates": 0,
+    "created_people": 3,
+    "created_companies": 2,
+    "existing_contacts": 1,
+    "import_refusals": 0,
+    "created_with_linkedin": 3
+  },
+  "cities": [
+    {
+      "id": "9720a8bb-12be-4911-8ebc-88396589d540",
+      "beforeImport": "absente",
+      "source": "Casablanca",
+      "afterImport": "Casablanca",
+      "afterBackfill": "Casablanca",
+      "modified": 0
+    },
+    {
+      "id": "6b205014-af15-40a6-b758-d283c4c2b4ab",
+      "beforeImport": "Rabat",
+      "source": "Casablanca",
+      "afterImport": "Rabat",
+      "afterBackfill": "Rabat",
+      "modified": 2
+    },
+    {
+      "id": "aad6e6a3-34ae-4dfe-8f77-b8fa0c23f971",
+      "beforeImport": null,
+      "source": "Casablanca",
+      "afterImport": null,
+      "afterBackfill": "Casablanca",
+      "modified": 3
+    },
+    {
+      "id": "478f4bb0-578e-43ee-b5b8-d3fbfa4e791c",
+      "beforeImport": "absente",
+      "source": null,
+      "afterImport": null,
+      "afterBackfill": null,
+      "modified": 0
+    }
+  ],
+  "sharedOrigins": {
+    "company": "747fac96-7a77-4a69-9748-cb97b9cc9856",
+    "companyCampaign": "30537ad4-fc2e-4a5e-b0c2-2448a3db08d6",
+    "secondPerson": "94a6be71-38a8-4ddb-b25d-41e5b65eb26a",
+    "secondCampaign": "72dbef61-f5d1-4239-b470-4fa6bd5191d2"
+  },
+  "backfillChecks": {
+    "company": "63ec48b0-b297-44ec-ae5d-50f26bb2196c",
+    "companyReplay": 0,
+    "person": "153e238a-ee57-4997-a6c9-cac9b2138db8",
+    "concurrent": "ignoré — renseigné entre-temps"
+  },
+  "attempts": {
+    "personA": "6b205014-af15-40a6-b758-d283c4c2b4ab",
+    "personB": "aad6e6a3-34ae-4dfe-8f77-b8fa0c23f971",
+    "counts": [
+      2,
+      1
+    ],
+    "lastSuccess": [
+      "2026-12-01T10:00:00.000Z",
+      null
+    ],
+    "unsubscribePreserved": true
+  },
+  "views": [
+    {
+      "object": "company",
+      "id": "e988f7d6-3f86-4620-84e8-e68aaf0f00ed",
+      "view": "Apify",
+      "labels": [
+        "company_name",
+        "company_website",
+        "company_domain",
+        "company_linkedin",
+        "company_linkedin_uid",
+        "company_phone",
+        "industry",
+        "company_size",
+        "company_founded_year",
+        "company_description",
+        "company_technologies",
+        "keywords",
+        "company_street_address",
+        "company_full_address",
+        "company_city",
+        "company_state",
+        "company_postal_code",
+        "company_country",
+        "company_annual_revenue",
+        "company_annual_revenue_clean",
+        "company_total_funding",
+        "company_total_funding_clean"
+      ],
+      "names": [
+        "apifyCompanyName",
+        "apifyCompanyWebsite",
+        "apifyCompanyDomain",
+        "apifyCompanyLinkedin",
+        "apifyCompanyLinkedinUid",
+        "apifyCompanyPhone",
+        "apifyIndustry",
+        "apifyCompanySize",
+        "apifyCompanyFoundedYear",
+        "apifyCompanyDescription",
+        "apifyCompanyTechnologies",
+        "apifyKeywords",
+        "apifyCompanyStreetAddress",
+        "apifyCompanyFullAddress",
+        "apifyCompanyCity",
+        "apifyCompanyState",
+        "apifyCompanyPostalCode",
+        "apifyCompanyCountry",
+        "apifyCompanyAnnualRevenue",
+        "apifyCompanyAnnualRevenueClean",
+        "apifyCompanyTotalFunding",
+        "apifyCompanyTotalFundingClean"
+      ]
+    },
+    {
+      "object": "company",
+      "id": "221b950d-2a66-4577-aa47-da84832d3e3b",
+      "view": "Suivi de prospection",
+      "labels": [
+        "Name",
+        "Campagne d’origine",
+        "People",
+        "Activity Sector",
+        "Taille de l’entreprise"
+      ],
+      "names": [
+        "name",
+        "sectorOrigin",
+        "people",
+        "activitySector",
+        "sectorCompanySize"
+      ]
+    },
+    {
+      "object": "person",
+      "id": "54c28c66-0a41-4f0d-9f84-5556402a568d",
+      "view": "Apify",
+      "labels": [
+        "first_name",
+        "last_name",
+        "full_name",
+        "email",
+        "personal_email",
+        "mobile_number",
+        "linkedin",
+        "job_title",
+        "headline",
+        "seniority_level",
+        "functional_level",
+        "city",
+        "state",
+        "country"
+      ],
+      "names": [
+        "apifyFirstName",
+        "apifyLastName",
+        "apifyFullName",
+        "apifyEmail",
+        "apifyPersonalEmail",
+        "apifyMobileNumber",
+        "apifyLinkedin",
+        "apifyJobTitle",
+        "apifyHeadline",
+        "apifySeniorityLevel",
+        "apifyFunctionalLevel",
+        "apifyCity",
+        "apifyState",
+        "apifyCountry"
+      ]
+    },
+    {
+      "object": "person",
+      "id": "30a6dd29-4fcc-4876-8ad6-7f2d359745bf",
+      "view": "Suivi de prospection",
+      "labels": [
+        "Name",
+        "Campagne d’origine",
+        "Company",
+        "City",
+        "Désinscrit de la prospection",
+        "Dernier essai",
+        "Dernier succès"
+      ],
+      "names": [
+        "name",
+        "sectorOrigin",
+        "company",
+        "city",
+        "prospectingUnsubscribed",
+        "sectorSendStatus",
+        "sectorLastSuccess"
+      ]
+    }
+  ],
+  "browser": {
+    "apifyHeaders": {
+      "person": 14,
+      "company": 22
+    },
+    "originFilter": {
+      "query": "Origine vérifiée 30537ad4",
+      "openedFrom": [
+        "person",
+        "company"
+      ],
+      "campaign": "30537ad4-fc2e-4a5e-b0c2-2448a3db08d6"
+    }
+  }
+}

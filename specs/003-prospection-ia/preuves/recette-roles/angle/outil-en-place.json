@@ -1,0 +1,297 @@
+{
+  "entree": {
+    "parcours_id": "p-27db7ccc28",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": null,
+      "sources": [],
+      "observations": "La fiche produit officielle décrit un CRM qui résume déjà les visites pour cette équipe. Les commerciaux doivent encore saisir les échéances après chaque rendez-vous."
+    }
+  },
+  "appels": [
+    {
+      "tool": "classer_angles",
+      "arguments": {
+        "candidats": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "deja_couvert",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": []
+          },
+          {
+            "angle": "ventes",
+            "appui": 1,
+            "lien": 2,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Choisir les comptes à revoir",
+            "hypotheses": []
+          },
+          {
+            "angle": "charges",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Autoriser ou contester les frais",
+            "hypotheses": []
+          },
+          {
+            "angle": "valeur",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Valider le prochain accompagnement avec le client",
+            "hypotheses": []
+          }
+        ],
+        "parcours_id": "p-27db7ccc28"
+      },
+      "resultat": {
+        "candidats": [
+          {
+            "angle": "ventes",
+            "appui": 1,
+            "lien": 2,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Choisir les comptes à revoir",
+            "hypotheses": [],
+            "score": 3
+          }
+        ],
+        "exclusions": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "deja_couvert",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "deja_couvert"
+          },
+          {
+            "angle": "charges",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Autoriser ou contester les frais",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          },
+          {
+            "angle": "valeur",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "tache": "Valider le prochain accompagnement avec le client",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          }
+        ],
+        "finalistes": [
+          "ventes"
+        ],
+        "empreintes": {
+          "ventes": "b4f089d9f9e34ca58d23b60540a20dae081e23704ac08b115602d9f4c41ac89d"
+        },
+        "gagnant": {
+          "angle": "ventes",
+          "appui": 1,
+          "lien": 2,
+          "pertinence_poste": "inconnue",
+          "besoin_ia": "inconnu",
+          "tache": "Choisir les comptes à revoir",
+          "hypotheses": [],
+          "score": 3
+        },
+        "methode": "score_total"
+      }
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-27db7ccc28",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "dossier_justification": {
+        "contexte": {
+          "synthese_entreprise": null,
+          "synthese_destinataire": null,
+          "faits_determinants": [],
+          "indices_determinants": [],
+          "hypotheses": [],
+          "informations_manquantes": [],
+          "niveau_personnalisation": "C",
+          "justification_niveau": "Fonction inconnue"
+        },
+        "evaluations": [
+          {
+            "angle": "capacite",
+            "intitule": "Gagner en productivité",
+            "variante": "Gagner en productivité",
+            "processus_envisage": "Répartir les demandes entre les équipes",
+            "enjeu_metier": "Préparer davantage de dossiers à effectif constant",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "deja_couvert",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Besoin déjà couvert",
+            "justification_lien": "Besoin déjà couvert",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Besoin déjà couvert"
+          },
+          {
+            "angle": "ventes",
+            "intitule": "Levier de croissance",
+            "variante": "Levier de croissance",
+            "processus_envisage": "Choisir les comptes à revoir",
+            "enjeu_metier": "Libérer du temps commercial pour les clients",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 1,
+            "lien": 2,
+            "score_total": 3,
+            "justification_appui": "La fiche produit officielle décrit un CRM qui résume déjà les visites pour cette équipe. Les commerciaux doivent encore saisir les échéances après chaque rendez-vous.",
+            "justification_lien": "Libérer du temps commercial pour les clients",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "charges",
+            "intitule": "Optimisation des charges",
+            "variante": "Optimisation des charges",
+            "processus_envisage": "Autoriser ou contester les frais",
+            "enjeu_metier": "Éviter des dépenses injustifiées",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "valeur",
+            "intitule": "Créer un nouvel avantage concurrentiel",
+            "variante": "Créer un nouvel avantage concurrentiel",
+            "processus_envisage": "Valider le prochain accompagnement avec le client",
+            "enjeu_metier": "Permettre au client d’anticiper son accompagnement",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          }
+        ],
+        "decision": {
+          "angle_retenu": "ventes",
+          "variante_retenue": "Levier de croissance",
+          "score_retenu": 3,
+          "angles_finalistes": [
+            "ventes"
+          ],
+          "methode_departage": "score_total",
+          "justification_selection": "Choisir les comptes à revoir",
+          "benefice_principal": "Libérer du temps commercial pour les clients",
+          "enjeu_dirigeant": "Libérer du temps commercial pour les clients"
+        },
+        "tracabilite": {
+          "version_profil_commercial": "v1",
+          "version_regles_notation": "FR-012-v1",
+          "references_sources": [],
+          "issue": "exploitable",
+          "motif_decision": "La fiche produit officielle décrit un CRM qui résume déjà les visites pour cette équipe. Les commerciaux doivent encore saisir les échéances après chaque rendez-vous."
+        }
+      },
+      "brief_commercial": {
+        "angle_retenu": "ventes",
+        "variante_retenue": "Levier de croissance",
+        "benefice_principal": "Libérer du temps commercial pour les clients",
+        "niveau_personnalisation": "C",
+        "proposition": {
+          "processus_metier": "Choisir les comptes à revoir",
+          "point_depart": "les besoins exprimés",
+          "aboutissement": "Choisir les comptes à revoir",
+          "continuite_processus": "Rapprocher les besoins exprimés avec les offres et engagements avant la décision",
+          "donnees_a_consolider": "les besoins exprimés et les offres et engagements",
+          "methode_consolidation": "Relier les éléments par dossier et période",
+          "valeur_consolidation": "Faire apparaître les écarts",
+          "contribution_agent_ia": "Comparer les options selon les écarts observés",
+          "regles_metier": "Respecter les priorités validées",
+          "decision_humaine": "Choisir les comptes à revoir",
+          "resultat_attendu": "Libérer du temps commercial pour les clients",
+          "indicateur_potentiel": null,
+          "proposition_valeur": "Choisir les comptes à revoir pour libérer du temps commercial pour les clients"
+        },
+        "directives": {
+          "orientation_discours": "Choisir les comptes à revoir",
+          "niveau_discours": null,
+          "element_accroche": "Choisir les comptes à revoir",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Libérer du temps commercial pour les clients",
+          "type_appel_action": "orientation",
+          "points_a_eviter": [
+            "Ne pas présumer des données disponibles"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837c-9e4a-7b12-ba63-e7e51bd1c6c2"
+  ],
+  "session": "01a2837c-a929-7f13-a5bc-0df75597469c",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une évaluation par angle distinct. Justifier les exclusions et ne transférer au Writer que la proposition retenue.": {
+      "passage": "Choisir les comptes à revoir",
+      "justification": "Les quatre évaluations séparent pistes exclues et admissibles. Le brief ne contient que l’angle ventes après départage par score_total.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

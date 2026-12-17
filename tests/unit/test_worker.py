@@ -120,3 +120,57 @@ def test_waiting_projection_and_retry_deadline_survive_restart(config_env):
         row = reopened.get("ws", "a")
         assert row["reason"] == "start_timeout" and row["next_check"] == expected
     assert runner.submit.call_count == 1
+
+
+def test_new_generation_preserves_initial_start_and_budget(config_env):
+    cfg = Settings.from_env(config_env)
+    store = Store(cfg.database_path)
+    store.admit("ws", "a", {}, 0)
+    row = store.reserve(1, 30)
+    store.transition(row["rank"], state="running", started=2, run_id="old", checks=2)
+    store.restore_generation(row["rank"], 3)
+    fresh = Store(cfg.database_path).reserve(4, 30)
+    assert (fresh["generation"], fresh["checks"], fresh["started"]) == (2, 2, 2)
+    assert fresh["submission_key"] != row["submission_key"]
+
+
+def test_restart_between_rows_keeps_lot_and_initial_start(config_env):
+    import time
+    from uuid import uuid4
+    from enrich.run_data import collect_rows, progress
+    from enrich.nodes.filter_emails import filter_rows
+    from enrich.nodes.verify import verify_rows
+
+    cfg = Settings.from_env(config_env)
+    identifier = str(uuid4())
+    work = cfg.work_dir / identifier
+    work.mkdir(parents=True)
+    store = Store(cfg.database_path)
+    now = time.time()
+    store.admit("ws", identifier, {}, now)
+    row = store.reserve(now, 30)
+    store.transition(
+        row["rank"],
+        state="running",
+        run_id="interrupted",
+        started=now,
+        deadline=now + 60,
+    )
+    raw = [{"email": f"p{i}@example.test"} for i in range(2)]
+    batch = collect_rows(work, cfg.archive_dir, identifier, "lot", raw)
+    verify_rows(
+        work,
+        filter_rows(work, batch),
+        lambda emails: [{"email": x, "result": "ok"} for x in emails],
+    )
+    progress(work, activeStage="importation", confirmedStage="qualite")
+    runner = Mock()
+    runner.observe.return_value = {"terminal": "failed"}
+    Worker(cfg, store, runner).tick(now + 1)
+    fresh = store.get("ws", identifier)
+    assert (
+        fresh["generation"] == 2
+        and fresh["state"] == "queued"
+        and fresh["started"] == now
+    )
+    assert (work / "leads.sqlite").is_file() and not store.outstanding(row["rank"])

@@ -1,3 +1,4 @@
+import { CRITERIA_COMPONENT } from "../components/CampaignCriteria";
 import { RECORD_COMPONENT } from "../components/CampaignRecord";
 import { CAMPAIGN_OBJECT } from "../objects/campaign";
 import {
@@ -34,12 +35,10 @@ export default definePageLayout({
         {
           universalIdentifier: "ef765fd6-f48b-46e8-91ca-daf557752323",
           title: "Critères de recherche",
-          type: "FIELD",
-          objectUniversalIdentifier: CAMPAIGN_OBJECT,
+          type: "FRONT_COMPONENT",
           configuration: {
-            configurationType: "FIELD",
-            fieldMetadataId: "266e7691-16d2-44a8-aa70-77aab17f725c",
-            fieldDisplayMode: "FIELD",
+            configurationType: "FRONT_COMPONENT",
+            frontComponentUniversalIdentifier: CRITERIA_COMPONENT,
           },
         },
         {

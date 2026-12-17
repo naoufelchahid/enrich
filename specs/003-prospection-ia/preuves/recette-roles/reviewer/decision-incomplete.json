@@ -1,0 +1,189 @@
+{
+  "entree": {
+    "parcours_id": "p-fa2550f700",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "proposition": {
+          "contribution_agent_ia": "Automatiser les rappels"
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nQuand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place. Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période. À partir de ces données, un agent IA sur mesure pourrait comparer plusieurs répartitions de la charge. Vous pourriez ainsi décider quelles demandes absorber à effectif constant.\n\nEst-ce une priorité pour votre direction ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "0d1f60dcbf73dcb5f462e9565b639c1e345391acaa2ca0012610d2ad1ed52741",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-fa2550f700",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "examen",
+    "motif": "Brief commercial incomplet, décision à vérifier",
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "0d1f60dcbf73dcb5f462e9565b639c1e345391acaa2ca0012610d2ad1ed52741",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": null,
+      "angle_controle": null,
+      "verdict": "examen",
+      "motif": "Brief commercial incomplet, décision à vérifier",
+      "points_forts": [],
+      "corrections": [],
+      "preuves": [],
+      "motif_examen_humain": "Brief commercial incomplet, décision à vérifier",
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "comprehension_message": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "enjeu_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "benefice_percu": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "valeur_percue": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "credibilite": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "points_mefiance": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "coherence_angle": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "portee_processus": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "valorisation_donnees": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "pertinence_ia": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "unicite_benefice": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "coherence_appel_action": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "respect_tonalite": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "expressions_interdites": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "indeterminable",
+          "observation": "Brief commercial incomplet, décision à vérifier"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-99c3-7e43-9b49-cb943d9b6961"
+  ],
+  "session": "01a2837e-a780-7bc3-b1d6-64f130f73d05",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "examen. Identifier la décision incomplète, sans demander au Writer de choisir un processus.": {
+      "passage": "Brief commercial incomplet, décision à vérifier",
+      "justification": "Le brief incomplet est renvoyé pour vérification sans déléguer le choix du processus au rédacteur.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

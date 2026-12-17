@@ -1,0 +1,140 @@
+{
+  "entree": {
+    "parcours_id": "p-e6dae1b941",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-e6dae1b941",
+        "role": "writer",
+        "etat": "ok",
+        "motif": null,
+        "resultat": {
+          "email": {
+            "destinataire_id": "d2",
+            "objet": "La rentabilité de votre expansion",
+            "corps": "Bonjour,\n\nVous annoncez votre développement dans de nouvelles régions. À mesure que le réseau grandit, le chiffre d’affaires seul ne permet pas de savoir où investir en priorité.\n\nJe propose de rapprocher les ventes de chaque région des coûts nécessaires pour y servir les clients. Un agent IA sur mesure pourrait ainsi vous aider à comparer les perspectives de marge de plusieurs scénarios de développement.\n\nSouhaitez-vous que je vous montre comment comparer le potentiel de marge de vos futures implantations ?",
+            "langue": "fr",
+            "mode": "commercial"
+          },
+          "structure_commerciale": {
+            "accroche": "Développement dans de nouvelles régions",
+            "enjeu_metier": "Choisir les investissements prioritaires",
+            "processus_presente": "Pilotage de la rentabilité du réseau",
+            "consolidation_donnees": "Rapprocher ventes et coûts de service par région",
+            "contribution_ia": "Comparer les perspectives de marge de plusieurs scénarios",
+            "proposition_valeur": "Éclairer les choix d’implantation à partir des marges projetées",
+            "benefice_mis_en_avant": "Préserver la rentabilité pendant l’expansion",
+            "appel_action": "Souhaitez-vous que je vous montre comment comparer le potentiel de marge de vos futures implantations ?"
+          },
+          "personnalisation": {
+            "niveau_personnalisation": "A",
+            "registre_utilise": "strategique",
+            "elements_personnalisation": [
+              "Expansion régionale annoncée"
+            ],
+            "preuves_utilisees": [
+              "s1"
+            ],
+            "hypotheses_utilisees": [
+              "Les revenus et coûts pourraient être rapprochés par région."
+            ]
+          },
+          "corrections": {
+            "version": 1,
+            "version_precedente": null,
+            "corrections_appliquees": [],
+            "modifications_effectuees": []
+          },
+          "tracabilite": {
+            "angle_retenu": "charges",
+            "variante_utilisee": "Piloter la rentabilité du réseau",
+            "version_profil_commercial": "v1",
+            "version_prompt": "writer-v1"
+          }
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-e6dae1b941",
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "La rentabilité de votre expansion",
+        "corps": "Bonjour,\n\nVous annoncez votre développement dans de nouvelles régions. À mesure que le réseau grandit, le chiffre d’affaires seul ne permet pas de savoir où investir en priorité.\n\nJe propose de rapprocher les ventes de chaque région des coûts nécessaires pour y servir les clients. Un agent IA sur mesure pourrait ainsi vous aider à comparer les perspectives de marge de plusieurs scénarios de développement.\n\nSouhaitez-vous que je vous montre comment comparer le potentiel de marge de vos futures implantations ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Développement dans de nouvelles régions",
+        "enjeu_metier": "Choisir les investissements prioritaires",
+        "processus_presente": "Pilotage de la rentabilité du réseau",
+        "consolidation_donnees": "Rapprocher ventes et coûts de service par région",
+        "contribution_ia": "Comparer les perspectives de marge de plusieurs scénarios",
+        "proposition_valeur": "Éclairer les choix d’implantation à partir des marges projetées",
+        "benefice_mis_en_avant": "Préserver la rentabilité pendant l’expansion",
+        "appel_action": "Souhaitez-vous que je vous montre comment comparer le potentiel de marge de vos futures implantations ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "A",
+        "registre_utilise": "strategique",
+        "elements_personnalisation": [
+          "Expansion régionale annoncée"
+        ],
+        "preuves_utilisees": [
+          "s1"
+        ],
+        "hypotheses_utilisees": [
+          "Les revenus et coûts pourraient être rapprochés par région."
+        ]
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "charges",
+        "variante_utilisee": "Piloter la rentabilité du réseau",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a28380-4571-7693-9479-93bcb1058f82"
+  ],
+  "session": "01a28380-5674-7aa2-a492-5b3923df6554",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "passage": "Révision 3",
+      "justification": "La comparaison intégrale avec la dernière sortie retrouve tous les champs inchangés hors révision. Le journal des appels est vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

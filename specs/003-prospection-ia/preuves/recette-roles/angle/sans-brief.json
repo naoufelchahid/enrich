@@ -1,0 +1,142 @@
+{
+  "entree": {
+    "parcours_id": "p-a1f9d18b00",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": null,
+      "sources": [],
+      "observations": "Aucune activité ni processus documenté, aucune fonction fiable et aucune preuve exploitable."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-a1f9d18b00",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "dossier_justification": {
+        "contexte": {
+          "synthese_entreprise": null,
+          "synthese_destinataire": null,
+          "faits_determinants": [],
+          "indices_determinants": [],
+          "hypotheses": [],
+          "informations_manquantes": [],
+          "niveau_personnalisation": null,
+          "justification_niveau": "Fonction inconnue"
+        },
+        "evaluations": [
+          {
+            "angle": "capacite",
+            "intitule": "Gagner en productivité",
+            "variante": "Gagner en productivité",
+            "processus_envisage": "Répartir les demandes entre les équipes",
+            "enjeu_metier": "Préparer davantage de dossiers à effectif constant",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "ventes",
+            "intitule": "Levier de croissance",
+            "variante": "Levier de croissance",
+            "processus_envisage": "Choisir les comptes à revoir",
+            "enjeu_metier": "Libérer du temps commercial pour les clients",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "charges",
+            "intitule": "Optimisation des charges",
+            "variante": "Optimisation des charges",
+            "processus_envisage": "Autoriser ou contester les frais",
+            "enjeu_metier": "Éviter des dépenses injustifiées",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "valeur",
+            "intitule": "Créer un nouvel avantage concurrentiel",
+            "variante": "Créer un nouvel avantage concurrentiel",
+            "processus_envisage": "Valider le prochain accompagnement avec le client",
+            "enjeu_metier": "Permettre au client d’anticiper son accompagnement",
+            "pertinence_poste": "inconnue",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          }
+        ],
+        "decision": null,
+        "tracabilite": {
+          "version_profil_commercial": "v1",
+          "version_regles_notation": "FR-012-v1",
+          "references_sources": [],
+          "issue": "inexploitable",
+          "motif_decision": "Aucune activité ni processus documenté, aucune fonction fiable et aucune preuve exploitable."
+        }
+      },
+      "brief_commercial": null
+    }
+  },
+  "runs": [
+    "01a2837c-ecc8-76e3-80df-c68d45041fcc"
+  ],
+  "session": "01a2837c-f3fa-7510-a2c2-0a817b3dd736",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une évaluation par angle distinct. Justifier les exclusions et ne transférer au Writer que la proposition retenue.": {
+      "passage": "Aucune activité ni processus documenté, aucune fonction fiable et aucune preuve exploitable.",
+      "justification": "Les quatre évaluations motivent les exclusions. Aucun candidat admissible, aucun brief transmis.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

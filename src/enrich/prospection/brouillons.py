@@ -1,0 +1,275 @@
+"""Essai local isolé du Sender, de ses sélections et de son plafond."""
+
+import json
+from datetime import UTC, datetime, timedelta
+from hashlib import sha256
+from typing import Literal
+from zoneinfo import ZoneInfo
+
+from pydantic import Field, model_validator
+
+from enrich.crm import Twenty, email_key
+
+from .enveloppes import Ferme
+from .journal import Conflit, opposition
+from .plan import Plage, Plan, creneau
+
+BOITE = "n.chahid@contextelab.ma"
+ZONE = ZoneInfo("Africa/Casablanca")
+
+
+class Options(Ferme):
+    campagnes: list[str] = Field(default_factory=list)
+    choix: list[str] = Field(default_factory=list)
+    debut: str = "09:00"
+    fin: str = "18:00"
+    jours: list[int] = Field(default_factory=lambda: [1, 2, 3, 4, 5], min_length=1)
+    plafond: int = Field(default=28, ge=1, le=1000)
+    minutes: int = Field(default=10, ge=1, le=1440)
+
+    def plan(self):
+        return Plan(
+            operation="brouillons",
+            version=1,
+            expediteur=BOITE,
+            fuseau=ZONE.key,
+            jours=self.jours,
+            plages=[Plage(debut=self.debut, fin=self.fin)],
+            plafond=self.plafond,
+        )
+
+    @model_validator(mode="after")
+    def verifier(self):
+        self.plan()
+        if len(set(self.choix)) != len(self.choix):
+            raise ValueError("Doublon")
+        return self
+
+
+class Commande(Ferme):
+    mode: Literal["lire", "sauver", "demarrer", "pause"]
+    version: int | None = None
+    options: Options | None = None
+
+
+class Etat(Ferme):
+    version: int = 0
+    actif: bool = False
+    options: Options = Field(default_factory=Options)
+    dates: dict[str, float] = Field(default_factory=dict)
+    refus: dict[str, str] = Field(default_factory=dict)
+    incident: str = ""
+    en_cours: str = ""
+    empreintes: dict[str, str] = Field(default_factory=dict)
+    dernier: float | None = None
+    traces: dict[str, list[str]] = Field(default_factory=dict)
+    angles: dict[str, str] = Field(default_factory=dict)
+
+
+def lire(db, espace):
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS campagnes_brouillons(espace TEXT PRIMARY KEY, etat TEXT NOT NULL)"
+    )
+    row = db.execute(
+        "SELECT etat FROM campagnes_brouillons WHERE espace=?", (espace,)
+    ).fetchone()
+    return Etat.model_validate_json(row[0]) if row else Etat()
+
+
+def ecrire(db, espace, e):
+    e.version += 1
+    db.execute(
+        "INSERT OR REPLACE INTO campagnes_brouillons VALUES(?,?)",
+        (espace, e.model_dump_json()),
+    )
+
+
+def prochaine(e, maintenant):
+    plan = e.options.plan()
+    dates = [datetime.fromtimestamp(x, UTC) for x in e.dates.values()]
+    derniere = max([d.timestamp() for d in dates] + [e.dernier or 0])
+    t = (
+        max(
+            maintenant,
+            datetime.fromtimestamp(derniere, UTC)
+            + timedelta(minutes=e.options.minutes),
+        )
+        if derniere
+        else maintenant
+    )
+    for i in range(9):
+        jour = t.astimezone(ZONE).date() + timedelta(days=i)
+        if sum(d.astimezone(ZONE).date() == jour for d in dates) >= plan.plafond:
+            continue
+        debut = datetime.fromisoformat(f"{jour}T{e.options.debut}").replace(tzinfo=ZONE)
+        candidat = max(t, debut.astimezone(UTC))
+        if creneau(plan, candidat):
+            return candidat
+    raise Conflit("Plage indisponible")
+
+
+def pages(client, collection, profondeur):
+    params = {"depth": profondeur, "limit": 60}
+    while True:
+        r = client.get(collection, params=params).raise_for_status().json()
+        yield from r["data"][collection]
+        info = r["pageInfo"]
+        if not info["hasNextPage"]:
+            return
+        if not info["endCursor"] or info["endCursor"] == params.get("starting_after"):
+            raise Conflit("Pagination invalide")
+        params["starting_after"] = info["endCursor"]
+
+
+def catalogue(settings):
+    with Twenty(settings).client as client:
+        campagnes = {
+            p: c
+            for c in pages(client, "sectorCampaigns", 0)
+            if c["authorizedAccount"] == settings.account_id
+            and c["campaignState"] == "succeeded"
+            for p in c.get("createdPeople") or []
+        }
+        lignes = []
+        for p in pages(client, "people", 1):
+            c = campagnes.get(p["id"])
+            if not c:
+                continue
+            co = p.get("company") or {}
+            a = email_key(p)
+            motif = ""
+            if not co.get("name"):
+                motif = "Entreprise non renseignée"
+            elif (
+                not a
+                or p["prospectingUnsubscribed"] not in (False, None)
+                or p.get("sectorSendStatus") != "PENDING"
+                or p.get("campaignStatus")
+                or p.get("prospectionStatus") not in (None, "NONE")
+                or a.endswith("@contextelab.ma")
+            ):
+                motif = "Adresse absente, fiche déjà traitée ou exclue"
+            lignes.append(
+                {
+                    "id": p["id"],
+                    "nom": " ".join(
+                        filter(
+                            None,
+                            [p["name"].get("firstName"), p["name"].get("lastName")],
+                        )
+                    ),
+                    "identite": p["name"],
+                    "adresse": a,
+                    "origine": c["id"],
+                    "campagne": c["name"],
+                    "poste": p["jobTitle"],
+                    "entreprise": p["companyId"],
+                    "societe": co.get("name") or "",
+                    "description": (co.get("apifyCompanyDescription") or "")[:3500],
+                    "secteur": (p.get("sectorPersonSource") or {}).get("industry"),
+                    "statut": p.get("campaignStatus"),
+                    "motif": motif,
+                }
+            )
+        return lignes
+
+
+def empreinte(ligne):
+    return sha256(json.dumps(ligne, sort_keys=True).encode()).hexdigest()
+
+
+def motif(db, e, l):
+    p = l["id"]
+    if p in e.dates:
+        return "Déposé"
+    if p == e.en_cours:
+        return "Dépôt à vérifier"
+    if p in e.refus:
+        return e.refus[p]
+    if l["motif"]:
+        return l["motif"]
+    adresse = l["adresse"]
+    if (
+        opposition(db, p, adresse)
+        or db.execute("SELECT 1 FROM pr_cibles WHERE cle=?", (adresse,)).fetchone()
+    ):
+        return "Adresse opposée ou réservée"
+    if not db.execute(
+        """SELECT 1 FROM writes w JOIN campaigns c ON w.rank=c.rank
+        WHERE w.crm_id=? AND c.campaign_id=? AND w.operation=? AND w.outcome='created' AND w.resolved=1""",
+        (p, l["origine"], "email:" + adresse),
+    ).fetchone():
+        return "Import qualifié à vérifier"
+    return ""
+
+
+def afficher(t):
+    return t.astimezone(ZONE).strftime("%d/%m/%Y à %H:%M:%S")
+
+
+def piloter(db, settings, cmd, droits, lot):
+    espace = settings.workspace_id
+    e = lire(db, espace)
+    lignes = []
+    dernier = None
+    ecarts = {}
+    for id, t in sorted(e.dates.items(), key=lambda r: r[1]):
+        if dernier is not None:
+            ecarts[id] = int(t - dernier)
+        dernier = t
+    for l in lot:
+        id = l["id"]
+        if id not in droits:
+            continue
+        ligne = {
+            k: l[k] for k in ("id", "nom", "campagne", "origine", "societe", "poste")
+        }
+        ligne["motif"] = motif(db, e, l)
+        if id in e.dates:
+            ligne.update(
+                date=afficher(datetime.fromtimestamp(e.dates[id], UTC)),
+                ecart=ecarts.get(id),
+            )
+        lignes.append(ligne)
+    eligibles = {l["id"] for l in lignes if not l["motif"]}
+    if cmd.mode != "lire":
+        if cmd.version != e.version:
+            raise Conflit()
+        if cmd.mode == "pause":
+            e.actif = False
+        else:
+            o = cmd.options
+            if e.actif or e.en_cours or not o or not set(o.choix) <= eligibles:
+                raise Conflit()
+            groupes = {l["origine"] for l in lignes}
+            fiches = {
+                l["id"]: l
+                for l in lot
+                if l["id"] in o.choix and l["origine"] in o.campagnes
+            }
+            if (
+                not set(o.campagnes) <= groupes
+                or set(fiches) != set(o.choix)
+                or len({l["adresse"] for l in fiches.values()}) != len(fiches)
+            ):
+                raise Conflit("Campagne invalide ou doublon")
+            e.empreintes = {p: empreinte(l) for p, l in fiches.items()}
+            e.options = o
+            e.actif = cmd.mode == "demarrer"
+            if e.actif and not o.choix:
+                raise Conflit()
+            e.incident = ""
+        ecrire(db, espace, e)
+    opts = e.options.model_dump()
+    opts["choix"] = [p for p in e.options.choix if p in eligibles]
+    return {
+        "version": e.version,
+        "actif": e.actif,
+        "verrou": bool(e.en_cours),
+        "options": opts,
+        "lignes": lignes,
+        "incident": e.incident,
+        "prochain": afficher(prochaine(e, datetime.now(UTC)))
+        if e.actif and not e.en_cours
+        else "",
+    }

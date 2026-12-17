@@ -1,0 +1,799 @@
+{
+  "profile": "openengine.graph.full/v1",
+  "initialInput": {
+    "kind": "record",
+    "fields": {
+      "task": {
+        "type": {
+          "kind": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "policy": {
+    "policy": "policy.native-v2@1",
+    "default": "deny"
+  },
+  "root": {
+    "kind": "seq",
+    "name": "pilotage",
+    "state": {
+      "kind": "record",
+      "fields": {
+        "task": {
+          "type": {
+            "kind": "string"
+          },
+          "required": true
+        }
+      }
+    },
+    "children": [
+      {
+        "kind": "verifier",
+        "name": "lire_journal",
+        "worker": "lire_journal.script@1",
+        "input": {
+          "kind": "record",
+          "fields": {
+            "task": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "output": {
+          "kind": "null"
+        },
+        "inputBindings": [
+          {
+            "target": [
+              "task"
+            ],
+            "value": {
+              "source": "state",
+              "path": [
+                "task"
+              ]
+            }
+          }
+        ],
+        "writeBindings": [],
+        "attempts": 1,
+        "signals": {
+          "decision": [
+            "debut",
+            "retour"
+          ]
+        },
+        "diagnostic": {
+          "kind": "null"
+        }
+      },
+      {
+        "kind": "choice",
+        "name": "phase",
+        "state": {
+          "kind": "record",
+          "fields": {
+            "task": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "branches": [
+          {
+            "when": {
+              "kind": "in",
+              "value": {
+                "name": "lire_journal",
+                "source": "signal",
+                "field": "decision"
+              },
+              "labels": [
+                "debut"
+              ]
+            },
+            "node": {
+              "kind": "seq",
+              "name": "preparer",
+              "state": {
+                "kind": "record",
+                "fields": {
+                  "task": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "step",
+                  "name": "lire_plan",
+                  "worker": "lire_plan.script@1",
+                  "input": {
+                    "kind": "record",
+                    "fields": {
+                      "task": {
+                        "type": {
+                          "kind": "string"
+                        },
+                        "required": true
+                      }
+                    }
+                  },
+                  "output": {
+                    "kind": "null"
+                  },
+                  "inputBindings": [
+                    {
+                      "target": [
+                        "task"
+                      ],
+                      "value": {
+                        "source": "state",
+                        "path": [
+                          "task"
+                        ]
+                      }
+                    }
+                  ],
+                  "writeBindings": [],
+                  "attempts": 1
+                },
+                {
+                  "kind": "choice",
+                  "name": "lire_plan_check",
+                  "state": {
+                    "kind": "record",
+                    "fields": {
+                      "task": {
+                        "type": {
+                          "kind": "string"
+                        },
+                        "required": true
+                      }
+                    }
+                  },
+                  "branches": [
+                    {
+                      "when": {
+                        "kind": "in",
+                        "value": {
+                          "name": "lire_plan",
+                          "source": "error",
+                          "field": null
+                        },
+                        "labels": [
+                          "crash",
+                          "malformed",
+                          "refusal",
+                          "timeout"
+                        ]
+                      },
+                      "node": {
+                        "kind": "fail",
+                        "name": "lire_plan_failed",
+                        "reason": "lire_plan_failed"
+                      }
+                    }
+                  ],
+                  "otherwise": {
+                    "kind": "seq",
+                    "name": "after_lire_plan",
+                    "state": {
+                      "kind": "record",
+                      "fields": {
+                        "task": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "step",
+                        "name": "choisir",
+                        "worker": "choisir.script@1",
+                        "input": {
+                          "kind": "record",
+                          "fields": {
+                            "task": {
+                              "type": {
+                                "kind": "string"
+                              },
+                              "required": true
+                            }
+                          }
+                        },
+                        "output": {
+                          "kind": "null"
+                        },
+                        "inputBindings": [
+                          {
+                            "target": [
+                              "task"
+                            ],
+                            "value": {
+                              "source": "state",
+                              "path": [
+                                "task"
+                              ]
+                            }
+                          }
+                        ],
+                        "writeBindings": [],
+                        "attempts": 1
+                      },
+                      {
+                        "kind": "choice",
+                        "name": "choisir_check",
+                        "state": {
+                          "kind": "record",
+                          "fields": {
+                            "task": {
+                              "type": {
+                                "kind": "string"
+                              },
+                              "required": true
+                            }
+                          }
+                        },
+                        "branches": [
+                          {
+                            "when": {
+                              "kind": "in",
+                              "value": {
+                                "name": "choisir",
+                                "source": "error",
+                                "field": null
+                              },
+                              "labels": [
+                                "crash",
+                                "malformed",
+                                "refusal",
+                                "timeout"
+                              ]
+                            },
+                            "node": {
+                              "kind": "fail",
+                              "name": "choisir_failed",
+                              "reason": "choisir_failed"
+                            }
+                          }
+                        ],
+                        "otherwise": {
+                          "kind": "seq",
+                          "name": "after_choisir",
+                          "state": {
+                            "kind": "record",
+                            "fields": {
+                              "task": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "children": [
+                            {
+                              "kind": "step",
+                              "name": "reserver",
+                              "worker": "reserver.script@1",
+                              "input": {
+                                "kind": "record",
+                                "fields": {
+                                  "task": {
+                                    "type": {
+                                      "kind": "string"
+                                    },
+                                    "required": true
+                                  }
+                                }
+                              },
+                              "output": {
+                                "kind": "null"
+                              },
+                              "inputBindings": [
+                                {
+                                  "target": [
+                                    "task"
+                                  ],
+                                  "value": {
+                                    "source": "state",
+                                    "path": [
+                                      "task"
+                                    ]
+                                  }
+                                }
+                              ],
+                              "writeBindings": [],
+                              "attempts": 1
+                            },
+                            {
+                              "kind": "choice",
+                              "name": "reserver_check",
+                              "state": {
+                                "kind": "record",
+                                "fields": {
+                                  "task": {
+                                    "type": {
+                                      "kind": "string"
+                                    },
+                                    "required": true
+                                  }
+                                }
+                              },
+                              "branches": [
+                                {
+                                  "when": {
+                                    "kind": "in",
+                                    "value": {
+                                      "name": "reserver",
+                                      "source": "error",
+                                      "field": null
+                                    },
+                                    "labels": [
+                                      "crash",
+                                      "malformed",
+                                      "refusal",
+                                      "timeout"
+                                    ]
+                                  },
+                                  "node": {
+                                    "kind": "fail",
+                                    "name": "reserver_failed",
+                                    "reason": "reserver_failed"
+                                  }
+                                }
+                              ],
+                              "otherwise": {
+                                "kind": "seq",
+                                "name": "after_reserver",
+                                "state": {
+                                  "kind": "record",
+                                  "fields": {
+                                    "task": {
+                                      "type": {
+                                        "kind": "string"
+                                      },
+                                      "required": true
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "step",
+                                    "name": "transmettre",
+                                    "worker": "transmettre.script@1",
+                                    "input": {
+                                      "kind": "record",
+                                      "fields": {
+                                        "task": {
+                                          "type": {
+                                            "kind": "string"
+                                          },
+                                          "required": true
+                                        }
+                                      }
+                                    },
+                                    "output": {
+                                      "kind": "null"
+                                    },
+                                    "inputBindings": [
+                                      {
+                                        "target": [
+                                          "task"
+                                        ],
+                                        "value": {
+                                          "source": "state",
+                                          "path": [
+                                            "task"
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    "writeBindings": [],
+                                    "attempts": 1
+                                  },
+                                  {
+                                    "kind": "choice",
+                                    "name": "transmettre_check",
+                                    "state": {
+                                      "kind": "record",
+                                      "fields": {
+                                        "task": {
+                                          "type": {
+                                            "kind": "string"
+                                          },
+                                          "required": true
+                                        }
+                                      }
+                                    },
+                                    "branches": [
+                                      {
+                                        "when": {
+                                          "kind": "in",
+                                          "value": {
+                                            "name": "transmettre",
+                                            "source": "error",
+                                            "field": null
+                                          },
+                                          "labels": [
+                                            "crash",
+                                            "malformed",
+                                            "refusal",
+                                            "timeout"
+                                          ]
+                                        },
+                                        "node": {
+                                          "kind": "fail",
+                                          "name": "transmettre_failed",
+                                          "reason": "transmettre_failed"
+                                        }
+                                      }
+                                    ],
+                                    "otherwise": {
+                                      "kind": "seq",
+                                      "name": "after_transmettre",
+                                      "state": {
+                                        "kind": "record",
+                                        "fields": {
+                                          "task": {
+                                            "type": {
+                                              "kind": "string"
+                                            },
+                                            "required": true
+                                          }
+                                        }
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "succeed",
+                                          "name": "preparer_fin",
+                                          "output": {
+                                            "kind": "null"
+                                          },
+                                          "bindings": []
+                                        }
+                                      ],
+                                      "promotedStatePaths": []
+                                    },
+                                    "promotedStatePaths": []
+                                  }
+                                ],
+                                "promotedStatePaths": []
+                              },
+                              "promotedStatePaths": []
+                            }
+                          ],
+                          "promotedStatePaths": []
+                        },
+                        "promotedStatePaths": []
+                      }
+                    ],
+                    "promotedStatePaths": []
+                  },
+                  "promotedStatePaths": []
+                }
+              ],
+              "promotedStatePaths": []
+            }
+          }
+        ],
+        "otherwise": {
+          "kind": "seq",
+          "name": "retour",
+          "state": {
+            "kind": "record",
+            "fields": {
+              "task": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": true
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "step",
+              "name": "synchroniser",
+              "worker": "synchroniser.script@1",
+              "input": {
+                "kind": "record",
+                "fields": {
+                  "task": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "output": {
+                "kind": "null"
+              },
+              "inputBindings": [
+                {
+                  "target": [
+                    "task"
+                  ],
+                  "value": {
+                    "source": "state",
+                    "path": [
+                      "task"
+                    ]
+                  }
+                }
+              ],
+              "writeBindings": [],
+              "attempts": 1
+            },
+            {
+              "kind": "choice",
+              "name": "synchroniser_check",
+              "state": {
+                "kind": "record",
+                "fields": {
+                  "task": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "branches": [
+                {
+                  "when": {
+                    "kind": "in",
+                    "value": {
+                      "name": "synchroniser",
+                      "source": "error",
+                      "field": null
+                    },
+                    "labels": [
+                      "crash",
+                      "malformed",
+                      "refusal",
+                      "timeout"
+                    ]
+                  },
+                  "node": {
+                    "kind": "fail",
+                    "name": "synchroniser_failed",
+                    "reason": "synchroniser_failed"
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "seq",
+                "name": "after_synchroniser",
+                "state": {
+                  "kind": "record",
+                  "fields": {
+                    "task": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "step",
+                    "name": "confirmer",
+                    "worker": "confirmer.script@1",
+                    "input": {
+                      "kind": "record",
+                      "fields": {
+                        "task": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "output": {
+                      "kind": "null"
+                    },
+                    "inputBindings": [
+                      {
+                        "target": [
+                          "task"
+                        ],
+                        "value": {
+                          "source": "state",
+                          "path": [
+                            "task"
+                          ]
+                        }
+                      }
+                    ],
+                    "writeBindings": [],
+                    "attempts": 1
+                  },
+                  {
+                    "kind": "choice",
+                    "name": "confirmer_check",
+                    "state": {
+                      "kind": "record",
+                      "fields": {
+                        "task": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "branches": [
+                      {
+                        "when": {
+                          "kind": "in",
+                          "value": {
+                            "name": "confirmer",
+                            "source": "error",
+                            "field": null
+                          },
+                          "labels": [
+                            "crash",
+                            "malformed",
+                            "refusal",
+                            "timeout"
+                          ]
+                        },
+                        "node": {
+                          "kind": "fail",
+                          "name": "confirmer_failed",
+                          "reason": "confirmer_failed"
+                        }
+                      }
+                    ],
+                    "otherwise": {
+                      "kind": "seq",
+                      "name": "after_confirmer",
+                      "state": {
+                        "kind": "record",
+                        "fields": {
+                          "task": {
+                            "type": {
+                              "kind": "string"
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "children": [
+                        {
+                          "kind": "step",
+                          "name": "liberer",
+                          "worker": "liberer.script@1",
+                          "input": {
+                            "kind": "record",
+                            "fields": {
+                              "task": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "output": {
+                            "kind": "null"
+                          },
+                          "inputBindings": [
+                            {
+                              "target": [
+                                "task"
+                              ],
+                              "value": {
+                                "source": "state",
+                                "path": [
+                                  "task"
+                                ]
+                              }
+                            }
+                          ],
+                          "writeBindings": [],
+                          "attempts": 1
+                        },
+                        {
+                          "kind": "choice",
+                          "name": "liberer_check",
+                          "state": {
+                            "kind": "record",
+                            "fields": {
+                              "task": {
+                                "type": {
+                                  "kind": "string"
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "branches": [
+                            {
+                              "when": {
+                                "kind": "in",
+                                "value": {
+                                  "name": "liberer",
+                                  "source": "error",
+                                  "field": null
+                                },
+                                "labels": [
+                                  "crash",
+                                  "malformed",
+                                  "refusal",
+                                  "timeout"
+                                ]
+                              },
+                              "node": {
+                                "kind": "fail",
+                                "name": "liberer_failed",
+                                "reason": "liberer_failed"
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "kind": "seq",
+                            "name": "after_liberer",
+                            "state": {
+                              "kind": "record",
+                              "fields": {
+                                "task": {
+                                  "type": {
+                                    "kind": "string"
+                                  },
+                                  "required": true
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "kind": "succeed",
+                                "name": "retour_fin",
+                                "output": {
+                                  "kind": "null"
+                                },
+                                "bindings": []
+                              }
+                            ],
+                            "promotedStatePaths": []
+                          },
+                          "promotedStatePaths": []
+                        }
+                      ],
+                      "promotedStatePaths": []
+                    },
+                    "promotedStatePaths": []
+                  }
+                ],
+                "promotedStatePaths": []
+              },
+              "promotedStatePaths": []
+            }
+          ],
+          "promotedStatePaths": []
+        },
+        "promotedStatePaths": []
+      }
+    ],
+    "promotedStatePaths": []
+  }
+}

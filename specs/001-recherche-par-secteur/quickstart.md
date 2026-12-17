@@ -13,6 +13,9 @@ zeroshot --version
 
 L'implémentation doit fournir une configuration de test pour les trois intégrations simulées et documenter les paramètres du workspace Twenty, du compte autorisé, de la connexion serveur, de la SQLite persistante, du volume d’archives et des deux délais configurables et du plafond de l’intervalle entre vérifications de réconciliation. Le délai de confirmation du démarrage est de cinq minutes par défaut et celui d’exécution de deux heures par défaut. Pour la recette avec Twenty, démarrer l'API et le worker avec la même configuration et le même stockage, dans deux terminaux. Configurer le projet Twenty avec le SDK validé pour cette instance, puis installer le module dans l'espace de test avec la CLI locale du projet.
 
+Après l’installation, exécuter `.venv/bin/python -m enrich.company_workflow` avec les variables du workspace pour protéger les entreprises déjà attribuées à l’import. La [procédure de recette des rattachements](../002-correctifs-recette-sectorielle/quickstart.md#résultats-des-deux-reprises--sc-001) précise les droits requis.
+
+
 ```bash
 python -m uvicorn enrich.api:create_app --factory
 python -m enrich.worker

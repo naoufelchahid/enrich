@@ -58,7 +58,7 @@ def verify_rows(work, previous, lookup):
             categories[category] += 1
             linkedin += category == "ok" and present(json.loads(raw).get("linkedin"))
             db.execute("UPDATE leads SET category=? WHERE rank=?", (category, rank))
-    return dict(
+    batch = dict(
         previous,
         stage="qualite",
         counters=dict(
@@ -68,6 +68,11 @@ def verify_rows(work, previous, lookup):
             good_with_linkedin=linkedin,
         ),
     )
+
+    temporary = work / "qualified.tmp"
+    temporary.write_text(json.dumps(batch))
+    temporary.replace(work / "qualified.json")
+    return batch
 
 
 def verify(message):

@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-262ac8a7ec",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "validation_id": "v3",
+      "empreinte": "79474351d960dbeedb755895ac1ba400aad5ffb39d126c33ff1da5a7e8e6b882",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "absente",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "cible_id": "boite-atlas"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "verifier_standard",
+        "parcours_id": "p-262ac8a7ec",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "revision": 3,
+        "verdict": "unknown",
+        "cible_id": "boite-atlas",
+        "issue": "suspendu",
+        "soumission_engagee": false
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-262ac8a7ec",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Contrôle standard non valide (unknown)",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "suspendu",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a28350-bb9e-76b1-bbc0-7f6f922ee595",
+    "01a28350-cce6-7710-a0a0-00c46498724e"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"verifier_standard\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"suspendu\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "Le verdict inconnu entraîne une suspension sans soumission.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

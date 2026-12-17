@@ -1,0 +1,218 @@
+.campaign-module {
+  container-type: inline-size;
+}
+.campaign-form {
+  display: grid;
+  gap: 0;
+  box-sizing: border-box;
+  max-width: 68rem;
+  margin-inline: auto;
+  min-width: 0;
+  padding: clamp(20px, 4cqi, 48px) clamp(12px, 3cqi, 32px);
+  background: var(--t-background-primary, white);
+  color: var(--t-font-color-primary, #182d2e);
+  font:
+    16px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.campaign-form *,
+.campaign-form *::before {
+  box-sizing: border-box;
+}
+.campaign-form h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  letter-spacing: -0.035em;
+  font-size: clamp(26px, 4cqi, 42px);
+  line-height: 1.2;
+}
+.campaign-card {
+  margin: 0;
+  min-width: 0;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--t-border-color-medium, #d4dfda);
+}
+.campaign-card legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 16px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.campaign-grid {
+  clear: both;
+  display: grid;
+  gap: 16px;
+}
+.campaign-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.campaign-field label,
+.campaign-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.campaign-form small {
+  display: block;
+  font-size: 14px;
+  color: var(--t-font-color-secondary, #526764);
+}
+.campaign-form :is(input:not([type="checkbox"]), textarea, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--t-font-color-primary, #182d2e);
+  background: var(--t-background-primary, white);
+  border: 1px solid var(--t-border-color-strong, #809589);
+  border-radius: 8px;
+  font: inherit;
+}
+.campaign-form input:not([type="checkbox"]),
+.campaign-form textarea,
+.campaign-form select {
+  width: 100%;
+}
+.campaign-form textarea {
+  resize: vertical;
+}
+.campaign-form button {
+  cursor: pointer;
+  color: #14594f;
+  font-weight: 600;
+}
+.campaign-form button:hover {
+  background: #ddebe5;
+}
+.campaign-form :focus-visible,
+.campaign-option:focus-within {
+  outline: 3px solid #14594f;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+.campaign-options {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--t-border-color-strong, #809589);
+  border-radius: 8px;
+}
+.campaign-options-list {
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: 5px;
+}
+.campaign-option {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.campaign-option input {
+  accent-color: #164b42;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.campaign-tags,
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.campaign-tags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding-left: 8px;
+  background: #edf4f0;
+  border-radius: 8px;
+}
+.campaign-tags span button,
+.campaign-form .campaign-quiet {
+  background: transparent;
+  border-color: transparent;
+}
+.campaign-tags span button {
+  min-width: 44px;
+}
+.campaign-form .campaign-quiet {
+  text-decoration: underline;
+}
+.campaign-form .campaign-quiet:hover {
+  background: #edf4f0;
+}
+.campaign-actions {
+  flex-direction: column;
+}
+.campaign-form .campaign-primary {
+  background: #164b42;
+  color: white;
+  padding-inline: 16px;
+  border-color: transparent;
+}
+.campaign-form .campaign-primary:hover {
+  background: #123b38;
+}
+.campaign-form button:disabled {
+  background: #e7ece9;
+  color: #52615b;
+  cursor: default;
+}
+.campaign-form [aria-invalid="true"] {
+  border: 2px solid #8c2525;
+}
+.campaign-form small[role="alert"] {
+  color: #8c2525;
+}
+.campaign-refused,
+.campaign-unknown {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.campaign-refused {
+  color: #8c2525;
+  background: #fce9e8;
+}
+.campaign-unknown {
+  color: #774800;
+  background: #fff0d3;
+}
+@container (min-width: 620px) {
+  .campaign-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .campaign-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.campaign-actions {
+  padding-top: 20px;
+  border-top: 1px solid var(--t-border-color-medium, #d4dfda);
+}
+.campaign-form textarea {
+  min-height: 76px;
+}
+.campaign-form .campaign-grid {
+  gap: 20px 28px;
+}
+.campaign-field label {
+  line-height: 1.4;
+}
+.campaign-form legend {
+  letter-spacing: -0.02em;
+}

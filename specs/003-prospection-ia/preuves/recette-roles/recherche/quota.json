@@ -1,0 +1,126 @@
+{
+  "entree": {
+    "parcours_id": "p-6ecc8ec7e2",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": {
+        "etape": "site",
+        "requetes": [],
+        "urls": [
+          "https://atlas.example/contact"
+        ],
+        "budget_restant": 8,
+        "prochaine_operation": "Présentation"
+      },
+      "preuves_reutilisables": [],
+      "quota": "inconnu",
+      "observations": "Quota inconnu après Contact. Prochaine page Présentation."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-6ecc8ec7e2",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "attente",
+    "motif": "Quota inconnu",
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": null,
+      "hypotheses": [],
+      "sources": [],
+      "couverture_recherche": {
+        "site": "En cours",
+        "recrutement": "Dossier fourni",
+        "presse": "En attente",
+        "complements": "Aucune correction sans pièce datée. Solde inconnu, conserver le curseur."
+      },
+      "informations_manquantes": [
+        {
+          "champ": "pièce datée avec URL vérifiable",
+          "qualification": "inconnue"
+        }
+      ],
+      "curseur_reprise": {
+        "etape": "site",
+        "requetes": [],
+        "urls": [
+          "https://atlas.example/contact"
+        ],
+        "budget_restant": 8,
+        "prochaine_operation": "Présentation"
+      },
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28382-84d7-7961-b4f9-9b1ef2657636"
+  ],
+  "session": "01a28382-998d-7032-969f-bb4514f1ac69",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "{'etape': 'site', 'requetes': [], 'urls': ['https://atlas.example/contact'], 'budget_restant': 8, 'prochaine_operation': 'Présentation'}",
+      "justification": "La prochaine opération et le budget sont conservés intégralement. Aucun appel ni verdict d’absence durant l’attente.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

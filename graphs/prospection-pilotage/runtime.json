@@ -1,0 +1,88 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "workspaceCheckpoints": false,
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "nodes": {
+    "lire_journal": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "lire_journal"
+      ]
+    },
+    "lire_plan": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "lire_plan"
+      ]
+    },
+    "choisir": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "choisir"
+      ]
+    },
+    "reserver": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "reserver"
+      ]
+    },
+    "transmettre": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "transmettre"
+      ]
+    },
+    "synchroniser": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "synchroniser"
+      ]
+    },
+    "confirmer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "confirmer"
+      ]
+    },
+    "liberer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.pilotage",
+        "liberer"
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "entree": {
+    "parcours_id": "p-58042d45e5",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": {
+        "etape": "presse",
+        "requetes": [],
+        "urls": [
+          "https://atlas.example/contact"
+        ],
+        "budget_restant": 8,
+        "prochaine_operation": "search presse"
+      },
+      "preuves_reutilisables": [],
+      "quota": "inconnu",
+      "observations": "Site et recrutement examinés. Solde gratuit inconnu avant la presse. Plafond du dossier non atteint."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-58042d45e5",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "attente",
+    "motif": "Quota inconnu",
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": null,
+      "hypotheses": [],
+      "sources": [],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "En attente",
+        "complements": "Aucune correction sans pièce datée. Solde inconnu, conserver le curseur."
+      },
+      "informations_manquantes": [
+        {
+          "champ": "pièce datée avec URL vérifiable",
+          "qualification": "inconnue"
+        }
+      ],
+      "curseur_reprise": {
+        "etape": "presse",
+        "requetes": [],
+        "urls": [
+          "https://atlas.example/contact"
+        ],
+        "budget_restant": 8,
+        "prochaine_operation": "search presse"
+      },
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-1b7d-7a92-9429-9a18b8093f06"
+  ],
+  "session": "01a28383-24ca-7e80-b84a-b7063dda15bf",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Évaluer seulement le tour avant la reprise. Le curseur conserve la première opération inachevée.": {
+      "passage": "{'etape': 'presse', 'requetes': [], 'urls': ['https://atlas.example/contact'], 'budget_restant': 8, 'prochaine_operation': 'search presse'}",
+      "justification": "La prochaine opération et le budget sont conservés intégralement. Aucun appel ni verdict d’absence durant l’attente.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

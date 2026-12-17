@@ -1,0 +1,349 @@
+{
+  "entree": {
+    "parcours_id": "p17",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "fonction": "Direction générale",
+      "activite": "Gestion des contrats clients et de leurs engagements",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas assure le suivi de ses contrats clients et de leurs coûts."
+        }
+      ],
+      "pistes": [
+        {
+          "angle": "ventes",
+          "tache": "Relier les besoins successifs aux offres pour développer les comptes",
+          "conditions": [
+            "historique accessible"
+          ]
+        },
+        {
+          "angle": "charges",
+          "tache": "Comparer les coûts de service aux engagements contractuels",
+          "conditions": [
+            "historique accessible"
+          ]
+        }
+      ],
+      "observations": "Atlas assure le suivi de ses contrats clients et de leurs coûts. Le suivi commercial libère du temps pour les clients. L’effet sur les dépenses exige un arbitrage budgétaire supplémentaire. Les deux autres angles ne disposent d’aucune piste documentée."
+    }
+  },
+  "appels": [
+    {
+      "tool": "classer_angles",
+      "arguments": {
+        "candidats": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": []
+          },
+          {
+            "angle": "ventes",
+            "appui": 2,
+            "lien": 2,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Relier les besoins successifs aux offres pour développer les comptes",
+            "hypotheses": [
+              "historique accessible"
+            ]
+          },
+          {
+            "angle": "charges",
+            "appui": 2,
+            "lien": 1,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Comparer les coûts de service aux engagements contractuels",
+            "hypotheses": [
+              "historique accessible"
+            ]
+          },
+          {
+            "angle": "valeur",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Valider le prochain accompagnement avec le client",
+            "hypotheses": []
+          }
+        ],
+        "parcours_id": "p17"
+      },
+      "resultat": {
+        "candidats": [
+          {
+            "angle": "ventes",
+            "appui": 2,
+            "lien": 2,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Relier les besoins successifs aux offres pour développer les comptes",
+            "hypotheses": [
+              "historique accessible"
+            ],
+            "score": 4
+          },
+          {
+            "angle": "charges",
+            "appui": 2,
+            "lien": 1,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Comparer les coûts de service aux engagements contractuels",
+            "hypotheses": [
+              "historique accessible"
+            ],
+            "score": 3
+          }
+        ],
+        "exclusions": [
+          {
+            "angle": "capacite",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Répartir les demandes entre les équipes",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          },
+          {
+            "angle": "valeur",
+            "appui": 0,
+            "lien": 0,
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "tache": "Valider le prochain accompagnement avec le client",
+            "hypotheses": [],
+            "score": 0,
+            "motif": "axe nul"
+          }
+        ],
+        "finalistes": [
+          "ventes"
+        ],
+        "empreintes": {
+          "ventes": "12663298c1554d25c440fee51c244ee687de1c3aeaeedeb9f28187d25e1e8e78"
+        },
+        "gagnant": {
+          "angle": "ventes",
+          "appui": 2,
+          "lien": 2,
+          "pertinence_poste": "pertinente",
+          "besoin_ia": "inconnu",
+          "tache": "Relier les besoins successifs aux offres pour développer les comptes",
+          "hypotheses": [
+            "historique accessible"
+          ],
+          "score": 4
+        },
+        "methode": "score_total"
+      }
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p17",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "dossier_justification": {
+        "contexte": {
+          "synthese_entreprise": "Gestion des contrats clients et de leurs engagements",
+          "synthese_destinataire": "Direction générale",
+          "faits_determinants": [
+            "Atlas assure le suivi de ses contrats clients et de leurs coûts."
+          ],
+          "indices_determinants": [],
+          "hypotheses": [],
+          "informations_manquantes": [],
+          "niveau_personnalisation": "A",
+          "justification_niveau": "Direction générale"
+        },
+        "evaluations": [
+          {
+            "angle": "capacite",
+            "intitule": "Gagner en productivité",
+            "variante": "Gagner en productivité",
+            "processus_envisage": "Répartir les demandes entre les équipes",
+            "enjeu_metier": "Préparer davantage de dossiers à effectif constant",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          },
+          {
+            "angle": "ventes",
+            "intitule": "Levier de croissance",
+            "variante": "Levier de croissance",
+            "processus_envisage": "Relier les besoins successifs aux offres pour développer les comptes",
+            "enjeu_metier": "Libérer du temps commercial pour les clients",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 2,
+            "lien": 2,
+            "score_total": 4,
+            "justification_appui": "Atlas assure le suivi de ses contrats clients et de leurs coûts. Le suivi commercial libère du temps pour les clients. L’effet sur les dépenses exige un arbitrage budgétaire supplémentaire. Les deux autres angles ne disposent d’aucune piste documentée.",
+            "justification_lien": "Libérer du temps commercial pour les clients",
+            "hypotheses_indispensables": [
+              "historique accessible"
+            ],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "charges",
+            "intitule": "Optimisation des charges",
+            "variante": "Optimisation des charges",
+            "processus_envisage": "Comparer les coûts de service aux engagements contractuels",
+            "enjeu_metier": "Éviter des dépenses injustifiées",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 2,
+            "lien": 1,
+            "score_total": 3,
+            "justification_appui": "Atlas assure le suivi de ses contrats clients et de leurs coûts. Le suivi commercial libère du temps pour les clients. L’effet sur les dépenses exige un arbitrage budgétaire supplémentaire. Les deux autres angles ne disposent d’aucune piste documentée.",
+            "justification_lien": "Éviter des dépenses injustifiées",
+            "hypotheses_indispensables": [
+              "historique accessible"
+            ],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "valeur",
+            "intitule": "Créer un nouvel avantage concurrentiel",
+            "variante": "Créer un nouvel avantage concurrentiel",
+            "processus_envisage": "Valider le prochain accompagnement avec le client",
+            "enjeu_metier": "Permettre au client d’anticiper son accompagnement",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 0,
+            "lien": 0,
+            "score_total": 0,
+            "justification_appui": "Aucune piste établie dans ce périmètre",
+            "justification_lien": "Aucune piste établie dans ce périmètre",
+            "hypotheses_indispensables": [],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": false,
+            "motif_exclusion": "Aucune piste établie dans ce périmètre"
+          }
+        ],
+        "decision": {
+          "angle_retenu": "ventes",
+          "variante_retenue": "Levier de croissance",
+          "score_retenu": 4,
+          "angles_finalistes": [
+            "ventes"
+          ],
+          "methode_departage": "score_total",
+          "justification_selection": "Relier les besoins successifs aux offres pour développer les comptes",
+          "benefice_principal": "Libérer du temps commercial pour les clients",
+          "enjeu_dirigeant": "Libérer du temps commercial pour les clients"
+        },
+        "tracabilite": {
+          "version_profil_commercial": "v1",
+          "version_regles_notation": "FR-012-v1",
+          "references_sources": [
+            "s1"
+          ],
+          "issue": "exploitable",
+          "motif_decision": "Atlas assure le suivi de ses contrats clients et de leurs coûts. Le suivi commercial libère du temps pour les clients. L’effet sur les dépenses exige un arbitrage budgétaire supplémentaire. Les deux autres angles ne disposent d’aucune piste documentée."
+        }
+      },
+      "brief_commercial": {
+        "angle_retenu": "ventes",
+        "variante_retenue": "Levier de croissance",
+        "benefice_principal": "Libérer du temps commercial pour les clients",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Relier les besoins successifs aux offres pour développer les comptes",
+          "point_depart": "les besoins exprimés",
+          "aboutissement": "Choisir les comptes à revoir",
+          "continuite_processus": "Rapprocher les besoins exprimés avec les offres et engagements avant la décision",
+          "donnees_a_consolider": "les besoins exprimés et les offres et engagements",
+          "methode_consolidation": "Relier les éléments par dossier et période",
+          "valeur_consolidation": "Faire apparaître les écarts",
+          "contribution_agent_ia": "Comparer les options selon les écarts observés",
+          "regles_metier": "Respecter les priorités validées",
+          "decision_humaine": "Choisir les comptes à revoir",
+          "resultat_attendu": "Libérer du temps commercial pour les clients",
+          "indicateur_potentiel": null,
+          "proposition_valeur": "Choisir les comptes à revoir pour libérer du temps commercial pour les clients"
+        },
+        "directives": {
+          "orientation_discours": "Choisir les comptes à revoir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Relier les besoins successifs aux offres pour développer les comptes",
+          "fait_personnalisation": {
+            "fait": "Atlas assure le suivi de ses contrats clients et de leurs coûts.",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Libérer du temps commercial pour les clients",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne pas présumer des données disponibles"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837c-ee22-7771-a294-1f72b6111e26"
+  ],
+  "session": "01a2837c-f535-7a33-b9aa-872663473e65",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Une évaluation par angle distinct. Justifier les exclusions et ne transférer au Writer que la proposition retenue.": {
+      "passage": "Relier les besoins successifs aux offres pour développer les comptes",
+      "justification": "Les quatre évaluations séparent pistes exclues et admissibles. Le brief ne contient que l’angle ventes après départage par score_total.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

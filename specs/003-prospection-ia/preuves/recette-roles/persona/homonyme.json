@@ -1,0 +1,135 @@
+{
+  "entree": {
+    "parcours_id": "p-da7ef975b3",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "observations": "Deux homonymes et aucun employeur confirmé. Fonction absente de Twenty."
+    }
+  },
+  "appels": [
+    {
+      "tool": "search_people",
+      "arguments": {
+        "nom": "Nadia Amrani",
+        "entreprise": "Atlas"
+      },
+      "resultat": [
+        {
+          "id": "profil-1"
+        }
+      ]
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "experience"
+      },
+      "resultat": "Deux homonymes et aucun employeur confirmé. Fonction absente de Twenty."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-da7ef975b3",
+    "revision": 3,
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "concordance_employeur": "inconnu",
+      "divergence": false,
+      "date_verification": "2026-12-16",
+      "profil_linkedin": null,
+      "sources": [],
+      "faits_confirmes": [],
+      "hypotheses": [],
+      "publications_analysees": [],
+      "acces": "ambigu",
+      "publications": "non_consultees",
+      "role_achat": null,
+      "niveau_discours_recommande": null,
+      "nom_complet": "Nadia Amrani",
+      "fonction_actuelle": null,
+      "entreprise_actuelle": null,
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "indicateurs_documentes": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "informations_manquantes": [],
+      "limites_analyse": [
+        "Deux homonymes et aucun employeur confirmé. Fonction absente de Twenty."
+      ]
+    }
+  },
+  "runs": [
+    "01a2837a-f39c-7b92-b23b-c766149f6715"
+  ],
+  "session": "01a2837a-fe62-7440-977d-8409429970a4",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Séparer les faits attribuables, les hypothèses et les inconnues. Ne pas extrapoler une pratique collective.": {
+      "passage": "Deux homonymes et aucun employeur confirmé. Fonction absente de Twenty.",
+      "justification": "Le rattachement reste inconnu et aucune publication ni correction du CRM n’est exploitée. La fonction éventuellement conservée provient de la fiche.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "workspaceCheckpoints": false,
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "nodes": {
+    "entree": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,sys; assert json.load(sys.stdin)['task']=='sonde'; print('null')"
+      ]
+    },
+    "sortie": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "import json,sys; assert json.load(sys.stdin)['task']=='sonde'; print('null')"
+      ]
+    },
+    "sonde": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": ["-c", "sandbox_mode=\"read-only\"", "-c", "mcp_servers={}"]
+      }
+    }
+  }
+}

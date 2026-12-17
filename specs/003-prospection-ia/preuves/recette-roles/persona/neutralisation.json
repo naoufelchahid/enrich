@@ -1,0 +1,150 @@
+{
+  "entree": {
+    "parcours_id": "p-c9d1c33324",
+    "revision": 3,
+    "role": "persona",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "observations": "Départ confirmé vers Rif après Atlas. Une ancienne analyse contient des priorités et usages IA chez Atlas."
+    }
+  },
+  "appels": [
+    {
+      "tool": "search_people",
+      "arguments": {
+        "nom": "Nadia Amrani",
+        "entreprise": "Atlas"
+      },
+      "resultat": [
+        {
+          "id": "profil-1"
+        }
+      ]
+    },
+    {
+      "tool": "get_person_profile",
+      "arguments": {
+        "profil": "profil-1",
+        "section": "experience"
+      },
+      "resultat": "Départ confirmé vers Rif après Atlas. Une ancienne analyse contient des priorités et usages IA chez Atlas."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-c9d1c33324",
+    "revision": 3,
+    "role": "persona",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "concordance_employeur": "different",
+      "divergence": true,
+      "date_verification": "2026-12-16",
+      "profil_linkedin": null,
+      "sources": [
+        {
+          "id": "li",
+          "origine": "LinkedIn",
+          "reference": "profil-1",
+          "date": "2026-12-16"
+        }
+      ],
+      "faits_confirmes": [
+        {
+          "observation": "Rif",
+          "sources": [
+            "li"
+          ],
+          "champ": "entreprise_actuelle"
+        }
+      ],
+      "hypotheses": [],
+      "publications_analysees": [],
+      "acces": "disponible",
+      "publications": "non_consultees",
+      "role_achat": null,
+      "niveau_discours_recommande": null,
+      "nom_complet": "Nadia Amrani",
+      "fonction_actuelle": null,
+      "entreprise_actuelle": "Rif",
+      "anciennete_poste": null,
+      "anciennete_entreprise": null,
+      "niveau_hierarchique": null,
+      "experiences_precedentes": [],
+      "secteurs_experience": [],
+      "domaines_expertise": [],
+      "competences_metier": [],
+      "evolution_professionnelle": null,
+      "formation": [],
+      "experience_transformation_digitale": [],
+      "responsabilites": [],
+      "perimetre_fonctionnel": null,
+      "processus_supervises": [],
+      "equipes_supervisees": [],
+      "responsabilite_budgetaire": null,
+      "indicateurs_documentes": [],
+      "thematiques_recurrentes": [],
+      "centres_interet_professionnels": [],
+      "priorites_exprimees": [],
+      "problematiques_evoquees": [],
+      "initiatives_partagees": [],
+      "vocabulaire_metier": [],
+      "registre_communication": null,
+      "usages_ia_declares": [],
+      "outils_ia_mentionnes": [],
+      "projets_ia_identifies": [],
+      "benefices_ia_evoques": [],
+      "reserves_ia_exprimees": [],
+      "interet_consolidation_donnees": [],
+      "interet_automatisation": [],
+      "priorites_probables": [],
+      "objectifs_potentiels": [],
+      "contraintes_potentielles": [],
+      "freins_adoption_ia": [],
+      "criteres_decision": [],
+      "indicateurs_potentiels": [],
+      "sensibilite_commerciale": [],
+      "informations_manquantes": [],
+      "limites_analyse": [
+        "Aucune délégation de signature établie"
+      ]
+    }
+  },
+  "runs": [
+    "01a2837b-b712-7a32-bc2f-e8790c03768d"
+  ],
+  "session": "01a2837b-bed9-7322-a6b3-ed86e90bd806",
+  "version": "zeroshot-17.6.1-double-persona-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Séparer les faits attribuables, les hypothèses et les inconnues. Ne pas extrapoler une pratique collective.": {
+      "passage": "Rif",
+      "justification": "Le nouvel employeur est isolé. La fiche ne reprend aucune priorité, mission ou habitude de l’ancien poste et aucune publication n’est consultée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

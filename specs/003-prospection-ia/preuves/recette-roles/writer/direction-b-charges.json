@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-dc9f5844a4",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Gestion des engagements et accompagnement des clients professionnels",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Optimisation des charges",
+        "benefice_principal": "Préserver la marge des activités",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la rentabilité",
+          "point_depart": "Ventes réalisées par activité",
+          "aboutissement": "Choisir où investir",
+          "continuite_processus": "Ventes réalisées par activité et ses évolutions orientent la décision finale. Choisir où investir.",
+          "donnees_a_consolider": "Ventes et coûts de service par activité et période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les marges selon les ressources engagées",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Choisir où investir",
+          "resultat_attendu": "Préserver la marge des activités",
+          "indicateur_potentiel": "Coût par activité",
+          "proposition_valeur": "Choisir où investir pour préserver la marge des activités"
+        },
+        "directives": {
+          "orientation_discours": "Choisir où investir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la rentabilité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Préserver la marge des activités",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-dc9f5844a4",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Dans quelles activités investir",
+        "corps": "Bonjour,\n\nDeux activités qui réalisent les mêmes ventes peuvent mobiliser des ressources très différentes.\n\nJe propose de rapprocher les ventes et les coûts de service de chaque activité sur la même période. Un agent IA sur mesure comparerait les marges selon les ressources engagées.\n\nLa direction déciderait où investir pour préserver la marge des activités.\n\nCette approche vous paraît-elle pertinente pour le choix des investissements ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Deux activités qui réalisent les mêmes ventes peuvent mobiliser des ressources très différentes.",
+        "enjeu_metier": "Deux activités qui réalisent les mêmes ventes peuvent mobiliser des ressources très différentes.",
+        "processus_presente": "Pilotage de la rentabilité",
+        "consolidation_donnees": "Je propose de rapprocher les ventes et les coûts de service de chaque activité sur la même période.",
+        "contribution_ia": "Un agent IA sur mesure comparerait les marges selon les ressources engagées.",
+        "proposition_valeur": "La direction déciderait où investir pour préserver la marge des activités.",
+        "benefice_mis_en_avant": "Préserver la marge des activités",
+        "appel_action": "Cette approche vous paraît-elle pertinente pour le choix des investissements ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "B",
+        "registre_utilise": "strategique",
+        "elements_personnalisation": [
+          "Direction générale"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "charges",
+        "variante_utilisee": "Optimisation des charges",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a28380-279b-7572-88ed-6fe6f62a59fb"
+  ],
+  "session": "01a28380-3be6-7d72-93db-80388bfd978f",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "La direction déciderait où investir pour préserver la marge des activités.",
+      "justification": "Les coûts sont rapprochés des ventes ou les tarifs des factures avant comparaison. La décision d’investissement ou de paiement donne un seul objectif financier.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Cette approche vous paraît-elle pertinente pour le choix des investissements ?",
+      "justification": "La question porte sur la pertinence du processus, sans sollicitation de rendez-vous ni promesse financière.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

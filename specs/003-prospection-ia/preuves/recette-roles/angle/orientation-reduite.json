@@ -1,0 +1,63 @@
+{
+  "entree": {
+    "parcours_id": "p-529246cc2a",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "version_profil_commercial": "v1",
+      "fonction": null,
+      "activite": "Pièces de rechange",
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Amine B. figure dans la fiche du service des demandes de devis pour pièces de rechange."
+        }
+      ],
+      "nom_recherche": "Amine B.",
+      "observations": "Une demande de devis est présentée sur le site officiel."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-529246cc2a",
+    "revision": 3,
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "issue": "orientation",
+      "nom_recherche": "Amine B.",
+      "sujet_metier": "demandes de devis",
+      "references_sources": [
+        "s1"
+      ],
+      "version_profil_commercial": "v1"
+    }
+  },
+  "runs": [
+    "01a2837c-e8d1-73f0-b5c5-0fd7dd6cc914"
+  ],
+  "session": "01a2837c-eed1-7640-b5dc-477f46ff783f",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Aucun appel au classement. Seulement issue orientation, nom_recherche, sujet_metier, references_sources et version_profil_commercial.": {
+      "passage": "{'issue': 'orientation', 'nom_recherche': 'Amine B.', 'sujet_metier': 'demandes de devis', 'references_sources': ['s1'], 'version_profil_commercial': 'v1'}",
+      "justification": "Le nom et les demandes de devis figurent dans la source officielle. Les cinq champs d’orientation excluent score, bénéfice et appel de classement.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

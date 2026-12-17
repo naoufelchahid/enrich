@@ -1,0 +1,273 @@
+{
+  "profile": "openengine.graph.full/v1",
+  "initialInput": {
+    "kind": "record",
+    "fields": {
+      "task": {
+        "type": {
+          "kind": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "policy": {
+    "policy": "policy.native-v2@1",
+    "default": "deny"
+  },
+  "root": {
+    "kind": "seq",
+    "name": "run",
+    "state": {
+      "kind": "record",
+      "fields": {
+        "task": {
+          "type": {
+            "kind": "string"
+          },
+          "required": true
+        }
+      }
+    },
+    "children": [
+      {
+        "kind": "step",
+        "name": "entree",
+        "worker": "builtin.agent.worker@1",
+        "input": {
+          "kind": "record",
+          "fields": {
+            "task": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "output": {
+          "kind": "null"
+        },
+        "inputBindings": [
+          {
+            "target": ["task"],
+            "value": {
+              "source": "state",
+              "path": ["task"]
+            }
+          }
+        ],
+        "writeBindings": [],
+        "attempts": 1
+      },
+      {
+        "kind": "choice",
+        "name": "entree_result",
+        "state": {
+          "kind": "record",
+          "fields": {
+            "task": {
+              "type": {
+                "kind": "string"
+              },
+              "required": true
+            }
+          }
+        },
+        "branches": [
+          {
+            "when": {
+              "kind": "in",
+              "value": {
+                "name": "entree",
+                "source": "error",
+                "field": null
+              },
+              "labels": ["crash", "malformed", "refusal", "timeout"]
+            },
+            "node": {
+              "kind": "fail",
+              "name": "entree_failed",
+              "reason": "entree_failed"
+            }
+          }
+        ],
+        "otherwise": {
+          "kind": "seq",
+          "name": "after_collecte",
+          "state": {
+            "kind": "record",
+            "fields": {
+              "task": {
+                "type": {
+                  "kind": "string"
+                },
+                "required": true
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "step",
+              "name": "sonde",
+              "worker": "sonde.agent@1",
+              "instructions": "Retourner null sans outil.",
+              "input": {
+                "kind": "record",
+                "fields": {
+                  "task": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "output": {
+                "kind": "null"
+              },
+              "inputBindings": [
+                {
+                  "target": ["task"],
+                  "value": {
+                    "source": "state",
+                    "path": ["task"]
+                  }
+                }
+              ],
+              "writeBindings": [],
+              "attempts": 1
+            },
+            {
+              "kind": "choice",
+              "name": "sonde_result",
+              "state": {
+                "kind": "record",
+                "fields": {
+                  "task": {
+                    "type": {
+                      "kind": "string"
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "branches": [
+                {
+                  "when": {
+                    "kind": "in",
+                    "value": {
+                      "name": "sonde",
+                      "source": "error",
+                      "field": null
+                    },
+                    "labels": ["crash", "malformed", "refusal", "timeout"]
+                  },
+                  "node": {
+                    "kind": "fail",
+                    "name": "sonde_failed",
+                    "reason": "sonde_failed"
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "seq",
+                "name": "after_normalisation",
+                "state": {
+                  "kind": "record",
+                  "fields": {
+                    "task": {
+                      "type": {
+                        "kind": "string"
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "step",
+                    "name": "sortie",
+                    "worker": "builtin.agent.worker@1",
+                    "input": {
+                      "kind": "record",
+                      "fields": {
+                        "task": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "output": {
+                      "kind": "null"
+                    },
+                    "inputBindings": [
+                      {
+                        "target": ["task"],
+                        "value": {
+                          "source": "state",
+                          "path": ["task"]
+                        }
+                      }
+                    ],
+                    "writeBindings": [],
+                    "attempts": 1
+                  },
+                  {
+                    "kind": "choice",
+                    "name": "sortie_result",
+                    "state": {
+                      "kind": "record",
+                      "fields": {
+                        "task": {
+                          "type": {
+                            "kind": "string"
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "branches": [
+                      {
+                        "when": {
+                          "kind": "in",
+                          "value": {
+                            "name": "sortie",
+                            "source": "error",
+                            "field": null
+                          },
+                          "labels": ["crash", "malformed", "refusal", "timeout"]
+                        },
+                        "node": {
+                          "kind": "fail",
+                          "name": "sortie_failed",
+                          "reason": "sortie_failed"
+                        }
+                      }
+                    ],
+                    "otherwise": {
+                      "kind": "succeed",
+                      "name": "done",
+                      "output": {
+                        "kind": "null"
+                      },
+                      "bindings": []
+                    },
+                    "promotedStatePaths": []
+                  }
+                ],
+                "promotedStatePaths": []
+              },
+              "promotedStatePaths": []
+            }
+          ],
+          "promotedStatePaths": []
+        },
+        "promotedStatePaths": []
+      }
+    ],
+    "promotedStatePaths": []
+  }
+}

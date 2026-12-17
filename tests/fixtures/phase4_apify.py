@@ -11,6 +11,8 @@ rows = json.loads(Path(sys.argv[2]).read_text())
 
 
 def dataset(actor, inputs):
+    with Path("actors.jsonl").open("a") as calls:
+        print(actor, file=calls)
     if actor == "account56/email-verifier":
         return [
             {"email": email, "result": "ok"} for email in reversed(inputs["emails"])

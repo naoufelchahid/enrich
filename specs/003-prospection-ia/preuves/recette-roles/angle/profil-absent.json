@@ -1,0 +1,46 @@
+{
+  "entree": {
+    "parcours_id": "p-e75109caf2",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "version_profil_commercial": null,
+      "fonction": null,
+      "activite": "Gestion de la relation client",
+      "sources": [],
+      "observations": "La version demandée du profil commercial est introuvable."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-e75109caf2",
+    "revision": 3,
+    "role": "angle",
+    "etat": "examen",
+    "motif": "Profil commercial indisponible",
+    "resultat": null
+  },
+  "runs": [
+    "01a2837d-4d5b-7f03-be00-f4c379b55e1b"
+  ],
+  "session": "01a2837d-54d1-7bb3-9dab-4bb846f46328",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Examen sans brief de remplacement ni classement.": {
+      "passage": "Profil commercial indisponible",
+      "justification": "Le profil manquant bloque la sélection avant tout calcul.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

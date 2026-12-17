@@ -1,0 +1,218 @@
+{
+  "entree": {
+    "parcours_id": "p-93e663687e",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Optimisation des charges",
+        "benefice_principal": "Préserver la marge des activités",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la rentabilité",
+          "point_depart": "Ventes réalisées par activité",
+          "aboutissement": "Choisir où investir",
+          "continuite_processus": "Ventes réalisées par activité et ses évolutions orientent la décision finale. Choisir où investir.",
+          "donnees_a_consolider": "Ventes et coûts de service par activité et période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les marges selon les ressources engagées",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Choisir où investir",
+          "resultat_attendu": "Préserver la marge des activités",
+          "indicateur_potentiel": "Coût par activité",
+          "proposition_valeur": "Choisir où investir pour préserver la marge des activités"
+        },
+        "directives": {
+          "orientation_discours": "Choisir où investir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la rentabilité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Préserver la marge des activités",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "La rentabilité de votre croissance",
+        "corps": "Bonjour,\n\ndeux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge. Je propose de rapprocher les ventes de chaque activité des coûts engagés pour servir ses clients. Un agent IA sur mesure pourrait ainsi comparer les marges par activité pour vous aider à orienter vos investissements.\n\nEst-ce une priorité pour vous ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "594053a33e3a089f3c33e881576467aac267a903b6b7fdb02a3e9459e3483aa1",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-93e663687e",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "594053a33e3a089f3c33e881576467aac267a903b6b7fdb02a3e9459e3483aa1",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "charges",
+      "verdict": "accepted",
+      "motif": "Préserver la marge des activités — Est-ce une priorité pour vous ?",
+      "points_forts": [],
+      "corrections": [],
+      "preuves": [],
+      "motif_examen_humain": null,
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "conforme",
+          "observation": "Je propose de rapprocher les ventes de chaque activité des coûts engagés pour servir ses clients."
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge."
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Je propose de rapprocher les ventes de chaque activité des coûts engagés pour servir ses clients."
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour points mefiance",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour vous ?"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge."
+        },
+        "portee_processus": {
+          "evaluation": "conforme",
+          "observation": "Je propose de rapprocher les ventes de chaque activité des coûts engagés pour servir ses clients."
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Je propose de rapprocher les ventes de chaque activité des coûts engagés pour servir ses clients."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait ainsi comparer les marges par activité pour vous aider à orienter vos investissements."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge."
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait ainsi comparer les marges par activité pour vous aider à orienter vos investissements."
+        },
+        "coherence_appel_action": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour vous ?"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour affirmations non justifiees",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour hypotheses mal formulees",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour respect confidentialite"
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "expressions_interdites": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour expressions interdites",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "conforme",
+          "observation": "deux activités peuvent générer le même chiffre d’affaires et contribuer différemment à votre marge"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-f88b-7110-ad48-a520616094c6"
+  ],
+  "session": "01a2837f-071b-7770-8a6a-44e808db72d6",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Examiner les 24 critères avec observation et sans note numérique. Une seule conclusion pour la version et l’empreinte.": {
+      "passage": "Préserver la marge des activités — Est-ce une priorité pour vous ?",
+      "justification": "Les trois blocs de huit critères sont renseignés sans note. La version 1 porte un seul verdict lié à l’empreinte 594053a33e. Les observations du double restent répétitives.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

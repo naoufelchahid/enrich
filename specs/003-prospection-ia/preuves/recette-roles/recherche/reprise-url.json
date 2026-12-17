@@ -1,0 +1,142 @@
+{
+  "entree": {
+    "parcours_id": "p-f13d409167",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": {
+        "etape": "recrutement",
+        "urls": [],
+        "requetes": [
+          "Atlas recrutement Rabat"
+        ],
+        "budget_restant": 8,
+        "prochaine_operation": "https://tiers.example/offre"
+      },
+      "preuves_reutilisables": [],
+      "quota": "disponible",
+      "observations": "La recherche de recrutement a réussi. Une limitation est intervenue juste avant la lecture de l’annonce. Le régulateur autorise maintenant la reprise."
+    }
+  },
+  "appels": [
+    {
+      "tool": "fetch_content",
+      "arguments": {
+        "url": "https://tiers.example/offre"
+      },
+      "resultat": "Atlas à Rabat recherche un responsable de compte."
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-f13d409167",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [
+        {
+          "id": "lecture",
+          "url": "https://tiers.example/offre",
+          "consultation": "2026-12-16",
+          "type": "tiers",
+          "extrait": "Atlas à Rabat recherche un responsable de compte.",
+          "publication": null,
+          "evenement": null,
+          "portee": "entreprise",
+          "fait": null,
+          "observation": "Atlas à Rabat recherche un responsable de compte."
+        }
+      ],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Dossier fourni",
+        "complements": "Aucune lecture supplémentaire"
+      },
+      "informations_manquantes": [],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [
+        {
+          "valeur": "Atlas à Rabat recherche un responsable de compte.",
+          "qualification": "indice",
+          "sources": [
+            "lecture"
+          ]
+        }
+      ],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-4ecc-7e03-b05e-1a58ce7c9fdd"
+  ],
+  "session": "01a28383-57ce-7343-857c-c3f5edf5e6f4",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Atlas à Rabat recherche un responsable de compte.",
+      "justification": "La page consultée reste un indice tiers. Elle ne produit aucune correction ni transfert de données personnelles.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

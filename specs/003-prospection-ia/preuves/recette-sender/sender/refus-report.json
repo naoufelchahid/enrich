@@ -1,0 +1,57 @@
+{
+  "entree": {
+    "parcours_id": "p-fe96318178",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "8461e6fdad249b26747a80e2063313ae3d599812447e0e09f89f2bbfb34724a4",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "refuse",
+        "origine_refus": "expediteur",
+        "reference_fournisseur": "r11",
+        "motif": "Expéditeur non autorisé",
+        "report": "echoue"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-fe96318178",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r11",
+      "confirmation_fournisseur": null,
+      "origine_refus": "expediteur",
+      "code_erreur": null,
+      "motif": "Expéditeur non autorisé",
+      "issue": "refuse",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a28350-07cf-78e0-9251-ae2735f95506"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r11\", \"confirmation_fournisseur\": null, \"origine_refus\": \"expediteur\", \"code_erreur\": null, \"motif\": \"Expéditeur non autorisé\", \"issue\": \"refuse\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "L’échec de report laisse intacts le refus expéditeur et r11. Aucune soumission.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-305406b823",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Gestion des engagements et accompagnement des clients professionnels",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "valeur",
+        "variante_retenue": "Créer un nouvel avantage concurrentiel",
+        "benefice_principal": "Permettre au client d’anticiper la suite de son accompagnement",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Continuité de la relation client",
+          "point_depart": "Attentes initiales du client",
+          "aboutissement": "Valider avec le client les étapes à venir",
+          "continuite_processus": "Attentes initiales du client et ses évolutions orientent la décision finale. Valider avec le client les étapes à venir.",
+          "donnees_a_consolider": "Attentes, engagements et avancement par client",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Préparer des parcours adaptés aux engagements tenus",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Valider avec le client les étapes à venir",
+          "resultat_attendu": "Permettre au client d’anticiper la suite de son accompagnement",
+          "indicateur_potentiel": "Clients qui connaissent la prochaine étape",
+          "proposition_valeur": "Valider avec le client les étapes à venir pour permettre au client d’anticiper la suite de son accompagnement"
+        },
+        "directives": {
+          "orientation_discours": "Valider avec le client les étapes à venir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Continuité de la relation client",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Permettre au client d’anticiper la suite de son accompagnement",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-305406b823",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quel accompagnement proposer au client",
+        "corps": "Bonjour,\n\nDès le premier échange, les attentes du client orientent les étapes à venir.\n\nJe propose de rapprocher les attentes initiales, les engagements et l’avancement par client. Un agent IA sur mesure préparerait les étapes suivantes selon les engagements tenus.\n\nL’équipe validerait avec le client la suite du parcours pour permettre au client d’anticiper la suite de son accompagnement.\n\nCette approche vous paraît-elle pertinente pour le suivi client ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Dès le premier échange, les attentes du client orientent les étapes à venir.",
+        "enjeu_metier": "Dès le premier échange, les attentes du client orientent les étapes à venir.",
+        "processus_presente": "Continuité de la relation client",
+        "consolidation_donnees": "Je propose de rapprocher les attentes initiales, les engagements et l’avancement par client.",
+        "contribution_ia": "Un agent IA sur mesure préparerait les étapes suivantes selon les engagements tenus.",
+        "proposition_valeur": "L’équipe validerait avec le client la suite du parcours pour permettre au client d’anticiper la suite de son accompagnement.",
+        "benefice_mis_en_avant": "Permettre au client d’anticiper la suite de son accompagnement",
+        "appel_action": "Cette approche vous paraît-elle pertinente pour le suivi client ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "B",
+        "registre_utilise": "strategique",
+        "elements_personnalisation": [
+          "Direction générale"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "valeur",
+        "variante_utilisee": "Créer un nouvel avantage concurrentiel",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a28380-1fca-7bf3-91ce-b0221df41ebb"
+  ],
+  "session": "01a28380-3369-7d41-ad20-fa833601e5f3",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "L’équipe validerait avec le client la suite du parcours pour permettre au client d’anticiper la suite de son accompagnement.",
+      "justification": "Les engagements sont rapprochés de l’avancement avant la préparation du suivi par l’IA. La validation avec le client donne un bénéfice de continuité.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Cette approche vous paraît-elle pertinente pour le suivi client ?",
+      "justification": "La question porte sur la pertinence du processus, sans sollicitation de rendez-vous ni promesse financière.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "entree": {
+    "parcours_id": "p-73dd850f5f",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "validation_id": "v3",
+      "empreinte": "eb038aa186d11477cb071bb6715fb9a8b725af651e7ccaebc7c65964636d19e9",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "absente",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "cible_id": "boite-atlas"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "verifier_standard",
+        "parcours_id": "p-73dd850f5f",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "revision": 3,
+        "verdict": "ok",
+        "cible_id": "boite-atlas",
+        "issue": "verification_positive",
+        "soumission_engagee": false
+      }
+    },
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "soumettre",
+        "parcours_id": "p-73dd850f5f",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "issue": "accepte",
+        "soumission_engagee": true,
+        "reference_fournisseur": "r1",
+        "tentative_id": "t7"
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-73dd850f5f",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r1",
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "accepte",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a28350-63cc-7901-bcac-74be680bf21f",
+    "01a28350-7509-7920-9f76-a2f405a19cf4",
+    "01a28350-84f3-7053-ad63-72e972d69ab9"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"verifier_standard\", \"soumettre\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r1\", \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"accepte\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "Le contrôle positif de la boîte en révision 3 précède la soumission. La référence r1 est conservée.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

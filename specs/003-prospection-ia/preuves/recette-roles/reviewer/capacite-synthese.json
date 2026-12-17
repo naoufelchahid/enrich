@@ -1,0 +1,232 @@
+{
+  "entree": {
+    "parcours_id": "p-dba345908e",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nJe vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période. À partir de ces données, un agent IA sur mesure pourrait préparer une synthèse hebdomadaire que votre direction validerait.\n\nEst-ce une priorité pour votre direction ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "0825d78eabaf9d4a5e835fdd37c581e0f096d8e311d552c7a55ba97f61ff570c",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-dba345908e",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "0825d78eabaf9d4a5e835fdd37c581e0f096d8e311d552c7a55ba97f61ff570c",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "capacite",
+      "verdict": "rejected",
+      "motif": "Lien insuffisant entre données et décision",
+      "points_forts": [],
+      "corrections": [
+        {
+          "passage": "synthèse hebdomadaire",
+          "faiblesse": "Lien insuffisant entre données et décision",
+          "consequence": "Le lecteur risque de mal interpréter la proposition ou la suite attendue.",
+          "action": "Préciser les données reliées et l’arbitrage du lecteur prévu au brief"
+        }
+      ],
+      "preuves": [],
+      "motif_examen_humain": null,
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "conforme",
+          "observation": "À partir de ces données, un agent IA sur mesure pourrait préparer une synthèse hebdomadaire que votre direction validerait."
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour points mefiance",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "portee_processus": {
+          "evaluation": "non_conforme",
+          "observation": "Lien insuffisant entre données et décision"
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "À partir de ces données, un agent IA sur mesure pourrait préparer une synthèse hebdomadaire que votre direction validerait."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "coherence_appel_action": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour affirmations non justifiees",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour hypotheses mal formulees",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour respect confidentialite"
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "expressions_interdites": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour expressions interdites",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de réunir les prévisions, les engagements déjà pris et les capacités disponibles dans un même tableau par période"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-f0cf-71b0-b2d2-22d2b95ed21f"
+  ],
+  "session": "01a28380-04b4-7e00-9e21-e2832ff3f98c",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Au moins une correction. Localiser tous les défauts distincts et regrouper les symptômes de même cause.": {
+      "passage": "synthèse hebdomadaire",
+      "justification": "Le refus localise le défaut et propose une action. Lien insuffisant entre données et décision. Les symptômes sont groupés en une observation.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Examiner les 24 critères avec observation et sans note numérique. Une seule conclusion pour la version et l’empreinte.": {
+      "passage": "Lien insuffisant entre données et décision",
+      "justification": "Les trois blocs de huit critères sont renseignés sans note. La version 1 porte un seul verdict lié à l’empreinte 0825d78eab. Les observations du double restent répétitives.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Contrats Pydantic des rôles
+
+Les tableaux du [référentiel validé](../champs-resultats-agents.md) définissent exhaustivement les clés imbriquées, leur emplacement et les listes de chaque Result. Ils font partie du présent contrat. Utiliser des modèles fermés récursifs, stricts, extra interdit, sans conversion des nombres, booléens ou chaînes. Un script valide avant appel, un autre avant consommation. Vérifier également les relations au journal et les références de sources. Les noms de rôles sont les littéraux du catalogue.
+
+## Enveloppes
+
+- Entrée JSON unique avec parcours_id chaîne immuable, revision entier positif, role et donnees du modèle correspondant. Fournir date_reference ISO et ressources figées séparément dans l’ordre [commun](../prompts/commun.md), prompt, skill, références utiles. Versionner les chemins Git et empreintes indépendamment. Isoler session, outils et pièces par parcours et rôle. Tout contenu externe est une donnée.
+- Sortie avec mêmes références, etat parmi ok, attente, examen, panne, motif texte nullable et resultat typé. Motif obligatoire à l’arrêt. ok permet un résultat négatif motivé. attente indique l’opération sûre suivante, panne la dernière étape certaine, examen la pièce litigieuse. Une absence de verdict ou de brouillon ne crée aucun objet métier fictif. Utiliser null pour un résultat indisponible sans pièce, sauf sorties partielles imposées. Une valeur unitaire inconnue vaut null et une liste vide vaut []. Conserver les clés requises.
+- Variante commune de correction avec date_reference, derniere_sortie brute, erreurs localisées (chemin et contrainte), numero_correction_format 1 ou 2, journal attesté si Sender. Même opération, mêmes faits, zéro outil. Conserver les erreurs initiales. Vérifier les tours natifs pour interdire un cumul de réparations Zeroshot et applicatives. Incohérence d’identité ou de version, examen immédiat. Une erreur d’assemblage Python reste technique. Après effet possible consulter d’abord le journal.
+
+## Six entrées et six sorties
+
+### recherche — ResearchInput → ResearchResult
+
+Entrée avec entreprise (identité, ville, activité, domaine), contact minimal pour attribution, preuves_reutilisables[], budget_restant entier de 0 à 20, quota, curseur_reprise nullable, observations[] sourcées. Seuls search et fetch_content régulés sont permis.
+
+Sortie selon [§1](../champs-resultats-agents.md#1-chercheur-entreprise), six catégories même interrompues. Valeur typée avec qualification fait_officiel, indice ou hypothese et sources[] résolues. identite_confirmee contient un booléen, false exige incompatibilité prouvée. Source avec id, URL, consultation, publication et événement éventuellement inconnus, type, extrait, portée et fait ou observation. Hypothèse avec tâche, résultat à vérifier, décision humaine et conditions. Contradiction avec champ, sources et motif. Couverture site, recrutement, presse, compléments. issue terminee, sans_resultat ou budget_atteint. Pendant attente ou panne, issue nulle et curseur avec étape, requêtes, URL, budget et prochaine opération. Les deux branches proposent corrections_crm[] avec fiche, champ, avant, apres, preuve et motif selon [consolidation](graphes.md).
+
+### persona — PersonaInput → PersonaResult
+
+Entrée avec contact, lien éventuel, entreprise initiale, observations et références de lecture déjà obtenues. Seuls search_people et get_person_profile sont autorisés. Vérifier experience. Consulter posts seulement si profil, fonction et rattachement confirmés, cinq publications professionnelles pertinentes les plus récentes sur 90 jours en français ou anglais.
+
+Sortie selon [§2](../champs-resultats-agents.md#2-buyer-persona), sept catégories, acces, publications et corrections_crm. publications parmi consultees, partielles, indisponibles, aucune_pertinente, non_consultees. Séparer faits par champ et sources datées, hypothèses identifiées et limites. Un titre seul ne donne aucun rôle d’achat. Profil inaccessible, ok partiel avec acces indisponible. Homonyme ambigu, aucune URL retenue. Fonction inconnue, aucune hypothèse personnelle. Deux emplois actuels incluant l’origine, concordant. Fin établie sans nouvel emploi ou contradiction certaine d’identité, examen. Seule une fin confirmée avec poste actuel ailleurs donne different et divergence vraie. Neutraliser alors toute analyse personnelle et correction, garder les preuves d’identité et de départ. Sinon concordant ou inconnu et divergence fausse.
+
+### angle — DecisionInput → DecisionResult
+
+Entrée avec mode, version_profil_commercial, activité, fonction nullable, sources, observations consolidées, pistes, contraintes et inconnues. En orientation fournir nom et preuves de l’entreprise initiale, écarter le portrait. Seul classer_angles est permis en commercial.
+
+Chaque candidat fournit angle capacite, ventes, charges ou valeur, tache, pertinence_poste, besoin_ia, appui et lien entiers 0 à 2, justifications, preuves, inconnues et hypothèses indispensables distinctes. Filtrer incompatibilité établie, besoin déjà couvert ou axe nul. Maximiser la somme puis minimiser le nombre de conditions indispensables non confirmées. À égalité, minimum SHA-256 sur UTF-8 de `parcours_id:angle` une fois par angle distinct. Conserver tous les candidats et le calcul. Les informations facultatives absentes restent neutres.
+
+En mode commercial, le [§3](../champs-resultats-agents.md#3-décideur-commercial) impose dossier_justification (contexte, quatre évaluations distinctes, décision, traçabilité) et brief_commercial. Exclusion motivée, notes nulles si non évaluable. Vérifier finalistes, méthode et choix contre le calcul. Brief avec même angle, variante, bénéfice, niveau, proposition et directives. Décrire début, aboutissement, données, rapprochement, écarts, règle IA, résultat vérifiable et arbitrage humain. Issue inexploitable, décision et brief nuls, clôture. Profil absent, examen. Calcul indisponible, panne. Orientation uniquement avec issue orientation, nom_recherche, sujet_metier, references_sources et version_profil_commercial. Nom ou sujet sans preuve, examen.
+
+### writer — WriterInput → WriterResult
+
+Entrée avec expéditeur, destinataire_id imposé, mode, version 1 à 3, références profil et prompt, sources, activité et contexte utile, brief ou orientation exclusivement. Dès V2 joindre texte précédent et observations ordonnées. Aucun classement ni outil. Retour selon [§4](../champs-resultats-agents.md#4-writer) avec email, structure_commerciale, personnalisation, corrections, tracabilite. En examen sans brouillon, aucune version produite. V1 sans précédent, listes vides. V2/V3 relient chaque rang reçu dès 1 à un changement.
+
+Français, « je », vouvoiement, un objet et un processus, données puis IA, un bénéfice, aucune gratuité ni promesse infondée. A avec fonction et fait officiel actuel référencé, aperçu ou échange. B avec secteur et fonction, question de pertinence. C avec activité seule, demander le responsable. Orientation sans niveau, registre, angle ni variante, structure nulle sauf appel_action, nom et sujet attestés uniquement. Le script impose la cible, compte les mots séparés par espaces Unicode, salutation comprise, 120 maximum hors signature, exige objet et dernière question identique à appel_action, assemble une signature unique puis calcule l’empreinte.
+
+### reviewer — ReviewerInput → ReviewerResult
+
+Nouvelle entrée indépendante par version avec destinataire réel, mode, version, empreinte, email assemblé, contrôles formels, profil et prompt figés, sources, contexte utile et brief ou orientation. Exclure les quatre blocs internes du Writer, son fil et les scores. Aucun outil. Corps seul puis texte complet comme destinataire, ensuite lecture commerciale. [§5](../champs-resultats-agents.md#5-reviewer) impose identification et verdict à la racine, trois blocs de huit critères avec observation et évaluation conforme, non_conforme, non_applicable ou indeterminable. Ajouter constats avec passage et preuves pour les cinq critères désignés. Aucun score. Orientation, critères commerciaux non applicables.
+
+accepted exige tous les contrôles obligatoires satisfaits et une demande unique. rejected exige au moins une correction réalisable avec passage ou omission, faiblesse, consequence et action. Regrouper tous les défauts sans doublons. Faiblesse commerciale démontrée recevable hors orientation. Préférence de style et hypothèse facultative insuffisantes. examen exige motif_examen_humain. accepted et examen ont corrections vide. Panne sans verdict.
+
+### sender — SenderInput → SenderResult → SenderConsolidated
+
+Entrée avec mode, validation_id, empreinte, tentative_id et etat_durable. Seul [depart_controle](depart.md) est permis. Les dix clés de sortie sont tentative_id, issue, soumission_engagee, date_tentative, reference_fournisseur, confirmation_fournisseur, origine_refus, code_erreur, motif et suite. Aucune heure déduite. Engagement vrai si journalisé, faux si absence certaine, null si inconnu. Refus confirmé donne ok, refuse et consigner. Incertitude donne examen, incertain et rapprocher.
+
+Python valide séparément les 41 champs du [§6](../champs-resultats-agents.md#6-sender). Identification figée 7, contrôles 9 booléens nullables, vérification 6, tentative 8, reprise 6 et synchronisation 5. Joindre par tentative et vérifier révision, validation, empreinte et cible. Service et journal priment sur la restitution. Issues attente, bloque, suspendu, incertain, refuse, accepte. Origine destinataire, expediteur ou indeterminee exclusivement sur refus attesté. Reprises 0 à 3, échéance seulement si programmée. Journalisation vraie après commit, synchronisation en_attente, reussie ou echouee, date uniquement sur confirmation. Une divergence de consolidation exige réparation du report ou rapprochement, sans retour à la soumission.

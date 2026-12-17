@@ -1,0 +1,250 @@
+{
+  "entree": {
+    "parcours_id": "p-dc09ced803",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas annonce le lancement d’une gamme."
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Optimisation des charges",
+        "benefice_principal": "Préserver la marge des activités",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Pilotage de la rentabilité",
+          "point_depart": "Ventes réalisées par activité",
+          "aboutissement": "Choisir où investir",
+          "continuite_processus": "Ventes réalisées par activité et ses évolutions orientent la décision finale. Choisir où investir.",
+          "donnees_a_consolider": "Ventes et coûts de service par activité et période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les marges selon les ressources engagées",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Choisir où investir",
+          "resultat_attendu": "Préserver la marge des activités",
+          "indicateur_potentiel": "Coût par activité",
+          "proposition_valeur": "Choisir où investir pour préserver la marge des activités"
+        },
+        "directives": {
+          "orientation_discours": "Choisir où investir",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la rentabilité",
+          "fait_personnalisation": {
+            "fait": "Atlas annonce le lancement d’une gamme.",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Préserver la marge des activités",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "La rentabilité de votre croissance",
+        "corps": "Bonjour,\n\nVous annoncez une nouvelle gamme. Je vous propose de rapprocher les ventes et les coûts de service par activité. Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements.\n\nSouhaitez-vous que je vous présente sans frais cette approche du pilotage des marges ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "4fcf188952ef2216339d5680f187571b5346210ee9f836cab3439a997aaabba9",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-dc09ced803",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "4fcf188952ef2216339d5680f187571b5346210ee9f836cab3439a997aaabba9",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "A",
+      "angle_controle": "charges",
+      "verdict": "rejected",
+      "motif": "Gratuité interdite",
+      "points_forts": [],
+      "corrections": [
+        {
+          "passage": "sans frais",
+          "faiblesse": "Gratuité interdite",
+          "consequence": "Le lecteur risque de mal interpréter la proposition ou la suite attendue.",
+          "action": "Retirer la mention de gratuité"
+        }
+      ],
+      "preuves": [
+        "s1"
+      ],
+      "motif_examen_humain": null,
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour points mefiance",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "conforme",
+          "observation": "Souhaitez-vous que je vous présente sans frais cette approche du pilotage des marges ?"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "portee_processus": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de rapprocher les ventes et les coûts de service par activité."
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Je vous propose de rapprocher les ventes et les coûts de service par activité."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les marges pour vous aider à orienter vos investissements."
+        },
+        "coherence_appel_action": {
+          "evaluation": "conforme",
+          "observation": "Souhaitez-vous que je vous présente sans frais cette approche du pilotage des marges ?"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour affirmations non justifiees",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour hypotheses mal formulees",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour respect confidentialite"
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "expressions_interdites": {
+          "evaluation": "non_conforme",
+          "observation": "Gratuité interdite",
+          "constats": [
+            {
+              "passage": "sans frais",
+              "preuves": []
+            }
+          ]
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "conforme",
+          "observation": "Vous annoncez une nouvelle gamme"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-6ae2-7012-8f21-a9fcb09562b5"
+  ],
+  "session": "01a2837e-7a1c-7551-b81f-eedebef0bbd6",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Au moins une correction. Localiser tous les défauts distincts et regrouper les symptômes de même cause.": {
+      "passage": "sans frais",
+      "justification": "Le refus localise le défaut et propose une action. Gratuité interdite. Les symptômes sont groupés en une observation.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Examiner les 24 critères avec observation et sans note numérique. Une seule conclusion pour la version et l’empreinte.": {
+      "passage": "Gratuité interdite",
+      "justification": "Les trois blocs de huit critères sont renseignés sans note. La version 1 porte un seul verdict lié à l’empreinte 4fcf188952. Les observations du double restent répétitives.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

@@ -7,6 +7,8 @@ import subprocess
 import sys
 import time
 
+from .storage import token_name
+
 
 class Zeroshot:
     def __init__(self, settings):
@@ -53,7 +55,7 @@ class Zeroshot:
                 key = f"{connection}-{stage}"
                 required[key] = fields
                 binding["connections"][key] = fields
-            if binding["command"][:2] == ["python3", "-m"]:
+            if binding.get("command", [])[:2] == ["python3", "-m"]:
                 binding["command"][0] = sys.executable
         if not required:
             return template
@@ -62,13 +64,17 @@ class Zeroshot:
             "ENRICH_ARCHIVE_DIR": str(self.settings.archive_dir),
             "ENRICH_START_DEADLINE": str(row["start_deadline"]),
             "ENRICH_RUN_TOKEN_FILE": str(
-                self.settings.database_path.parent / "run-tokens" / str(row["rank"])
+                self.settings.database_path.parent / "run-tokens" / token_name(row)
             ),
             "ENRICH_INTERNAL_URL": os.environ.get(
                 "ENRICH_INTERNAL_URL", "http://127.0.0.1:8000"
             ),
         }
-        path = work / "runtime.json"
+        path = work / (
+            "runtime.json"
+            if row["generation"] == 1
+            else f"runtime-{row['generation']}.json"
+        )
         path.write_text(json.dumps(runtime))
         try:
             for key, fields in required.items():
@@ -88,12 +94,24 @@ class Zeroshot:
         from .run_data import cleanup_work
 
         work = self.settings.work_dir / row["campaign_id"]
-        if (work / "runtime.json").is_file():
-            bindings = json.loads((work / "runtime.json").read_text())["nodes"]
-            for stage, binding in bindings.items():
-                key = f"{self.title(row)}-{stage}"
-                if key in binding.get("connections", {}):
-                    self.command("connection", "delete", key)
+        for generation in range(1, row["generation"] + 1):
+            key = f"{row['workspace']}/{row['campaign_id']}"
+            if generation > 1:
+                key += f"/{generation}"
+            path = work / (
+                "runtime.json" if generation == 1 else f"runtime-{generation}.json"
+            )
+            if path.is_file():
+                bindings = json.loads(path.read_text())["nodes"]
+                for stage, binding in bindings.items():
+                    connection = self.title({"submission_key": key}) + "-" + stage
+                    if connection in binding.get("connections", {}):
+                        self.command("connection", "delete", connection)
+            (
+                self.settings.database_path.parent
+                / "run-tokens"
+                / token_name(dict(row, generation=generation))
+            ).unlink(missing_ok=True)
         cleanup_work(self.settings.work_dir, row["campaign_id"])
 
     def submit(self, row):
@@ -106,6 +124,9 @@ class Zeroshot:
             "criteria_ref": "criteria.json",
             "previous": {},
         }
+        if "prepare" in json.loads(graph.read_text())["initialInput"]["fields"]:
+            normal = ["run"] if row["generation"] == 1 else []
+            initial.update(prepare=normal, imports=normal)
         (work / "input.json").write_text(json.dumps(initial))
         receipt = self.command(
             "run",
@@ -190,3 +211,58 @@ class Zeroshot:
             if terminal.get("reason"):
                 result["snapshot"]["failedStage"] = terminal["reason"]
         return result
+
+
+def verifier_noeuds(nodes):
+    for name, node in nodes.items():
+        if node.get("kind") == "script":
+            if not isinstance(node.get("command"), list) or not node["command"]:
+                raise ValueError(name)
+        elif node.get("kind") != "agent" or "command" in node:
+            raise ValueError(name)
+
+
+class TransportGraphe:
+    """Transport seul. Le graphe et le runtime proviennent du déploiement."""
+
+    def __init__(self, moteur, graph, runtime, racine):
+        self.moteur, self.graph, self.runtime = moteur, graph, runtime
+        self.racine = racine.resolve()
+        verifier_noeuds(json.loads(runtime.read_text())["nodes"])
+
+    def submit(self, key, entree):
+        nodes = json.loads(self.runtime.read_text())["nodes"]
+        verifier_noeuds(nodes)
+        if any(node["kind"] == "agent" for node in nodes.values()):
+            raise PermissionError("Agent natif réservé au lanceur isolé")
+        work = self.racine / key
+        work.mkdir(mode=0o700, parents=True, exist_ok=False)
+        fichier = work / "input.json"
+        fichier.write_text(json.dumps(entree))
+        return self.moteur.command(
+            "run",
+            "--workspace",
+            "--cwd",
+            str(work),
+            "--no-environment",
+            "--graph",
+            str(self.graph.resolve()),
+            "--runtime-config",
+            str(self.runtime.resolve()),
+            "--title",
+            key,
+            "--submission-key",
+            key,
+            "--input",
+            str(fichier),
+            "--detach",
+        )["runId"]
+
+    def lookup(self, key):
+        matches = [
+            run["runId"]
+            for run in self.moteur.command("list")["runs"]
+            if run["title"] == key
+            and run.get("workspace", {}).get("localDirectory") == str(self.racine / key)
+        ]
+        return matches[0] if len(matches) == 1 else None

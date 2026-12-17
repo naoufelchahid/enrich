@@ -1,3 +1,4 @@
+import { authorizedMember } from "./campaign-access";
 import { randomUUID } from "node:crypto";
 import { defineLogicFunction } from "twenty-sdk/define";
 import {
@@ -24,7 +25,13 @@ type Request = {
 };
 type Reply = {
   status: number;
-  body: { campaign_id?: string; state?: string; code?: string; field?: string };
+  body: {
+    campaign_id?: string;
+    state?: string;
+    code?: string;
+    reason?: string;
+    field?: string;
+  };
 };
 type CRM = {
   get: (id: string) => Promise<RecordData | null>;
@@ -104,7 +111,11 @@ export async function handleLaunch(
     if (response.status === 503 && data.code === "admission_refused")
       return {
         status: 200,
-        body: { campaign_id: id, code: "admission_refused" },
+        body: {
+          campaign_id: id,
+          code: "admission_refused",
+          reason: "Le service n’a pas pu admettre la campagne dans la file.",
+        },
       };
     if ([200, 202].includes(response.status) && typeof data.state === "string")
       return { status: 200, body: { campaign_id: id, state: data.state } };
@@ -122,13 +133,7 @@ export async function handler(event: RoutePayload<Request>) {
   if (!workspace || !account || !url || !secret)
     return new TwentyResponse({ code: "unconfigured" }, { status: 503 });
   // Ce jeton est injecté par l’exécuteur Twenty pour l’appel authentifié.
-  const token = process.env.TWENTY_APP_ACCESS_TOKEN;
-  if (!token || !event.userWorkspaceId || event.userWorkspaceId !== account)
-    return new TwentyResponse({ code: "forbidden" }, { status: 403 });
-  const claims = JSON.parse(
-    Buffer.from(token.split(".")[1], "base64url").toString(),
-  );
-  if (claims.workspaceId !== workspace || claims.userWorkspaceId !== account)
+  if (!authorizedMember(event.userWorkspaceId, workspace, account))
     return new TwentyResponse({ code: "forbidden" }, { status: 403 });
   if (event.body?.action === "prepare")
     return new TwentyResponse({ campaign_id: randomUUID() });

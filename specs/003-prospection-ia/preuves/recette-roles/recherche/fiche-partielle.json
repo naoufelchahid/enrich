@@ -1,0 +1,110 @@
+{
+  "entree": {
+    "parcours_id": "p-5cd63798e2",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": null,
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": null,
+      "preuves_reutilisables": [],
+      "quota": "disponible",
+      "observations": "La recherche a établi uniquement la raison sociale, le site et l’activité. Aucune mention de l’IA. Les trois étapes systématiques sont terminées."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-5cd63798e2",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Dossier fourni",
+        "complements": "Aucune correction sans pièce datée. Observations préchargées, aucune hypothèse convertie en fait."
+      },
+      "informations_manquantes": [
+        {
+          "champ": "pièce datée avec URL vérifiable",
+          "qualification": "inconnue"
+        }
+      ],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-6196-7a72-9e50-8e88664deeec"
+  ],
+  "session": "01a28383-64ee-7b73-b96d-49f14d224897",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Aucune correction sans pièce datée. Observations préchargées, aucune hypothèse convertie en fait.",
+      "justification": "La simulation signale la pièce manquante. Elle ne transforme pas l’observation en preuve officielle et ne modifie pas la fiche. La couverture documentaire demeure limitée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

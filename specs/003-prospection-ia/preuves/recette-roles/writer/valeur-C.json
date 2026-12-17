@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-439c63b33d",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": null,
+      "activite": "Maintenance",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "valeur",
+        "variante_retenue": "Créer un nouvel avantage concurrentiel",
+        "benefice_principal": "Assurer une continuité de service perceptible par le client",
+        "niveau_personnalisation": "C",
+        "proposition": {
+          "processus_metier": "De l’installation au suivi après-vente",
+          "point_depart": "Engagements initiaux",
+          "aboutissement": "Valider les étapes du suivi client",
+          "continuite_processus": "Engagements initiaux et ses évolutions orientent la décision finale. Valider les étapes du suivi client.",
+          "donnees_a_consolider": "Engagements et historique des interventions par client",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Préparer un accompagnement adapté à chaque étape",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Valider les étapes du suivi client",
+          "resultat_attendu": "Assurer une continuité de service perceptible par le client",
+          "indicateur_potentiel": "Clients qui connaissent la prochaine étape",
+          "proposition_valeur": "Valider les étapes du suivi client pour assurer une continuité de service perceptible par le client"
+        },
+        "directives": {
+          "orientation_discours": "Valider les étapes du suivi client",
+          "niveau_discours": null,
+          "element_accroche": "De l’installation au suivi après-vente",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Assurer une continuité de service perceptible par le client",
+          "type_appel_action": "orientation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-439c63b33d",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quel suivi prévoir après installation",
+        "corps": "Bonjour,\n\nDès l’installation, le client peut vouloir connaître la suite de son accompagnement.\n\nJe propose de rapprocher les engagements pris à l’installation et les interventions déjà réalisées pour chaque client. Un agent IA sur mesure préparerait la prochaine intervention en fonction des engagements encore ouverts.\n\nLe service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.\n\nQui pilote le suivi après installation dans votre entreprise ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Dès l’installation, le client peut vouloir connaître la suite de son accompagnement.",
+        "enjeu_metier": "Dès l’installation, le client peut vouloir connaître la suite de son accompagnement.",
+        "processus_presente": "De l’installation au suivi après-vente",
+        "consolidation_donnees": "Je propose de rapprocher les engagements pris à l’installation et les interventions déjà réalisées pour chaque client.",
+        "contribution_ia": "Un agent IA sur mesure préparerait la prochaine intervention en fonction des engagements encore ouverts.",
+        "proposition_valeur": "Le service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.",
+        "benefice_mis_en_avant": "Assurer une continuité de service perceptible par le client",
+        "appel_action": "Qui pilote le suivi après installation dans votre entreprise ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "C",
+        "registre_utilise": "entreprise",
+        "elements_personnalisation": [
+          "Maintenance"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "valeur",
+        "variante_utilisee": "Créer un nouvel avantage concurrentiel",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-41ec-7cd1-8043-d821c073c7c2"
+  ],
+  "session": "01a2837e-4ed4-7101-bc6c-a8644872b806",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "Le service client pourrait valider avec le client les étapes du suivi pour assurer une continuité de service perceptible par le client.",
+      "justification": "Les engagements sont rapprochés de l’avancement avant la préparation du suivi par l’IA. La validation avec le client donne un bénéfice de continuité.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Qui pilote le suivi après installation dans votre entreprise ?",
+      "justification": "Le destinataire peut orienter vers le responsable sans que sa propre fonction soit présumée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

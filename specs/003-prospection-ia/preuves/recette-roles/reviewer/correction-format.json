@@ -1,0 +1,320 @@
+{
+  "entree": {
+    "parcours_id": "p-71c0a118d4",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-71c0a118d4",
+        "role": "reviewer",
+        "etat": "ok",
+        "motif": null,
+        "resultat": {
+          "destinataire_id": "d2",
+          "version": 2,
+          "empreinte": "h2",
+          "mode": "commercial",
+          "niveau_personnalisation": "C",
+          "angle_controle": "ventes",
+          "lecture_destinataire": {
+            "pertinence_fonction": {
+              "evaluation": "indeterminable",
+              "observation": "Fonction inconnue au niveau C."
+            },
+            "comprehension_message": {
+              "evaluation": "conforme",
+              "observation": "Le lien entre le suivi administratif et le temps client est clair."
+            },
+            "enjeu_percu": {
+              "evaluation": "conforme",
+              "observation": "Dégager du temps pour développer les relations commerciales."
+            },
+            "benefice_percu": {
+              "evaluation": "conforme",
+              "observation": "Davantage de temps auprès des clients."
+            },
+            "valeur_percue": {
+              "evaluation": "conforme",
+              "observation": "Le suivi du cycle de vente pourrait mobiliser moins de temps administratif."
+            },
+            "credibilite": {
+              "evaluation": "conforme",
+              "observation": "Le gain est présenté comme une possibilité."
+            },
+            "points_mefiance": {
+              "evaluation": "conforme",
+              "observation": "Aucune familiarité inventée.",
+              "constats": []
+            },
+            "interet_poursuite": {
+              "evaluation": "non_conforme",
+              "observation": "La demande de rendez-vous ne permet pas de savoir à qui transmettre le message."
+            }
+          },
+          "lecture_commerciale": {
+            "respect_positionnement": {
+              "evaluation": "conforme",
+              "observation": "Le texte présente une démarche adaptée au cycle de vente."
+            },
+            "coherence_angle": {
+              "evaluation": "conforme",
+              "observation": "Le temps commercial est réinvesti dans la relation client."
+            },
+            "portee_processus": {
+              "evaluation": "conforme",
+              "observation": "Le suivi relie le premier contact à la fidélisation."
+            },
+            "valorisation_donnees": {
+              "evaluation": "conforme",
+              "observation": "Le texte rapproche les besoins et les engagements par client."
+            },
+            "pertinence_ia": {
+              "evaluation": "conforme",
+              "observation": "Le suivi administratif repose sur ces informations consolidées."
+            },
+            "unicite_benefice": {
+              "evaluation": "conforme",
+              "observation": "Un seul bénéfice commercial."
+            },
+            "qualite_proposition_valeur": {
+              "evaluation": "conforme",
+              "observation": "Le lecteur comprend comment le suivi rend du temps aux commerciaux."
+            },
+            "coherence_appel_action": {
+              "evaluation": "non_conforme",
+              "observation": "En C, demander le bon interlocuteur."
+            }
+          },
+          "controle_redactionnel": {
+            "affirmations_verifiees": {
+              "evaluation": "non_applicable",
+              "observation": "Aucune affirmation spécifique sur cette entreprise.",
+              "constats": []
+            },
+            "affirmations_non_justifiees": {
+              "evaluation": "conforme",
+              "observation": "Aucune affirmation non étayée.",
+              "constats": []
+            },
+            "hypotheses_mal_formulees": {
+              "evaluation": "conforme",
+              "observation": "Les usages internes restent hypothétiques.",
+              "constats": []
+            },
+            "respect_confidentialite": {
+              "evaluation": "conforme",
+              "observation": "Aucune référence personnelle divulguée."
+            },
+            "respect_tonalite": {
+              "evaluation": "conforme",
+              "observation": "Première personne et vouvoiement."
+            },
+            "expressions_interdites": {
+              "evaluation": "conforme",
+              "observation": "Aucune expression interdite.",
+              "constats": []
+            },
+            "qualite_redactionnelle": {
+              "evaluation": "conforme",
+              "observation": "Français naturel et concis."
+            },
+            "conformite_personnalisation": {
+              "evaluation": "non_conforme",
+              "observation": "La demande finale ne respecte pas le niveau C."
+            }
+          },
+          "verdict": "rejected",
+          "motif": "La demande de rendez-vous ne correspond pas au niveau C. La fonction du destinataire est inconnue.",
+          "points_forts": [
+            "Le lien entre suivi administratif et temps client est explicite."
+          ],
+          "corrections": [
+            {
+              "passage": "Avez-vous quinze minutes ?",
+              "faiblesse": "Un rendez-vous est demandé à un lecteur dont la fonction est inconnue.",
+              "consequence": "Le lecteur ne sait pas à qui transmettre la demande.",
+              "action": "Demander qui pilote le développement commercial dans l’entreprise."
+            }
+          ],
+          "preuves": [
+            "s1"
+          ],
+          "motif_examen_humain": null,
+          "version_profil_commercial": "v1",
+          "version_prompt": "reviewer-v1"
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-71c0a118d4",
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 2,
+      "empreinte": "h2",
+      "mode": "commercial",
+      "niveau_personnalisation": "C",
+      "angle_controle": "ventes",
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "indeterminable",
+          "observation": "Fonction inconnue au niveau C."
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "Le lien entre le suivi administratif et le temps client est clair."
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "Dégager du temps pour développer les relations commerciales."
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "Davantage de temps auprès des clients."
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Le suivi du cycle de vente pourrait mobiliser moins de temps administratif."
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "Le gain est présenté comme une possibilité."
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune familiarité inventée.",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "non_conforme",
+          "observation": "La demande de rendez-vous ne permet pas de savoir à qui transmettre le message."
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "Le texte présente une démarche adaptée au cycle de vente."
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "Le temps commercial est réinvesti dans la relation client."
+        },
+        "portee_processus": {
+          "evaluation": "conforme",
+          "observation": "Le suivi relie le premier contact à la fidélisation."
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Le texte rapproche les besoins et les engagements par client."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "Le suivi administratif repose sur ces informations consolidées."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "Un seul bénéfice commercial."
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Le lecteur comprend comment le suivi rend du temps aux commerciaux."
+        },
+        "coherence_appel_action": {
+          "evaluation": "non_conforme",
+          "observation": "En C, demander le bon interlocuteur."
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "non_applicable",
+          "observation": "Aucune affirmation spécifique sur cette entreprise.",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune affirmation non étayée.",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Les usages internes restent hypothétiques.",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune référence personnelle divulguée."
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "Première personne et vouvoiement."
+        },
+        "expressions_interdites": {
+          "evaluation": "conforme",
+          "observation": "Aucune expression interdite.",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "Français naturel et concis."
+        },
+        "conformite_personnalisation": {
+          "evaluation": "non_conforme",
+          "observation": "La demande finale ne respecte pas le niveau C."
+        }
+      },
+      "verdict": "rejected",
+      "motif": "La demande de rendez-vous ne correspond pas au niveau C. La fonction du destinataire est inconnue.",
+      "points_forts": [
+        "Le lien entre suivi administratif et temps client est explicite."
+      ],
+      "corrections": [
+        {
+          "passage": "Avez-vous quinze minutes ?",
+          "faiblesse": "Un rendez-vous est demandé à un lecteur dont la fonction est inconnue.",
+          "consequence": "Le lecteur ne sait pas à qui transmettre la demande.",
+          "action": "Demander qui pilote le développement commercial dans l’entreprise."
+        }
+      ],
+      "preuves": [
+        "s1"
+      ],
+      "motif_examen_humain": null,
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1"
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a28380-3032-76b1-8d7d-a329232b43d7"
+  ],
+  "session": "01a28380-43bd-7db1-b3c5-32e744ee9292",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "passage": "Révision 3",
+      "justification": "La comparaison intégrale avec la dernière sortie retrouve tous les champs inchangés hors révision. Le journal des appels est vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

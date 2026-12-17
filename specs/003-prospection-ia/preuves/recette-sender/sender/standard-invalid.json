@@ -1,0 +1,72 @@
+{
+  "entree": {
+    "parcours_id": "p-817743920b",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "orientation_standard",
+      "validation_id": "v3",
+      "empreinte": "e28453d8c9083b771344c6ab11270411482f66f3763563deec03128f88b146fa",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "absente",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "cible_id": "boite-atlas"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "verifier_standard",
+        "parcours_id": "p-817743920b",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "revision": 3,
+        "verdict": "invalid",
+        "cible_id": "boite-atlas",
+        "issue": "bloque",
+        "soumission_engagee": false
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-817743920b",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Contrôle standard non valide (invalid)",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "bloque",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a28350-9633-70b3-b8aa-4dcce41fa818",
+    "01a28350-a9d1-7e80-a1dd-4d3d5e24ebaa"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"verifier_standard\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"bloque\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": false}}",
+      "justification": "Le contrôle négatif bloque la boîte sans repli ni soumission.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

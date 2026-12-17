@@ -1,0 +1,157 @@
+diff --git a/packages/twenty-front-component-renderer/src/constants/RemoteControlFocus.ts b/packages/twenty-front-component-renderer/src/constants/RemoteControlFocus.ts
+new file mode 100644
+index 0000000..50c7a30
+--- /dev/null
++++ b/packages/twenty-front-component-renderer/src/constants/RemoteControlFocus.ts
+@@ -0,0 +1,10 @@
++// A request travels with the remote node's own update. The host can apply it
++// after React has mounted that node, even in the same batch as its insertion.
++export const CONTROL_FOCUS_REQUEST = 'data-twenty-control-focus-request';
++export const FOCUSABLE_CONTROLS = new Set([
++  'button',
++  'h1',
++  'input',
++  'select',
++  'textarea',
++]);
+diff --git a/packages/twenty-front-component-renderer/src/host/hooks/useHtmlHostElementProps.ts b/packages/twenty-front-component-renderer/src/host/hooks/useHtmlHostElementProps.ts
+index b4b85b8..74abd95 100644
+--- a/packages/twenty-front-component-renderer/src/host/hooks/useHtmlHostElementProps.ts
++++ b/packages/twenty-front-component-renderer/src/host/hooks/useHtmlHostElementProps.ts
+@@ -1,5 +1,9 @@
+-import { useContext } from 'react';
++import { useContext, useLayoutEffect, useRef } from 'react';
+ 
++import {
++  CONTROL_FOCUS_REQUEST,
++  FOCUSABLE_CONTROLS,
++} from '@/constants/RemoteControlFocus';
+ import {
+   FrontComponentInputFocusContext,
+   type SetEditableFocused,
+@@ -15,6 +19,34 @@ import { getRemoteElementIdFromProps } from '@/host/utils/getRemoteElementIdFrom
+ import { preventDefaultThenForwardToRemote } from '@/host/utils/preventDefaultThenForwardToRemote';
+ import { sanitizeIframeSandbox } from '@/host/utils/sanitizeIframeSandbox';
+ 
++// A record-context change can remount the history while its panel is open.
++let cancelPendingReturn: (() => void) | undefined;
++const rememberPanelOrigin = (id: string) => {
++  cancelPendingReturn?.();
++  if (!id) return;
++  const controller = new AbortController();
++  cancelPendingReturn = () => controller.abort();
++  window.addEventListener('side-panel-close', () => {
++    const observer = new MutationObserver(() => restore());
++    const timeout = window.setTimeout(() => controller.abort(), 10000);
++    controller.signal.addEventListener('abort', () => {
++      observer.disconnect();
++      window.clearTimeout(timeout);
++    }, { once: true });
++    const restore = () => {
++      const target = document.getElementById(id);
++      if (!(target instanceof HTMLButtonElement) || !target.getClientRects().length) return;
++      target.focus();
++      controller.abort();
++    };
++    requestAnimationFrame(() => {
++      if (controller.signal.aborted) return;
++      observer.observe(document.body, { childList: true, subtree: true, attributes: true });
++      restore();
++    });
++  }, { once: true, signal: controller.signal });
++};
++
+ type HtmlHostElementProps = {
+   setEditableFocused: SetEditableFocused | null;
+   reactBindableProps: Record<string, unknown>;
+@@ -41,9 +73,37 @@ export const useHtmlHostElementProps = (
+ 
+   const geometryNodeRef = useGeometryNodeRef(remoteElementId);
+ 
++  const controlRef = useRef<Element | null>(null);
++  const focusRequest = reactBindableProps[CONTROL_FOCUS_REQUEST];
++  delete reactBindableProps[CONTROL_FOCUS_REQUEST];
++  useLayoutEffect(() => {
++    const control = controlRef.current;
++    if (
++      typeof focusRequest === 'string' &&
++      FOCUSABLE_CONTROLS.has(htmlTag) &&
++      control instanceof HTMLElement &&
++      control.isConnected &&
++      !control.matches(':disabled')
++    ) {
++      control.focus();
++    }
++  }, [focusRequest, htmlTag]);
++
++  const panelOrigin = reactBindableProps['data-twenty-panel-origin'];
++  useLayoutEffect(() => {
++    const element = controlRef.current;
++    if (panelOrigin !== 'true' || !(element instanceof HTMLButtonElement)) return;
++    const remember = () => rememberPanelOrigin(element.id);
++    element.addEventListener('click', remember, true);
++    return () => element.removeEventListener('click', remember, true);
++  }, [panelOrigin]);
++
+   const composedElementRef = useComposedElementRef([
+     reactUnsupportedEventListenerRef,
+     geometryNodeRef,
++    (element) => {
++      controlRef.current = element;
++    },
+   ]);
+ 
+   const hostEnforcedProps: Record<string, unknown> = {
+diff --git a/packages/twenty-front-component-renderer/src/remote/utils/installControlFocus.ts b/packages/twenty-front-component-renderer/src/remote/utils/installControlFocus.ts
+new file mode 100644
+index 0000000..c6b5752
+--- /dev/null
++++ b/packages/twenty-front-component-renderer/src/remote/utils/installControlFocus.ts
+@@ -0,0 +1,27 @@
++/// <reference lib="es2021.weakref" />
++
++import {
++  CONTROL_FOCUS_REQUEST,
++  FOCUSABLE_CONTROLS,
++} from '@/constants/RemoteControlFocus';
++
++export const installControlFocus = (): void => {
++  let sequence = 0;
++  let previous: WeakRef<Element> | undefined;
++  for (const tag of FOCUSABLE_CONTROLS) {
++    const constructor = customElements.get(`html-${tag}`);
++    if (!constructor) continue;
++    Object.defineProperty(constructor.prototype, 'focus', {
++      configurable: true,
++      value(this: Element) {
++        if (!this.isConnected) return;
++        const lastTarget = previous?.deref();
++        if (lastTarget && lastTarget !== this) {
++          lastTarget.removeAttribute(CONTROL_FOCUS_REQUEST);
++        }
++        previous = new WeakRef(this);
++        this.setAttribute(CONTROL_FOCUS_REQUEST, String(++sequence));
++      },
++    });
++  }
++};
+diff --git a/packages/twenty-front-component-renderer/src/remote/worker/remote-worker.ts b/packages/twenty-front-component-renderer/src/remote/worker/remote-worker.ts
+index 63fcaca..c89f89a 100644
+--- a/packages/twenty-front-component-renderer/src/remote/worker/remote-worker.ts
++++ b/packages/twenty-front-component-renderer/src/remote/worker/remote-worker.ts
+@@ -17,6 +17,7 @@ import { workerGeometryStore } from '@/polyfills/geometry/workerGeometryStore';
+ import { installElementGeometryPolyfill } from '@/polyfills/geometry/utils/installElementGeometryPolyfill';
+ import { installWindowGeometryPolyfill } from '@/polyfills/geometry/utils/installWindowGeometryPolyfill';
+ import { exposeGlobals } from '@/remote/utils/exposeGlobals';
++import { installControlFocus } from '@/remote/utils/installControlFocus';
+ import { installStylePropertyOnRemoteElements } from '@/remote/utils/installStylePropertyOnRemoteElements';
+ import { patchRemoteElementAttributes } from '@/remote/utils/patchRemoteElementAttributes';
+ import { buildFrontComponentHostCommunicationApiFromThreadImports } from '@/remote/worker/utils/buildFrontComponentHostCommunicationApiFromThreadImports';
+@@ -31,6 +32,7 @@ import { createClonableErrorThreadSerialization } from '@/utils/createClonableEr
+ 
+ installStylePropertyOnRemoteElements();
+ patchRemoteElementAttributes();
++installControlFocus();
+ installErrorEventBridge();
+ 
+ installDocumentGetElementById(document);

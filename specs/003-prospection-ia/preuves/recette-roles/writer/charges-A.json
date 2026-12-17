@@ -1,0 +1,145 @@
+{
+  "entree": {
+    "parcours_id": "p-339b32889d",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction financière",
+      "activite": "Transport",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "le site publie ses conditions d’achat"
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Optimisation des charges",
+        "benefice_principal": "Éviter des dépenses injustifiées",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "De la commande au règlement",
+          "point_depart": "Commande approuvée",
+          "aboutissement": "Autoriser le paiement",
+          "continuite_processus": "Commande approuvée et ses évolutions orientent la décision finale. Autoriser le paiement.",
+          "donnees_a_consolider": "Tarifs convenus, livraisons et factures par commande",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les montants engagés et facturés",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Autoriser le paiement",
+          "resultat_attendu": "Éviter des dépenses injustifiées",
+          "indicateur_potentiel": "Coût par activité",
+          "proposition_valeur": "Autoriser le paiement pour éviter des dépenses injustifiées"
+        },
+        "directives": {
+          "orientation_discours": "Autoriser le paiement",
+          "niveau_discours": "metier",
+          "element_accroche": "De la commande au règlement",
+          "fait_personnalisation": {
+            "fait": "le site publie ses conditions d’achat",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Éviter des dépenses injustifiées",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-339b32889d",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quelles factures autoriser",
+        "corps": "Bonjour,\n\nVotre site publie ses conditions d’achat. Avant de payer une facture, une livraison partielle peut changer le montant dû.\n\nJe propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture. Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.\n\nLa direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.\n\nSouhaitez-vous que je vous montre comment préparer le contrôle des règlements sur un exemple ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Votre site publie ses conditions d’achat. Avant de payer une facture, une livraison partielle peut changer le montant dû.",
+        "enjeu_metier": "Avant de payer une facture, une livraison partielle peut changer le montant dû.",
+        "processus_presente": "De la commande au règlement",
+        "consolidation_donnees": "Je propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture.",
+        "contribution_ia": "Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.",
+        "proposition_valeur": "La direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+        "benefice_mis_en_avant": "Éviter des dépenses injustifiées",
+        "appel_action": "Souhaitez-vous que je vous montre comment préparer le contrôle des règlements sur un exemple ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "A",
+        "registre_utilise": "metier",
+        "elements_personnalisation": [
+          "le site publie ses conditions d’achat"
+        ],
+        "preuves_utilisees": [
+          "s1"
+        ],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "charges",
+        "variante_utilisee": "Optimisation des charges",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-11d9-7ec0-bbd8-e527426082e7"
+  ],
+  "session": "01a2837e-1f6c-74e3-9ed6-8eb6374c7279",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "La direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+      "justification": "Les coûts sont rapprochés des ventes ou les tarifs des factures avant comparaison. La décision d’investissement ou de paiement donne un seul objectif financier.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Souhaitez-vous que je vous montre comment préparer le contrôle des règlements sur un exemple ?",
+      "justification": "L’aperçu ou l’échange porte sur le processus décrit, sans engagement chiffré ni mention de gratuité.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

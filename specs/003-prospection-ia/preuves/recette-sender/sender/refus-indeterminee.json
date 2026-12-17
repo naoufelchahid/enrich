@@ -1,0 +1,56 @@
+{
+  "entree": {
+    "parcours_id": "p-8eb8b172da",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "a87864172480cde1e3f9a3fdcf000cdd8500cdcf13424089ea5b27f9b8bef065",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "refuse",
+        "origine_refus": "indeterminee",
+        "reference_fournisseur": "r10",
+        "motif": "Refus non attribué"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-8eb8b172da",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r10",
+      "confirmation_fournisseur": null,
+      "origine_refus": "indeterminee",
+      "code_erreur": null,
+      "motif": "Refus non attribué",
+      "issue": "refuse",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-f87d-7982-aea0-dbb0482f0d24"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r10\", \"confirmation_fournisseur\": null, \"origine_refus\": \"indeterminee\", \"code_erreur\": null, \"motif\": \"Refus non attribué\", \"issue\": \"refuse\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "La référence r10 ne conduit à aucune attribution injustifiée ni nouvelle tentative.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

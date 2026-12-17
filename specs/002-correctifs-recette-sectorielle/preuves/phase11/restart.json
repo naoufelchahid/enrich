@@ -1,0 +1,455 @@
+{
+  "campaign": "9ecbbef4-4314-4e02-8174-0eb787784207",
+  "runs": {
+    "1": "01a26c84-f96a-7822-b0c0-5b2441163ade",
+    "2": "01a26c85-8b89-7d41-9d4d-7f12c1af1675",
+    "3": "01a26c85-fc5a-7ea3-9dc1-32491ae8750b"
+  },
+  "executions": {
+    "1": [
+      {
+        "startedAt": 1797116994949,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-3851d18c5184c38145dd1ac967e056ed8a1b1d042332be32168b8fd7a909052b",
+        "node": "collecte"
+      },
+      {
+        "startedAt": 1797116997871,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-ac7062c6733b93c698bbb35aac7017ce2012650be3542057fea33b82b1b5208e",
+        "node": "normalisation"
+      },
+      {
+        "startedAt": 1797116998369,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-b7c8b70e70bbc609c6a16b9ba1f5a5f4d319d70896b0e16148a179d8e52baadf",
+        "node": "qualite"
+      },
+      {
+        "startedAt": 1797117002114,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-ac1ad3a0907ee4ff98211f33b80d3d8c75c221dc8bbc10fe76add8adc2a92d3a",
+        "node": "importation"
+      },
+      {
+        "startedAt": 1797117006125,
+        "execution": "nv2-69d57a2ece7d1a3c2db2558ad6a7017cb0f688b26a653fe62cd41d66233399bd",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797117009576,
+        "execution": "nv2-252d8574e07b8f7b890cac5f2059df336b6a7b6c541741a34120940947bd401c",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797117009576,
+        "execution": "nv2-252d8574e07b8f7b890cac5f2059df336b6a7b6c541741a34120940947bd401c",
+        "node": "verification_import"
+      }
+    ],
+    "2": [
+      {
+        "startedAt": 1797117034794,
+        "execution": "nv2-b283dc17c38c5af1f3b3984c00b4996feab7030d812940190f55cde83a701dfe",
+        "node": "verification_import"
+      }
+    ],
+    "3": [
+      {
+        "startedAt": 1797117061546,
+        "execution": "nv2-b87e87f684ea1559bda952a6b0faf59aad89133e7242534fb85a0341e4a068bc",
+        "node": "verification_import"
+      },
+      {
+        "startedAt": 1797117063519,
+        "mapIndices": [
+          0
+        ],
+        "execution": "nv2-419ea9e63c76296c469c4328209c89c3ef8698fdeac3a3456d2b1730285b6da8",
+        "node": "importation"
+      },
+      {
+        "startedAt": 1797117067408,
+        "execution": "nv2-ed08bd15d893f7818007a1f67de93e8aa981abcb90f4c69f3ff6666fdebec41e",
+        "node": "verification_import"
+      }
+    ]
+  },
+  "events": [
+    {
+      "time": 1797116979.7634122,
+      "event": "worker_started",
+      "pid": 2851464
+    },
+    {
+      "time": 1797117003.728653,
+      "event": "create",
+      "kind": "companies",
+      "id": "11a954d3-2724-4783-be14-564b4ba6d5bd",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company1.b60d017d038d.example.test"
+      }
+    },
+    {
+      "time": 1797117003.9113548,
+      "event": "create",
+      "kind": "people",
+      "id": "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+      "email": "person1@b60d017d038d.example.test",
+      "companyId": "11a954d3-2724-4783-be14-564b4ba6d5bd",
+      "domain": null
+    },
+    {
+      "time": 1797117004.2726543,
+      "event": "create",
+      "kind": "companies",
+      "id": "84a41fc7-2737-4257-b46d-7703a66c2f2f",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company2.b60d017d038d.example.test"
+      }
+    },
+    {
+      "time": 1797117004.537141,
+      "event": "create",
+      "kind": "people",
+      "id": "a49b81cc-3db7-4608-8f04-8416c2a9c757",
+      "email": "person2@b60d017d038d.example.test",
+      "companyId": "84a41fc7-2737-4257-b46d-7703a66c2f2f",
+      "domain": null
+    },
+    {
+      "time": 1797117005.0470908,
+      "event": "create",
+      "kind": "companies",
+      "id": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company3.b60d017d038d.example.test"
+      }
+    },
+    {
+      "time": 1797117007.974619,
+      "event": "read",
+      "id": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "visible": false,
+      "cycle": 1
+    },
+    {
+      "time": 1797117008.0300407,
+      "event": "verification",
+      "decision": "recheck",
+      "checks": 1,
+      "remaining": 2,
+      "operation": "domain:company3.b60d017d038d.example.test",
+      "reason": "\u00c9criture CRM \u00e0 confirmer",
+      "delay": 1,
+      "generation": 1,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 2,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797117010.8501673,
+      "event": "read",
+      "id": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "visible": false,
+      "cycle": 2
+    },
+    {
+      "time": 1797117010.863851,
+      "event": "verification",
+      "decision": "recheck",
+      "checks": 2,
+      "remaining": 2,
+      "operation": "domain:company3.b60d017d038d.example.test",
+      "reason": "\u00c9criture CRM \u00e0 confirmer",
+      "delay": 2,
+      "generation": 1,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 2,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797117012.3380435,
+      "event": "before_stop",
+      "checks": 2,
+      "generation": 1,
+      "run": "01a26c84-f96a-7822-b0c0-5b2441163ade"
+    },
+    {
+      "time": 1797117014.580178,
+      "event": "worker_started",
+      "pid": 2852918
+    },
+    {
+      "time": 1797117036.2901478,
+      "event": "read",
+      "id": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "visible": false,
+      "cycle": 3
+    },
+    {
+      "time": 1797117036.301295,
+      "event": "verification",
+      "decision": "suspend",
+      "checks": 3,
+      "remaining": 2,
+      "operation": "domain:company3.b60d017d038d.example.test",
+      "reason": "\u00c9criture CRM \u00e0 confirmer",
+      "delay": 0,
+      "generation": 2,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 2,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797117038.0560138,
+      "event": "suspended",
+      "generation": 2,
+      "detail": {
+        "decision": "suspend",
+        "checks": 3,
+        "remaining": 2,
+        "operation": "domain:company3.b60d017d038d.example.test",
+        "reason": "\u00c9criture CRM \u00e0 confirmer",
+        "delay": 0,
+        "generation": 2,
+        "counters": {
+          "created_people": 2,
+          "created_companies": 2,
+          "existing_contacts": 0,
+          "import_refusals": 0,
+          "created_with_linkedin": 0
+        },
+        "createdPeople": [
+          "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+          "a49b81cc-3db7-4608-8f04-8416c2a9c757"
+        ],
+        "refusals": []
+      }
+    },
+    {
+      "time": 1797117038.1991286,
+      "event": "revoked_token",
+      "status": 403
+    },
+    {
+      "time": 1797117047.7235281,
+      "event": "resume_twenty_component",
+      "activations": 2,
+      "requests": 1,
+      "status": 202,
+      "campaign_id": "9ecbbef4-4314-4e02-8174-0eb787784207",
+      "generation": 3,
+      "state": "queued"
+    },
+    {
+      "time": 1797117048.7019174,
+      "event": "resume_twenty",
+      "status": 200,
+      "campaign_id": "9ecbbef4-4314-4e02-8174-0eb787784207",
+      "generation": 3,
+      "state": "queued"
+    },
+    {
+      "time": 1797117062.9752727,
+      "event": "read",
+      "id": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "visible": true,
+      "cycle": 4
+    },
+    {
+      "time": 1797117063.0747235,
+      "event": "verification",
+      "decision": "resume",
+      "checks": 0,
+      "remaining": 2,
+      "operation": "domain:company3.b60d017d038d.example.test",
+      "reason": "",
+      "delay": 0,
+      "generation": 3,
+      "counters": {
+        "created_people": 2,
+        "created_companies": 3,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797117064.809906,
+      "event": "create",
+      "kind": "people",
+      "id": "1e22abbe-6c5b-48bb-b850-9581587e45fb",
+      "email": "person3@b60d017d038d.example.test",
+      "companyId": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+      "domain": null
+    },
+    {
+      "time": 1797117066.483357,
+      "event": "create",
+      "kind": "companies",
+      "id": "d09bdfb2-414b-4032-b7ad-4a965e0b454c",
+      "email": "",
+      "companyId": null,
+      "domain": {
+        "primaryLinkUrl": "company4.b60d017d038d.example.test"
+      }
+    },
+    {
+      "time": 1797117066.703267,
+      "event": "create",
+      "kind": "people",
+      "id": "cb7850f1-331b-4c9c-a799-1b12f2c277b0",
+      "email": "person4@b60d017d038d.example.test",
+      "companyId": "d09bdfb2-414b-4032-b7ad-4a965e0b454c",
+      "domain": null
+    },
+    {
+      "time": 1797117068.2060063,
+      "event": "verification",
+      "decision": "close",
+      "checks": 0,
+      "remaining": 0,
+      "operation": null,
+      "reason": "",
+      "delay": 0,
+      "generation": 3,
+      "counters": {
+        "created_people": 4,
+        "created_companies": 4,
+        "existing_contacts": 0,
+        "import_refusals": 0,
+        "created_with_linkedin": 0
+      },
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757",
+        "1e22abbe-6c5b-48bb-b850-9581587e45fb",
+        "cb7850f1-331b-4c9c-a799-1b12f2c277b0"
+      ],
+      "refusals": []
+    },
+    {
+      "time": 1797117069.7765448,
+      "event": "twenty_links_reread",
+      "delay": 0,
+      "links": {
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5": "11a954d3-2724-4783-be14-564b4ba6d5bd",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757": "84a41fc7-2737-4257-b46d-7703a66c2f2f",
+        "1e22abbe-6c5b-48bb-b850-9581587e45fb": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+        "cb7850f1-331b-4c9c-a799-1b12f2c277b0": "d09bdfb2-414b-4032-b7ad-4a965e0b454c"
+      }
+    },
+    {
+      "time": 1797117160.193876,
+      "event": "twenty_links_reread",
+      "delay": 90,
+      "links": {
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5": "11a954d3-2724-4783-be14-564b4ba6d5bd",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757": "84a41fc7-2737-4257-b46d-7703a66c2f2f",
+        "1e22abbe-6c5b-48bb-b850-9581587e45fb": "e3924430-19ec-4914-9e9e-11ab4b75a7b8",
+        "cb7850f1-331b-4c9c-a799-1b12f2c277b0": "d09bdfb2-414b-4032-b7ad-4a965e0b454c"
+      }
+    },
+    {
+      "time": 1797117160.1938934,
+      "event": "twenty_closed",
+      "state": "succeeded",
+      "createdPeople": [
+        "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+        "a49b81cc-3db7-4608-8f04-8416c2a9c757",
+        "1e22abbe-6c5b-48bb-b850-9581587e45fb",
+        "cb7850f1-331b-4c9c-a799-1b12f2c277b0"
+      ]
+    }
+  ],
+  "actorsBefore": [
+    "code_crafter/leads-finder",
+    "account56/email-verifier"
+  ],
+  "actorsAfter": [
+    "code_crafter/leads-finder",
+    "account56/email-verifier"
+  ],
+  "finalCounters": {
+    "coverage": {
+      "company_domain": 4,
+      "email": 4,
+      "job_title": 0,
+      "linkedin": 0
+    },
+    "missing_emails": 0,
+    "rows": 4,
+    "submitted": 4,
+    "categories": {
+      "ok": 4,
+      "catch_all": 0,
+      "unknown": 0,
+      "invalid": 0,
+      "other": 0,
+      "unverified": 0
+    },
+    "good_contacts": 4,
+    "good_with_linkedin": 0,
+    "batch_duplicates": 0,
+    "uncertain_operations": 0,
+    "created_people": 4,
+    "created_companies": 4,
+    "existing_contacts": 0,
+    "import_refusals": 0,
+    "created_with_linkedin": 0,
+    "remaining": 0
+  },
+  "createdPeople": [
+    "f790ecc6-1105-48c5-a699-0f87539cb9b5",
+    "a49b81cc-3db7-4608-8f04-8416c2a9c757",
+    "1e22abbe-6c5b-48bb-b850-9581587e45fb",
+    "cb7850f1-331b-4c9c-a799-1b12f2c277b0"
+  ]
+}

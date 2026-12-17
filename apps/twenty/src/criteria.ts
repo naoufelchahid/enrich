@@ -71,3 +71,49 @@ export function sameCriteria(a: Criteria, b: Criteria) {
   }
   return canonical(a) === canonical(b);
 }
+
+export const groups = [
+  [
+    "Recherche",
+    { file_name: "Nom de la campagne", fetch_count: "Nombre de contacts" },
+  ],
+  [
+    "Contact",
+    {
+      contact_job_title: "Postes à inclure",
+      contact_not_job_title: "Postes à exclure",
+      seniority_level: "Ancienneté",
+      functional_level: "Fonctions",
+      email_status: "Statuts e-mail",
+    },
+  ],
+  [
+    "Localisation",
+    {
+      contact_location: "Pays et régions à inclure",
+      contact_not_location: "Pays et régions à exclure",
+      contact_city: "Villes à inclure",
+      contact_not_city: "Villes à exclure",
+    },
+  ],
+  [
+    "Entreprise",
+    {
+      company_industry: "Secteurs à inclure",
+      company_not_industry: "Secteurs à exclure",
+      company_domain: "Domaines",
+      size: "Effectif",
+      company_keywords: "Mots-clés à inclure",
+      company_not_keywords: "Mots-clés à exclure",
+      min_revenue: "Revenu minimum",
+      max_revenue: "Revenu maximum",
+      funding: "Financement",
+    },
+  ],
+] as const;
+
+export function direction(label: string) {
+  if (label.endsWith("à inclure")) return "+ À inclure";
+  if (label.endsWith("à exclure")) return "− À exclure";
+  return "";
+}

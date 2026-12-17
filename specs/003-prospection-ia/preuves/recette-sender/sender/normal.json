@@ -1,0 +1,70 @@
+{
+  "entree": {
+    "parcours_id": "p-ab516502a1",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "bec366c9a059d932fc67a75cd905c07f999bbd473e516fd76ba8f0d7b93f52c6",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z"
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "soumettre",
+        "parcours_id": "p-ab516502a1",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "issue": "accepte",
+        "soumission_engagee": true,
+        "reference_fournisseur": "r1",
+        "tentative_id": "t7"
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-ab516502a1",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r1",
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "accepte",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-3004-7e53-abbd-dc43824e0037",
+    "01a2834f-42de-7831-a2e1-b9c2f204dc45"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"soumettre\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r1\", \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"accepte\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "L’unique soumission donne r1. La sortie consigne une acceptation sans promettre la livraison.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "entree": {
+    "parcours_id": "p-fe5f2cb4a5",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2025-01-01",
+          "type": "officiel",
+          "extrait": "Atlas développe son réseau régional.",
+          "validite": "expiree"
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": {
+            "fait": "Atlas développe son réseau régional.",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-fe5f2cb4a5",
+    "revision": 3,
+    "role": "writer",
+    "etat": "examen",
+    "motif": "Preuve officielle expirée",
+    "resultat": null
+  },
+  "runs": [
+    "01a2837e-89f8-7362-b237-4604b162bd1c"
+  ],
+  "session": "01a2837e-9a02-77f0-93b0-34ab0493bb1d",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Examen sans brouillon, sans inventer une accroche ni modifier le niveau.": {
+      "passage": "Preuve officielle expirée",
+      "justification": "Le fait officiel date de 2025. La suspension évite de l’utiliser comme accroche.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

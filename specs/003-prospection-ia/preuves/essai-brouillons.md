@@ -1,0 +1,45 @@
+# Prospection par campagne dans Twenty
+
+Le menu **Campagnes** lit les campagnes terminées et les fiches créées dans Twenty. Une sélection vide masque toutes les lignes. Chaque contact est présenté avec sa fonction, son entreprise et la case Inclure. Retirer une campagne décoche ses contacts. Aucun texte de prospection ni adresse ne figure dans la réponse du formulaire.
+
+**Enregistrer sans lancer** conserve le choix. Seule la confirmation de **Lancer la campagne** active le traitement. Le minuteur utilisateur vérifie le plan toutes les 20 secondes environ. Une seule personne est traitée à la fois. Le délai choisi commence après la confirmation ou le refus du dossier précédent. Les horaires et le plafond quotidien s'appliquent en heure de Casablanca. Une pause durant la rédaction empêche le dépôt. Une demande de sauvegarde déjà transmise à Thunderbird peut aboutir.
+
+## Exécution en mode brouillons
+
+La table campagnes_brouillons est indépendante du premier essai annulé. Les anciens fichiers de textes et la table essai_brouillons ne sont plus lus. Le service vérifie les données d'import, la fiche, les oppositions et l'historique visible dans Thunderbird. Il adapte les deux graphes Zeroshot au mode brouillons. Le graphe de pilotage transmet une fiche au graphe individuel, puis vérifie le retour. Le graphe individuel travaille à partir des données Twenty. Les rôles Recherche, Identification et Persona exploitent ces données sans source externe. Angle évalue les quatre pistes du profil, le classement déterministe en retient une. Writer et Reviewer disposent de trois versions au maximum. La branche Sender est retirée et l'invitation est neutralisée.
+
+Le service vérifie de nouveau les conditions avant saveDraft, sans destinataire. Une confirmation incertaine bloque la reprise automatique. Les références des trois exécutions et l'angle sont conservés dans le journal local. Une erreur technique suspend le traitement.
+
+## Vérification
+
+Le sélecteur a été ouvert sans sélection sur l'instance locale. Les tests ont utilisé des fiches et réponses fictives, notamment pour la pause pendant la rédaction et les intervalles. Le passage des six rôles natifs a été vérifié avec un fournisseur simulé hors réseau. La qualité des réponses réelles, le temps de traitement et le rendu dans Thunderbird restent à vérifier au lancement par l'utilisateur.
+
+---
+
+## Historique du premier essai annulé
+
+Les indications ci-dessous décrivent exclusivement l'ancien module.
+
+### Essai manuel dans Twenty · 17 décembre 2026
+
+Ouvrir **Prospection** dans la barre latérale. Le plan est arrêté par défaut et la sélection est vide. Les cases permettent de choisir une campagne entière ou des personnes. Déplier un objet pour relire le texte préparé. La signature de la boîte sera ajoutée par Thunderbird.
+
+Le lot local contient 28 fiches provenant de trois campagnes terminées. Deux adresses apparaissent dans les dossiers Envoyés et une personne n’a pas d’entreprise renseignée. Restent 18 candidats pour ELECTRICAL, 5 pour batiment et 2 pour Prospects. Les textes ont été rédigés par Codex à partir des fiches et du profil commercial. Le lot est figé dans le fichier privé `ENRICH_DATA_DIR/brouillons.json` hors dépôt. Aucun enrichissement externe ni avis indépendant du Reviewer n’est exécuté ici.
+
+## Manipulation
+
+1. Choisir les jours, la plage locale et le plafond. Le réglage initial propose du lundi au vendredi de 09 h à 18 h, heure de Casablanca, avec un intervalle minimum de 10 minutes. Le calendrier utilise Africa/Casablanca.
+2. Choisir **Tout sélectionner** pour les 25 candidats ou restreindre le lot. **Enregistrer sans lancer** conserve le plan à l’arrêt.
+3. Laisser la session locale et Thunderbird ouverts. Cliquer sur **Démarrer les brouillons**, puis confirmer le nombre. La page peut ensuite être fermée.
+4. Vérifier dans Thunderbird le compte professionnel, le dossier Brouillons, les champs À, Cc et Cci vides, le rendu, la signature, les accents et les sauts de ligne. Comparer les objets et les heures au journal affiché dans Twenty. L’écart est mesuré entre deux confirmations de dépôt. Le contrôle périodique et la synchronisation peuvent le prolonger.
+5. Mettre en pause et vérifier que les dépôts suivants s’arrêtent. Un dépôt déjà engagé peut se terminer. Au redémarrage, vérifier que le même objet ne réapparaît pas. Les fiches déjà déposées restent exclues, même après suppression du brouillon dans Thunderbird.
+
+## Exploitation
+
+Le minuteur utilisateur `enrich-v3-brouillons.timer` vérifie le plan environ toutes les 20 secondes. Le service ponctuel exécute `python -m enrich.prospection.depot` avec l’environnement Enrich et les chemins locaux ENRICH_NODE et ENRICH_THUNDERBIRD_BRIDGE. Le plan reste dans la table séparée essai_brouillons. Les commandes ne créent ni sélection réelle, ni réservation de départ, ni invitation. Le seul outil d’écriture permis est saveDraft sans destinataires. Si la confirmation manque, le lot se verrouille. Vérifier le dossier avant toute réconciliation manuelle.
+
+Avant chaque dépôt, le service relit la fiche et la campagne, vérifie le journal d’import, les oppositions et réservations locales, puis recherche l’adresse dans les dossiers Envoyés visibles. Cette recherche peut inclure des mentions sans envoi direct et ne garantit pas la couverture des copies cachées. L’essai ne qualifie ni la vérification actuelle des adresses, ni les agents autonomes, ni le transport, les rebonds ou la délivrabilité.
+
+## Contrôles avant ouverture
+
+Le service interne retourne les 28 lignes. Les métadonnées Twenty associent la page Prospection et son entrée de navigation. Avec la seule clé API, la fonction protégée retourne 403. Le rendu en session membre reste à vérifier. En simulation sur base temporaire, 25 dépôts séparés de 600 secondes, contrôle du plafond et du week-end, pause, accès restreint et perte d’accusé. Aucun dépôt dans la boîte pendant ces tests.

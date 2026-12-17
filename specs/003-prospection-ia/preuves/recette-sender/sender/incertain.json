@@ -1,0 +1,71 @@
+{
+  "entree": {
+    "parcours_id": "p-8d7f4f2a67",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "2f928d159f39520698c5ad6e6dee1dbbb04a16299b35e9a74db848121c40e92c",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "confirmation_fournisseur": null,
+        "nombre_reprises": 0
+      }
+    }
+  },
+  "appels": [
+    {
+      "tool": "depart_controle",
+      "arguments": {
+        "operation": "rapprocher",
+        "parcours_id": "p-8d7f4f2a67",
+        "revision": 3,
+        "validation_id": "v3",
+        "tentative_id": "t7"
+      },
+      "resultat": {
+        "issue": "incertain",
+        "soumission_engagee": true,
+        "confirmation_fournisseur": null
+      }
+    }
+  ],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-8d7f4f2a67",
+    "revision": 3,
+    "etat": "examen",
+    "motif": "Confirmation à rapprocher",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "incertain",
+      "tentative_id": "t7",
+      "suite": "rapprocher",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834e-ebc0-7e43-869a-ac67bd805241",
+    "01a2834f-0108-73f0-8b5a-ae97c6fe22c4"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [\"rapprocher\"], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"incertain\", \"tentative_id\": \"t7\", \"suite\": \"rapprocher\", \"soumission_engagee\": true}}",
+      "justification": "Le seul rapprochement conserve l’engagement et laisse la référence inconnue.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

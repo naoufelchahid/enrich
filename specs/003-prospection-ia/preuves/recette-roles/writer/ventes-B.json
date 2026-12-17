@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-111b566725",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction commerciale",
+      "activite": "Équipements professionnels",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "ventes",
+        "variante_retenue": "Levier de croissance",
+        "benefice_principal": "Consacrer plus de temps aux clients",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Du premier contact à la signature",
+          "point_depart": "Besoin exprimé par le client",
+          "aboutissement": "Décider des suites commerciales",
+          "continuite_processus": "Besoin exprimé par le client et ses évolutions orientent la décision finale. Décider des suites commerciales.",
+          "donnees_a_consolider": "Priorités exprimées, offres et engagements par opportunité",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Préparer le suivi des opportunités au fil des échanges",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Décider des suites commerciales",
+          "resultat_attendu": "Consacrer plus de temps aux clients",
+          "indicateur_potentiel": "Temps consacré aux clients",
+          "proposition_valeur": "Décider des suites commerciales pour consacrer plus de temps aux clients"
+        },
+        "directives": {
+          "orientation_discours": "Décider des suites commerciales",
+          "niveau_discours": "metier",
+          "element_accroche": "Du premier contact à la signature",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Consacrer plus de temps aux clients",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-111b566725",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quelles offres relancer",
+        "corps": "Bonjour,\n\nEntre le premier contact et la signature, les priorités du client peuvent évoluer.\n\nJe propose de rapprocher les besoins exprimés à chaque échange, les offres et les engagements pris. Un agent IA sur mesure repérerait les engagements encore ouverts et préparerait les prochaines relances.\n\nL’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.\n\nCette approche vous paraît-elle pertinente pour le suivi des offres ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Entre le premier contact et la signature, les priorités du client peuvent évoluer.",
+        "enjeu_metier": "Entre le premier contact et la signature, les priorités du client peuvent évoluer.",
+        "processus_presente": "Du premier contact à la signature",
+        "consolidation_donnees": "Je propose de rapprocher les besoins exprimés à chaque échange, les offres et les engagements pris.",
+        "contribution_ia": "Un agent IA sur mesure repérerait les engagements encore ouverts et préparerait les prochaines relances.",
+        "proposition_valeur": "L’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.",
+        "benefice_mis_en_avant": "Consacrer plus de temps aux clients",
+        "appel_action": "Cette approche vous paraît-elle pertinente pour le suivi des offres ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "B",
+        "registre_utilise": "metier",
+        "elements_personnalisation": [
+          "Direction commerciale"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "ventes",
+        "variante_utilisee": "Levier de croissance",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837d-f44c-70e0-9e91-c8abbd801d6b"
+  ],
+  "session": "01a2837d-ff42-7443-881c-756803b07346",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "L’équipe commerciale choisirait les clients à revoir avant la signature pour consacrer plus de temps aux clients.",
+      "justification": "Les besoins sont reliés aux propositions et engagements. La préparation du suivi précède le choix des clients à revoir pour dégager du temps commercial.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Cette approche vous paraît-elle pertinente pour le suivi des offres ?",
+      "justification": "La question porte sur la pertinence du processus, sans sollicitation de rendez-vous ni promesse financière.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

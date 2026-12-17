@@ -1,0 +1,345 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "workspaceCheckpoints": false,
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "nodes": {
+    "entree_recherche": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_recherche"
+      ]
+    },
+    "recherche": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_recherche": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_recherche"
+      ]
+    },
+    "entree_identification": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_identification"
+      ]
+    },
+    "identification": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_identification": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_identification"
+      ]
+    },
+    "invitation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "invitation"
+      ]
+    },
+    "entree_persona": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_persona"
+      ]
+    },
+    "persona": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_persona": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_persona"
+      ]
+    },
+    "consolider": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "consolider"
+      ]
+    },
+    "arbitrer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "arbitrer"
+      ]
+    },
+    "appliquer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "appliquer"
+      ]
+    },
+    "entree_angle": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_angle"
+      ]
+    },
+    "angle": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "node_instance",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_angle": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_angle"
+      ]
+    },
+    "fin_entreprise": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "fin_entreprise"
+      ]
+    },
+    "fin_analyse": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "fin_analyse"
+      ]
+    },
+    "entree_writer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_writer"
+      ]
+    },
+    "writer": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_writer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_writer"
+      ]
+    },
+    "entree_reviewer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_reviewer"
+      ]
+    },
+    "reviewer": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_reviewer": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_reviewer"
+      ]
+    },
+    "auteur": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "auteur"
+      ]
+    },
+    "correction": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "correction"
+      ]
+    },
+    "ouvrir": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "ouvrir"
+      ]
+    },
+    "validation": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "validation"
+      ]
+    },
+    "entree_sender": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "entree_sender"
+      ]
+    },
+    "operation_sender": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "depart_controle": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "depart_controle"
+      ]
+    },
+    "sender": {
+      "kind": "agent",
+      "model": "gpt-5.4",
+      "sessionScope": "execution",
+      "harnessConfig": {
+        "args": [
+          "-c",
+          "sandbox_mode=\"read-only\"",
+          "-c",
+          "mcp_servers={}"
+        ]
+      }
+    },
+    "sortie_sender": {
+      "kind": "script",
+      "command": [
+        "python3",
+        "-m",
+        "enrich.prospection.individuel",
+        "sortie_sender"
+      ]
+    }
+  }
+}

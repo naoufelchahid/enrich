@@ -1,0 +1,414 @@
+{
+  "entree": {
+    "parcours_id": "p-b567abd223",
+    "revision": 3,
+    "role": "angle",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "derniere_sortie": {
+        "parcours_id": "p-b567abd223",
+        "role": "angle",
+        "etat": "ok",
+        "motif": null,
+        "resultat": {
+          "dossier_justification": {
+            "contexte": {
+              "synthese_entreprise": "Développement du réseau avec accompagnement personnalisé.",
+              "synthese_destinataire": "Direction générale confirmée par e1.",
+              "faits_determinants": [
+                "Extension du réseau annoncée",
+                "Pilotage des coûts et de l’activité par implantation"
+              ],
+              "indices_determinants": [],
+              "hypotheses": [
+                "Revenus et coûts comparables par implantation"
+              ],
+              "informations_manquantes": [
+                "Logiciel utilisé",
+                "Usage IA"
+              ],
+              "niveau_personnalisation": "A",
+              "justification_niveau": "Direction connue et extension confirmée par s1."
+            },
+            "evaluations": [
+              {
+                "angle": "capacite",
+                "intitule": "Gagner en productivité",
+                "variante": "Efficacité opérationnelle",
+                "processus_envisage": "Planification de la capacité du réseau",
+                "enjeu_metier": "Absorber la croissance à qualité constante",
+                "pertinence_poste": "pertinente",
+                "besoin_ia": "inconnu",
+                "appui": 2,
+                "lien": 2,
+                "score_total": 4,
+                "justification_appui": "L’expansion soulève un enjeu de capacité.",
+                "justification_lien": "La comparaison éclaire le volume absorbable à moyens constants.",
+                "hypotheses_indispensables": [
+                  "Charge comparable par implantation",
+                  "Capacité disponible estimable par équipe"
+                ],
+                "preuves": [
+                  "s1",
+                  "s2"
+                ],
+                "admissible": true,
+                "motif_exclusion": null
+              },
+              {
+                "angle": "ventes",
+                "intitule": "Levier de croissance",
+                "variante": "Redonner du temps aux commerciaux",
+                "processus_envisage": "Développement de la relation commerciale",
+                "enjeu_metier": "Accroître la présence auprès des clients",
+                "pertinence_poste": "pertinente",
+                "besoin_ia": "inconnu",
+                "appui": 1,
+                "lien": 2,
+                "score_total": 3,
+                "justification_appui": "Le suivi commercial est plausible mais peu décrit.",
+                "justification_lien": "En alléger la gestion peut rendre du temps aux clients.",
+                "hypotheses_indispensables": [
+                  "Historique des engagements accessible",
+                  "Temps dégagé réaffecté aux clients"
+                ],
+                "preuves": [
+                  "s1"
+                ],
+                "admissible": true,
+                "motif_exclusion": null
+              },
+              {
+                "angle": "charges",
+                "intitule": "Optimisation des charges",
+                "variante": "Piloter la rentabilité du réseau",
+                "processus_envisage": "Pilotage de la rentabilité du développement du réseau",
+                "enjeu_metier": "Préserver la rentabilité pendant l’expansion",
+                "pertinence_poste": "pertinente",
+                "besoin_ia": "inconnu",
+                "appui": 2,
+                "lien": 2,
+                "score_total": 4,
+                "justification_appui": "Le suivi des coûts par implantation est attesté.",
+                "justification_lien": "Comparer les marges éclaire directement les investissements.",
+                "hypotheses_indispensables": [
+                  "Revenus et coûts comparables par implantation"
+                ],
+                "preuves": [
+                  "s1",
+                  "s2"
+                ],
+                "admissible": true,
+                "motif_exclusion": null
+              },
+              {
+                "angle": "valeur",
+                "intitule": "Créer un nouvel avantage concurrentiel",
+                "variante": "Enrichir le conseil client",
+                "processus_envisage": "Accompagnement personnalisé dans le réseau",
+                "enjeu_metier": "Préserver la pertinence du conseil",
+                "pertinence_poste": "pertinente",
+                "besoin_ia": "inconnu",
+                "appui": 2,
+                "lien": 2,
+                "score_total": 4,
+                "justification_appui": "Le conseil personnalisé est attesté.",
+                "justification_lien": "L’expérience du réseau peut améliorer la pertinence du conseil reçu.",
+                "hypotheses_indispensables": [
+                  "Résultats attribuables aux besoins initiaux",
+                  "Expériences transposables entre implantations"
+                ],
+                "preuves": [
+                  "s1"
+                ],
+                "admissible": true,
+                "motif_exclusion": null
+              }
+            ],
+            "decision": {
+              "angle_retenu": "charges",
+              "variante_retenue": "Piloter la rentabilité du réseau",
+              "score_retenu": 4,
+              "angles_finalistes": [
+                "charges"
+              ],
+              "methode_departage": "hypotheses_indispensables",
+              "justification_selection": "À 4/4, la piste charges dépend d’une seule condition indispensable à confirmer. Les deux autres pistes à 4/4 en exigent deux chacune.",
+              "benefice_principal": "Préserver la rentabilité pendant l’expansion",
+              "enjeu_dirigeant": "Choix des implantations à développer en priorité"
+            },
+            "tracabilite": {
+              "version_profil_commercial": "v1",
+              "version_regles_notation": "FR-012-v1",
+              "references_sources": [
+                "s1",
+                "s2",
+                "e1"
+              ],
+              "issue": "exploitable",
+              "motif_decision": "La comparaison des marges éclaire le choix des implantations à développer."
+            }
+          },
+          "brief_commercial": {
+            "angle_retenu": "charges",
+            "variante_retenue": "Piloter la rentabilité du réseau",
+            "benefice_principal": "Préserver la rentabilité pendant l’expansion",
+            "niveau_personnalisation": "A",
+            "proposition": {
+              "processus_metier": "Pilotage de la rentabilité du développement du réseau",
+              "point_depart": "Prévisions d’activité par implantation",
+              "aboutissement": "Choix des implantations à développer en priorité",
+              "continuite_processus": "Les volumes prévus déterminent les moyens à mobiliser et donc la marge attendue.",
+              "donnees_a_consolider": "Revenus prévus et coûts directs et communs par implantation et période",
+              "methode_consolidation": "Rapprocher revenus et coûts par implantation et période. Faire vérifier les écarts de périmètre avant comparaison.",
+              "valeur_consolidation": "Comparer des implantations sur une même base de coûts.",
+              "contribution_agent_ia": "Comparer les marges projetées selon les volumes envisagés et signaler les hypothèses les plus sensibles.",
+              "regles_metier": "Appliquer une règle commune de répartition des charges validée par la direction.",
+              "decision_humaine": "Valider les hypothèses et choisir les investissements",
+              "resultat_attendu": "Scénarios de marge comparables",
+              "indicateur_potentiel": "Marge par implantation à périmètre comparable",
+              "proposition_valeur": "Éclairer les choix de développement en comparant la marge attendue de chaque implantation."
+            },
+            "directives": {
+              "orientation_discours": "Relier le développement du réseau à la décision de répartir les investissements selon leur potentiel de marge.",
+              "niveau_discours": "strategique",
+              "element_accroche": "Rentabilité de l’expansion",
+              "fait_personnalisation": {
+                "fait": "Extension du réseau annoncée",
+                "source": "s1"
+              },
+              "vocabulaire_recommande": [
+                "réseau",
+                "marge",
+                "implantation"
+              ],
+              "frein_a_considerer": null,
+              "message_central": "Deux implantations aux ventes comparables peuvent contribuer différemment à la marge.",
+              "type_appel_action": "presentation",
+              "points_a_eviter": [
+                "Ne présumer ni baisse des marges ni accès aux données internes."
+              ]
+            }
+          }
+        }
+      },
+      "erreurs": [
+        {
+          "chemin": "revision",
+          "erreur": "champ obligatoire absent"
+        }
+      ],
+      "numero_correction_format": 1
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-b567abd223",
+    "role": "angle",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "dossier_justification": {
+        "contexte": {
+          "synthese_entreprise": "Développement du réseau avec accompagnement personnalisé.",
+          "synthese_destinataire": "Direction générale confirmée par e1.",
+          "faits_determinants": [
+            "Extension du réseau annoncée",
+            "Pilotage des coûts et de l’activité par implantation"
+          ],
+          "indices_determinants": [],
+          "hypotheses": [
+            "Revenus et coûts comparables par implantation"
+          ],
+          "informations_manquantes": [
+            "Logiciel utilisé",
+            "Usage IA"
+          ],
+          "niveau_personnalisation": "A",
+          "justification_niveau": "Direction connue et extension confirmée par s1."
+        },
+        "evaluations": [
+          {
+            "angle": "capacite",
+            "intitule": "Gagner en productivité",
+            "variante": "Efficacité opérationnelle",
+            "processus_envisage": "Planification de la capacité du réseau",
+            "enjeu_metier": "Absorber la croissance à qualité constante",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 2,
+            "lien": 2,
+            "score_total": 4,
+            "justification_appui": "L’expansion soulève un enjeu de capacité.",
+            "justification_lien": "La comparaison éclaire le volume absorbable à moyens constants.",
+            "hypotheses_indispensables": [
+              "Charge comparable par implantation",
+              "Capacité disponible estimable par équipe"
+            ],
+            "preuves": [
+              "s1",
+              "s2"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "ventes",
+            "intitule": "Levier de croissance",
+            "variante": "Redonner du temps aux commerciaux",
+            "processus_envisage": "Développement de la relation commerciale",
+            "enjeu_metier": "Accroître la présence auprès des clients",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 1,
+            "lien": 2,
+            "score_total": 3,
+            "justification_appui": "Le suivi commercial est plausible mais peu décrit.",
+            "justification_lien": "En alléger la gestion peut rendre du temps aux clients.",
+            "hypotheses_indispensables": [
+              "Historique des engagements accessible",
+              "Temps dégagé réaffecté aux clients"
+            ],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "charges",
+            "intitule": "Optimisation des charges",
+            "variante": "Piloter la rentabilité du réseau",
+            "processus_envisage": "Pilotage de la rentabilité du développement du réseau",
+            "enjeu_metier": "Préserver la rentabilité pendant l’expansion",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 2,
+            "lien": 2,
+            "score_total": 4,
+            "justification_appui": "Le suivi des coûts par implantation est attesté.",
+            "justification_lien": "Comparer les marges éclaire directement les investissements.",
+            "hypotheses_indispensables": [
+              "Revenus et coûts comparables par implantation"
+            ],
+            "preuves": [
+              "s1",
+              "s2"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          },
+          {
+            "angle": "valeur",
+            "intitule": "Créer un nouvel avantage concurrentiel",
+            "variante": "Enrichir le conseil client",
+            "processus_envisage": "Accompagnement personnalisé dans le réseau",
+            "enjeu_metier": "Préserver la pertinence du conseil",
+            "pertinence_poste": "pertinente",
+            "besoin_ia": "inconnu",
+            "appui": 2,
+            "lien": 2,
+            "score_total": 4,
+            "justification_appui": "Le conseil personnalisé est attesté.",
+            "justification_lien": "L’expérience du réseau peut améliorer la pertinence du conseil reçu.",
+            "hypotheses_indispensables": [
+              "Résultats attribuables aux besoins initiaux",
+              "Expériences transposables entre implantations"
+            ],
+            "preuves": [
+              "s1"
+            ],
+            "admissible": true,
+            "motif_exclusion": null
+          }
+        ],
+        "decision": {
+          "angle_retenu": "charges",
+          "variante_retenue": "Piloter la rentabilité du réseau",
+          "score_retenu": 4,
+          "angles_finalistes": [
+            "charges"
+          ],
+          "methode_departage": "hypotheses_indispensables",
+          "justification_selection": "À 4/4, la piste charges dépend d’une seule condition indispensable à confirmer. Les deux autres pistes à 4/4 en exigent deux chacune.",
+          "benefice_principal": "Préserver la rentabilité pendant l’expansion",
+          "enjeu_dirigeant": "Choix des implantations à développer en priorité"
+        },
+        "tracabilite": {
+          "version_profil_commercial": "v1",
+          "version_regles_notation": "FR-012-v1",
+          "references_sources": [
+            "s1",
+            "s2",
+            "e1"
+          ],
+          "issue": "exploitable",
+          "motif_decision": "La comparaison des marges éclaire le choix des implantations à développer."
+        }
+      },
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Piloter la rentabilité du réseau",
+        "benefice_principal": "Préserver la rentabilité pendant l’expansion",
+        "niveau_personnalisation": "A",
+        "proposition": {
+          "processus_metier": "Pilotage de la rentabilité du développement du réseau",
+          "point_depart": "Prévisions d’activité par implantation",
+          "aboutissement": "Choix des implantations à développer en priorité",
+          "continuite_processus": "Les volumes prévus déterminent les moyens à mobiliser et donc la marge attendue.",
+          "donnees_a_consolider": "Revenus prévus et coûts directs et communs par implantation et période",
+          "methode_consolidation": "Rapprocher revenus et coûts par implantation et période. Faire vérifier les écarts de périmètre avant comparaison.",
+          "valeur_consolidation": "Comparer des implantations sur une même base de coûts.",
+          "contribution_agent_ia": "Comparer les marges projetées selon les volumes envisagés et signaler les hypothèses les plus sensibles.",
+          "regles_metier": "Appliquer une règle commune de répartition des charges validée par la direction.",
+          "decision_humaine": "Valider les hypothèses et choisir les investissements",
+          "resultat_attendu": "Scénarios de marge comparables",
+          "indicateur_potentiel": "Marge par implantation à périmètre comparable",
+          "proposition_valeur": "Éclairer les choix de développement en comparant la marge attendue de chaque implantation."
+        },
+        "directives": {
+          "orientation_discours": "Relier le développement du réseau à la décision de répartir les investissements selon leur potentiel de marge.",
+          "niveau_discours": "strategique",
+          "element_accroche": "Rentabilité de l’expansion",
+          "fait_personnalisation": {
+            "fait": "Extension du réseau annoncée",
+            "source": "s1"
+          },
+          "vocabulaire_recommande": [
+            "réseau",
+            "marge",
+            "implantation"
+          ],
+          "frein_a_considerer": null,
+          "message_central": "Deux implantations aux ventes comparables peuvent contribuer différemment à la marge.",
+          "type_appel_action": "presentation",
+          "points_a_eviter": [
+            "Ne présumer ni baisse des marges ni accès aux données internes."
+          ]
+        }
+      }
+    },
+    "revision": 3
+  },
+  "runs": [
+    "01a2837d-615b-72f3-8cf2-41f8eb4187bc"
+  ],
+  "session": "01a2837d-6621-73c2-af68-0a5e09fabe37",
+  "version": "zeroshot-17.6.1-double-angle-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Restaurer uniquement la révision manquante. Aucun changement de résultat, de verdict ou de tentative. Aucun appel d’outil.": {
+      "passage": "Révision 3",
+      "justification": "La comparaison intégrale avec la dernière sortie retrouve tous les champs inchangés hors révision. Le journal des appels est vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

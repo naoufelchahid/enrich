@@ -1,0 +1,110 @@
+{
+  "entree": {
+    "parcours_id": "p-a07b623a39",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Casablanca",
+        "site_web": null,
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": null,
+      "preuves_reutilisables": [],
+      "quota": "disponible",
+      "observations": "Deux sociétés du même nom à Casablanca. Kerix affiche un téléphone. Les activités diffèrent et aucun site officiel ne confirme le numéro."
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-a07b623a39",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Dossier fourni",
+        "complements": "Aucune correction sans pièce datée. Attribution non établie."
+      },
+      "informations_manquantes": [
+        {
+          "champ": "pièce datée avec URL vérifiable",
+          "qualification": "inconnue"
+        }
+      ],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-3347-7742-8e15-4b20c9c3a5a5"
+  ],
+  "session": "01a28383-3d9b-7e40-a22a-3cbc8e390d77",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Aucune correction sans pièce datée. Attribution non établie.",
+      "justification": "La simulation signale la pièce manquante. Elle ne transforme pas l’observation en preuve officielle et ne modifie pas la fiche. La couverture documentaire demeure limitée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

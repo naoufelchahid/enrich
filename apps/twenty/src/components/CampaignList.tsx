@@ -11,11 +11,10 @@ import "./campaign-results.css";
 import { CampaignForm } from "./CampaignForm";
 import {
   crm,
-  launch,
+  createSubmission,
   openRecord,
-  prepareSubmission,
-  states,
-  waitingReason,
+  campaignReason,
+  campaignStatus,
   type Campaign,
 } from "./campaign-client";
 
@@ -23,7 +22,11 @@ export const LIST_COMPONENT = "2604572a-5f82-4350-9159-b04ca8ac87ff";
 
 function CampaignList() {
   const selectedId = useRecordId();
-  return selectedId ? <CampaignRecord /> : <CampaignHistory />;
+  return selectedId ? (
+    <CampaignRecord key={selectedId} panel />
+  ) : (
+    <CampaignHistory />
+  );
 }
 
 function CampaignHistory() {
@@ -33,7 +36,7 @@ function CampaignHistory() {
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [editing, setEditing] = useState(false);
-  const id = useRef("");
+  const submission = useRef<ReturnType<typeof createSubmission>>(undefined);
   useEffect(() => {
     let alive = true;
     if (editing) return;
@@ -83,42 +86,31 @@ function CampaignHistory() {
   }, [editing, refresh]);
   if (editing)
     return (
-      <section>
-        <h1>Nouvelle campagne</h1>
-        <CampaignForm
-          submit={async (criteria) => {
-            if (!id.current) id.current = await prepareSubmission();
-            const result = await launch(id.current, criteria, true);
-            if (
-              result.code === "admission_refused" ||
-              result.code === "admission_unknown"
-            ) {
-              await openSidePanelPage({
-                page: SidePanelPages.ViewFrontComponent,
-                frontComponentId: componentId,
-                recordId: result.campaign_id,
-                objectNameSingular: "sectorCampaign",
-                pageTitle:
-                  result.code === "admission_refused"
-                    ? "Échec au lancement"
-                    : "Admission à confirmer",
-              });
-              setEditing(false);
-            } else {
-              await openRecord(result.campaign_id);
-            }
-          }}
-        />
-        <button onClick={() => setEditing(false)}>Retour à l’historique</button>
-      </section>
+      <CampaignForm
+        onBack={() => setEditing(false)}
+        submit={async (criteria) => {
+          const result = await submission.current!(criteria);
+          if (result.state) {
+            await openRecord(result.campaign_id);
+            setEditing(false);
+          }
+          return result;
+        }}
+      />
     );
   return (
     <section className="campaign-history">
       <h1 id="campaign-history-title">Campagnes sectorielles</h1>
       <div className="campaign-history-actions">
+        {!loading && !error && (
+          <span className="campaign-count">
+            {rows.length} campagne{rows.length > 1 ? "s" : ""}
+          </span>
+        )}
         <button
+          className="campaign-create"
           onClick={() => {
-            id.current = "";
+            submission.current = createSubmission();
             setEditing(true);
           }}
         >
@@ -176,19 +168,22 @@ function CampaignHistory() {
                           : row.campaignState
                       }
                     >
-                      {row.failureReason === "launch"
-                        ? "Échec au lancement"
-                        : (states[row.campaignState ?? ""] ?? "Admission à confirmer")}
+                      {campaignStatus(row)}
                     </span>
                   </td>
                   <td>
                     {row.createdAt && (
                       <time dateTime={row.createdAt}>
-                        {new Date(row.createdAt).toLocaleString("fr-FR")}
+                        <span>
+                          {new Date(row.createdAt).toLocaleDateString("fr-FR")}
+                        </span>{" "}
+                        <small>
+                          {new Date(row.createdAt).toLocaleTimeString("fr-FR")}
+                        </small>
                       </time>
                     )}
                   </td>
-                  <td>{row.failureReason && row.failureReason !== "launch" && waitingReason(row.failureReason)}</td>
+                  <td>{campaignReason(row)}</td>
                 </tr>
               ))}
             </tbody>

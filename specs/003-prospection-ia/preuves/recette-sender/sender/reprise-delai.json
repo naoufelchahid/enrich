@@ -1,0 +1,56 @@
+{
+  "entree": {
+    "parcours_id": "p-a9b2d2ea73",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "811ee3d031a5cabe3708a1334d459b113b3e91f67e462a1f5de9c06d6b05bbe2",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": false,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:10:00Z",
+        "nombre_reprises": 1,
+        "dernier_echec": "technique_avant_engagement",
+        "prochaine_reprise": "2026-12-16T10:20:00Z",
+        "dernier_echec_heure": "2026-12-16T10:05:00Z"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-a9b2d2ea73",
+    "revision": 3,
+    "etat": "attente",
+    "motif": "Échéance ou créneau à attendre",
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": null,
+      "confirmation_fournisseur": null,
+      "origine_refus": null,
+      "code_erreur": null,
+      "motif": null,
+      "issue": "attente",
+      "tentative_id": "t7",
+      "suite": "attendre",
+      "soumission_engagee": false
+    }
+  },
+  "runs": [
+    "01a2834f-74e0-7e01-9a9e-8a4c448d009d"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": null, \"confirmation_fournisseur\": null, \"origine_refus\": null, \"code_erreur\": null, \"motif\": null, \"issue\": \"attente\", \"tentative_id\": \"t7\", \"suite\": \"attendre\", \"soumission_engagee\": false}}",
+      "justification": "À 10 h 10, l’échéance de 10 h 20 empêche tout appel. La tentative reste en attente.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

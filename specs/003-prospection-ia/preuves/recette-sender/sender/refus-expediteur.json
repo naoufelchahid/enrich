@@ -1,0 +1,56 @@
+{
+  "entree": {
+    "parcours_id": "p-5cc16c04cf",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "4a32f713bd3137ba9b7456760a5384aba96544fb9adcbb13c1df87f8a1595d21",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "refuse",
+        "origine_refus": "expediteur",
+        "reference_fournisseur": "r9",
+        "motif": "Expéditeur non autorisé"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-5cc16c04cf",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r9",
+      "confirmation_fournisseur": null,
+      "origine_refus": "expediteur",
+      "code_erreur": null,
+      "motif": "Expéditeur non autorisé",
+      "issue": "refuse",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-e655-7eb2-9c59-cc738a00487a"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r9\", \"confirmation_fournisseur\": null, \"origine_refus\": \"expediteur\", \"code_erreur\": null, \"motif\": \"Expéditeur non autorisé\", \"issue\": \"refuse\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "La référence r9 conserve le refus côté expéditeur et son motif sans réessai.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

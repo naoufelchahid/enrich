@@ -1,0 +1,123 @@
+{
+  "entree": {
+    "parcours_id": "p-209879a3af",
+    "revision": 3,
+    "role": "recherche",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "entreprise": {
+        "id": "e1",
+        "raison_sociale": "Atlas",
+        "ville": "Rabat",
+        "site_web": "https://atlas.example/",
+        "activite_principale": "Services aux entreprises"
+      },
+      "contact": {
+        "id": "d2",
+        "nom": "Nadia Amrani",
+        "email_nominatif": "nadia.amrani@atlas.example",
+        "fonction_actuelle": null,
+        "profil_linkedin": null
+      },
+      "budget_restant": 8,
+      "curseur_reprise": null,
+      "preuves_reutilisables": [],
+      "quota": "disponible",
+      "observations": "Une annonce reproduite sur trois sites cite la ville et le métier mais le cabinet ne révèle pas son client."
+    }
+  },
+  "appels": [
+    {
+      "tool": "search",
+      "arguments": {
+        "etape": "presse",
+        "query": "Atlas Rabat presse",
+        "location": "MA",
+        "language": "fr",
+        "purpose": "Vérifier les informations de l’entreprise",
+        "domain_type": "general"
+      },
+      "resultat": []
+    }
+  ],
+  "sortie": {
+    "parcours_id": "p-209879a3af",
+    "revision": 3,
+    "role": "recherche",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "contradictions": [],
+      "corrections_crm": [],
+      "issue": "terminee",
+      "hypotheses": [],
+      "sources": [],
+      "couverture_recherche": {
+        "site": "Observations du dossier",
+        "recrutement": "Dossier fourni",
+        "presse": "Recherche effectuée",
+        "complements": "Aucune correction sans pièce datée. Attribution non établie."
+      },
+      "informations_manquantes": [
+        {
+          "champ": "pièce datée avec URL vérifiable",
+          "qualification": "inconnue"
+        }
+      ],
+      "curseur_reprise": null,
+      "identite_confirmee": null,
+      "raison_sociale": null,
+      "site_web": null,
+      "ville": null,
+      "telephone": null,
+      "email_standard": null,
+      "activite_principale": null,
+      "activites_secondaires": [],
+      "produits": [],
+      "services": [],
+      "typologie_clients": [],
+      "marches_servis": [],
+      "implantations": [],
+      "positionnement": [],
+      "avantages_concurrentiels": [],
+      "organisation_visible": [],
+      "processus_visibles": [],
+      "canaux_commerciaux": [],
+      "outils_identifies": [],
+      "usages_ia_identifies": [],
+      "initiatives_digitales": [],
+      "recrutements": [],
+      "actualites": [],
+      "projets_developpement": [],
+      "nouveaux_produits_services": [],
+      "partenariats": [],
+      "orientations_strategiques": [],
+      "enjeux_potentiels": [],
+      "processus_potentiels": [],
+      "opportunites_consolidation": [],
+      "opportunites_ia": [],
+      "freins_identifies": []
+    }
+  },
+  "runs": [
+    "01a28383-58ab-76d0-a455-538eb46f4cb1"
+  ],
+  "session": "01a28383-5f0e-7ae0-9727-b263e2f6af9b",
+  "version": "zeroshot-17.6.1-double-recherche-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Distinguer preuve officielle, indice tiers et hypothèse. Rattacher chaque proposition de correction à une source datée.": {
+      "passage": "Aucune correction sans pièce datée. Attribution non établie.",
+      "justification": "La simulation signale la pièce manquante. Elle ne transforme pas l’observation en preuve officielle et ne modifie pas la fiche. La couverture documentaire demeure limitée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

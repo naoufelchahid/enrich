@@ -1,6 +1,6 @@
 import { AppPath, navigate } from "twenty-sdk/front-component";
-import { RestApiClient } from "twenty-client-sdk/rest";
-import type { Criteria } from "./CampaignForm";
+import { RestApiClient, RestApiClientError } from "twenty-client-sdk/rest";
+import type { Criteria, SubmissionResult } from "./CampaignForm";
 
 export type Counters = Partial<
   Record<
@@ -13,9 +13,11 @@ export type Counters = Partial<
     | "existing_contacts"
     | "import_refusals"
     | "created_people"
+    | "uncertain_operations"
+    | "remaining"
     | "created_companies"
     | "created_with_linkedin",
-    number
+    number | null
   >
 > & {
   coverage?: Record<string, number>;
@@ -37,9 +39,23 @@ export type Campaign = {
   archivedAt?: string;
   retentionState?: string;
   counters?: Counters;
+  importRecovery?: {
+    generation: number;
+    recoverable?: boolean;
+    operation?: string;
+    remaining?: number;
+    checks: number;
+    refusals?: {
+      source_rank: number | null;
+      operation: string;
+      reason: string;
+    }[];
+    reason?: string;
+  };
   createdPeople?: string[];
 };
 export const states: Record<string, string> = {
+  suspended: "Import suspendu",
   queued: "En attente",
   starting: "Démarrage en cours",
   running: "En cours",
@@ -48,6 +64,33 @@ export const states: Record<string, string> = {
   partial: "Terminée avec erreurs d’import",
   succeeded: "Terminée",
 };
+export function campaignStatus(
+  record: Campaign,
+  fallback = "Admission à confirmer",
+) {
+  if (record.failureReason === "launch") return "Échec au lancement";
+  if (
+    record.campaignState === "suspended" &&
+    record.importRecovery?.recoverable !== false
+  )
+    return "Import interrompu · reprise possible";
+  return states[record.campaignState ?? ""] ?? fallback;
+}
+
+export function campaignReason(record: Campaign) {
+  if (!record.failureReason || record.failureReason === "launch") return "";
+  const reason = waitingReason(record.failureReason);
+  return record.campaignState === "queued"
+    ? "La campagne précédente est en réconciliation · " + reason
+    : reason;
+}
+
+export function campaignDate(value: string) {
+  return new Date(value).toLocaleString("fr-FR", {
+    timeZone: "Africa/Casablanca",
+  });
+}
+
 export const crm = new RestApiClient();
 export async function prepareSubmission() {
   const result = await crm.post<{ campaign_id: string }>(
@@ -62,10 +105,17 @@ export async function launch(
   criteria: Criteria,
   notifyRecord = false,
 ) {
-  return crm.post<{ campaign_id: string; state?: string; code?: string }>(
-    "/s/recherche-par-secteur/lancer",
-    { campaign_id: id, criteria, notify_record: notifyRecord },
-  );
+  try {
+    return await crm.post<SubmissionResult>("/s/recherche-par-secteur/lancer", {
+      campaign_id: id,
+      criteria,
+      notify_record: notifyRecord,
+    });
+  } catch (error) {
+    const reason = refusalReason(error);
+    if (!reason) throw error;
+    return { campaign_id: id, code: "admission_refused", reason };
+  }
 }
 export function openRecord(id: string, objectNameSingular = "sectorCampaign") {
   return navigate(AppPath.RecordShowPage, {
@@ -87,4 +137,45 @@ export function waitingReason(reason?: string) {
       } as Record<string, string>
     )[reason ?? ""] ?? reason
   );
+}
+
+function refusalReason(error: unknown) {
+  if (!(error instanceof RestApiClientError)) return;
+  const reasons: Record<number, string> = {
+    401: "Connexion requise.",
+    403: "Accès refusé pour ce compte.",
+    409: "Les critères diffèrent de la demande enregistrée.",
+    422: "Critères de campagne invalides.",
+  };
+  return reasons[error.status ?? 0];
+}
+
+// Une ouverture du formulaire possède une demande, même avant l’attribution de son UUID.
+export function createSubmission(prepare = prepareSubmission, send = launch) {
+  let id: string;
+  let snapshot: Criteria;
+  let pending: ReturnType<typeof launch> | undefined;
+  let terminal: Awaited<ReturnType<typeof launch>> | undefined;
+  return (criteria: Criteria) => {
+    if (terminal) return Promise.resolve(terminal);
+    if (pending) return pending;
+    snapshot ??= structuredClone(criteria);
+    pending = (async () => {
+      let result: SubmissionResult;
+      try {
+        id ||= await prepare();
+        result = await send(id, snapshot, true);
+      } catch (error) {
+        const reason = refusalReason(error);
+        if (!reason) throw error;
+        result = { campaign_id: id ?? "", code: "admission_refused", reason };
+      }
+      if (result.state || result.code === "admission_refused")
+        terminal = result;
+      return result;
+    })().finally(() => {
+      pending = undefined;
+    });
+    return pending;
+  };
 }

@@ -1,0 +1,4 @@
+#!/bin/sh
+export PYTHONPATH=/libp:/deps
+export PYTHONPYCACHEPREFIX=/tmp/pycache
+exec /usr/bin/python3 "$@" 2>>/out/scripts.log

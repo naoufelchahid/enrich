@@ -107,10 +107,19 @@ def collect_rows(work, archive_root, campaign, name, rows):
     for row in received:
         if set(row) == {"error"} and present(row["error"]):
             reason = "Leads Finder a renvoyé une erreur lors de la collecte."
-            if row["error"] == "Users on the free Apify plan can run the actor through the UI and not via other methods.":
+            if (
+                row["error"]
+                == "Users on the free Apify plan can run the actor through the UI and not via other methods."
+            ):
                 reason = "Le forfait gratuit Apify autorise Leads Finder uniquement depuis l’interface Apify."
-            progress(work, activeStage="collecte", collectionError=reason, archive_id=campaign,
-                     counters={"rows": 0}, **metadata)
+            progress(
+                work,
+                activeStage="collecte",
+                collectionError=reason,
+                archive_id=campaign,
+                counters={"rows": 0},
+                **metadata,
+            )
             raise RuntimeError(reason)
     coverage = {
         field: sum(present(row.get(field)) for row in received) for field in COVERAGE
@@ -149,3 +158,48 @@ def progress(work, **updates):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(current | updates))
     temporary.replace(path)
+
+
+def qualified_batch(work, campaign):
+    work = Path(work)
+    saved = work / "qualified.json"
+    if saved.is_file():
+        batch = json.loads(saved.read_text())
+    else:
+        progress_data = json.loads((work / "progress.json").read_text())
+        if progress_data.get("archive_id") != campaign or progress_data.get(
+            "confirmedStage"
+        ) not in ("qualite", "importation"):
+            raise ValueError("Qualification historique non démontrée")
+        database = resolve_artifact(work, "leads.sqlite")
+        with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute("SELECT address,payload FROM verdicts LIMIT 0")
+            incomplete = db.execute(
+                """SELECT EXISTS(
+                    SELECT 1 FROM leads WHERE address IS NOT NULL AND (
+                        category IS NULL OR (category='ok' AND address NOT IN (
+                            SELECT address FROM verdicts WHERE address IS NOT NULL GROUP BY address
+                            HAVING min(json_extract(payload, '$.result') IS 'ok') = 1
+                        ))
+                    )
+                )"""
+            ).fetchone()[0]
+            if incomplete:
+                raise ValueError("Verdicts historiques incomplets")
+        batch = {
+            "campaign_id": campaign,
+            "stage": "qualite",
+            "artifacts": {"db": "leads.sqlite"},
+            "archive_id": campaign,
+            "counters": progress_data.get("counters", {}),
+        }
+        with NamedTemporaryFile(mode="w", dir=work, delete=False) as checkpoint:
+            json.dump(batch, checkpoint)
+        Path(checkpoint.name).replace(saved)
+
+    if batch["campaign_id"] != campaign or batch["stage"] != "qualite":
+        raise ValueError("Lot qualifié étranger")
+    path = resolve_artifact(work, batch["artifacts"]["db"])
+    if not path.is_file():
+        raise FileNotFoundError("Base qualifiée manquante")
+    return batch

@@ -16,6 +16,13 @@ export default defineObject({
     "0763d4f4-1f62-4b87-bd17-9f4ff8731a9e",
   fields: [
     {
+      universalIdentifier: "366979ac-90b9-43e8-9b82-70151d9e59bc",
+      name: "importRecovery",
+      label: "Reprise de l’import",
+      type: FieldType.RAW_JSON,
+      isNullable: true,
+    },
+    {
       universalIdentifier: "aa09effe-158e-4d03-a65f-000fd5b6a420",
       name: "displayState",
       label: "Suivi de la campagne",

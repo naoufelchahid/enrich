@@ -1,0 +1,229 @@
+{
+  "entree": {
+    "parcours_id": "p-773fe57496",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [
+        {
+          "id": "s1",
+          "url": "https://atlas.example/",
+          "consultation": "2026-12-16",
+          "type": "officiel",
+          "extrait": "Atlas Tanger annonce son développement. Identifiant légal différent de celui de la cible Atlas Rabat."
+        }
+      ],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "entreprise": "Atlas Rabat",
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nVotre établissement de Tanger se développe. Quand la demande progresse, la direction doit décider quels engagements prendre avec les équipes en place. Je vous propose de rapprocher vos prévisions des engagements déjà pris et des capacités disponibles sur chaque période. À partir de ces données, un agent IA sur mesure pourrait comparer plusieurs répartitions de la charge. Vous pourriez ainsi décider quelles demandes absorber à effectif constant.\n\nEst-ce une priorité pour votre direction ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "7d597c7ad45d234a8608ae6b8e9977744e6ff44dd061b7c01227ac24f090c589",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-773fe57496",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "examen",
+    "motif": "La pièce s1 concerne un autre établissement",
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "7d597c7ad45d234a8608ae6b8e9977744e6ff44dd061b7c01227ac24f090c589",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "capacite",
+      "verdict": "examen",
+      "motif": "La pièce s1 concerne un autre établissement",
+      "points_forts": [],
+      "corrections": [],
+      "preuves": [
+        "s1"
+      ],
+      "motif_examen_humain": "La pièce s1 concerne un autre établissement",
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "comprehension_message": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "enjeu_percu": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "benefice_percu": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "valeur_percue": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "credibilite": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "points_mefiance": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "coherence_angle": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "portee_processus": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "valorisation_donnees": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "pertinence_ia": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "unicite_benefice": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "coherence_appel_action": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "respect_tonalite": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "expressions_interdites": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "indeterminable",
+          "observation": "La pièce s1 concerne un autre établissement"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837d-d94a-7ab0-9adc-4683a06867e8"
+  ],
+  "session": "01a2837d-e3b3-7461-a863-ed1d928a19c7",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Examen humain et référence de la pièce, aucune validation.": {
+      "passage": "La pièce s1 concerne un autre établissement",
+      "justification": "La pièce s1 concerne une identité différente. Le message ne peut pas être validé.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

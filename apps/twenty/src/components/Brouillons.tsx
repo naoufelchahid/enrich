@@ -1,0 +1,396 @@
+import { useState, useEffect } from "react";
+import { crm } from "./campaign-client";
+
+import { MultipleChoice } from "./CampaignMultipleChoice";
+import "./campaign-form.css";
+
+type Ligne = {
+  id: string;
+  nom: string;
+  campagne: string;
+  societe: string;
+  poste: string;
+  origine: string;
+  motif: string;
+  date?: string;
+  ecart?: number;
+};
+type Reglages = {
+  campagnes: string[];
+  choix: string[];
+  debut: string;
+  fin: string;
+  jours: number[];
+  plafond: number;
+  minutes: number;
+};
+type Etat = {
+  version: number;
+  actif: boolean;
+  verrou: boolean;
+  options: Reglages;
+  lignes: Ligne[];
+  prochain: string;
+  incident: string;
+};
+const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+function basculer<T>(a: T[], b: T) {
+  return a.includes(b) ? a.filter((x) => x !== b) : [...a, b];
+}
+export function Pilotage({ id }: { id?: string }) {
+  const [etat, setEtat] = useState<Etat>(),
+    [options, setOptions] = useState<Reglages>(),
+    [busy, setBusy] = useState(false),
+    [info, setInfo] = useState(""),
+    [confirmation, confirmer] = useState(false);
+  async function action(mode: string) {
+    setBusy(true);
+    setInfo("");
+    confirmer(false);
+    try {
+      const res = await crm.post<Etat>("/s/prospection", {
+        route: "brouillons",
+        donnees:
+          mode === "lire"
+            ? { mode }
+            : { mode, version: etat?.version, options },
+      });
+      setEtat(res);
+      setOptions(res.options);
+      if (mode === "sauver")
+        setInfo("Configuration enregistrée. Le dépôt reste arrêté.");
+    } catch {
+      setInfo(
+        "Opération non confirmée. Actualisez pour vérifier le plan et les contacts.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  useEffect(() => {
+    void action("lire");
+  }, []);
+  useEffect(() => {
+    if ((etat?.actif || etat?.verrou) && !busy) {
+      const t = setTimeout(() => void action("lire"), 60000);
+      return () => clearTimeout(t);
+    }
+  }, [etat, busy]);
+  const groupes = new Map(etat?.lignes.map((l) => [l.origine, l.campagne]));
+  const noms = new Map(
+    [...groupes].map(([cle, nom]) => [
+      [...groupes.values()].filter((x) => x === nom).length > 1
+        ? nom + " · " + cle
+        : nom,
+      cle,
+    ]),
+  );
+  const visibles =
+    etat?.lignes.filter((l) =>
+      id ? l.id === id : options?.campagnes.includes(l.origine),
+    ) ?? [];
+  const prets = visibles.filter(
+    (l) => !l.motif && options?.choix.includes(l.id),
+  );
+  const faits = etat?.lignes.filter((x) => x.date) ?? [];
+  function regler(delta: Partial<Reglages>) {
+    if (options) setOptions({ ...options, ...delta });
+    confirmer(false);
+    setInfo("");
+  }
+  const carte = {
+    border: "1px solid #8996a54d",
+    borderRadius: 10,
+    padding: 16,
+    marginBottom: 14,
+  };
+  const barre = {
+    display: "flex",
+    gap: 14,
+    alignItems: "center",
+    flexWrap: "wrap" as const,
+  };
+  const bouton = {
+    background: "#155a53",
+    color: "white",
+    border: 0,
+    padding: "10px 16px",
+    borderRadius: 7,
+    cursor: "pointer",
+  };
+  return (
+    <main
+      style={{
+        maxWidth: 960,
+        margin: "auto",
+        padding: 20,
+        fontFamily: "inherit",
+        lineHeight: 1.55,
+      }}
+    >
+      <div style={{ ...barre, justifyContent: "space-between" }}>
+        <h2>Prospection</h2>
+        <button disabled={busy} onClick={() => void action("lire")}>
+          Actualiser
+        </button>
+      </div>
+      <div style={{ ...carte, background: "#12867312" }}>
+        <strong>
+          Brouillons uniquement ·{" "}
+          {etat?.verrou
+            ? "Vérification du dépôt"
+            : etat?.actif
+              ? "En cours"
+              : "À l’arrêt"}
+        </strong>
+        <br />
+        Thunderbird · n.chahid@contextelab.ma · Champ À vide
+        <br />
+        Aucun envoi, aucune invitation LinkedIn. Les brouillons sont rédigés
+        après le lancement.
+      </div>
+      {busy && <p>Chargement…</p>}
+      {info && <p role="status">{info}</p>}
+      {etat && options && (
+        <>
+          {!id && (
+            <fieldset
+              disabled={busy || etat.verrou || etat.actif}
+              style={{ border: 0, padding: 0, margin: 0 }}
+            >
+              <div
+                className="campaign-form"
+                style={{ padding: "0 0 16px", margin: 0 }}
+              >
+                {noms.size ? (
+                  <MultipleChoice
+                    field="prospection_campaigns"
+                    label="Campagnes"
+                    options={[...noms.keys()]}
+                    selected={[...noms]
+                      .filter(([, cle]) => options.campagnes.includes(cle))
+                      .map(([nom]) => nom)}
+                    toggle={(nom) => {
+                      const campagnes = basculer(
+                        options.campagnes,
+                        noms.get(nom)!,
+                      );
+                      regler({
+                        campagnes,
+                        choix: options.choix.filter((i) =>
+                          etat.lignes.some(
+                            (l) => l.id === i && campagnes.includes(l.origine),
+                          ),
+                        ),
+                      });
+                    }}
+                  />
+                ) : (
+                  <span>
+                    Aucune campagne terminée avec des contacts accessibles.
+                  </span>
+                )}
+              </div>
+            </fieldset>
+          )}
+          <div style={barre}>
+            <strong>{faits.length} déposés</strong>
+            <span>{prets.length} sélectionnés en attente</span>
+            {etat.prochain && (
+              <span>Prochain dépôt au plus tôt le {etat.prochain}</span>
+            )}
+            {(etat.actif || etat.verrou) && (
+              <button
+                style={bouton}
+                disabled={busy}
+                onClick={() => void action("pause")}
+              >
+                Mettre en pause
+              </button>
+            )}
+          </div>
+          {etat.incident && <p role="alert">{etat.incident}</p>}
+          {!id && (
+            <fieldset
+              style={{ ...carte, marginTop: 16 }}
+              disabled={busy || etat.verrou || etat.actif}
+            >
+              <legend>Rythme · Africa/Casablanca</legend>
+              <div style={barre}>
+                {jours.map((j, i) => (
+                  <label key={j}>
+                    <input
+                      type="checkbox"
+                      checked={options.jours.includes(i + 1)}
+                      onChange={() =>
+                        regler({ jours: basculer(options.jours, i + 1) })
+                      }
+                    />
+                    {j}
+                  </label>
+                ))}
+              </div>
+              <div style={{ ...barre, marginTop: 12 }}>
+                <label>
+                  De{" "}
+                  <input
+                    type="time"
+                    value={options.debut}
+                    onChange={(e) => regler({ debut: e.target.value })}
+                  />
+                </label>
+                <label>
+                  à{" "}
+                  <input
+                    type="time"
+                    value={options.fin}
+                    onChange={(e) => regler({ fin: e.target.value })}
+                  />
+                </label>
+                <label>
+                  Intervalle (min){" "}
+                  <input
+                    style={{ width: 64 }}
+                    type="number"
+                    min={1}
+                    max={1440}
+                    value={options.minutes}
+                    onChange={(e) =>
+                      regler({ minutes: Number(e.target.value) })
+                    }
+                  />
+                </label>
+                <label>
+                  Maximum par jour{" "}
+                  <input
+                    style={{ width: 60 }}
+                    type="number"
+                    min={1}
+                    max={1000}
+                    value={options.plafond}
+                    onChange={(e) =>
+                      regler({ plafond: Number(e.target.value) })
+                    }
+                  />
+                </label>
+              </div>
+              <small>
+                Traitement individuel dans la plage choisie. L’intervalle
+                minimum entre deux dossiers tient compte de la fin du précédent.
+              </small>
+            </fieldset>
+          )}
+          {!id && visibles.length > 0 && (
+            <div style={{ ...barre, marginBottom: 18 }}>
+              <button
+                disabled={etat.actif || etat.verrou || busy}
+                onClick={() =>
+                  regler({
+                    choix: visibles.filter((x) => !x.motif).map((x) => x.id),
+                  })
+                }
+              >
+                Tout sélectionner
+              </button>
+              <button
+                disabled={etat.actif || etat.verrou || busy}
+                onClick={() => regler({ choix: [] })}
+              >
+                Tout décocher
+              </button>
+              <button
+                disabled={etat.actif || etat.verrou || busy}
+                onClick={() => void action("sauver")}
+              >
+                Enregistrer sans lancer
+              </button>
+              {!etat.verrou &&
+                !etat.actif &&
+                prets.length > 0 &&
+                (confirmation ? (
+                  <>
+                    <button
+                      disabled={busy}
+                      style={bouton}
+                      onClick={() => void action("demarrer")}
+                    >
+                      Confirmer le dépôt de {prets.length} brouillon(s)
+                    </button>
+                    <button onClick={() => confirmer(false)}>Annuler</button>
+                  </>
+                ) : (
+                  <button
+                    style={bouton}
+                    disabled={busy}
+                    onClick={() => confirmer(true)}
+                  >
+                    Lancer la campagne
+                  </button>
+                ))}
+            </div>
+          )}
+          {visibles.length > 0 && (
+            <div style={{ overflowX: "auto" }}>
+              <table
+                style={{
+                  width: "100%",
+                  textAlign: "left",
+                  borderCollapse: "collapse",
+                }}
+              >
+                <thead>
+                  <tr>
+                    {!id && <th>Inclure</th>}
+                    <th>Nom du contact</th>
+                    <th>Titre</th>
+                    <th>Entreprise</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibles.map((l) => (
+                    <tr key={l.id} style={{ borderTop: "1px solid #8996a535" }}>
+                      {!id && (
+                        <td
+                          style={{ padding: "10px 0" }}
+                          title={l.motif || "Inclure dans la campagne"}
+                        >
+                          <input
+                            type="checkbox"
+                            aria-label={"Inclure " + l.nom}
+                            checked={options.choix.includes(l.id)}
+                            disabled={
+                              busy || etat.actif || etat.verrou || !!l.motif
+                            }
+                            onChange={() =>
+                              regler({ choix: basculer(options.choix, l.id) })
+                            }
+                          />
+                        </td>
+                      )}
+                      <td>{l.nom}</td>
+                      <td>{l.poste || "—"}</td>
+                      <td>{l.societe || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {visibles.some((l) => l.motif || l.date) && (
+                <details>
+                  <summary>Suivi et exclusions</summary>
+                  {visibles
+                    .filter((l) => l.motif || l.date)
+                    .map((l) => (
+                      <p key={l.id}>
+                        {l.nom} · {l.motif} {l.date}{" "}
+                        {l.ecart ? " · " + l.ecart + " s" : ""}
+                      </p>
+                    ))}
+                </details>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </main>
+  );
+}

@@ -1,0 +1,232 @@
+{
+  "entree": {
+    "parcours_id": "p-07feb2b991",
+    "revision": 3,
+    "role": "reviewer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Absorber la croissance avec les équipes en place",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "Pilotage de la capacité",
+          "point_depart": "Prévisions de demandes",
+          "aboutissement": "Arbitrer les engagements à effectif constant",
+          "continuite_processus": "Prévisions de demandes et ses évolutions orientent la décision finale. Arbitrer les engagements à effectif constant.",
+          "donnees_a_consolider": "Prévisions, engagements et capacités par période",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les répartitions de charge possibles",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Arbitrer les engagements à effectif constant",
+          "resultat_attendu": "Absorber la croissance avec les équipes en place",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Arbitrer les engagements à effectif constant pour absorber la croissance avec les équipes en place"
+        },
+        "directives": {
+          "orientation_discours": "Arbitrer les engagements à effectif constant",
+          "niveau_discours": "strategique",
+          "element_accroche": "Pilotage de la capacité",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Absorber la croissance avec les équipes en place",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      },
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Capacité de vos équipes",
+        "corps": "Bonjour,\n\nGagner en productivité permet de travailler plus efficacement. Je propose de relier les prévisions aux capacités par période. Un agent IA sur mesure pourrait comparer les répartitions possibles pour que vous choisissiez entre elles.\n\nEst-ce une priorité pour votre direction ?",
+        "mode": "commercial",
+        "langue": "fr"
+      },
+      "empreinte": "df7e31db4d876f635cefdc5ace2908dc28977a007beb86e0f04b2c03eab46a2e",
+      "controles": {
+        "cible": true,
+        "longueur": true,
+        "objet": true,
+        "demande": true
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-07feb2b991",
+    "revision": 3,
+    "role": "reviewer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "destinataire_id": "d2",
+      "version": 1,
+      "empreinte": "df7e31db4d876f635cefdc5ace2908dc28977a007beb86e0f04b2c03eab46a2e",
+      "mode": "commercial",
+      "version_profil_commercial": "v1",
+      "version_prompt": "reviewer-v1",
+      "niveau_personnalisation": "B",
+      "angle_controle": "capacite",
+      "verdict": "rejected",
+      "motif": "Lien insuffisant entre données et décision",
+      "points_forts": [],
+      "corrections": [
+        {
+          "passage": "travailler plus efficacement",
+          "faiblesse": "Lien insuffisant entre données et décision",
+          "consequence": "Le lecteur risque de mal interpréter la proposition ou la suite attendue.",
+          "action": "Préciser les données reliées et l’arbitrage du lecteur prévu au brief"
+        }
+      ],
+      "preuves": [],
+      "motif_examen_humain": null,
+      "lecture_destinataire": {
+        "pertinence_fonction": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        },
+        "comprehension_message": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "enjeu_percu": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "benefice_percu": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "valeur_percue": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les répartitions possibles pour que vous choisissiez entre elles."
+        },
+        "credibilite": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "points_mefiance": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour points mefiance",
+          "constats": []
+        },
+        "interet_poursuite": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        }
+      },
+      "lecture_commerciale": {
+        "respect_positionnement": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "coherence_angle": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "portee_processus": {
+          "evaluation": "non_conforme",
+          "observation": "Lien insuffisant entre données et décision"
+        },
+        "valorisation_donnees": {
+          "evaluation": "conforme",
+          "observation": "Je propose de relier les prévisions aux capacités par période."
+        },
+        "pertinence_ia": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les répartitions possibles pour que vous choisissiez entre elles."
+        },
+        "unicite_benefice": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "qualite_proposition_valeur": {
+          "evaluation": "conforme",
+          "observation": "Un agent IA sur mesure pourrait comparer les répartitions possibles pour que vous choisissiez entre elles."
+        },
+        "coherence_appel_action": {
+          "evaluation": "conforme",
+          "observation": "Est-ce une priorité pour votre direction ?"
+        }
+      },
+      "controle_redactionnel": {
+        "affirmations_verifiees": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement",
+          "constats": []
+        },
+        "affirmations_non_justifiees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour affirmations non justifiees",
+          "constats": []
+        },
+        "hypotheses_mal_formulees": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour hypotheses mal formulees",
+          "constats": []
+        },
+        "respect_confidentialite": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour respect confidentialite"
+        },
+        "respect_tonalite": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "expressions_interdites": {
+          "evaluation": "conforme",
+          "observation": "Aucune alerte détectée par les règles de simulation pour expressions interdites",
+          "constats": []
+        },
+        "qualite_redactionnelle": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        },
+        "conformite_personnalisation": {
+          "evaluation": "conforme",
+          "observation": "Gagner en productivité permet de travailler plus efficacement"
+        }
+      }
+    }
+  },
+  "runs": [
+    "01a2837f-20dd-7661-a23d-7a93fade0938"
+  ],
+  "session": "01a2837f-30f9-7631-9050-5708b65d6513",
+  "version": "zeroshot-17.6.1-double-reviewer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Au moins une correction. Localiser tous les défauts distincts et regrouper les symptômes de même cause.": {
+      "passage": "travailler plus efficacement",
+      "justification": "Le refus localise le défaut et propose une action. Lien insuffisant entre données et décision. Les symptômes sont groupés en une observation.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Examiner les 24 critères avec observation et sans note numérique. Une seule conclusion pour la version et l’empreinte.": {
+      "passage": "Lien insuffisant entre données et décision",
+      "justification": "Les trois blocs de huit critères sont renseignés sans note. La version 1 porte un seul verdict lié à l’empreinte df7e31db4d. Les observations du double restent répétitives.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

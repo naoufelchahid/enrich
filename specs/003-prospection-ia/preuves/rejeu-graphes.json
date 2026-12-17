@@ -1,0 +1,497 @@
+[
+  {
+    "graphes": [
+      "01a2837e-6a4d-7d02-b5ae-09d6f23ec7ca",
+      "01a2837f-0b2c-72b2-93bc-8ef6c3c49e74",
+      "01a28381-ee1c-77b2-9064-02fa21af0ba2"
+    ],
+    "sessions": 8,
+    "appels_simules": 1,
+    "tentative": "t1",
+    "reference": "simulation-1",
+    "motif": "Acceptation simulée",
+    "operation": "2558115145e44c4aba2964b9241fbbc8",
+    "report": "reussie",
+    "actif": false,
+    "empreinte": "eca488edc2f6ffde953ed6efab7a6b940fc889294b907ce63cd162f2cf5aa98b",
+    "ordre": [
+      "lire_journal",
+      "lire_plan",
+      "choisir",
+      "reserver",
+      "transmettre",
+      "entree_recherche",
+      "entree_identification",
+      "sortie_identification",
+      "invitation",
+      "invitation_simulee",
+      "reprise_recherche",
+      "quota_repris",
+      "entree_persona",
+      "reprise_persona",
+      "sortie_persona",
+      "sortie_recherche",
+      "fin_analyse",
+      "fin_entreprise",
+      "consolider",
+      "arbitrer",
+      "appliquer",
+      "entree_angle",
+      "sortie_angle",
+      "ouvrir",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "validation",
+      "entree_sender",
+      "depart_controle",
+      "validation_resolue",
+      "sortie_sender",
+      "lire_journal",
+      "synchroniser",
+      "confirmer",
+      "liberer"
+    ],
+    "reprises_worker": [
+      {
+        "operation": "debut",
+        "secondes": 30.69
+      },
+      {
+        "operation": "transmettre",
+        "secondes": 181.802
+      },
+      {
+        "operation": "retour:41be95caec6f422f9b227a94ee0814a5",
+        "secondes": 11.424
+      }
+    ],
+    "version_plan": 1,
+    "fuseau": "UTC",
+    "statut_initial": "Prêt à envoyer",
+    "statut_final": "Envoyé",
+    "generation": 1,
+    "quota": [
+      [
+        "p",
+        1,
+        "limite",
+        0
+      ],
+      [
+        "p",
+        1,
+        "limite",
+        9
+      ],
+      [
+        "p",
+        1,
+        "ok",
+        26
+      ],
+      [
+        "q",
+        1,
+        "reserve",
+        51
+      ]
+    ],
+    "corrections": [
+      {
+        "accuse": true,
+        "apres": "Rabat",
+        "avant": null,
+        "champ": "ville",
+        "fiche": "entreprise",
+        "motif": "Valeur publiée",
+        "preuve": "r:s1:ville",
+        "sources": [
+          {
+            "champ": "ville",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": null,
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "Rabat"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "https://atlas.example/",
+        "avant": "https://ancien.example/",
+        "champ": "site_web",
+        "fiche": "entreprise",
+        "motif": "Valeur publiée",
+        "preuve": "r:s1:site_web",
+        "sources": [
+          {
+            "champ": "site_web",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": null,
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "https://atlas.example/"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "Distribution de fournitures de bureau",
+        "avant": "Distribution",
+        "champ": "activite_principale",
+        "fiche": "entreprise",
+        "motif": "Valeur publiée",
+        "preuve": "r:s1:activite_principale",
+        "sources": [
+          {
+            "champ": "activite_principale",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": null,
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "Distribution de fournitures de bureau"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "0537000000",
+        "avant": null,
+        "champ": "telephone",
+        "fiche": "entreprise",
+        "motif": "Valeur publiée",
+        "preuve": "r:s1:telephone",
+        "sources": [
+          {
+            "champ": "telephone",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": null,
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "0537000000"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "contact@atlas.example",
+        "avant": null,
+        "champ": "email_standard",
+        "fiche": "entreprise",
+        "motif": "Valeur publiée",
+        "preuve": "r:s1:email_standard",
+        "sources": [
+          {
+            "champ": "email_standard",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": null,
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "contact@atlas.example"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "Directrice commerciale",
+        "avant": "Commerciale",
+        "champ": "fonction_actuelle",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "r:perso:fonction_actuelle",
+        "sources": [
+          {
+            "champ": "fonction_actuelle",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "Directrice commerciale"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "https://linkedin.example/in/nadia",
+        "avant": null,
+        "champ": "profil_linkedin",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "r:perso:profil_linkedin",
+        "sources": [
+          {
+            "champ": "profil_linkedin",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "https://linkedin.example/in/nadia"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "n.exemple@atlas.example",
+        "avant": "nadia@atlas.example",
+        "champ": "email_nominatif",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "r:perso:email_nominatif",
+        "sources": [
+          {
+            "champ": "email_nominatif",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "officiel",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://atlas.example/",
+            "valeur": "n.exemple@atlas.example"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "graphes": [
+      "01a2837e-6a91-7910-b406-1f9ce033ef98",
+      "01a2837f-168f-7661-b211-751775bc09eb",
+      "01a28382-d033-7ef2-adab-2bb097a226ce"
+    ],
+    "sessions": 10,
+    "appels_simules": 1,
+    "tentative": "t1",
+    "reference": "simulation-1",
+    "motif": "Acceptation simulée",
+    "operation": "45f4c933582e44a99968f351b49ae211",
+    "report": "reussie",
+    "actif": false,
+    "empreinte": "e31b86bd3ba46eeada2d53511dc2b47caad77c5c41eeff389e0084eacf3a4452",
+    "ordre": [
+      "lire_journal",
+      "lire_plan",
+      "choisir",
+      "reserver",
+      "transmettre",
+      "entree_recherche",
+      "entree_identification",
+      "sortie_identification",
+      "invitation",
+      "invitation_simulee",
+      "reprise_recherche",
+      "quota_repris",
+      "entree_persona",
+      "reprise_persona",
+      "sortie_recherche",
+      "sortie_persona",
+      "fin_entreprise",
+      "fin_analyse",
+      "consolider",
+      "arbitrer",
+      "appliquer",
+      "entree_angle",
+      "sortie_angle",
+      "ouvrir",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "auteur",
+      "entree_writer",
+      "sortie_writer",
+      "correction",
+      "auteur",
+      "entree_reviewer",
+      "sortie_reviewer",
+      "correction",
+      "validation",
+      "entree_sender",
+      "depart_controle",
+      "validation_resolue",
+      "sortie_sender",
+      "lire_journal",
+      "synchroniser",
+      "confirmer",
+      "liberer"
+    ],
+    "reprises_worker": [
+      {
+        "operation": "debut",
+        "secondes": 32.383
+      },
+      {
+        "operation": "transmettre",
+        "secondes": 236.215
+      },
+      {
+        "operation": "retour:25e06a44392e4ab7885567875f83d208",
+        "secondes": 14.293
+      }
+    ],
+    "version_plan": 1,
+    "fuseau": "UTC",
+    "statut_initial": "Prêt à envoyer",
+    "statut_final": "Envoyé",
+    "generation": 1,
+    "quota": [
+      [
+        "p",
+        1,
+        "limite",
+        0
+      ],
+      [
+        "p",
+        1,
+        "limite",
+        9
+      ],
+      [
+        "p",
+        1,
+        "ok",
+        26
+      ],
+      [
+        "q",
+        1,
+        "reserve",
+        51
+      ]
+    ],
+    "corrections": [
+      {
+        "accuse": true,
+        "apres": "Directrice commerciale",
+        "avant": "Commerciale",
+        "champ": "fonction_actuelle",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "p:e1:fonction_actuelle",
+        "sources": [
+          {
+            "champ": "fonction_actuelle",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "linkedin",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://linkedin.example/in/nadia",
+            "valeur": "Directrice commerciale"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "https://linkedin.example/in/nadia",
+        "avant": null,
+        "champ": "profil_linkedin",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "p:e1:profil_linkedin",
+        "sources": [
+          {
+            "champ": "profil_linkedin",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "linkedin",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://linkedin.example/in/nadia",
+            "valeur": "https://linkedin.example/in/nadia"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      },
+      {
+        "accuse": true,
+        "apres": "n.exemple@atlas.example",
+        "avant": "nadia@atlas.example",
+        "champ": "email_nominatif",
+        "fiche": "personne",
+        "motif": "Valeur publiée",
+        "preuve": "p:e1:email_nominatif",
+        "sources": [
+          {
+            "champ": "email_nominatif",
+            "date": "2026-12-16",
+            "entreprise": "e",
+            "identite": true,
+            "origine": "linkedin",
+            "personne": "a",
+            "professionnelle": true,
+            "rattachement": true,
+            "url": "https://linkedin.example/in/nadia",
+            "valeur": "n.exemple@atlas.example"
+          }
+        ],
+        "verification": "2026-12-16",
+        "version": 1
+      }
+    ]
+  }
+]

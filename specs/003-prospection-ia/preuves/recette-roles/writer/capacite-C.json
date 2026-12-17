@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-50be907497",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": null,
+      "activite": "Distribution",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "capacite",
+        "variante_retenue": "Gagner en productivité",
+        "benefice_principal": "Traiter davantage de demandes à équipe constante",
+        "niveau_personnalisation": "C",
+        "proposition": {
+          "processus_metier": "De la demande de prix à l’offre validée",
+          "point_depart": "Besoin initial du client",
+          "aboutissement": "Valider les conditions de l’offre",
+          "continuite_processus": "Besoin initial du client et ses évolutions orientent la décision finale. Valider les conditions de l’offre.",
+          "donnees_a_consolider": "Versions du besoin et conditions commerciales par demande",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les versions et isoler les exceptions",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Valider les conditions de l’offre",
+          "resultat_attendu": "Traiter davantage de demandes à équipe constante",
+          "indicateur_potentiel": "Volume traité",
+          "proposition_valeur": "Valider les conditions de l’offre pour traiter davantage de demandes à équipe constante"
+        },
+        "directives": {
+          "orientation_discours": "Valider les conditions de l’offre",
+          "niveau_discours": null,
+          "element_accroche": "De la demande de prix à l’offre validée",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Traiter davantage de demandes à équipe constante",
+          "type_appel_action": "orientation",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-50be907497",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quels devis valider en priorité",
+        "corps": "Bonjour,\n\nUne demande de prix peut changer plusieurs fois avant la validation du devis.\n\nJe propose de rapprocher les versions du besoin et les conditions proposées pour chaque demande. Un agent IA sur mesure signalerait les changements de quantité ou de tarif qui exigent un arbitrage.\n\nL’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.\n\nQui pilote la validation des devis dans votre entreprise ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Une demande de prix peut changer plusieurs fois avant la validation du devis.",
+        "enjeu_metier": "Une demande de prix peut changer plusieurs fois avant la validation du devis.",
+        "processus_presente": "De la demande de prix à l’offre validée",
+        "consolidation_donnees": "Je propose de rapprocher les versions du besoin et les conditions proposées pour chaque demande.",
+        "contribution_ia": "Un agent IA sur mesure signalerait les changements de quantité ou de tarif qui exigent un arbitrage.",
+        "proposition_valeur": "L’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.",
+        "benefice_mis_en_avant": "Traiter davantage de demandes à équipe constante",
+        "appel_action": "Qui pilote la validation des devis dans votre entreprise ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "C",
+        "registre_utilise": "entreprise",
+        "elements_personnalisation": [
+          "Distribution"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "capacite",
+        "variante_utilisee": "Gagner en productivité",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837d-e1df-7c02-865b-4e7475b175ee"
+  ],
+  "session": "01a2837d-e9bc-7832-9d2d-bc11a8850272",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "L’équipe commerciale pourrait alors valider les conditions de chaque offre pour traiter davantage de demandes à équipe constante.",
+      "justification": "Le rapprochement précède la comparaison par l’IA. La validation des conditions ou le choix des engagements vise davantage de demandes à effectif constant.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Qui pilote la validation des devis dans votre entreprise ?",
+      "justification": "Le destinataire peut orienter vers le responsable sans que sa propre fonction soit présumée.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

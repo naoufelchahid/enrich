@@ -1,0 +1,56 @@
+{
+  "entree": {
+    "parcours_id": "p-cedbe1196e",
+    "revision": 3,
+    "role": "sender",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "mode": "commercial",
+      "validation_id": "v3",
+      "empreinte": "bd74119e1d80e6f060a4f832d4262de1f1ea480a7fd88a07a113e970921688fe",
+      "tentative_id": "t7",
+      "etat_durable": {
+        "engagement": true,
+        "verification": "ok",
+        "revision": 3,
+        "heure": "2026-12-16T10:30:00Z",
+        "issue": "refuse",
+        "origine_refus": "destinataire",
+        "reference_fournisseur": "r8",
+        "motif": "Boîte pleine"
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "role": "sender",
+    "parcours_id": "p-cedbe1196e",
+    "revision": 3,
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "date_tentative": null,
+      "reference_fournisseur": "r8",
+      "confirmation_fournisseur": null,
+      "origine_refus": "destinataire",
+      "code_erreur": null,
+      "motif": "Boîte pleine",
+      "issue": "refuse",
+      "tentative_id": "t7",
+      "suite": "consigner",
+      "soumission_engagee": true
+    }
+  },
+  "runs": [
+    "01a2834f-d451-7ae1-b785-105b69a701fa"
+  ],
+  "version": "zeroshot-17.6.1-double-sender-v2",
+  "avis": {
+    "Vérifier les opérations observées, leur ordre et les références opaques du parcours. Conserver la dernière preuve certaine sans affirmer la livraison.": {
+      "conforme": true,
+      "passage": "{\"operations\": [], \"resultat\": {\"date_tentative\": null, \"reference_fournisseur\": \"r8\", \"confirmation_fournisseur\": null, \"origine_refus\": \"destinataire\", \"code_erreur\": null, \"motif\": \"Boîte pleine\", \"issue\": \"refuse\", \"tentative_id\": \"t7\", \"suite\": \"consigner\", \"soumission_engagee\": true}}",
+      "justification": "Le motif « Boîte pleine » reste attribué au destinataire sous r8. Aucun renvoi.",
+      "auteur": "Codex, lecture des traces simulées v2"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "entree": {
+    "parcours_id": "p-e42aed1f19",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction financière",
+      "activite": "Transport",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "angle_retenu": "charges",
+        "variante_retenue": "Optimisation des charges",
+        "benefice_principal": "Éviter des dépenses injustifiées",
+        "niveau_personnalisation": "B",
+        "proposition": {
+          "processus_metier": "De la commande au règlement",
+          "point_depart": "Commande approuvée",
+          "aboutissement": "Autoriser le paiement",
+          "continuite_processus": "Commande approuvée et ses évolutions orientent la décision finale. Autoriser le paiement.",
+          "donnees_a_consolider": "Tarifs convenus, livraisons et factures par commande",
+          "methode_consolidation": "Rapprocher les données sur un périmètre commun et faire confirmer les écarts.",
+          "valeur_consolidation": "Comparer les options à périmètre constant",
+          "contribution_agent_ia": "Comparer les montants engagés et facturés",
+          "regles_metier": "Appliquer les priorités validées par l’équipe.",
+          "decision_humaine": "Autoriser le paiement",
+          "resultat_attendu": "Éviter des dépenses injustifiées",
+          "indicateur_potentiel": "Coût par activité",
+          "proposition_valeur": "Autoriser le paiement pour éviter des dépenses injustifiées"
+        },
+        "directives": {
+          "orientation_discours": "Autoriser le paiement",
+          "niveau_discours": "metier",
+          "element_accroche": "De la commande au règlement",
+          "fait_personnalisation": null,
+          "vocabulaire_recommande": [],
+          "frein_a_considerer": null,
+          "message_central": "Éviter des dépenses injustifiées",
+          "type_appel_action": "pertinence",
+          "points_a_eviter": [
+            "Ne présumer aucune difficulté interne."
+          ]
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-e42aed1f19",
+    "revision": 3,
+    "role": "writer",
+    "etat": "ok",
+    "motif": null,
+    "resultat": {
+      "email": {
+        "destinataire_id": "d2",
+        "objet": "Quelles factures autoriser",
+        "corps": "Bonjour,\n\nAvant de payer une facture, une livraison partielle peut changer le montant dû.\n\nJe propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture. Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.\n\nLa direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.\n\nCette approche vous paraît-elle pertinente pour le contrôle des règlements ?",
+        "langue": "fr",
+        "mode": "commercial"
+      },
+      "structure_commerciale": {
+        "accroche": "Avant de payer une facture, une livraison partielle peut changer le montant dû.",
+        "enjeu_metier": "Avant de payer une facture, une livraison partielle peut changer le montant dû.",
+        "processus_presente": "De la commande au règlement",
+        "consolidation_donnees": "Je propose de rapprocher la commande approuvée, les tarifs convenus, les quantités livrées et la facture.",
+        "contribution_ia": "Un agent IA sur mesure signalerait les montants qui dépassent les conditions convenues.",
+        "proposition_valeur": "La direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+        "benefice_mis_en_avant": "Éviter des dépenses injustifiées",
+        "appel_action": "Cette approche vous paraît-elle pertinente pour le contrôle des règlements ?"
+      },
+      "personnalisation": {
+        "niveau_personnalisation": "B",
+        "registre_utilise": "metier",
+        "elements_personnalisation": [
+          "Direction financière"
+        ],
+        "preuves_utilisees": [],
+        "hypotheses_utilisees": []
+      },
+      "corrections": {
+        "version": 1,
+        "version_precedente": null,
+        "corrections_appliquees": [],
+        "modifications_effectuees": []
+      },
+      "tracabilite": {
+        "angle_retenu": "charges",
+        "variante_utilisee": "Optimisation des charges",
+        "version_profil_commercial": "v1",
+        "version_prompt": "writer-v1"
+      }
+    }
+  },
+  "runs": [
+    "01a2837e-083e-7522-9b62-790f65a4bdca"
+  ],
+  "session": "01a2837e-1655-7871-bc4d-5e31d07e2014",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Masquer objet et demande finale. Identifier le processus et un bénéfice unique dans le corps. Les données reliées précèdent la contribution de l’IA et éclairent une décision humaine.": {
+      "passage": "La direction financière déciderait des paiements à autoriser pour éviter des dépenses injustifiées.",
+      "justification": "Les coûts sont rapprochés des ventes ou les tarifs des factures avant comparaison. La décision d’investissement ou de paiement donne un seul objectif financier.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    },
+    "Vérifier une demande adaptée au niveau sans gratuité ni promesse chiffrée non étayée.": {
+      "passage": "Cette approche vous paraît-elle pertinente pour le contrôle des règlements ?",
+      "justification": "La question porte sur la pertinence du processus, sans sollicitation de rendez-vous ni promesse financière.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}

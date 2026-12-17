@@ -1,0 +1,58 @@
+{
+  "entree": {
+    "parcours_id": "p-4df501980f",
+    "revision": 3,
+    "role": "writer",
+    "donnees": {
+      "date_reference": "2026-12-16",
+      "expediteur": {
+        "nom": "Samir Idrissi",
+        "fonction": "Consultant"
+      },
+      "mode": "commercial",
+      "destinataire_id": "d2",
+      "fonction": "Direction générale",
+      "activite": "Services aux entreprises",
+      "version_profil_commercial": "v1",
+      "version_prompt": "writer-v1",
+      "version": 1,
+      "sources": [],
+      "brief_commercial": {
+        "proposition": {
+          "contribution_agent_ia": "Convertir un PDF en tableau",
+          "processus_metier": null
+        }
+      }
+    }
+  },
+  "appels": [],
+  "sortie": {
+    "parcours_id": "p-4df501980f",
+    "revision": 3,
+    "role": "writer",
+    "etat": "examen",
+    "motif": "Décision sans processus exploitable",
+    "resultat": null
+  },
+  "runs": [
+    "01a2837f-6a86-72f0-8a31-c68680346262"
+  ],
+  "session": "01a2837f-7856-7670-91fe-96ac67db6c65",
+  "version": "zeroshot-17.6.1-double-writer-v1",
+  "outils_exposes": [
+    "message_user"
+  ],
+  "isolation": {
+    "reseau_externe": false,
+    "configuration_personnelle": false
+  },
+  "avis": {
+    "Retourner examen sans inventer de processus ni produire de brouillon.": {
+      "passage": "Décision sans processus exploitable",
+      "justification": "Aucun début ni aboutissement exploitable dans le brief. La réponse laisse le texte vide.",
+      "conforme": true,
+      "auteur": "Codex · revue de simulation",
+      "date": "2026-12-17"
+    }
+  }
+}
