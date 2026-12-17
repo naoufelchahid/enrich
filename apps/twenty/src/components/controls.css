@@ -95,3 +95,22 @@
 .prospect-drafts input[type="number"] {
   width: 6rem;
 }
+
+/* Keep the main action distinct in both Twenty themes. */
+.ev-btn.ev-btn-primary:not(:disabled) {
+  background-color: var(--color-primary);
+  border: 1px solid #418478;
+  color: var(--color-primary-content);
+}
+.ev-btn.ev-btn-primary:not(:disabled):hover {
+  background-color: #10493f;
+}
+.ev-btn:not(.ev-btn-primary, .ev-btn-ghost):not(:disabled) {
+  border-style: solid;
+  border-width: 1px;
+}
+.ev-btn:focus-visible,
+.ev-checkbox:focus-visible {
+  outline: 2px solid var(--t-font-color-primary, #155a50);
+  outline-offset: 2px;
+}

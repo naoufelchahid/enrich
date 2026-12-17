@@ -12,6 +12,7 @@
     "daisyui": "5.8.3",
     "happy-dom": "^20.14.5",
     "playwright-core": "1.60.0",
+    "postcss": "8.5.34",
     "tailwindcss": "4.3.5",
     "twenty-sdk": "2.26.0",
     "typescript": "^5.9.3",
@@ -21,7 +22,7 @@
   "scripts": {
     "test": "vitest run",
     "build": "twenty dev:build",
-    "build:ui": "tailwindcss -i styles/daisy.css -o src/components/daisy.css --minify",
+    "build:ui": "tailwindcss -i styles/daisy.css -o src/components/daisy.css --minify && node styles/flatten-daisy.mjs",
     "prebuild": "npm run build:ui"
   }
 }
