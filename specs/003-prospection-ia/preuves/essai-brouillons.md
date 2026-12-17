@@ -12,7 +12,13 @@ Le service vérifie de nouveau les conditions avant saveDraft, sans destinataire
 
 ## Vérification
 
-Le sélecteur a été ouvert sans sélection sur l'instance locale. Les tests ont utilisé des fiches et réponses fictives, notamment pour la pause pendant la rédaction et les intervalles. Le passage des six rôles natifs a été vérifié avec un fournisseur simulé hors réseau. La qualité des réponses réelles, le temps de traitement et le rendu dans Thunderbird restent à vérifier au lancement par l'utilisateur.
+Le sélecteur a été ouvert sans sélection sur l'instance locale. Les tests ont utilisé des fiches et réponses fictives, notamment pour la pause pendant la rédaction et les intervalles. Le passage des six rôles natifs a été vérifié avec un fournisseur simulé hors réseau. Ces essais ont précédé la recette manuelle.
+
+### Recette manuelle du 17 décembre 2026
+
+Sur la version `6bd2a5a`, l’utilisateur a lancé la campagne dans Twenty et validé le fonctionnement des graphes Zeroshot jusqu’au dépôt d’un brouillon dans Thunderbird (ANO-003). Il a également confirmé le respect de l’intervalle choisi entre les contacts.
+
+La qualité des messages, la diversité des angles et la gestion des interruptions restent à vérifier. L’envoi réel reste désactivé.
 
 ---
 
