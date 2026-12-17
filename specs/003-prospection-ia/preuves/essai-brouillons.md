@@ -20,6 +20,14 @@ Sur la version `6bd2a5a`, l’utilisateur a lancé la campagne dans Twenty et va
 
 La qualité des messages, la diversité des angles et la gestion des interruptions restent à vérifier. L’envoi réel reste désactivé.
 
+### ANO-005 · Étape 1 · Chargement des ressources
+
+À chaque construction du graphe individuel, le service lit les ressources d’un seul commit Git. Le répertoire du service doit avoir accès au dépôt et à Git. Les instructions de chaque nœud comportent le contrat commun, le prompt métier et le contenu intégral du skill avec leur chemin et leur empreinte SHA-256. Identification partage les ressources de Persona et se limite à la première étape. Recherche reçoit les références de requêtes. Angle, Writer et Reviewer reçoivent le profil commercial.
+
+Zeroshot transmet les instructions de nœud dans son message utilisateur. Il réserve la configuration des instructions développeur. Les skills sont fournis sous forme de texte. Le mode brouillon conserve des résultats compacts par rôle, dans une enveloppe vérifiée avant consommation. Un parcours temporaire a un identifiant propre et une révision initiale de 1. La version rédactionnelle change lors des corrections.
+
+Vérification hors réseau avec un fournisseur simulé et une fiche fictive. Les six requêtes reçues contenaient les ressources attendues et le graphe a atteint la validation. Les tests couvrent aussi le rejet des réponses hors parcours et une deuxième rédaction après refus. La qualité des productions réelles reste à vérifier. Cette étape n’active aucun outil de collecte et ne modifie pas le classement ni le transport.
+
 ---
 
 ## Historique du premier essai annulé
