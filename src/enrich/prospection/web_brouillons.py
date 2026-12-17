@@ -46,7 +46,12 @@ async def quota(regulateur, maintenant, produit):
         )
         if reponse.get("owner") != "me" or not isinstance(reponse.get("items"), list):
             return False
-        total += len(reponse["items"])
+        # Certains relevés Fetch incluent des lectures antérieures au filtre.
+        for item in reponse["items"]:
+            stamp = datetime.fromisoformat(item["created_at"])
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=UTC)
+            total += int(debut <= stamp < fin)
         if reponse.get("has_more") is False:
             break
     else:

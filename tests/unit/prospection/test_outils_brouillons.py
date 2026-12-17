@@ -82,3 +82,22 @@ def test_web(dossier, monkeypatch):
 def test_url_hors_perimetre(url):
     with pytest.raises(ValueError):
         web.url_publique(url)
+
+
+def test_compteur_ignore_les_lectures_anciennes(dossier, monkeypatch):
+    async def releve(produit, args):
+        return {
+            "owner": "me",
+            "has_more": False,
+            "items": [
+                {"created_at": "2026-12-14 09:57:21"},
+                {"created_at": "2026-12-17 21:36:33"},
+            ],
+        }
+
+    monkeypatch.setattr(web, "tinyfish", releve)
+    reg = web.Regulateur(web.Store(dossier / "quota.sqlite"), "test")
+    instant = web.datetime.fromisoformat("2026-12-17T21:39:42+00:00")
+    assert asyncio.run(web.quota(reg, instant, "fetch_content"))
+    with reg.store.transaction() as db:
+        assert db.execute("SELECT solde FROM pr_quota").fetchone()[0] == 999
