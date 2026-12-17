@@ -72,13 +72,32 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     await clic("Tout sélectionner");
     await clic("Lancer la campagne");
     expect(post).toHaveBeenCalledTimes(2);
-    await clic("Confirmer le dépôt de 1");
+    for (const [status, message] of [
+      [403, "Accès refusé"],
+      [409, "Plan ou sélection en conflit"],
+      [422, "Paramètres refusés"],
+      [504, "Délai de réponse dépassé"],
+    ] as const) {
+      if (status !== 403) await clic("Lancer la campagne");
+      post.mockRejectedValueOnce({ status, body: "détail privé" });
+      await clic("Confirmer le dépôt de 1");
+      const alerte = host.querySelector('[role="alert"]')?.textContent;
+      expect(alerte).toContain(`Lancement (HTTP ${status})`);
+      expect(alerte).toContain(message);
+      expect(alerte).not.toContain("détail privé");
+    }
+    expect(host.textContent).not.toContain("Lancer la campagne");
+    expect(host.textContent).toContain("État à vérifier");
+    expect(post).toHaveBeenCalledTimes(6);
     expect(post).toHaveBeenLastCalledWith(
       "/s/prospection",
       expect.objectContaining({
         donnees: expect.objectContaining({ mode: "demarrer" }),
       }),
     );
+    await clic("Actualiser");
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(host.textContent).toContain("À l’arrêt");
   } finally {
     await act(async () => root.unmount());
     host.remove();

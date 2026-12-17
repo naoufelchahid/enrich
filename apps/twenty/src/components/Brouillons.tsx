@@ -40,14 +40,34 @@ const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 function basculer<T>(a: T[], b: T) {
   return a.includes(b) ? a.filter((x) => x !== b) : [...a, b];
 }
+const erreurs: Record<number, string> = {
+  401: "Session invalide. Reconnectez-vous à Twenty.",
+  403: "Accès refusé. Vérifiez le compte et les droits dans Twenty.",
+  409: "Plan ou sélection en conflit. Actualisez et vérifiez les contacts éligibles.",
+  422: "Paramètres refusés. Vérifiez les jours, les horaires et les limites.",
+  429: "Trop de requêtes. Patientez avant d’actualiser.",
+  502: "Réponse du service invalide.",
+  503: "Service de prospection ou CRM indisponible.",
+  504: "Délai de réponse dépassé.",
+};
+const operations: Record<string, string> = {
+  lire: "Actualisation",
+  sauver: "Enregistrement",
+  demarrer: "Lancement",
+  pause: "Pause",
+};
+
 export function Pilotage({ id }: { id?: string }) {
   const [etat, setEtat] = useState<Etat>(),
     [options, setOptions] = useState<Reglages>(),
     [busy, setBusy] = useState(false),
+    [erreur, setErreur] = useState(""),
+    [incertain, setIncertain] = useState(false),
     [info, setInfo] = useState(""),
     [confirmation, confirmer] = useState(false);
   async function action(mode: string) {
     setBusy(true);
+    setErreur("");
     setInfo("");
     confirmer(false);
     try {
@@ -58,13 +78,31 @@ export function Pilotage({ id }: { id?: string }) {
             ? { mode }
             : { mode, version: etat?.version, options },
       });
+      if (
+        !res?.options ||
+        !Array.isArray(res.lignes) ||
+        typeof res.actif !== "boolean"
+      )
+        throw new Error("Réponse invalide");
+      setIncertain(false);
       setEtat(res);
       setOptions(res.options);
       if (mode === "sauver")
         setInfo("Configuration enregistrée. Le dépôt reste arrêté.");
-    } catch {
-      setInfo(
-        "Opération non confirmée. Actualisez pour vérifier le plan et les contacts.",
+    } catch (error) {
+      const status = (error as { status?: number } | null)?.status;
+      const doute =
+        mode !== "lire" && (!status || status >= 500 || status === 408);
+      if (doute) setIncertain(true);
+      const code = status ? `HTTP ${status}` : "sans réponse exploitable";
+      const motif = status
+        ? (erreurs[status] ?? "Erreur de communication avec Twenty.")
+        : "Vérifiez la connexion à Twenty.";
+      setErreur(
+        `${operations[mode]} (${code}) · ${motif}` +
+          (doute
+            ? " Actualisez pour vérifier le résultat avant toute nouvelle action."
+            : ""),
       );
     } finally {
       setBusy(false);
@@ -116,11 +154,13 @@ export function Pilotage({ id }: { id?: string }) {
       <div className="draft-notice">
         <strong>
           Brouillons uniquement ·{" "}
-          {etat?.verrou
-            ? "Vérification du dépôt"
-            : etat?.actif
-              ? "En cours"
-              : "À l’arrêt"}
+          {incertain || !etat
+            ? "État à vérifier"
+            : etat.verrou
+              ? "Vérification du dépôt"
+              : etat?.actif
+                ? "En cours"
+                : "À l’arrêt"}
         </strong>
         <br />
         Thunderbird · n.chahid@contextelab.ma · Champ À vide
@@ -132,6 +172,11 @@ export function Pilotage({ id }: { id?: string }) {
         <p role="status">
           <span aria-hidden="true" className="ev-loading ev-loading-spinner" />
           Chargement…
+        </p>
+      )}
+      {erreur && (
+        <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+          {erreur}
         </p>
       )}
       {info && <p role="status">{info}</p>}
@@ -299,12 +344,13 @@ export function Pilotage({ id }: { id?: string }) {
               </button>
               <button
                 className="ev-btn draft-save"
-                disabled={etat.actif || etat.verrou || busy}
+                disabled={incertain || etat.actif || etat.verrou || busy}
                 onClick={() => void action("sauver")}
               >
                 Enregistrer sans lancer
               </button>
-              {!etat.verrou &&
+              {!incertain &&
+                !etat.verrou &&
                 !etat.actif &&
                 prets.length > 0 &&
                 (confirmation ? (

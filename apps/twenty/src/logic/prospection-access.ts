@@ -124,6 +124,8 @@ export async function handler(event: RoutePayload<Commande>) {
       redirect: "error",
       signal: AbortSignal.timeout(10000),
     });
+    if (route === "brouillons" && !result.ok)
+      return new Response({}, { status: result.status });
     const payload = await result.json();
     if (route === "configurer" && result.ok) {
       const id = donnees?.operation;
@@ -165,8 +167,9 @@ export async function handler(event: RoutePayload<Commande>) {
       return new Response({ resultats: lignes });
     }
     return new Response(payload, { status: result.status });
-  } catch {
-    return new Response({}, { status: 503 });
+  } catch (error) {
+    const timeout = error instanceof Error && error.name === "TimeoutError";
+    return new Response({}, { status: timeout ? 504 : 503 });
   }
 }
 
