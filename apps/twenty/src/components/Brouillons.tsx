@@ -5,6 +5,7 @@ import { crm } from "./campaign-client";
 
 import { MultipleChoice } from "./CampaignMultipleChoice";
 import "./campaign-form.css";
+import "./campaign-layout.css";
 
 type Ligne = {
   id: string;
@@ -100,30 +101,9 @@ export function Pilotage({ id }: { id?: string }) {
     confirmer(false);
     setInfo("");
   }
-  const carte = {
-    border: "1px solid #8996a54d",
-    borderRadius: 10,
-    padding: 16,
-    marginBottom: 14,
-  };
-  const barre = {
-    display: "flex",
-    gap: 14,
-    alignItems: "center",
-    flexWrap: "wrap" as const,
-  };
   return (
-    <main
-      className="prospect-drafts"
-      style={{
-        maxWidth: 960,
-        margin: "auto",
-        padding: 20,
-        fontFamily: "inherit",
-        lineHeight: 1.55,
-      }}
-    >
-      <div style={{ ...barre, justifyContent: "space-between" }}>
+    <main className="prospect-drafts">
+      <div className="draft-heading">
         <h2>Prospection</h2>
         <button
           className="ev-btn"
@@ -133,7 +113,7 @@ export function Pilotage({ id }: { id?: string }) {
           Actualiser
         </button>
       </div>
-      <div style={{ ...carte, background: "#12867312" }}>
+      <div className="draft-notice">
         <strong>
           Brouillons uniquement ·{" "}
           {etat?.verrou
@@ -157,142 +137,148 @@ export function Pilotage({ id }: { id?: string }) {
       {info && <p role="status">{info}</p>}
       {etat && options && (
         <>
-          {!id && (
-            <fieldset
-              disabled={busy || etat.verrou || etat.actif}
-              style={{ border: 0, padding: 0, margin: 0 }}
-            >
-              <div
-                className="campaign-form"
-                style={{ padding: "0 0 16px", margin: 0 }}
-              >
-                {noms.size ? (
-                  <MultipleChoice
-                    field="prospection_campaigns"
-                    label="Campagnes"
-                    options={[...noms.keys()]}
-                    selected={[...noms]
-                      .filter(([, cle]) => options.campagnes.includes(cle))
-                      .map(([nom]) => nom)}
-                    toggle={(nom) => {
-                      const campagnes = basculer(
-                        options.campagnes,
-                        noms.get(nom)!,
-                      );
-                      regler({
-                        campagnes,
-                        choix: options.choix.filter((i) =>
-                          etat.lignes.some(
-                            (l) => l.id === i && campagnes.includes(l.origine),
-                          ),
-                        ),
-                      });
-                    }}
-                  />
-                ) : (
-                  <span>
-                    Aucune campagne terminée avec des contacts accessibles.
-                  </span>
+          <div className={id ? "draft-person" : "draft-settings"}>
+            <div className="draft-selection">
+              {!id && (
+                <fieldset
+                  disabled={busy || etat.verrou || etat.actif}
+                  className="draft-picker"
+                >
+                  <div className="campaign-form">
+                    {noms.size ? (
+                      <MultipleChoice
+                        field="prospection_campaigns"
+                        label="Campagnes"
+                        options={[...noms.keys()]}
+                        selected={[...noms]
+                          .filter(([, cle]) => options.campagnes.includes(cle))
+                          .map(([nom]) => nom)}
+                        toggle={(nom) => {
+                          const campagnes = basculer(
+                            options.campagnes,
+                            noms.get(nom)!,
+                          );
+                          regler({
+                            campagnes,
+                            choix: options.choix.filter((i) =>
+                              etat.lignes.some(
+                                (l) =>
+                                  l.id === i && campagnes.includes(l.origine),
+                              ),
+                            ),
+                          });
+                        }}
+                      />
+                    ) : (
+                      <span>
+                        Aucune campagne terminée avec des contacts accessibles.
+                      </span>
+                    )}
+                  </div>
+                </fieldset>
+              )}
+              <div className="draft-progress">
+                <strong>{faits.length} déposés</strong>
+                <span>{prets.length} sélectionnés en attente</span>
+                {etat.prochain && (
+                  <span>Prochain dépôt au plus tôt le {etat.prochain}</span>
+                )}
+                {(etat.actif || etat.verrou) && (
+                  <button
+                    className="ev-btn ev-btn-primary"
+                    disabled={busy}
+                    onClick={() => void action("pause")}
+                  >
+                    Mettre en pause
+                  </button>
                 )}
               </div>
-            </fieldset>
-          )}
-          <div style={barre}>
-            <strong>{faits.length} déposés</strong>
-            <span>{prets.length} sélectionnés en attente</span>
-            {etat.prochain && (
-              <span>Prochain dépôt au plus tôt le {etat.prochain}</span>
-            )}
-            {(etat.actif || etat.verrou) && (
-              <button
-                className="ev-btn ev-btn-primary"
-                disabled={busy}
-                onClick={() => void action("pause")}
+              {etat.incident && (
+                <p
+                  className="ev-alert ev-alert-error ev-alert-soft"
+                  role="alert"
+                >
+                  {etat.incident}
+                </p>
+              )}
+            </div>
+            {!id && (
+              <fieldset
+                className="draft-schedule"
+                disabled={busy || etat.verrou || etat.actif}
               >
-                Mettre en pause
-              </button>
-            )}
-          </div>
-          {etat.incident && (
-            <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
-              {etat.incident}
-            </p>
-          )}
-          {!id && (
-            <fieldset
-              style={{ ...carte, marginTop: 16 }}
-              disabled={busy || etat.verrou || etat.actif}
-            >
-              <legend>Rythme · Africa/Casablanca</legend>
-              <div style={barre}>
-                {jours.map((j, i) => (
-                  <label key={j}>
+                <legend>Rythme · Africa/Casablanca</legend>
+                <div className="draft-days">
+                  {jours.map((j, i) => (
+                    <label key={j}>
+                      <input
+                        className="ev-checkbox ev-checkbox-primary"
+                        type="checkbox"
+                        checked={options.jours.includes(i + 1)}
+                        onChange={() =>
+                          regler({ jours: basculer(options.jours, i + 1) })
+                        }
+                      />
+                      {j}
+                    </label>
+                  ))}
+                </div>
+                <div className="draft-hours">
+                  <label>
+                    De{" "}
                     <input
-                      className="ev-checkbox ev-checkbox-primary"
-                      type="checkbox"
-                      checked={options.jours.includes(i + 1)}
-                      onChange={() =>
-                        regler({ jours: basculer(options.jours, i + 1) })
+                      className="ev-input"
+                      type="time"
+                      value={options.debut}
+                      onChange={(e) => regler({ debut: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    à{" "}
+                    <input
+                      className="ev-input"
+                      type="time"
+                      value={options.fin}
+                      onChange={(e) => regler({ fin: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    Intervalle (min){" "}
+                    <input
+                      className="ev-input"
+                      type="number"
+                      min={1}
+                      max={1440}
+                      value={options.minutes}
+                      onChange={(e) =>
+                        regler({ minutes: Number(e.target.value) })
                       }
                     />
-                    {j}
                   </label>
-                ))}
-              </div>
-              <div style={{ ...barre, marginTop: 12 }}>
-                <label>
-                  De{" "}
-                  <input
-                    className="ev-input"
-                    type="time"
-                    value={options.debut}
-                    onChange={(e) => regler({ debut: e.target.value })}
-                  />
-                </label>
-                <label>
-                  à{" "}
-                  <input
-                    className="ev-input"
-                    type="time"
-                    value={options.fin}
-                    onChange={(e) => regler({ fin: e.target.value })}
-                  />
-                </label>
-                <label>
-                  Intervalle (min){" "}
-                  <input
-                    className="ev-input"
-                    type="number"
-                    min={1}
-                    max={1440}
-                    value={options.minutes}
-                    onChange={(e) =>
-                      regler({ minutes: Number(e.target.value) })
-                    }
-                  />
-                </label>
-                <label>
-                  Maximum par jour{" "}
-                  <input
-                    className="ev-input"
-                    type="number"
-                    min={1}
-                    max={1000}
-                    value={options.plafond}
-                    onChange={(e) =>
-                      regler({ plafond: Number(e.target.value) })
-                    }
-                  />
-                </label>
-              </div>
-              <small>
-                Traitement individuel dans la plage choisie. L’intervalle
-                minimum entre deux dossiers tient compte de la fin du précédent.
-              </small>
-            </fieldset>
-          )}
+                  <label>
+                    Maximum par jour{" "}
+                    <input
+                      className="ev-input"
+                      type="number"
+                      min={1}
+                      max={1000}
+                      value={options.plafond}
+                      onChange={(e) =>
+                        regler({ plafond: Number(e.target.value) })
+                      }
+                    />
+                  </label>
+                </div>
+                <small>
+                  Traitement individuel dans la plage choisie. L’intervalle
+                  minimum entre deux dossiers tient compte de la fin du
+                  précédent.
+                </small>
+              </fieldset>
+            )}
+          </div>
           {!id && visibles.length > 0 && (
-            <div style={{ ...barre, marginBottom: 18 }}>
+            <div className="draft-actions">
               <button
                 className="ev-btn"
                 disabled={etat.actif || etat.verrou || busy}
@@ -312,7 +298,7 @@ export function Pilotage({ id }: { id?: string }) {
                 Tout décocher
               </button>
               <button
-                className="ev-btn"
+                className="ev-btn draft-save"
                 disabled={etat.actif || etat.verrou || busy}
                 onClick={() => void action("sauver")}
               >
@@ -346,7 +332,7 @@ export function Pilotage({ id }: { id?: string }) {
             </div>
           )}
           {visibles.length > 0 && (
-            <div style={{ overflowX: "auto" }}>
+            <div className="draft-contacts">
               <table
                 className="ev-table"
                 style={{

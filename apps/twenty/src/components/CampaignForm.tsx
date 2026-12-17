@@ -5,6 +5,7 @@ import { direction, fields, groups, type Criteria } from "../criteria";
 export type { Criteria } from "../criteria";
 import { MultipleChoice } from "./CampaignMultipleChoice";
 import "./campaign-form.css";
+import "./campaign-layout.css";
 
 export type SubmissionResult = {
   campaign_id: string;

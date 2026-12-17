@@ -10,6 +10,7 @@ import {
 } from "twenty-sdk/front-component";
 import { CampaignRecord } from "./CampaignDetailView";
 import "./campaign-results.css";
+import "./campaign-layout.css";
 import { CampaignForm } from "./CampaignForm";
 import {
   crm,
@@ -102,30 +103,32 @@ function CampaignHistory() {
     );
   return (
     <section className="campaign-history">
-      <h1 id="campaign-history-title">Campagnes sectorielles</h1>
-      <div className="campaign-history-actions">
-        {!loading && !error && (
-          <span className="campaign-count">
-            {rows.length} campagne{rows.length > 1 ? "s" : ""}
-          </span>
-        )}
-        <button
-          className="ev-btn ev-btn-primary"
-          onClick={() => {
-            submission.current = createSubmission();
-            setEditing(true);
-          }}
-        >
-          Nouvelle campagne
-        </button>
-        <button
-          className="ev-btn"
-          disabled={loading}
-          onClick={() => setRefresh((n) => n + 1)}
-        >
-          Actualiser
-        </button>
-      </div>
+      <header className="campaign-history-heading">
+        <h1 id="campaign-history-title">Campagnes sectorielles</h1>
+        <div className="campaign-history-actions">
+          {!loading && !error && (
+            <span className="campaign-count">
+              {rows.length} campagne{rows.length > 1 ? "s" : ""}
+            </span>
+          )}
+          <button
+            className="ev-btn ev-btn-primary"
+            onClick={() => {
+              submission.current = createSubmission();
+              setEditing(true);
+            }}
+          >
+            Nouvelle campagne
+          </button>
+          <button
+            className="ev-btn"
+            disabled={loading}
+            onClick={() => setRefresh((n) => n + 1)}
+          >
+            Actualiser
+          </button>
+        </div>
+      </header>
       {error && (
         <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
           {error}

@@ -1,0 +1,284 @@
+.prospect-drafts {
+  max-width: 960px;
+  margin: auto;
+  padding: 20px;
+  font-family: inherit;
+  line-height: 1.55;
+  container: drafts / inline-size;
+}
+.draft-heading,
+.draft-progress,
+.draft-days,
+.draft-hours,
+.draft-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.draft-heading {
+  justify-content: space-between;
+}
+.draft-notice,
+.draft-schedule {
+  border: 1px solid #8996a54d;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.draft-notice {
+  background: #12867312;
+}
+.draft-picker {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.draft-picker .campaign-form {
+  padding: 0 0 16px;
+  margin: 0;
+}
+.draft-schedule {
+  margin-top: 16px;
+}
+.draft-hours {
+  margin-top: 12px;
+}
+.draft-actions {
+  margin-bottom: 18px;
+}
+.draft-contacts {
+  overflow-x: auto;
+}
+
+/* Desktop workspaces share the same page edges and title scale.
+   Twenty may also mount the controls inside a narrow record panel. */
+@media (min-width: 1024px) {
+  .campaign-history,
+  .prospect-drafts,
+  .campaign-module > form.campaign-form {
+    box-sizing: border-box;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 32px 24px 40px;
+  }
+  .campaign-history h1,
+  .draft-heading h2,
+  .campaign-module .campaign-form h1 {
+    font:
+      650 26px/1.25 "DM Sans",
+      system-ui,
+      sans-serif;
+    text-align: start;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .campaign-module .campaign-form h1 {
+    margin-bottom: 24px;
+  }
+  .campaign-module .campaign-grid {
+    gap: 16px 24px;
+    align-items: start;
+  }
+  .campaign-module .campaign-card {
+    padding-block: 20px 24px;
+  }
+  .campaign-module .campaign-card legend {
+    padding-bottom: 12px;
+  }
+  .campaign-grid .campaign-field {
+    gap: 6px;
+  }
+  .campaign-grid .ev-btn[aria-controls] {
+    width: 100%;
+  }
+  .draft-heading {
+    margin-bottom: 20px;
+  }
+  .draft-notice {
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+  }
+  .draft-selection,
+  .draft-settings fieldset {
+    min-width: 0;
+  }
+  .draft-selection {
+    overflow-wrap: anywhere;
+  }
+  .draft-picker .campaign-form {
+    background: transparent;
+  }
+  .draft-picker .campaign-label,
+  .draft-schedule legend {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 24px;
+    padding: 0 0 8px;
+  }
+  .draft-picker .campaign-field {
+    gap: 0;
+  }
+  .draft-picker .campaign-tags,
+  .draft-picker .campaign-options {
+    margin-top: 8px;
+  }
+  .draft-progress,
+  .draft-actions {
+    gap: 8px 16px;
+  }
+  .draft-progress {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .draft-progress span:nth-of-type(2) {
+    flex-basis: 100%;
+  }
+  .draft-actions {
+    margin: 24px 0 16px;
+    gap: 8px;
+  }
+  .draft-save {
+    margin-inline-start: auto;
+  }
+  .draft-contacts {
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+  }
+  .draft-contacts th {
+    text-align: start;
+  }
+  .draft-contacts td,
+  .draft-contacts th {
+    padding: 12px 16px;
+  }
+  .draft-contacts td[title],
+  .draft-settings ~ .draft-contacts th:first-child {
+    width: 5rem;
+    text-align: center;
+  }
+  .draft-contacts td[title] + td {
+    font-weight: 600;
+  }
+  .draft-contacts details {
+    margin-top: 16px;
+  }
+  .draft-contacts summary {
+    cursor: pointer;
+    padding-block: 8px;
+  }
+  .draft-contacts thead,
+  .campaign-history th {
+    background: var(--t-background-secondary, #f2f6f4);
+  }
+  .draft-contacts table,
+  .campaign-history table {
+    font-size: 14px;
+  }
+  .campaign-history td,
+  .campaign-history th {
+    padding: 12px 16px;
+  }
+  .campaign-history .campaign-name {
+    padding-inline: 8px;
+    margin-inline-start: -8px;
+    text-align: start;
+    color: var(--history-ink);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--t-border-color-strong, #82958e);
+  }
+  .campaign-history .campaign-name:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @container (min-width: 760px) {
+    .campaign-history-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 4px 8px;
+      margin-bottom: 24px;
+    }
+    .campaign-history-actions {
+      display: contents;
+    }
+    .campaign-history-heading .campaign-count {
+      grid-area: 2 / 1;
+    }
+    .campaign-history-heading button {
+      grid-row: 1 / 3;
+    }
+    .campaign-history-heading button:first-of-type {
+      grid-column: 2;
+    }
+    .campaign-history-heading button:last-of-type {
+      grid-column: 3;
+    }
+    .campaign-history td:first-child {
+      width: 26%;
+    }
+    .campaign-history td:nth-child(2) {
+      width: 18%;
+    }
+  }
+
+  @container drafts (min-width: 840px) {
+    .draft-settings {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(34rem, 3fr);
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--t-border-color-medium, #d4dfda);
+    }
+    .draft-schedule {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+    .draft-days {
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .draft-days label {
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .draft-hours {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1.1fr)) repeat(
+          2,
+          minmax(0, 1fr)
+        );
+      gap: 12px;
+      align-items: end;
+      margin-block: 12px 8px;
+    }
+    .prospect-drafts .draft-hours label {
+      display: grid;
+      min-width: 0;
+      font-weight: 500;
+      font-size: 13px;
+      gap: 4px;
+    }
+    .draft-hours label input.ev-input {
+      width: 100%;
+      min-width: 0;
+      padding-inline: 8px;
+    }
+    .draft-schedule small {
+      display: block;
+      font-size: 13px;
+      color: var(--t-font-color-secondary, #526764);
+    }
+    .draft-selection :disabled,
+    .draft-schedule :disabled {
+      color: inherit;
+      opacity: 0.8;
+    }
+  }
+}
