@@ -23,7 +23,7 @@
     },
     "recherche": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6-luna",
       "sessionScope": "node_instance",
       "harnessConfig": {
         "args": [
@@ -54,7 +54,7 @@
     },
     "identification": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "node_instance",
       "harnessConfig": {
         "args": [
@@ -94,7 +94,7 @@
     },
     "persona": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "node_instance",
       "harnessConfig": {
         "args": [
@@ -152,7 +152,7 @@
     },
     "angle": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "node_instance",
       "harnessConfig": {
         "args": [
@@ -201,7 +201,7 @@
     },
     "writer": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "execution",
       "harnessConfig": {
         "args": [
@@ -232,7 +232,7 @@
     },
     "reviewer": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-astra",
       "sessionScope": "execution",
       "harnessConfig": {
         "args": [
@@ -299,7 +299,7 @@
     },
     "operation_sender": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "execution",
       "harnessConfig": {
         "args": [
@@ -321,7 +321,7 @@
     },
     "sender": {
       "kind": "agent",
-      "model": "gpt-5.4",
+      "model": "gpt-6.2-sol",
       "sessionScope": "execution",
       "harnessConfig": {
         "args": [
