@@ -126,3 +126,11 @@ Le rôle limite ses opérations au budget indiqué dans les instructions. Il gè
 DeepEval Tool Correctness lit les événements natifs McpToolCall du serveur tinyfish associés au dossier de travail, au rôle et au parcours. Seuls les noms des appels terminés avec une réponse sans erreur entrent dans le rapport. Un appel de compteurs seul donne zéro. Une trace incomplète reste sans score. La vérification ne juge pas la qualité du contenu, la pertinence des requêtes ou le respect du budget.
 
 Recette isolée sur la Python Software Foundation, sans campagne. L’agent a consulté le compteur Fetch, le portefeuille et deux pages publiques, /about/ puis /psf/grants/. L’historique TinyFish confirme les deux lectures. Trois faits sont parvenus à la consolidation lors du rejeu avec une réponse Persona fictive. Tool Correctness a obtenu 1 sur 1. Une sonde distincte a confirmé le filtrage des connecteurs avec le profil final et la lecture de get_search_usage. La recherche par mots-clés reste disponible, elle n’a pas été utilisée pendant cet essai.
+
+## ANO-015 — Relecture avant assemblage, 18 décembre 2026
+
+Le parcours du 18 décembre à 12 h 27 UTC s’est arrêté sur une attente du Reviewer. Le prompt de la chaîne complète demandait des pièces absentes en mode brouillon. Le résultat vide a masqué le motif lors de la validation.
+
+Le mode brouillon charge désormais brouillons/reviewer.md et le skill enrich-reviewer. Le Reviewer utilise gpt-6.3-astra avec un effort medium. Il examine la version avant signature. En cas de défaut rédactionnel, le Writer reçoit les observations pour la prochaine version. Le graphe conserve son contrôle de forme et la limite de trois versions. En cas d’attente, d’examen humain ou de panne, la campagne se met en pause et le motif de relecture remonte dans le champ incident de Twenty.
+
+Le rejeu hors ligne de la réponse originale conserve le motif. Les tests couvrent la remontée après échec simulé du processus Zeroshot, la correction par le Writer et le refus de valider un résultat vide. Les deux graphes ont passé la validation de configuration. La décision du nouveau modèle et l’affichage dans Twenty restent à observer au prochain essai manuel.

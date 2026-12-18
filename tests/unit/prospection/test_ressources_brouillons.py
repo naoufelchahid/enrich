@@ -48,6 +48,11 @@ def test_instructions_figees_par_role(tmp_path):
                 "brouillons/recherche.md",
                 "brouillons/skills/enrich-recherche/SKILL.md",
             ]
+        if role == "reviewer":
+            chemins[1] = "brouillons/reviewer.md"
+            assert "prompts/reviewer.md sha256=" not in texte
+            assert runtime["nodes"][role]["model"] == "gpt-6.3-astra"
+            assert runtime["nodes"][role]["effort"] == "medium"
         if role in ("angle", "writer", "reviewer"):
             chemins.append("profil-commercial-v1.md")
         else:
@@ -220,3 +225,75 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         "corps": "Autre question ?",
         "angle": "charges",
     }
+
+
+@pytest.mark.parametrize(
+    "etat,resultat", [("attente", {}), ("examen", None), ("panne", None)]
+)
+def test_suspension_relecture(tmp_path, etat, resultat):
+    from enrich.prospection.ressources_brouillons import RevueInterrompue
+
+    (tmp_path / "plan.json").write_text(json.dumps({"parcours_id": "p"}))
+    (tmp_path / "prise.json").write_text(json.dumps({"id": "contact"}))
+    revue = {
+        "parcours_id": "p",
+        "revision": 1,
+        "role": "reviewer",
+        "etat": etat,
+        "motif": "Version à vérifier",
+        "resultat": resultat,
+    }
+    with pytest.raises(RevueInterrompue):
+        noeud(
+            "sortie_reviewer",
+            tmp_path,
+            {"task": "contact", "out_reviewer": json.dumps(revue)},
+        )
+    assert (
+        json.loads((tmp_path / "revue_interrompue.json").read_text())
+        == f"Relecture · {etat} · Version à vérifier"
+    )
+    assert not (tmp_path / "reviewer.json").exists()
+    with pytest.raises(ValueError, match="hors parcours"):
+        extraire_resultat(json.dumps(revue), "autre", "reviewer")
+    with pytest.raises(ValueError):
+        extraire_resultat(json.dumps({**revue, "etat": "ok"}), "p", "reviewer")
+
+
+def test_motif_relecture_transmis_apres_arret_zeroshot(tmp_path, monkeypatch):
+    import subprocess
+    from types import SimpleNamespace
+
+    from enrich.prospection import graphes_brouillons as graphes
+
+    def simuler(nom, dossier, task, **kwargs):
+        plan = json.loads((dossier / "plan.json").read_text())
+        if nom == "pilotage":
+            assert task == "debut"
+            (dossier / "prise.json").write_text(json.dumps(plan["fiche"]))
+            return "pilote"
+        raw = json.dumps(
+            {
+                "parcours_id": plan["parcours_id"],
+                "revision": 1,
+                "role": "reviewer",
+                "etat": "attente",
+                "motif": "Vérifier la version",
+                "resultat": {},
+            }
+        )
+        with pytest.raises(graphes.RevueInterrompue):
+            noeud("sortie_reviewer", dossier, {"task": task, "out_reviewer": raw})
+        raise subprocess.CalledProcessError(1, "zeroshot")
+
+    monkeypatch.setattr(graphes, "lancer", simuler)
+    monkeypatch.setattr(graphes, "publier", lambda *_: None)
+    with pytest.raises(
+        graphes.RevueInterrompue, match="Relecture · attente · Vérifier la version"
+    ):
+        graphes.preparer(
+            SimpleNamespace(data_dir=tmp_path),
+            {"id": "contact"},
+            SimpleNamespace(model_dump=dict),
+            datetime.fromisoformat("2026-12-18T12:00:00Z"),
+        )

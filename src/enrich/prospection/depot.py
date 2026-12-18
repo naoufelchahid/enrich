@@ -13,6 +13,7 @@ from enrich.storage import Store
 from .brouillons import BOITE, catalogue, ecrire, empreinte, lire, motif, prochaine
 from .graphes_brouillons import preparer
 from .outils_brouillons import CollecteInterrompue
+from .ressources_brouillons import RevueInterrompue
 
 
 def thunderbird(nom, **arguments):
@@ -214,7 +215,7 @@ if __name__ == "__main__":
                 e.actif = False
                 e.incident = (
                     str(exc)
-                    if isinstance(exc, CollecteInterrompue)
+                    if isinstance(exc, (CollecteInterrompue, RevueInterrompue))
                     else "Contrôle interrompu. Vérifiez Twenty et Thunderbird avant de reprendre."
                 )
                 ecrire(db, settings.workspace_id, e)

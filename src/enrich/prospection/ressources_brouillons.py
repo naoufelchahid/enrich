@@ -121,7 +121,11 @@ def instructions_brouillons(repo):
         else:
             ressources.extend(
                 [
-                    piece(f"prompts/{metier}.md"),
+                    piece(
+                        "brouillons/reviewer.md"
+                        if role == "reviewer"
+                        else f"prompts/{metier}.md"
+                    ),
                     piece(f"skills/enrich-{metier}/SKILL.md"),
                 ]
             )
@@ -143,10 +147,23 @@ Utilise exclusivement les clés indiquées, sans aucun autre champ. Sérialise t
     return instructions
 
 
+class RevueInterrompue(ValueError):
+    """Motif de suspension de la relecture destiné à Twenty."""
+
+
 def extraire_resultat(raw, parcours_id, role):
-    reponse = SortieBrouillon[RESULTATS[role]].model_validate_json(raw)
+    if role == "reviewer":
+        enveloppe = SortieBrouillon[dict].model_validate_json(raw)
+        if enveloppe.etat != "ok" and enveloppe.resultat == {}:
+            enveloppe.resultat = None
+        reponse = SortieBrouillon[Relecture].model_validate(enveloppe.model_dump())
+    else:
+        reponse = SortieBrouillon[RESULTATS[role]].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")
+    if role == "reviewer" and reponse.etat != "ok":
+        motif = " ".join(reponse.motif.split())[:400]
+        raise RevueInterrompue(f"Relecture · {reponse.etat} · {motif}")
     if reponse.etat != "ok" or not reponse.resultat:
         raise ValueError(f"Arrêt de {role} : {reponse.etat}")
     return reponse.resultat.model_dump()

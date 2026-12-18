@@ -14,6 +14,7 @@ from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     EntreeBrouillon,
+    RevueInterrompue,
     extraire_resultat,
     instructions_brouillons,
 )
@@ -193,6 +194,9 @@ def preparer(settings, ligne, plan, maintenant):
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
+            incident = d / "revue_interrompue.json"
+            if incident.exists():
+                raise RevueInterrompue(json.loads(incident.read_text())) from None
             if (d / "collecte_interrompue.json").exists():
                 verifier_collecte(
                     d, json.loads((d / "collecte_interrompue.json").read_text())
@@ -292,7 +296,11 @@ def noeud(nom, d, raw):
         except CollecteInterrompue:
             garder("collecte_interrompue", role)
             raise
-        v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
+        try:
+            v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
+        except RevueInterrompue as exc:
+            garder("revue_interrompue", str(exc))
+            raise
         if not isinstance(v, dict) or not v:
             raise ValueError(role)
         if role == "angle":
