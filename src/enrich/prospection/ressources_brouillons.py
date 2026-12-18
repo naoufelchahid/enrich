@@ -110,14 +110,20 @@ def instructions_brouillons(repo):
     instructions = {}
     for role, projection in FORMATS.items():
         metier = "persona" if role == "identification" else role
-        ressources = [
-            piece("prompts/commun.md"),
-            piece(f"prompts/{metier}.md"),
-            piece(f"skills/enrich-{metier}/SKILL.md"),
-        ]
+        ressources = [piece("prompts/commun.md")]
         if role == "recherche":
-            ressources.append(
-                piece("skills/enrich-recherche/references/requetes-maroc.md")
+            ressources.extend(
+                [
+                    piece("brouillons/recherche.md"),
+                    piece("brouillons/skills/enrich-recherche/SKILL.md"),
+                ]
+            )
+        else:
+            ressources.extend(
+                [
+                    piece(f"prompts/{metier}.md"),
+                    piece(f"skills/enrich-{metier}/SKILL.md"),
+                ]
             )
         if role in {"angle", "writer", "reviewer"}:
             ressources.append(piece("profil-commercial-v1.md"))

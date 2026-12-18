@@ -114,3 +114,15 @@ Le 18 décembre 2026, contrôle isolé avec le serveur MCP configuré pour Reche
 | Historique TinyFish | Un Search et un Fetch confirmés |
 
 La sonde a appelé directement les outils par le transport MCP local. Le comportement autonome de Recherche reste à observer au prochain essai utilisateur. Le budget seul donne un score Tool Correctness de zéro.
+
+### Recherche native TinyFish · 18 décembre 2026
+
+Cette configuration remplace le relais Python, le budget local et les étapes de recherche prédéfinies pour le mode brouillon. La branche entreprise du graphe effectif comporte un seul worker Zeroshot, Recherche, sur gpt-6.2-sol. Le profil est dans `graphs/prospection-individuelle/brouillons/recherche.json`. Le prompt et le skill du répertoire `brouillons` sont lus depuis le commit Git courant. Le transport commun prépare le contexte entreprise et la jonction existante reçoit le résultat avec celui de Persona. Les autres branches sont inchangées.
+
+Le serveur officiel est connecté directement par HTTPS. La connexion locale Zeroshot `enrich-brouillons-tinyfish` fournit le champ secret `TINYFISH_API_KEY` au seul worker Recherche. Pour provisionner une nouvelle machine, utiliser la saisie masquée de `zeroshot connection set enrich-brouillons-tinyfish --field TINYFISH_API_KEY`. Une rotation de la clé doit aussi être appliquée à cette connexion. Ne pas mettre la valeur dans le graphe, le dépôt ni les arguments.
+
+Le rôle limite ses opérations au budget indiqué dans les instructions. Il gère les quotas, les délais, la confidentialité, le choix des URL et la réutilisation des sources. Les limites de l’application ne sont plus imposées par un compteur Python persistant. Une nouvelle exécution peut donc répéter une lecture. Le profil restreint la liste native aux cinq outils de consultation.
+
+DeepEval Tool Correctness lit les événements natifs McpToolCall du serveur tinyfish associés au dossier de travail, au rôle et au parcours. Seuls les noms des appels terminés avec une réponse sans erreur entrent dans le rapport. Un appel de compteurs seul donne zéro. Une trace incomplète reste sans score. La vérification ne juge pas la qualité du contenu, la pertinence des requêtes ou le respect du budget.
+
+Recette isolée sur la Python Software Foundation, sans campagne. L’agent a consulté le compteur Fetch, le portefeuille et deux pages publiques, /about/ puis /psf/grants/. L’historique TinyFish confirme les deux lectures. Trois faits sont parvenus à la consolidation lors du rejeu avec une réponse Persona fictive. Tool Correctness a obtenu 1 sur 1. Une sonde distincte a confirmé le filtrage des connecteurs avec le profil final et la lecture de get_search_usage. La recherche par mots-clés reste disponible, elle n’a pas été utilisée pendant cet essai.

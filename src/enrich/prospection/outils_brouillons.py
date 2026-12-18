@@ -13,7 +13,6 @@ MISSIONS = {
     "angle": "Appelle classer_angles avec les quatre candidats puis restitue exactement les candidats évalués. L'identifiant est fourni automatiquement par le serveur. Le graphe vérifie le classement.",
     "identification": LECTURE_PERSONA,
     "persona": LECTURE_PERSONA,
-    "recherche": """En mode brouillon, trois outils sont autorisés sur le serveur MCP enrich. Commence par appeler get_research_budget sans argument, même si aucun quota ne figure dans l’entrée. Ce troisième outil de contrôle complète les deux outils de collecte décrits plus haut. Ce contrôle local fournit le budget et les autorisations. Si un outil est autorisé, utilise search ou fetch_content selon les sources disponibles. Consulter le budget seul ne constitue pas une recherche. Le régulateur revérifie et réserve avant chaque opération. Respecte retry_after en secondes et ne dépense rien sur un produit dont le solde est inconnu. Choisis les recherches et les pages selon les pistes disponibles, sans transmettre de données personnelles. Un résultat vide est une limite à signaler, pas une panne. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
 }
 
 
@@ -34,42 +33,11 @@ def verifier_collecte(travail, role):
             raise CollecteInterrompue(
                 "Identification interrompue. Aucune lecture LinkedIn observée."
             )
-    if role == "recherche":
-        path = travail / "web.json"
-        budget = travail / "budget.json"
-        if not path.exists() and budget.exists():
-            b = json.loads(budget.read_text())
-            if b["review_required"]:
-                raise CollecteInterrompue(
-                    "Recherche en attente de vérification d’un appel antérieur."
-                )
-            if not b["dossier_budget_remaining"]:
-                raise CollecteInterrompue(
-                    "Recherche arrêtée. Budget du dossier atteint."
-                )
-            if not (b["search_allowed"] or b["fetch_allowed"]):
-                raise CollecteInterrompue(
-                    "Recherche suspendue. Vérifiez le quota gratuit ou le délai TinyFish."
-                )
-            raise CollecteInterrompue(
-                "Budget vérifié. Aucun appel Search ou Fetch observé."
-            )
-        if not path.exists():
-            raise CollecteInterrompue(
-                "Recherche interrompue. Aucun appel TinyFish observé."
-            )
-        trace = json.loads(path.read_text())
-        if trace["etat"] == "attente":
-            raise CollecteInterrompue(
-                "Recherche suspendue. Vérifiez le quota gratuit ou le délai TinyFish."
-            )
-        if trace["etat"] not in ("ok", "budget_atteint"):
-            raise CollecteInterrompue(
-                "Recherche interrompue. Vérifiez la réponse de TinyFish."
-            )
 
 
 def mission(role):
+    if role == "recherche":
+        return ""
     if role not in MISSIONS:
         return "Aucun outil autorisé."
     return MISSIONS[role] + (
@@ -112,14 +80,7 @@ def creer(role, travail):
             return resultat
 
     serveur_mcp = ServeurTrace("enrich")
-    if role == "recherche":
-        from .web_brouillons import Web
-
-        service = Web(travail, fiche)
-        serveur_mcp.tool()(service.get_research_budget)
-        serveur_mcp.tool()(service.search)
-        serveur_mcp.tool()(service.fetch_content)
-    elif role in ("identification", "persona"):
+    if role in ("identification", "persona"):
         from .linkedin_brouillons import LinkedIn
 
         service = LinkedIn(travail, fiche)

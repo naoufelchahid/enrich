@@ -5,7 +5,6 @@ import logging
 import os
 import subprocess
 import sys
-import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -29,6 +28,21 @@ def configuration(nom, travail):
     if nom == "individuelle":
         instructions = instructions_brouillons(RACINE)
         charges = set()
+        # Relier le worker natif directement au point de jonction des branches.
+        branche = next(
+            b for b in g["root"]["children"][0]["branches"] if b["name"] == "entreprise"
+        )
+        etape = branche["children"][1]["otherwise"]["children"][0]
+        if etape["name"] != "recherche":
+            raise ValueError("Branche entreprise incompatible")
+        etape["inputBindings"][0]["value"]["path"] = ["recherche_valide"]
+        etape["writeBindings"][0]["target"] = ["recherche_valide"]
+        branche["children"] = [etape]
+        for ancien in ("entree_recherche", "sortie_recherche", "fin_entreprise"):
+            del r["nodes"][ancien]
+        r["nodes"]["recherche"] = json.loads(
+            (base / "brouillons/recherche.json").read_text()
+        )
 
         # Terminer après la revue. Aucun nœud Sender dans le graphe déployé.
         def adapter(n):
@@ -59,6 +73,8 @@ def configuration(nom, travail):
     for k, node in list(r["nodes"].items()):
         if "sender" in k or k == "depart_controle":
             del r["nodes"][k]
+        elif k == "recherche":
+            continue
         elif node["kind"] == "agent":
             node["harnessConfig"]["args"] = [
                 "-c",
@@ -71,7 +87,7 @@ def configuration(nom, travail):
     return g, r
 
 
-def lancer(nom, travail, task, *, valider=False):
+def lancer(nom, travail, task, *, valider=False, donnees=None):
     g, r = configuration(nom, travail)
     ident = uuid4().hex
     args = [
@@ -84,13 +100,13 @@ def lancer(nom, travail, task, *, valider=False):
         nom + "-" + ident,
         "--no-environment",
     ]
+    entree = {k: task if k == "task" else "" for k in g["initialInput"]["fields"]}
+    if donnees:
+        entree.update(donnees)
     for cle, contenu in [
         ("graph", g),
         ("runtime-config", r),
-        (
-            "input",
-            {k: task if k == "task" else "" for k in g["initialInput"]["fields"]},
-        ),
+        ("input", entree),
     ]:
         p = travail / (ident + cle + ".json")
         p.write_text(encoder(contenu))
@@ -116,6 +132,24 @@ def lancer(nom, travail, task, *, valider=False):
         if fin["status"]["terminalResult"]["status"] != "succeeded":
             raise RuntimeError(nom)
         return fin["runId"]
+
+
+def entree_entreprise(fiche, parcours, maintenant):
+    """Transport du contexte entreprise uniquement, sans coordonnées du contact."""
+    return encoder(
+        {
+            "parcours_id": parcours,
+            "revision": 1,
+            "role": "recherche",
+            "donnees": {
+                "date_reference": maintenant.isoformat(),
+                "fiche": {
+                    k: fiche.get(k)
+                    for k in ("societe", "site", "secteur", "description")
+                },
+            },
+        }
+    )
 
 
 def preparer(settings, ligne, plan, maintenant):
@@ -150,14 +184,19 @@ def preparer(settings, ligne, plan, maintenant):
         if json.loads((d / "prise.json").read_text()) != fiche:
             raise RuntimeError("Passage incomplet")
         try:
-            individuel = lancer("individuelle", d, fiche["id"])
+            individuel = lancer(
+                "individuelle",
+                d,
+                fiche["id"],
+                donnees={
+                    "recherche_valide": entree_entreprise(fiche, parcours, maintenant)
+                },
+            )
         except (subprocess.SubprocessError, RuntimeError):
             if (d / "collecte_interrompue.json").exists():
                 verifier_collecte(
                     d, json.loads((d / "collecte_interrompue.json").read_text())
                 )
-            if (d / "web.json").exists():
-                verifier_collecte(d, "recherche")
             raise
         finally:
             try:
@@ -226,15 +265,6 @@ def noeud(nom, d, raw):
         noter(d, role, "entree")
         plan = lire("plan")
         req = {"fiche": fiche, "date_reference": plan["instant"]}
-        if role == "recherche":
-            from .web_brouillons import Web
-
-            bilan = Web(d, fiche).regulateur().bilan(fiche["id"], time.time())
-            req.update(
-                budget_restant=bilan["dossier_budget_remaining"],
-                curseur_reprise=bilan["resume"],
-                quota="get_research_budget",
-            )
         if role not in ("identification", "persona"):
             fiche.pop("linkedin", None)
         if role == "persona":
@@ -300,7 +330,12 @@ def noeud(nom, d, raw):
         garder(role, v)
         return sortie(v)
     if nom == "consolider":
-        dossier = {k: lire(k) for k in ("persona", "recherche")}
+        dossier = {
+            "persona": lire("persona"),
+            "recherche": extraire_resultat(
+                raw["recherche_valide"], lire("plan")["parcours_id"], "recherche"
+            ),
+        }
         garder("dossier", dossier)
         return sortie(dossier)
     if nom == "arbitrer":

@@ -10,6 +10,8 @@
   "harnessConfig": {
     "args": [
       "-c",
+      "apps._default.enabled=false",
+      "-c",
       "sandbox_mode=\"read-only\"",
       "-c",
       "web_search=\"disabled\"",

@@ -8,8 +8,8 @@ def cas(appels, *alternatives, termine=True):
 
 
 for appels, attendu in [
-    (["get_research_budget"], 0),
-    (["get_research_budget", "search"], 1),
+    (["get_wallet", "list_fetch_usage", "get_search_usage"], 0),
+    (["get_search_usage", "search"], 1),
     ([], 0),
     (["search"], 1),
     (["fetch_content"], 1),

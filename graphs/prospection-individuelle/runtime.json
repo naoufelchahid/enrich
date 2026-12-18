@@ -23,7 +23,7 @@
     },
     "recherche": {
       "kind": "agent",
-      "model": "gpt-6-luna",
+      "model": "gpt-6.2-sol",
       "sessionScope": "node_instance",
       "harnessConfig": {
         "args": [

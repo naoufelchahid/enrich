@@ -1,7 +1,6 @@
 """Réserver avant l'appel. Un coût incertain reste débité."""
 
 import json
-from math import ceil
 from uuid import uuid4
 
 from .journal import Conflit, encoder
@@ -29,50 +28,6 @@ class Regulateur:
             ON CONFLICT(compte,produit) DO UPDATE SET solde=excluded.solde,fin=excluded.fin""",
                 (self.compte, produit, solde, fin),
             )
-
-    def bilan(self, dossier, instant, verifies=()):
-        """Photographie indicative. Seul reserver peut autoriser une dépense."""
-        with self.store.transaction() as db:
-            lignes = db.execute(
-                "SELECT etat,produit,etape FROM pr_appels WHERE compte=? AND dossier=? ORDER BY rowid",
-                (self.compte, dossier),
-            ).fetchall()
-            quotas = {
-                q["produit"]: q
-                for q in db.execute(
-                    "SELECT * FROM pr_quota WHERE compte=?", (self.compte,)
-                )
-            }
-        reste = max(0, PLAFOND_DOSSIER - sum(r["etat"] != "limite" for r in lignes))
-        examen = any(r["etat"] in ("reserve", "incertain") for r in lignes)
-        reprise = lignes[-1] if lignes and lignes[-1]["etat"] == "limite" else None
-        prochain = max((q["prochain"] for q in quotas.values()), default=0)
-        bilan = {
-            "dossier_budget_remaining": reste,
-            "retry_after": ceil(prochain - instant) if prochain > instant else None,
-            "review_required": examen,
-            "resume": (
-                {"product": reprise["produit"], "step": reprise["etape"]}
-                if reprise
-                else None
-            ),
-        }
-        for produit, nom in (("search", "search"), ("fetch_content", "fetch")):
-            q = quotas.get(produit)
-            solde = (
-                q["solde"]
-                if produit in verifies and q and q["fin"] and q["fin"] > instant
-                else None
-            )
-            bilan[nom + "_remaining"] = solde
-            bilan[nom + "_allowed"] = bool(
-                reste
-                and solde
-                and not examen
-                and prochain <= instant
-                and (not reprise or reprise["produit"] == produit)
-            )
-        return bilan
 
     def reserver(self, dossier, etape, produit, args, instant, *, interdits=()):
         brut = encoder(args)
