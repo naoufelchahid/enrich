@@ -20,7 +20,27 @@ class CollecteInterrompue(RuntimeError):
     """Message public sans données techniques ni personnelles."""
 
 
-def verifier_collecte(travail, role):
+def verifier_collecte(travail, role, reponse=None):
+    if role in MISSIONS:
+        refus = travail / f"refus_mcp_{role}"
+        if reponse:
+            sortie = json.loads(reponse)
+            motif = str(sortie.get("motif") or "").casefold()
+            if any(
+                code in motif
+                for code in (
+                    "mcp_approbation_requise",
+                    "mcp tool call requires approval",
+                    "approbation est requise",
+                    "approval policy is never",
+                )
+            ):
+                refus.touch()
+        if refus.exists():
+            raise CollecteInterrompue(
+                f"{role.capitalize()} · Appel MCP bloqué par une demande "
+                "d’approbation en mode autonome. Vérifiez les droits de cet outil."
+            )
     if role == "persona":
         fiche = json.loads((travail / "prise.json").read_text())
         if (
@@ -51,12 +71,21 @@ def verifier_collecte(travail, role):
 
 
 def mission(role):
-    return MISSIONS.get(role, "Aucun outil autorisé.")
+    if role not in MISSIONS:
+        return "Aucun outil autorisé."
+    return MISSIONS[role] + (
+        " Si le moteur refuse un appel pour approbation requise, retourne "
+        "etat panne, motif MCP_APPROBATION_REQUISE et resultat null."
+    )
 
 
 def serveur(role, travail):
     if role not in MISSIONS:
         return "mcp_servers={}"
+    outils = sorted(OUTILS["persona" if role == "identification" else role])
+    autorisations = ",".join(
+        f'{encoder(nom)}={{approval_mode="approve"}}' for nom in outils
+    )
     args = ["-m", "enrich.prospection.outils_brouillons", role, str(travail)]
     return (
         "mcp_servers={enrich={command="
@@ -64,7 +93,10 @@ def serveur(role, travail):
         + ",args="
         + encoder(args)
         + ",enabled_tools="
-        + encoder(sorted(OUTILS["persona" if role == "identification" else role]))
+        + encoder(outils)
+        + ",tools={"
+        + autorisations
+        + "}"
         + ",required=true,startup_timeout_sec=60,tool_timeout_sec=150}}"
     )
 

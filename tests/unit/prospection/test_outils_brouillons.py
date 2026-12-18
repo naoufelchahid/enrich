@@ -144,3 +144,52 @@ def test_lien_twenty(dossier):
     assert asyncio.run(service.search_people())["linkedin_username"] == "nom"
     with pytest.raises(PermissionError):
         asyncio.run(service.get_person_profile("inconnu"))
+
+
+@pytest.mark.parametrize(
+    ("role", "noms"),
+    [
+        ("recherche", {"search", "fetch_content"}),
+        ("identification", {"search_people", "get_person_profile"}),
+        ("persona", {"search_people", "get_person_profile"}),
+        ("angle", {"classer_angles"}),
+        ("writer", set()),
+        ("reviewer", set()),
+        ("sender", set()),
+    ],
+)
+def test_approbations_limitees_au_role(dossier, role, noms):
+    import tomllib
+
+    from enrich.prospection.outils_brouillons import serveur
+
+    serveurs = tomllib.loads(serveur(role, dossier))["mcp_servers"]
+    if not noms:
+        assert serveurs == {}
+        return
+    assert set(serveurs) == {"enrich"}
+    assert set(serveurs["enrich"]["enabled_tools"]) == noms
+    assert serveurs["enrich"]["tools"] == {
+        nom: {"approval_mode": "approve"} for nom in noms
+    }
+
+
+@pytest.mark.parametrize("role", ["recherche", "identification", "persona", "angle"])
+@pytest.mark.parametrize(
+    "motif",
+    [
+        "MCP_APPROBATION_REQUISE",
+        "MCP tool call requires approval, but approval policy is never",
+        "Une approbation est requise, politique never",
+    ],
+)
+def test_refus_mcp_remonte_sans_donnees_privees(dossier, role, motif):
+    from enrich.prospection.graphes_brouillons import noeud
+
+    raw = {"task": "p", "out_" + role: json.dumps({"motif": motif + " Nom Privé"})}
+    with pytest.raises(CollecteInterrompue, match="approbation"):
+        noeud("sortie_" + role, dossier, raw)
+    interruption = json.loads((dossier / "collecte_interrompue.json").read_text())
+    with pytest.raises(CollecteInterrompue, match="approbation") as erreur:
+        verifier_collecte(dossier, interruption)
+    assert "Nom Privé" not in str(erreur.value)

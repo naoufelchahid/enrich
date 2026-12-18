@@ -236,7 +236,7 @@ def noeud(nom, d, raw):
     if nom.startswith("sortie_"):
         role = nom[7:]
         try:
-            verifier_collecte(d, role)
+            verifier_collecte(d, role, raw["out_" + role])
         except CollecteInterrompue:
             garder("collecte_interrompue", role)
             raise
