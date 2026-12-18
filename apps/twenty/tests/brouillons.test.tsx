@@ -24,7 +24,18 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     },
     lignes: [
       { id: "a", origine: "c", campagne: "Lot", nom: "A" },
-      { id: "b", origine: "c", campagne: "Lot", nom: "B", motif: "Exclusion" },
+      {
+        id: "b",
+        origine: "c",
+        campagne: "Lot",
+        nom: "B",
+        motif: "Exclusion",
+        examen: {
+          objet: "Version refusée",
+          corps: "Dernière proposition",
+          motifs: [["Revoir le ton"], ["CTA absent"], ["Accroche banale"]],
+        },
+      },
     ],
   });
   async function clic(texte: string) {
@@ -46,6 +57,8 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
         .click(),
     );
     expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
+    expect(host.textContent).toContain("Dernière proposition");
+    expect(host.textContent).toContain("Accroche banale");
     await clic("Fermer");
     await clic("Tout sélectionner");
     await clic("Enregistrer sans lancer");

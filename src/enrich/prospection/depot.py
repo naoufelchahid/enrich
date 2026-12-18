@@ -10,7 +10,16 @@ from enrich.config import Settings
 from enrich.crm import Twenty, email_key
 from enrich.storage import Store
 
-from .brouillons import BOITE, catalogue, ecrire, empreinte, lire, motif, prochaine
+from .brouillons import (
+    BOITE,
+    Examen,
+    catalogue,
+    ecrire,
+    empreinte,
+    lire,
+    motif,
+    prochaine,
+)
 from .graphes_brouillons import preparer
 from .outils_brouillons import CollecteInterrompue
 from .ressources_brouillons import RevueInterrompue
@@ -174,6 +183,8 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
         if refus:
             e.dernier = horloge().timestamp()
             e.refus[id] = refus
+            if "examen" in resultat:
+                e.examens[id] = Examen(empreinte=e.empreintes[id], **resultat["examen"])
             e.options.choix.remove(id)
             e.actif = bool(e.options.choix)
             ecrire(db, espace, e)

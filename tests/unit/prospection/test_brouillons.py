@@ -200,3 +200,31 @@ def test_graphes_brouillons_uniquement(tmp_path):
         "writer",
         "reviewer",
     }
+
+
+def test_examen_humain_sans_depot_et_poursuite(banc, monkeypatch):
+    plan, tick, appels = banc
+    examen = {
+        "objet": "Objet à revoir",
+        "corps": "Texte",
+        "motifs": [["A"], ["B"], ["C"]],
+    }
+
+    def refuser(*args):
+        return {
+            "refus": "Examen humain",
+            "angle": "charges",
+            "runs": ["a"],
+            "examen": examen,
+        }
+
+    monkeypatch.setattr(depot, "preparer", refuser)
+    plan("demarrer")
+    tick(0)
+    etat = plan("lire")
+    assert not appels and etat["actif"] and etat["options"]["choix"][0] == "1"
+    assert etat["lignes"][0]["examen"] == examen
+    assert "examen" not in plan("lire", droits={"1"})["lignes"][0]
+    tick(600)
+    assert plan("lire")["options"]["choix"][0] == "2"
+    assert not appels

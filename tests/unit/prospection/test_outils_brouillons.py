@@ -74,7 +74,7 @@ def test_lien_twenty(dossier):
         ("recherche", set()),
         ("identification", {"search_people", "get_person_profile"}),
         ("persona", {"search_people", "get_person_profile"}),
-        ("angle", {"classer_angles"}),
+        ("angle", set()),
         ("writer", set()),
         ("reviewer", set()),
         ("sender", set()),

@@ -1,0 +1,57 @@
+{
+  "dossier": {
+    "identification": {
+      "fonction": "Direction de production et planification",
+      "limites": "Fonction déclarée uniquement"
+    },
+    "persona": {
+      "ambitions": [
+        "Objectif professionnel possible : améliorer la tenue du planning de production."
+      ],
+      "enjeux": [
+        "La recherche fournie cite un catalogue industriel destiné aux installateurs, selon une source fictive de recette du 18 décembre 2026.",
+        "Si le périmètre déclaré est confirmé, la capacité à tenir les délais de fabrication pourrait relever de ce poste."
+      ],
+      "hypotheses": [
+        "La fiche et l’identification fournies déclarent une fonction de direction de production et planification chez Fictif Câbles. La coordination de la charge et le suivi des délais sont des hypothèses liées à cet intitulé."
+      ],
+      "inconnues": [
+        "Identité, employeur actuel et périmètre effectif du poste non vérifiés.",
+        "Priorités actuelles, pouvoir de décision et éventuel rôle dans la relation avec les installateurs inconnus."
+      ],
+      "motivations": [
+        "Bénéfice professionnel possible : réduire les replanifications et mieux anticiper la charge des ateliers."
+      ],
+      "objections": [
+        "Réserves plausibles : effort d’intégration au planning existant, fiabilité des données et gains difficiles à mesurer."
+      ],
+      "responsabilites": [],
+      "sensibilite": [
+        "Un discours économique pourrait être pertinent s’il chiffre les heures de replanification économisées ou la baisse des retards à partir de données de production internes."
+      ]
+    },
+    "recherche": {
+      "faits": [
+        "Catalogue industriel destiné aux installateurs. Source fictive de recette du 18 décembre 2026."
+      ],
+      "incertitudes": []
+    }
+  },
+  "decision": {
+    "angle": "charges",
+    "cta": "audit",
+    "emotion": "Curiosité",
+    "enjeu": "Évaluer le potentiel de maîtrise des charges de production associé à une meilleure tenue des délais de fabrication.",
+    "idee": "Estimer le coût évitable de certains écarts de délai, puis évaluer si l’IA pourrait les signaler assez tôt pour réduire ce coût.",
+    "justification": "L’intitulé déclaré « Direction de production et planification » rend cet enjeu plausible. Le périmètre réel du poste et l’existence de coûts évitables restent à vérifier.",
+    "mecanisme": "Poser une question ouverte sur les écarts de délai qui auraient un poids économique suffisant pour justifier une meilleure anticipation."
+  },
+  "writer": {
+    "corps": "Bonjour,\n\nDans la fabrication de câbles, quels écarts de délai auraient un coût suffisant pour justifier de les repérer plus tôt ? C’est une façon de juger où l’IA pourrait contribuer à la maîtrise des charges de production.\n\nChez Contexte Lab, nous commençons par estimer le coût qui pourrait être évité, puis nous préparons les données utiles pour repérer les signes avant-coureurs. Sur cette base, nous concevons une solution sur mesure, accompagnons les équipes dans son adoption et mesurons les résultats sur les charges de production.\n\nSeriez-vous disponible pour un audit sans engagement qui évaluerait, avec une restitution synthétique, les écarts à cibler, la faisabilité d’un signalement plus précoce et le coût qu’il pourrait éviter ?",
+    "objet": "Le coût des écarts de délai"
+  },
+  "reviewer": {
+    "accepte": true,
+    "observations": []
+  }
+}

@@ -9,7 +9,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from .classement import ANGLES, classer_angles
 from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
@@ -21,6 +20,39 @@ from .ressources_brouillons import (
 from .traces_outils import noter, publier
 
 RACINE = Path(__file__).resolve().parents[3]
+
+
+def joindre_avant_persona(racine, runtime):
+    """Promouvoir les deux lectures avant de lancer la synthèse du contact."""
+    collecte, consolidation = racine["children"][:2]
+    contact = next(b for b in collecte["branches"] if b["name"] == "contact")
+    collecte["promotedStatePaths"] = [["recherche_valide"], ["identification_valide"]]
+    sequence = contact
+    for role in ("entree_identification", "identification", "sortie_identification"):
+        if sequence["children"][0]["name"] != role:
+            raise ValueError("Structure de la branche contact incompatible")
+        sequence["promotedStatePaths"] = [["identification_valide"]]
+        sequence = sequence["children"][1]["otherwise"]
+    signal = sequence["children"][0]
+    analyse = next(b for b in signal["branches"] if b["name"] == "analyse")
+    # Le dernier contrôle de sortie conserve un terminus local sans invitation.
+    fin = next(b for b in signal["branches"] if b["name"] == "invitation")
+    fin.update(name="fin_identification", worker="fin_identification.script@1")
+    runtime["nodes"]["fin_identification"] = runtime["nodes"].pop("invitation")
+    sequence["children"] = [fin]
+    sequence["promotedStatePaths"] = []
+    entree = analyse["children"][0]
+    entree["input"]["fields"]["recherche_valide"] = consolidation["input"]["fields"][
+        "recherche_valide"
+    ]
+    entree["inputBindings"].append(
+        next(
+            b
+            for b in consolidation["inputBindings"]
+            if b["target"] == ["recherche_valide"]
+        )
+    )
+    racine["children"].insert(1, analyse)
 
 
 def configuration(nom, travail):
@@ -39,6 +71,11 @@ def configuration(nom, travail):
         etape["inputBindings"][0]["value"]["path"] = ["recherche_valide"]
         etape["writeBindings"][0]["target"] = ["recherche_valide"]
         branche["children"] = [etape]
+        joindre_avant_persona(g["root"], r)
+        g["initialInput"]["fields"]["identification_valide"] = {
+            "type": {"kind": "string"},
+            "required": True,
+        }
         for ancien in ("entree_recherche", "sortie_recherche", "fin_entreprise"):
             del r["nodes"][ancien]
         r["nodes"]["recherche"] = json.loads(
@@ -51,6 +88,8 @@ def configuration(nom, travail):
                 for v in n:
                     adapter(v)
             if isinstance(n, dict):
+                if "identification_valide" in n.get("state", {}).get("fields", {}):
+                    n["state"]["fields"]["identification_valide"]["required"] = True
                 if n.get("name") == "after_validation":
                     n["children"] = [
                         {
@@ -80,6 +119,8 @@ def configuration(nom, travail):
             node["harnessConfig"]["args"] = [
                 "-c",
                 'sandbox_mode="read-only"',
+                "-c",
+                "apps._default.enabled=false",
                 "-c",
                 serveur(k, travail),
             ]
@@ -272,7 +313,10 @@ def noeud(nom, d, raw):
         if role not in ("identification", "persona"):
             fiche.pop("linkedin", None)
         if role == "persona":
-            req["fonction"] = lire("identification")
+            req["identification"] = lire("identification")
+            req["recherche"] = extraire_resultat(
+                raw["recherche_valide"], plan["parcours_id"], "recherche"
+            )
         if role in ("angle", "writer", "reviewer"):
             req["dossier"] = lire("dossier")
         if role in ("writer", "reviewer"):
@@ -303,42 +347,39 @@ def noeud(nom, d, raw):
             raise
         if not isinstance(v, dict) or not v:
             raise ValueError(role)
-        if role == "angle":
-            c = v["candidats"]
-            if sorted(x["angle"] for x in c) != sorted(ANGLES):
-                raise ValueError(role)
-            v = classer_angles(c, parcours_id=fiche["id"])
-            if not (d / "classement.json").exists() or lire("classement") != v:
-                raise ValueError("Classement absent ou incohérent")
-            if not v["gagnant"]:
-                raise ValueError("Aucun angle pertinent")
         if role == "writer":
             v = {k: v[k].strip() for k in ("objet", "corps")}
             garder("writer", v)
             return None
         if role == "reviewer":
             w = lire("writer")
-            if type(v["accepte"]) != bool or not isinstance(v["observations"], list):
-                raise ValueError(role)
+            erreurs = []
             if (
-                not w["objet"]
-                or len(w["objet"].splitlines()) != 1
-                or len(w["corps"].split()) > 120
-                or w["corps"].count("?") != 1
-                or not w["corps"].endswith("?")
+                len(w["objet"].splitlines()) != 1
+                or not 3 <= len(w["objet"].split()) <= 9
             ):
-                v = {
-                    "accepte": False,
-                    "observations": [
-                        "Objet sur une ligne, corps de 120 mots maximum et une seule question finale."
-                    ],
-                }
+                erreurs.append("Objet sur une ligne de 3 à 9 mots.")
+            if not 90 <= len(w["corps"].split()) <= 150 or w["corps"].count("?") > 2:
+                erreurs.append("Corps de 90 à 150 mots avec deux questions maximum.")
+            contenu = (w["objet"] + " " + w["corps"]).casefold()
+            operationnel = lire("decision")["angle"] != "transformation"
+            if operationnel and "shadow ai" in " ".join(contenu.split()):
+                erreurs.append("Retirer le Shadow AI de cet angle opérationnel.")
+            if erreurs:
+                v = {"accepte": False, "observations": v["observations"] + erreurs}
+            if not v["accepte"]:
+                historique = lire("motifs") if (d / "motifs.json").exists() else []
+                historique.append(
+                    v["observations"] or ["Refus sans précision du relecteur."]
+                )
+                garder("motifs", historique)
             garder("reviewer", v)
             return None
         garder(role, v)
         return sortie(v)
     if nom == "consolider":
         dossier = {
+            "identification": lire("identification"),
             "persona": lire("persona"),
             "recherche": extraire_resultat(
                 raw["recherche_valide"], lire("plan")["parcours_id"], "recherche"
@@ -351,7 +392,7 @@ def noeud(nom, d, raw):
     if nom == "appliquer":
         return sortie(lire("dossier"))
     if nom == "ouvrir":
-        garder("decision", lire("angle")["gagnant"])
+        garder("decision", lire("angle"))
         garder("tour", 0)
         return None
     if nom == "auteur":
@@ -366,7 +407,10 @@ def noeud(nom, d, raw):
         v = (
             lire("writer")
             if lire("reviewer")["accepte"]
-            else {"refus": "Trois versions refusées"}
+            else {
+                "refus": "Examen humain · trois versions refusées",
+                "examen": {**lire("writer"), "motifs": lire("motifs")},
+            }
         )
         garder("validation", {**v, "angle": lire("decision")["angle"]})
         return sortie("brouillon")

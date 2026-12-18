@@ -37,26 +37,21 @@ def test_instructions_figees_par_role(tmp_path):
         "reviewer",
     }
     for role, texte in roles.items():
-        metier = "persona" if role == "identification" else role
         chemins = [
-            "prompts/commun.md",
-            f"prompts/{metier}.md",
-            f"skills/enrich-{metier}/SKILL.md",
+            "brouillons/commun.md",
+            f"brouillons/{role}.md",
+            f"brouillons/skills/enrich-{role}/SKILL.md",
         ]
-        if role == "recherche":
-            chemins[1:] = [
-                "brouillons/recherche.md",
-                "brouillons/skills/enrich-recherche/SKILL.md",
-            ]
+        assert "classer_angles" not in texte
         if role == "reviewer":
             chemins[1] = "brouillons/reviewer.md"
             assert "prompts/reviewer.md sha256=" not in texte
             assert runtime["nodes"][role]["model"] == "gpt-6.3-astra"
             assert runtime["nodes"][role]["effort"] == "medium"
         if role in ("angle", "writer", "reviewer"):
-            chemins.append("profil-commercial-v1.md")
+            chemins.append("brouillons/profil-commercial.md")
         else:
-            assert "profil-commercial-v1.md sha256=" not in texte
+            assert "brouillons/profil-commercial.md sha256=" not in texte
         assert texte.startswith(f"ROLE_{role}\n")
         assert texte.count("/SKILL.md sha256=") == 1
         position = 0
@@ -65,6 +60,7 @@ def test_instructions_figees_par_role(tmp_path):
             piece = f"{chemin} sha256={sha256(blob).hexdigest()}\n{blob.decode()}"
             position = texte.index(piece, position) + len(piece)
         args = runtime["nodes"][role]["harnessConfig"]["args"]
+        assert "apps._default.enabled=false" in args
         if role == "recherche":
             node = runtime["nodes"][role]
             assert node["model"] == "gpt-6.2-sol"
@@ -98,8 +94,6 @@ def test_instructions_figees_par_role(tmp_path):
             ]
         elif role in ("identification", "persona"):
             assert 'enabled_tools=["get_person_profile","search_people"]' in args[-1]
-        elif role == "angle":
-            assert 'enabled_tools=["classer_angles"]' in args[-1]
         else:
             assert "mcp_servers={}" in args
 
@@ -163,7 +157,8 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         return noeud(nom, tmp_path, {"task": "contact", **options})
 
     def agent(role, **resultat):
-        req = json.loads(script("entree_" + role)["valeur"])
+        params = {"recherche_valide": recherche} if role == "persona" else {}
+        req = json.loads(script("entree_" + role, **params)["valeur"])
         assert req["role"] == role
         donnees = req.pop("donnees")
         reponse = json.dumps(dict(req, etat="ok", motif=None, resultat=resultat))
@@ -181,39 +176,45 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         }
     )
     agent("identification", fonction="Direction", limites="Déclarée")
-    agent("persona", enjeux=[], hypotheses=[])
+    contexte = agent(
+        "persona",
+        responsabilites=[],
+        ambitions=[],
+        motivations=[],
+        objections=[],
+        sensibilite=[],
+        enjeux=[],
+        hypotheses=[],
+        inconnues=[],
+    )
+    assert contexte["recherche"]["incertitudes"] == ["Secteur"]
+    assert contexte["identification"]["fonction"] == "Direction"
     script("consolider", recherche_valide=recherche)
     assert json.loads((tmp_path / "dossier.json").read_text())["recherche"][
         "incertitudes"
     ] == ["Secteur"]
-    candidats = [
-        {
-            "angle": code,
-            "tache": "Test",
-            "appui": 2 if code == "charges" else 1,
-            "lien": 2,
-            "hypotheses": [],
-        }
-        for code in ("capacite", "charges", "ventes", "valeur")
-    ]
-    import asyncio
-
-    from enrich.prospection.outils_brouillons import creer
-
-    with pytest.raises(ValueError, match="Classement absent"):
-        agent("angle", candidats=candidats)
-    serveur = creer("angle", tmp_path)
-    asyncio.run(serveur.call_tool("classer_angles", {"candidats": candidats}))
-    agent("angle", candidats=candidats)
+    agent(
+        "angle",
+        angle="charges",
+        enjeu="Marge",
+        emotion="Curiosité",
+        mecanisme="Projection",
+        idee="Rentabilité",
+        cta="audit",
+        justification="Finance",
+    )
     script("ouvrir")
-    premier = agent("writer", objet="Essai", corps="Question ?")
+    texte = "Bonjour, " + "mot " * 89 + "Fin."
+    premier = agent("writer", objet="Une marge supplémentaire", corps=texte)
+    assert premier["decision"]["cta"] == "audit"
+    assert premier["dossier"]["identification"]["fonction"] == "Direction"
     assert premier["decision"]["angle"] == "charges"
     assert "candidats" not in premier
     script("correction")
     revue = agent("reviewer", accepte=False, observations=["Préciser"])
     assert revue["version"] == 1
     script("correction")
-    second = agent("writer", objet="Précision", corps="Autre question ?")
+    second = agent("writer", objet="Une autre idée", corps=texte)
     assert second["version"] == 2
     assert second["corrections"]["observations"] == ["Préciser"]
     script("correction")
@@ -221,8 +222,8 @@ def test_parcours_six_agents_et_relecture(tmp_path):
     script("correction")
     script("validation")
     assert json.loads((tmp_path / "validation.json").read_text()) == {
-        "objet": "Précision",
-        "corps": "Autre question ?",
+        "objet": "Une autre idée",
+        "corps": texte,
         "angle": "charges",
     }
 
@@ -297,3 +298,58 @@ def test_motif_relecture_transmis_apres_arret_zeroshot(tmp_path, monkeypatch):
             SimpleNamespace(model_dump=dict),
             datetime.fromisoformat("2026-12-18T12:00:00Z"),
         )
+
+
+def test_jonction_identification_et_recherche(tmp_path):
+    g, r = configuration("individuelle", tmp_path)
+    collecte, analyse, consolidation = g["root"]["children"][:3]
+    assert collecte["join"]["kind"] == "all"
+    assert collecte["promotedStatePaths"] == [
+        ["recherche_valide"],
+        ["identification_valide"],
+    ]
+    assert analyse["name"] == "analyse"
+    assert consolidation["name"] == "consolider"
+    assert set(analyse["children"][0]["input"]["fields"]) == {
+        "identification_valide",
+        "task",
+        "recherche_valide",
+    }
+    assert "invitation" not in r["nodes"]
+
+
+def test_trois_refus_et_controles_de_forme(tmp_path):
+    for nom, contenu in {
+        "plan": {"parcours_id": "p"},
+        "prise": {"id": "c"},
+        "decision": {"angle": "ventes"},
+        "tour": 0,
+    }.items():
+        (tmp_path / f"{nom}.json").write_text(json.dumps(contenu))
+
+    def script(nom, **kwargs):
+        return noeud(nom, tmp_path, {"task": "c", **kwargs})
+
+    for i, corps in enumerate(
+        ["Bonjour ?", "mot " * 90 + "? ? ?", "mot " * 100 + "Shadow AI"]
+    ):
+        texte = {"objet": "Un objet valide", "corps": corps}
+        (tmp_path / "writer.json").write_text(json.dumps(texte))
+        script("correction")
+        reponse = {
+            "role": "reviewer",
+            "parcours_id": "p",
+            "revision": 1,
+            "etat": "ok",
+            "motif": None,
+            "resultat": {"accepte": True, "observations": []},
+        }
+        script("sortie_reviewer", out_reviewer=json.dumps(reponse))
+        assert script("correction")["signals"]["decision"] == (
+            "fin" if i == 2 else "continuer"
+        )
+    script("validation")
+    resultat = json.loads((tmp_path / "validation.json").read_text())
+    assert resultat["refus"] and "corps" not in resultat
+    assert resultat["examen"]["corps"] == corps
+    assert len(resultat["examen"]["motifs"]) == 3

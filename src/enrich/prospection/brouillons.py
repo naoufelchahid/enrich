@@ -52,12 +52,20 @@ class Commande(Ferme):
     options: Options | None = None
 
 
+class Examen(Ferme):
+    empreinte: str
+    objet: str
+    corps: str
+    motifs: list[list[str]]
+
+
 class Etat(Ferme):
     version: int = 0
     actif: bool = False
     options: Options = Field(default_factory=Options)
     dates: dict[str, float] = Field(default_factory=dict)
     refus: dict[str, str] = Field(default_factory=dict)
+    examens: dict[str, Examen] = Field(default_factory=dict)
     incident: str = ""
     en_cours: str = ""
     empreintes: dict[str, str] = Field(default_factory=dict)
@@ -227,6 +235,8 @@ def piloter(db, settings, cmd, droits, lot):
             k: l[k] for k in ("id", "nom", "campagne", "origine", "societe", "poste")
         }
         ligne["motif"] = motif(db, e, l)
+        if id in e.examens and e.examens[id].empreinte == empreinte(l):
+            ligne["examen"] = e.examens[id].model_dump(exclude={"empreinte"})
         if id in e.dates:
             ligne.update(
                 date=afficher(datetime.fromtimestamp(e.dates[id], UTC)),

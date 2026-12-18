@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D1",
+    "objet": "Quels moyens engager pour vos deux nouvelles agences ?",
+    "corps": "Bonjour,\n\nL’ouverture annoncée de deux agences pose une décision de croissance : quelles ressources mutualiser et lesquelles affecter à chaque agence pour tenir vos engagements clients ?\n\nJe propose de relier, par agence, les demandes de projets d’éclairage, les délais convenus et la capacité disponible jusqu’à la livraison. Sur cette base, un agent IA sur mesure comparerait plusieurs répartitions selon vos règles de priorité. Vos responsables vérifieraient les capacités et la direction déciderait des moyens à engager au regard des délais qu’elle pourrait tenir.\n\nSouhaitez-vous que je vous présente cette façon de dimensionner les moyens des deux agences ?"
+  },
+  {
+    "id": "D2",
+    "objet": "Quels volumes engager sur votre nouveau marché export ?",
+    "corps": "Bonjour,\n\nVotre arrivée sur un nouveau marché export pose une question de capacité : quels volumes accepter tout en tenant les délais promis à vos clients ?\n\nJe propose de relier les demandes, les dates souhaitées et les créneaux de production disponibles, du premier devis à l’expédition. Un agent IA sur mesure comparerait les délais réalisables selon vos règles de priorité. Votre équipe vérifierait les créneaux, puis vous décideriez des volumes à confirmer et pourriez suivre la part des commandes expédiées à temps.\n\nSouhaitez-vous que je vous montre comment cette approche éclairerait vos engagements export ?"
+  },
+  {
+    "id": "D3",
+    "objet": "Quel volume de transport accepter avec les moyens disponibles ?",
+    "corps": "Bonjour,\n\nDans le transport, accepter de nouvelles missions engage la capacité à livrer celles qui sont déjà confirmées. Jusqu’à quel volume les moyens disponibles permettraient-ils de tenir les délais ?\n\nJe propose de relier les demandes de transport aux créneaux promis et aux moyens disponibles, de la réservation à la livraison. Un agent IA sur mesure comparerait les volumes absorbables selon les priorités fixées par vos équipes. L’exploitation vérifierait les disponibilités et vous décideriez des missions à accepter au regard des délais prévus.\n\nL’amélioration de ce processus rejoint-elle vos priorités ?"
+  },
+  {
+    "id": "D4",
+    "objet": "Quelles commandes d’équipements confirmer à quel délai ?",
+    "corps": "Bonjour,\n\nAvec votre catalogue multilingue, un même besoin peut être exprimé de plusieurs façons. Pour décider quelles commandes confirmer et à quel délai, je propose de relier chaque demande aux références compatibles, aux disponibilités et aux dates promises, du devis à la livraison.\n\nUn agent IA sur mesure comparerait les délais selon les règles de substitution fixées par votre équipe. Celle-ci vérifierait les équivalences et validerait les engagements. Vous pourriez ensuite suivre la part des commandes livrées à la date convenue.\n\nSouhaitez-vous que je vous présente cette approche pour décider des délais à engager ?"
+  },
+  {
+    "id": "D5",
+    "objet": "Quelles missions de conseil pouvez-vous mener de front ?",
+    "corps": "Bonjour,\n\nAvant d’engager une nouvelle mission de conseil, il faut savoir si les consultants pourront la mener tout en tenant les jalons déjà promis. Vos expérimentations individuelles d’IA peuvent servir de point de départ pour éclairer cette décision avec des données communes.\n\nJe propose de rapprocher le périmètre des missions envisagées, les jalons convenus et les disponibilités jusqu’à la restitution. Un agent IA sur mesure comparerait les affectations possibles selon vos priorités. Vos responsables vérifieraient les charges et vous décideriez des missions à engager au regard des jalons que l’équipe pourrait tenir.\n\nSouhaitez-vous que je vous présente cette façon d’arbitrer les nouveaux engagements ?"
+  },
+  {
+    "id": "F1",
+    "objet": "Nouveau site : quels coûts de production traiter en priorité ?",
+    "corps": "Bonjour,\n\nAvec votre nouveau site en activité, la direction financière doit pouvoir distinguer l’effet du volume de celui des consommations avant de décider où agir sur les coûts.\n\nJe propose de relier, par lot, les quantités prévues au lancement, les matières consommées et les volumes conformes à la clôture. Un agent IA sur mesure ferait ressortir les écarts au-delà des seuils fixés avec votre équipe. Finance et production vérifieraient les causes avant de décider des corrections et d’en suivre l’effet sur le coût par unité conforme.\n\nSouhaitez-vous que je vous présente cette façon de cibler les coûts à examiner sur le nouveau site ?"
+  },
+  {
+    "id": "P1",
+    "objet": "Quels lots de câbles regrouper pour maîtriser les coûts ?",
+    "corps": "Bonjour,\n\nVotre catalogue pour les installateurs se prête à un arbitrage de planification : quelles références lancer ensemble pour limiter le coût des changements de série tout en tenant les dates promises ?\n\nJe propose de relier les commandes par référence, leurs échéances et les temps de changement, de la planification du lot à sa clôture. Un agent IA sur mesure comparerait les séquences selon vos règles de compatibilité. Votre équipe vérifierait les contraintes de fabrication, choisirait les regroupements et pourrait suivre le coût des changements par lot.\n\nSouhaitez-vous que je vous présente cette façon d’arbitrer vos lancements de série ?"
+  },
+  {
+    "id": "C1",
+    "objet": "À quels clients industriels proposer votre gamme complémentaire ?",
+    "corps": "Bonjour,\n\nAvec vos deux gammes complémentaires, vos commerciaux peuvent concentrer leurs échanges sur les clients industriels pour lesquels la seconde gamme répondrait à un besoin précis.\n\nJe propose de relier les équipements déjà retenus, les besoins exprimés et les décisions attendues, du premier échange à la décision d’achat. Un agent IA sur mesure préparerait les suites selon vos critères de pertinence. Vos commerciaux vérifieraient les besoins et choisiraient les comptes à approfondir. Vous pourriez mesurer le temps réaffecté aux échanges clients.\n\nSouhaitez-vous que je vous présente cette façon de décider quels comptes rencontrer en priorité ?"
+  },
+  {
+    "id": "D6",
+    "objet": "Quels projets logiciels engager avec vos équipes actuelles ?",
+    "corps": "Bonjour,\n\nAvec le déploiement de votre outil IA interne, un cas à évaluer serait la décision d’engager un nouveau projet logiciel au regard des livraisons déjà promises.\n\nJe propose de relier, par projet, les demandes entrantes, les jalons validés et la capacité disponible jusqu’à la mise en production. Un agent IA sur mesure pourrait comparer les calendriers selon vos règles de priorité. Vos responsables vérifieraient les charges, puis vous décideriez des projets à lancer. Sur les mêmes dossiers, vous pourriez comparer avec votre outil actuel la fiabilité des dates proposées.\n\nSouhaitez-vous que je vous présente cette approche pour décider quels projets lancer ?"
+  },
+  {
+    "id": "F2",
+    "objet": "Quels tarifs logistiques revoir à partir des coûts réels ?",
+    "corps": "Bonjour,\n\nAvant de revoir un tarif logistique, la direction financière peut examiner ce que la prestation mobilise, de la commande à la livraison.\n\nJe propose de rapprocher, par prestation, le prix convenu, les moyens réellement mobilisés et les coûts imputés à la clôture. Un agent IA sur mesure comparerait les marges selon les règles d’imputation que vous fixeriez. Votre équipe vérifierait les coûts atypiques, puis déciderait quels tarifs examiner et pourrait suivre la marge des prestations concernées.\n\nCette façon de cibler les tarifs à revoir serait-elle pertinente pour votre direction financière ?"
+  },
+  {
+    "id": "P2",
+    "objet": "Comment affecter vos nouvelles capacités de production ?",
+    "corps": "Bonjour,\n\nLes nouvelles capacités que vous annoncez ouvrent un choix industriel : quelles séries d’emballages affecter à chaque ligne pour maîtriser le coût par unité conforme ?\n\nJe propose de rapprocher les commandes attendues, les cadences et les temps de changement, du programme de fabrication à la clôture des lots. Un agent IA sur mesure comparerait plusieurs affectations selon les règles de compatibilité définies par votre équipe. Celle-ci vérifierait les cadences retenues, choisirait le programme et pourrait suivre le coût par unité conforme.\n\nSouhaitez-vous que je vous présente cette façon de comparer les affectations avant de programmer les séries ?"
+  },
+  {
+    "id": "C2",
+    "objet": "Quels comptes votre filiale export devrait-elle approfondir ?",
+    "corps": "Bonjour,\n\nL’ouverture de votre filiale export pose un choix de développement commercial : à quels comptes consacrer du temps pour faire avancer leurs projets d’instrumentation ?\n\nJe propose de relier, par compte, les besoins de mesure, les conditions validées et la prochaine décision du client, du premier échange au choix de l’équipement. Un agent IA sur mesure préparerait les suites selon vos critères de priorité. Vos commerciaux vérifieraient les besoins et choisiraient les comptes à approfondir. Vous pourriez mesurer le temps réaffecté aux échanges clients.\n\nSouhaitez-vous que je vous présente cette façon d’orienter le temps commercial de la filiale ?"
+  }
+]

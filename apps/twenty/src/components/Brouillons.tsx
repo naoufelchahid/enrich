@@ -15,6 +15,7 @@ type Ligne = {
   poste: string;
   origine: string;
   motif: string;
+  examen?: { objet: string; corps: string; motifs: string[][] };
   date?: string;
   ecart?: number;
 };
@@ -430,10 +431,27 @@ export function Pilotage({ id }: { id?: string }) {
                   {visibles
                     .filter((l) => l.motif || l.date)
                     .map((l) => (
-                      <p key={l.id}>
+                      <div key={l.id}>
                         {l.nom} · {l.motif} {l.date}{" "}
                         {l.ecart ? " · " + l.ecart + " s" : ""}
-                      </p>
+                        {l.examen && (
+                          <details>
+                            <summary>
+                              Relire la dernière version et les motifs
+                            </summary>
+                            <strong>{l.examen.objet}</strong>
+                            <p style={{ whiteSpace: "pre-wrap" }}>
+                              {l.examen.corps}
+                            </p>
+                            {l.examen.motifs.map((motifs, index) => (
+                              <p key={index}>
+                                <strong>Version {index + 1}</strong> ·{" "}
+                                {motifs.join(" ")}
+                              </p>
+                            ))}
+                          </details>
+                        )}
+                      </div>
                     ))}
                 </details>
               )}

@@ -23,7 +23,6 @@ for outil in ("get_person_profile", "search_people"):
     trace = {
         "identification": cas([outil], outil),
         "persona": cas([], outil),
-        "angle": cas(["classer_angles"], "classer_angles"),
     }
     rapport = evaluer(trace)
     assert all(r["score"] == 1 for r in rapport.values())
@@ -33,11 +32,9 @@ for outil in ("get_person_profile", "search_people"):
 trace = {
     "identification": cas(["search_people"], "get_person_profile"),
     "persona": cas([], "get_person_profile", termine=False),
-    "angle": cas([], "classer_angles"),
 }
 assert {k: v["score"] for k, v in evaluer(trace).items()} == {
     "identification": 0,
     "persona": None,
-    "angle": 0,
 }
 print("10 scénarios Tool Correctness validés")
