@@ -1,0 +1,14 @@
+[
+ ["D1","Direction générale","Éclairage","Ouverture annoncée de deux agences","transformation"],
+ ["D2","Gérance","Textile","Export vers un nouveau marché","transformation"],
+ ["D3","Direction générale","Transport","Aucune information publique exploitable","transformation"],
+ ["D4","Direction générale","Équipements","Catalogue multilingue, usages IA inconnus","transformation"],
+ ["D5","Gérance","Conseil","Expérimentations individuelles d’IA déclarées, effets inconnus","transformation"],
+ ["F1","Direction financière","Agroalimentaire","Nouveau site en activité","charges"],
+ ["P1","Direction de production et planification","Câbles","Catalogue industriel destiné aux installateurs","charges"],
+ ["C1","Direction commerciale","Énergie","Deux gammes complémentaires pour la clientèle industrielle","ventes"],
+ ["D6","Direction générale","Logiciels","Déploiement officiel d’un outil IA interne","transformation"],
+ ["F2","Direction financière","Logistique","Aucune information sur les marges","charges"],
+ ["P2","Direction industrielle","Emballages","Nouvelles capacités annoncées, volumes inconnus","charges"],
+ ["C2","Développement commercial","Instrumentation","Ouverture d’une filiale export","ventes"]
+]
