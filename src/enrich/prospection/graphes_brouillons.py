@@ -5,19 +5,20 @@ import logging
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .classement import ANGLES, classer_angles
 from .journal import encoder
-from .traces_outils import noter, publier
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     EntreeBrouillon,
     extraire_resultat,
     instructions_brouillons,
 )
+from .traces_outils import noter, publier
 
 RACINE = Path(__file__).resolve().parents[3]
 
@@ -162,7 +163,9 @@ def preparer(settings, ligne, plan, maintenant):
             try:
                 publier(d, parcours, fiche)
             except OSError:
-                logging.warning("Trace Tool Correctness indisponible pour %s", parcours)
+                logging.getLogger(__name__).warning(
+                    "Trace Tool Correctness indisponible pour %s", parcours
+                )
         retour = lancer("pilotage", d, "retour")
         resultat = json.loads((d / "termine.json").read_text())
         return {**resultat, "runs": [pilote, individuel, retour]}
@@ -223,6 +226,15 @@ def noeud(nom, d, raw):
         noter(d, role, "entree")
         plan = lire("plan")
         req = {"fiche": fiche, "date_reference": plan["instant"]}
+        if role == "recherche":
+            from .web_brouillons import Web
+
+            bilan = Web(d, fiche).regulateur().bilan(fiche["id"], time.time())
+            req.update(
+                budget_restant=bilan["dossier_budget_remaining"],
+                curseur_reprise=bilan["resume"],
+                quota="get_research_budget",
+            )
         if role not in ("identification", "persona"):
             fiche.pop("linkedin", None)
         if role == "persona":

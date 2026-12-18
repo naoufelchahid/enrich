@@ -1,14 +1,20 @@
 """Cas DeepEval sans réseau ni modèle. Exécuter avec le Python du banc."""
+
 from tool_correctness import evaluer
 
 
 def cas(appels, *alternatives, termine=True):
-    return dict(appels=appels, alternatives=list(alternatives), termine=termine)
+    return {"appels": appels, "alternatives": list(alternatives), "termine": termine}
 
 
 for appels, attendu in [
-    ([], 0), (["search"], 1), (["fetch_content"], 1),
-    (["fetch_content", "search", "search"], 1), (["search_people"], 0),
+    (["get_research_budget"], 0),
+    (["get_research_budget", "search"], 1),
+    ([], 0),
+    (["search"], 1),
+    (["fetch_content"], 1),
+    (["fetch_content", "search", "search"], 1),
+    (["search_people"], 0),
 ]:
     trace = {"recherche": cas(appels, "search", "fetch_content")}
     assert evaluer(trace)["recherche"]["score"] == attendu
@@ -30,6 +36,8 @@ trace = {
     "angle": cas([], "classer_angles"),
 }
 assert {k: v["score"] for k, v in evaluer(trace).items()} == {
-    "identification": 0, "persona": None, "angle": 0,
+    "identification": 0,
+    "persona": None,
+    "angle": 0,
 }
-print("8 scénarios Tool Correctness validés")
+print("10 scénarios Tool Correctness validés")

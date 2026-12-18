@@ -100,3 +100,17 @@ install -m644 evaluation/prospection/enrich-v3-tool-correctness.{service,path} ~
 systemctl --user daemon-reload
 systemctl --user enable --now enrich-v3-tool-correctness.path
 ```
+
+### ANO-011 et ANO-012 · Budget TinyFish en mode brouillon
+
+Le 18 décembre 2026, contrôle isolé avec le serveur MCP configuré pour Recherche, sans contact ni lancement de campagne. Les deux historiques utilisent start_after puis cursor à partir de next_cursor. Un relevé incomplet ou un curseur répété interdit la dépense pour le produit concerné. Les soldes indiqués par get_research_budget sont calculés avec les plafonds configurés, les historiques et les réservations locales. La vérification ne réserve aucune opération. Les appels Search et Fetch restent soumis au régulateur.
+
+| Contrôle | Résultat |
+|---|---|
+| Budget avant la sonde | 20 opérations, 500 Search et 1 000 Fetch disponibles selon le régulateur |
+| Search à 11 h 29 min 06 s UTC | Python Software Foundation au Maroc, HTTP 200, 10 résultats |
+| Fetch à 11 h 29 min 18 s UTC | https://www.python.org/about, terminé |
+| Budget après la sonde | 18 opérations, 499 Search et 999 Fetch |
+| Historique TinyFish | Un Search et un Fetch confirmés |
+
+La sonde a appelé directement les outils par le transport MCP local. Le comportement autonome de Recherche reste à observer au prochain essai utilisateur. Le budget seul donne un score Tool Correctness de zéro.

@@ -6,12 +6,18 @@ import logging
 from .capacites import OUTILS
 
 
+def outils_brouillons(role):
+    if role == "recherche":
+        return OUTILS[role] | {"get_research_budget"}
+    return OUTILS["persona" if role == "identification" else role]
+
+
 def noter(dossier, role, evenement):
     try:
         with (dossier / f"mcp-{role}.log").open("a") as f:
             f.write(evenement + "\n")
     except OSError:
-        logging.warning("Trace MCP indisponible pour %s", role)
+        logging.getLogger(__name__).warning("Trace MCP indisponible pour %s", role)
 
 
 def publier(dossier, parcours, fiche):
@@ -33,7 +39,7 @@ def publier(dossier, parcours, fiche):
         if not fichier.exists():
             continue
         lignes = fichier.read_text().splitlines()
-        permis = OUTILS["persona" if role == "identification" else role]
+        permis = outils_brouillons(role)
         trace[role] = {
             "termine": "sortie" in lignes,
             "appels": [n for n in lignes if n in permis],

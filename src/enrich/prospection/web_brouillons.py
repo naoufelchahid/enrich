@@ -34,16 +34,16 @@ async def quota(regulateur, maintenant, produit):
     if produit == "search":
         debut = maintenant.replace(minute=0, second=0, microsecond=0)
         fin = debut + timedelta(hours=1)
-        limite, outil, filtre = 500, "get_search_usage", "start_after"
+        limite, outil = 500, "get_search_usage"
     else:
         debut = maintenant.replace(hour=0, minute=0, second=0, microsecond=0)
         fin = debut + timedelta(days=1)
-        limite, outil, filtre = 1000, "list_fetch_usage", "created_after"
+        limite, outil = 1000, "list_fetch_usage"
     total = 0
-    for page in range(1, limite // 100 + 1):
-        reponse = await tinyfish(
-            outil, {filtre: debut.isoformat(), "limit": 100, "page": page}
-        )
+    args = {"start_after": debut.isoformat(), "limit": 100}
+    vus = set()
+    for _ in range(limite // 100):
+        reponse = await tinyfish(outil, args)
         if reponse.get("owner") != "me" or not isinstance(reponse.get("items"), list):
             return False
         # Certains relevés Fetch incluent des lectures antérieures au filtre.
@@ -52,8 +52,18 @@ async def quota(regulateur, maintenant, produit):
             if stamp.tzinfo is None:
                 stamp = stamp.replace(tzinfo=UTC)
             total += int(debut <= stamp < fin)
-        if reponse.get("has_more") is False:
+        if total >= limite or reponse.get("has_more") is False:
             break
+        curseur = reponse.get("next_cursor")
+        if (
+            reponse.get("has_more") is not True
+            or not isinstance(curseur, str)
+            or not curseur
+            or curseur in vus
+        ):
+            return False
+        vus.add(curseur)
+        args = {**args, "cursor": curseur}
     else:
         return False
     with regulateur.store.transaction() as db:
@@ -65,6 +75,14 @@ async def quota(regulateur, maintenant, produit):
             (regulateur.compte, produit, max(0, limite - total), fin.timestamp()),
         )
     return True
+
+
+async def verifier_quota(controle, produit):
+    try:
+        async with asyncio.timeout(50):
+            return await quota(controle, datetime.now(UTC), produit)
+    except Exception:  # noqa: BLE001 - Un relevé illisible ne permet aucune dépense.
+        return False
 
 
 async def tinyfish(produit, args):
@@ -136,6 +154,22 @@ class Web:
             except ValueError:
                 pass
 
+    def regulateur(self):
+        return Regulateur(Store(self.travail.parent / "quota-web.sqlite"), "brouillons")
+
+    async def get_research_budget(self) -> dict:
+        """Vérifie les quotas gratuits et le budget sans consommer de recherche.
+        Un solde null est inconnu. retry_after indique le délai en secondes.
+        """
+        controle = self.regulateur()
+        verifies = set()
+        for produit in ("search", "fetch_content"):
+            if await verifier_quota(controle, produit):
+                verifies.add(produit)
+        bilan = controle.bilan(self.fiche["id"], time.time(), verifies)
+        (self.travail / "budget.json").write_text(encoder(bilan))
+        return bilan
+
     async def search(
         self,
         etape: Literal[
@@ -173,15 +207,8 @@ class Web:
         return await self.appel("page", "fetch_content", {"url": url})
 
     async def appel(self, etape, produit, args):
-        controle = Regulateur(
-            Store(self.travail.parent / "quota-web.sqlite"), "brouillons"
-        )
-        try:
-            async with asyncio.timeout(50):
-                verifie = await quota(controle, datetime.now(UTC), produit)
-        except Exception:  # noqa: BLE001 - un quota illisible interdit le départ
-            verifie = False
-        if not verifie:
+        controle = self.regulateur()
+        if not await verifier_quota(controle, produit):
             return self.trace({"etat": "attente", "motif": "quota gratuit non vérifié"})
         while True:
             op = controle.reserver(

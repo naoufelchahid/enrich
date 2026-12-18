@@ -51,7 +51,10 @@ def test_instructions_figees_par_role(tmp_path):
             position = texte.index(piece, position) + len(piece)
         args = runtime["nodes"][role]["harnessConfig"]["args"]
         if role == "recherche":
-            assert 'enabled_tools=["fetch_content","search"]' in args[-1]
+            assert (
+                'enabled_tools=["fetch_content","get_research_budget","search"]'
+                in args[-1]
+            )
         elif role in ("identification", "persona"):
             assert 'enabled_tools=["get_person_profile","search_people"]' in args[-1]
         elif role == "angle":
@@ -70,7 +73,13 @@ def test_donnees_separees_du_prompt(tmp_path):
         "role": "recherche",
         "parcours_id": "parcours",
         "revision": 1,
-        "donnees": {"fiche": fiche, "date_reference": plan["instant"]},
+        "donnees": {
+            "fiche": fiche,
+            "date_reference": plan["instant"],
+            "budget_restant": 20,
+            "curseur_reprise": None,
+            "quota": "get_research_budget",
+        },
     }
 
 

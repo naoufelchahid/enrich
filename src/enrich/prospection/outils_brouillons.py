@@ -6,14 +6,14 @@ from pathlib import Path
 
 from .capacites import OUTILS
 from .journal import encoder
-from .traces_outils import noter
+from .traces_outils import noter, outils_brouillons
 
 LECTURE_PERSONA = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses. Les deux étapes partagent la même lecture."""
 MISSIONS = {
     "angle": "Appelle classer_angles avec les quatre candidats puis restitue exactement les candidats évalués. L'identifiant est fourni automatiquement par le serveur. Le graphe vérifie le classement.",
     "identification": LECTURE_PERSONA,
     "persona": LECTURE_PERSONA,
-    "recherche": """Utilise les outils MCP Enrich search ou fetch_content via le régulateur local. Choisis les recherches et les pages selon les pistes disponibles, sans transmettre de données personnelles. Un résultat vide est une limite à signaler, pas une panne. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
+    "recherche": """En mode brouillon, trois outils sont autorisés sur le serveur MCP enrich. Commence par appeler get_research_budget sans argument, même si aucun quota ne figure dans l’entrée. Ce troisième outil de contrôle complète les deux outils de collecte décrits plus haut. Ce contrôle local fournit le budget et les autorisations. Si un outil est autorisé, utilise search ou fetch_content selon les sources disponibles. Consulter le budget seul ne constitue pas une recherche. Le régulateur revérifie et réserve avant chaque opération. Respecte retry_after en secondes et ne dépense rien sur un produit dont le solde est inconnu. Choisis les recherches et les pages selon les pistes disponibles, sans transmettre de données personnelles. Un résultat vide est une limite à signaler, pas une panne. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
 }
 
 
@@ -36,6 +36,24 @@ def verifier_collecte(travail, role):
             )
     if role == "recherche":
         path = travail / "web.json"
+        budget = travail / "budget.json"
+        if not path.exists() and budget.exists():
+            b = json.loads(budget.read_text())
+            if b["review_required"]:
+                raise CollecteInterrompue(
+                    "Recherche en attente de vérification d’un appel antérieur."
+                )
+            if not b["dossier_budget_remaining"]:
+                raise CollecteInterrompue(
+                    "Recherche arrêtée. Budget du dossier atteint."
+                )
+            if not (b["search_allowed"] or b["fetch_allowed"]):
+                raise CollecteInterrompue(
+                    "Recherche suspendue. Vérifiez le quota gratuit ou le délai TinyFish."
+                )
+            raise CollecteInterrompue(
+                "Budget vérifié. Aucun appel Search ou Fetch observé."
+            )
         if not path.exists():
             raise CollecteInterrompue(
                 "Recherche interrompue. Aucun appel TinyFish observé."
@@ -62,7 +80,7 @@ def mission(role):
 def serveur(role, travail):
     if role not in MISSIONS:
         return "mcp_servers={}"
-    outils = sorted(OUTILS["persona" if role == "identification" else role])
+    outils = sorted(outils_brouillons(role))
     autorisations = ",".join(
         f'{encoder(nom)}={{approval_mode="approve"}}' for nom in outils
     )
@@ -98,6 +116,7 @@ def creer(role, travail):
         from .web_brouillons import Web
 
         service = Web(travail, fiche)
+        serveur_mcp.tool()(service.get_research_budget)
         serveur_mcp.tool()(service.search)
         serveur_mcp.tool()(service.fetch_content)
     elif role in ("identification", "persona"):

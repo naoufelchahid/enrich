@@ -33,6 +33,7 @@ def test_outils_web(dossier):
     assert {t.name for t in asyncio.run(srv.list_tools())} == {
         "search",
         "fetch_content",
+        "get_research_budget",
     }
     for role in ("writer", "reviewer", "sender"):
         with pytest.raises(PermissionError):
@@ -149,7 +150,7 @@ def test_lien_twenty(dossier):
 @pytest.mark.parametrize(
     ("role", "noms"),
     [
-        ("recherche", {"search", "fetch_content"}),
+        ("recherche", {"search", "fetch_content", "get_research_budget"}),
         ("identification", {"search_people", "get_person_profile"}),
         ("persona", {"search_people", "get_person_profile"}),
         ("angle", {"classer_angles"}),
@@ -177,7 +178,10 @@ def test_approbations_limitees_au_role(dossier, role, noms):
 def test_declaration_agent_ne_prouve_pas_un_refus(dossier):
     from enrich.prospection.graphes_brouillons import noeud
 
-    raw = {"task": "p", "out_recherche": json.dumps({"motif": "MCP_APPROBATION_REQUISE"})}
+    raw = {
+        "task": "p",
+        "out_recherche": json.dumps({"motif": "MCP_APPROBATION_REQUISE"}),
+    }
     with pytest.raises(CollecteInterrompue, match="Aucun appel TinyFish"):
         noeud("sortie_recherche", dossier, raw)
     assert not list(dossier.glob("refus_mcp*"))
@@ -199,11 +203,75 @@ def test_trace_mcp_sans_contenu(dossier, monkeypatch):
     assert "privé" not in trace.lower() and "presse" not in trace
     assert json.loads(trace) == {
         "recherche": {
-            "termine": True, "appels": ["search"],
+            "termine": True,
+            "appels": ["search"],
             "alternatives": ["search", "fetch_content"],
         },
         "identification": {
-            "termine": False, "appels": [],
+            "termine": False,
+            "appels": [],
             "alternatives": ["search_people"],
         },
     }
+
+
+def test_budget_mcp_et_curseurs(dossier, monkeypatch):
+    appels = []
+
+    async def historique(nom, args):
+        appels.append((nom, args))
+        assert set(args) <= {"start_after", "limit", "cursor"}
+        return {
+            "owner": "me",
+            "items": [{"created_at": args["start_after"]}],
+            "has_more": "cursor" not in args,
+            "next_cursor": "suite",
+        }
+
+    monkeypatch.setattr(web, "tinyfish", historique)
+    service = web.Web(dossier, {"id": "p"})
+    budget = asyncio.run(service.get_research_budget())
+    assert budget == {
+        "search_remaining": 498,
+        "fetch_remaining": 998,
+        "search_allowed": True,
+        "fetch_allowed": True,
+        "dossier_budget_remaining": 20,
+        "retry_after": None,
+        "resume": None,
+        "review_required": False,
+    }
+    assert [n for n, _ in appels] == ["get_search_usage"] * 2 + ["list_fetch_usage"] * 2
+    assert [a.get("cursor") for _, a in appels] == [None, "suite"] * 2
+    with pytest.raises(CollecteInterrompue, match="Aucun appel Search"):
+        verifier_collecte(dossier, "recherche")
+    with service.regulateur().store.transaction() as db:
+        assert not db.execute("SELECT 1 FROM pr_appels").fetchall()
+
+    async def invalide(nom, args):
+        return {"items": [], "owner": "me", "has_more": True, "next_cursor": "même"}
+
+    monkeypatch.setattr(web, "tinyfish", invalide)
+    inconnu = asyncio.run(service.get_research_budget())
+    assert inconnu["search_remaining"] is inconnu["fetch_remaining"] is None
+    assert not inconnu["search_allowed"] and not inconnu["fetch_allowed"]
+    with pytest.raises(CollecteInterrompue, match="quota"):
+        verifier_collecte(dossier, "recherche")
+
+
+def test_budget_reservation_et_delai(dossier):
+    r = web.Web(dossier, {"id": "p"}).regulateur()
+    r.quota("fetch_content", 8, 200)
+    r.quota("search", 3, 200)
+    produits = {"search", "fetch_content"}
+    op = r.reserver("p", "page", "fetch_content", {"url": "https://exemple.ma"}, 100)
+    b = r.bilan("p", 101, produits)
+    assert b["review_required"] and b["dossier_budget_remaining"] == 19
+    assert not b["search_allowed"] and b["fetch_remaining"] == 7
+    r.terminer(op, 102, "limite", retry=12)
+    b = r.bilan("p", 103, produits)
+    assert b["retry_after"] == 11 and b["dossier_budget_remaining"] == 20
+    assert b["resume"] == {"step": "page", "product": "fetch_content"}
+    b = r.bilan("p", 115, produits)
+    assert not b["search_allowed"] and b["fetch_allowed"]
+    assert r.bilan("p", 201, produits)["fetch_remaining"] is None
