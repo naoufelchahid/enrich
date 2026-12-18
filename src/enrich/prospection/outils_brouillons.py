@@ -6,13 +6,14 @@ from pathlib import Path
 
 from .capacites import OUTILS
 from .journal import encoder
+from .traces_outils import noter
 
 LECTURE_PERSONA = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses. Les deux étapes partagent la même lecture."""
 MISSIONS = {
     "angle": "Appelle classer_angles avec les quatre candidats puis restitue exactement les candidats évalués. L'identifiant est fourni automatiquement par le serveur. Le graphe vérifie le classement.",
     "identification": LECTURE_PERSONA,
     "persona": LECTURE_PERSONA,
-    "recherche": """Appelle obligatoirement search (étape site, recrutement ou presse) et fetch_content pour les pages disponibles via le régulateur local. Choisis une étape du programme marocain, sans transmettre de données personnelles. Lis les pages utiles. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
+    "recherche": """Utilise les outils MCP Enrich search ou fetch_content via le régulateur local. Choisis les recherches et les pages selon les pistes disponibles, sans transmettre de données personnelles. Un résultat vide est une limite à signaler, pas une panne. N'invente aucune donnée si le quota est inconnu. En cas d'attente ou de panne, retourne cet état au graphe.""",
 }
 
 
@@ -20,27 +21,7 @@ class CollecteInterrompue(RuntimeError):
     """Message public sans données techniques ni personnelles."""
 
 
-def verifier_collecte(travail, role, reponse=None):
-    if role in MISSIONS:
-        refus = travail / f"refus_mcp_{role}"
-        if reponse:
-            sortie = json.loads(reponse)
-            motif = str(sortie.get("motif") or "").casefold()
-            if any(
-                code in motif
-                for code in (
-                    "mcp_approbation_requise",
-                    "mcp tool call requires approval",
-                    "approbation est requise",
-                    "approval policy is never",
-                )
-            ):
-                refus.touch()
-        if refus.exists():
-            raise CollecteInterrompue(
-                f"{role.capitalize()} · Appel MCP bloqué par une demande "
-                "d’approbation en mode autonome. Vérifiez les droits de cet outil."
-            )
+def verifier_collecte(travail, role):
     if role == "persona":
         fiche = json.loads((travail / "prise.json").read_text())
         if (
@@ -74,8 +55,7 @@ def mission(role):
     if role not in MISSIONS:
         return "Aucun outil autorisé."
     return MISSIONS[role] + (
-        " Si le moteur refuse un appel pour approbation requise, retourne "
-        "etat panne, motif MCP_APPROBATION_REQUISE et resultat null."
+        " Ne déduis jamais un refus des permissions affichées. Ne signale que des erreurs réellement reçues après appel."
     )
 
 
@@ -105,7 +85,15 @@ def creer(role, travail):
     from mcp.server.fastmcp import FastMCP
 
     fiche = json.loads((travail / "prise.json").read_text())
-    serveur_mcp = FastMCP("enrich")
+
+    class ServeurTrace(FastMCP):
+        async def call_tool(self, name, arguments):
+            resultat = await super().call_tool(name, arguments)
+            # Une réponse vide ou indisponible atteste aussi un usage.
+            noter(travail, role, name)
+            return resultat
+
+    serveur_mcp = ServeurTrace("enrich")
     if role == "recherche":
         from .web_brouillons import Web
 

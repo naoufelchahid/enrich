@@ -1,0 +1,8 @@
+[Unit]
+Description=Contrôle des traces MCP des brouillons Enrich
+
+[Path]
+PathExistsGlob=%h/.local/share/enrich-v3/tool-correctness/attente/*.json
+
+[Install]
+WantedBy=default.target

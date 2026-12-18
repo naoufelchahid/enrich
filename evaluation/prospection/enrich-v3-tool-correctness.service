@@ -1,0 +1,12 @@
+[Unit]
+Description=DeepEval Tool Correctness hors ligne
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/enrich-v3/tool-correctness
+ExecStart=%h/projects/Enrich-v3/.venv/tool-correctness/bin/python -I %h/projects/Enrich-v3/evaluation/prospection/tool_correctness.py .
+UMask=0077
+Nice=15
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=180

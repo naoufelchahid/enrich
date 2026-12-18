@@ -77,3 +77,26 @@ Le pont utilise le serveur installé mcp-server-linkedin 4.32.0 via uvx en mode 
 Le nœud Angle dispose exclusivement de classer_angles. Le serveur lit l’identifiant depuis la fiche du parcours et impose un candidat pour chacun des quatre bénéfices. À la sortie, le graphe recalcule le verdict pour les candidats restitués. Si le classement est absent ou différent, la rédaction ne démarre pas. Aucune pondération ni rotation supplémentaire.
 
 Contrôle hors réseau avec les serveurs MCP locaux, un dossier fictif et un fournisseur de réponses simulé. Les vérifications portent sur la liste effective des capacités, le refus d’un profil hors cible, l’attente sans quota, le calcul local et les instructions transmises aux sessions. La collecte Web est simulée dans le parcours de bout en bout. Seule une campagne lancée par l’utilisateur peut confirmer l’usage autonome de ces outils par les modèles et la qualité des angles.
+
+### ANO-010 · Tool Correctness en mode brouillon
+
+Le serveur MCP Enrich relève le nom des outils ayant rendu une réponse, y compris une réponse vide ou indisponible. Les arguments et le contenu des réponses restent hors du rapport. Un appel refusé avant le serveur ou une exception sans réponse ne permet pas de conclure à un refus de permission.
+
+À la sortie du graphe individuel, même en échec, le service dépose un fichier par parcours sous `$ENRICH_DATA_DIR/tool-correctness/attente`. Le service utilisateur local le traite hors graphe, sans réseau, avec DeepEval 3.7.2 et la seule métrique ToolCorrectnessMetric. Les rapports sont conservés sous `tool-correctness/rapports` et portent l’identifiant du parcours. Un score de 1 indique une correspondance de nom, 0 une absence de correspondance, null une branche sans sortie. La métrique ne contrôle ni la qualité du contenu ni les arguments. Elle ne relance aucune opération et ne modifie aucun état du plan.
+
+- Recherche accepte search ou fetch_content, sans ordre imposé.
+- Identification attend get_person_profile pour un profil connu, search_people pour une identité à rechercher et aucune lecture en absence d’identité exploitable.
+- Persona tient compte des appels partagés avec Identification. Le rapport conserve séparément les appels de chaque rôle.
+- Angle attend classer_angles. Les rôles sans serveur MCP Enrich ne sont pas évalués.
+
+Installation locale pour le dépôt sous ~/projects/Enrich-v3 et le répertoire de données standard, depuis la racine du dépôt.
+
+```bash
+uv venv --python .venv/bin/python .venv/tool-correctness
+uv pip install --python .venv/tool-correctness/bin/python 'deepeval==3.7.2'
+.venv/tool-correctness/bin/python evaluation/prospection/cas_tool_correctness.py
+install -d -m700 ~/.local/share/enrich-v3/tool-correctness/attente
+install -m644 evaluation/prospection/enrich-v3-tool-correctness.{service,path} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now enrich-v3-tool-correctness.path
+```

@@ -174,22 +174,36 @@ def test_approbations_limitees_au_role(dossier, role, noms):
     }
 
 
-@pytest.mark.parametrize("role", ["recherche", "identification", "persona", "angle"])
-@pytest.mark.parametrize(
-    "motif",
-    [
-        "MCP_APPROBATION_REQUISE",
-        "MCP tool call requires approval, but approval policy is never",
-        "Une approbation est requise, politique never",
-    ],
-)
-def test_refus_mcp_remonte_sans_donnees_privees(dossier, role, motif):
+def test_declaration_agent_ne_prouve_pas_un_refus(dossier):
     from enrich.prospection.graphes_brouillons import noeud
 
-    raw = {"task": "p", "out_" + role: json.dumps({"motif": motif + " Nom Privé"})}
-    with pytest.raises(CollecteInterrompue, match="approbation"):
-        noeud("sortie_" + role, dossier, raw)
-    interruption = json.loads((dossier / "collecte_interrompue.json").read_text())
-    with pytest.raises(CollecteInterrompue, match="approbation") as erreur:
-        verifier_collecte(dossier, interruption)
-    assert "Nom Privé" not in str(erreur.value)
+    raw = {"task": "p", "out_recherche": json.dumps({"motif": "MCP_APPROBATION_REQUISE"})}
+    with pytest.raises(CollecteInterrompue, match="Aucun appel TinyFish"):
+        noeud("sortie_recherche", dossier, raw)
+    assert not list(dossier.glob("refus_mcp*"))
+
+
+def test_trace_mcp_sans_contenu(dossier, monkeypatch):
+    from enrich.prospection.traces_outils import noter, publier
+
+    async def search(self, etape, langue="fr"):
+        return {"etat": "ok", "contenu": "privé"}
+
+    monkeypatch.setattr(web.Web, "search", search)
+    serveur = creer("recherche", dossier)
+    asyncio.run(serveur.call_tool("search", {"etape": "presse"}))
+    noter(dossier, "recherche", "sortie")
+    noter(dossier, "identification", "entree")
+    publier(dossier, "essai", json.loads((dossier / "prise.json").read_text()))
+    trace = (dossier.parent / "tool-correctness/attente/essai.json").read_text()
+    assert "privé" not in trace.lower() and "presse" not in trace
+    assert json.loads(trace) == {
+        "recherche": {
+            "termine": True, "appels": ["search"],
+            "alternatives": ["search", "fetch_content"],
+        },
+        "identification": {
+            "termine": False, "appels": [],
+            "alternatives": ["search_people"],
+        },
+    }

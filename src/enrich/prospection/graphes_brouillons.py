@@ -1,6 +1,7 @@
 """Adaptateurs Zeroshot du mode brouillons. Les scripts ne disposent d'aucun transport."""
 
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -10,6 +11,7 @@ from uuid import uuid4
 
 from .classement import ANGLES, classer_angles
 from .journal import encoder
+from .traces_outils import noter, publier
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     EntreeBrouillon,
@@ -132,10 +134,11 @@ def preparer(settings, ligne, plan, maintenant):
                 "description",
             )
         }
+        parcours = uuid4().hex
         (d / "plan.json").write_text(
             encoder(
                 {
-                    "parcours_id": uuid4().hex,
+                    "parcours_id": parcours,
                     "options": plan.model_dump(),
                     "instant": maintenant.isoformat(),
                     "fiche": fiche,
@@ -155,6 +158,11 @@ def preparer(settings, ligne, plan, maintenant):
             if (d / "web.json").exists():
                 verifier_collecte(d, "recherche")
             raise
+        finally:
+            try:
+                publier(d, parcours, fiche)
+            except OSError:
+                logging.warning("Trace Tool Correctness indisponible pour %s", parcours)
         retour = lancer("pilotage", d, "retour")
         resultat = json.loads((d / "termine.json").read_text())
         return {**resultat, "runs": [pilote, individuel, retour]}
@@ -212,6 +220,7 @@ def noeud(nom, d, raw):
         raise ValueError("Identité")
     if nom.startswith("entree_"):
         role = nom[7:]
+        noter(d, role, "entree")
         plan = lire("plan")
         req = {"fiche": fiche, "date_reference": plan["instant"]}
         if role not in ("identification", "persona"):
@@ -235,8 +244,9 @@ def noeud(nom, d, raw):
         )
     if nom.startswith("sortie_"):
         role = nom[7:]
+        noter(d, role, "sortie")
         try:
-            verifier_collecte(d, role, raw["out_" + role])
+            verifier_collecte(d, role)
         except CollecteInterrompue:
             garder("collecte_interrompue", role)
             raise
