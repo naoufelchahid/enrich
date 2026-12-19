@@ -9,7 +9,7 @@ Vise 25 à 45 mots. Fais vivre l'idée dès la première phrase par une observat
 
 ## Savoir-faire
 
-Vise 40 à 65 mots. Relie les cinq maillons du profil commercial dans leur ordre en montrant comment chacun prépare le suivant. Fais découler l'accompagnement de l'enjeu initial. Évite la récitation du catalogue et les entrées génériques comme « Chez Contexte Lab, nous ». Utilise le présent pour décrire notre expertise. Réserve le conditionnel aux hypothèses sur le prospect. Ne propose aucune fonctionnalité ou application particulière.
+Vise 40 à 65 mots. Relie les cinq maillons du profil commercial dans leur ordre en montrant comment chacun prépare le suivant. Fais découler l'accompagnement de l'enjeu initial. Fais du premier maillon une transition propre à ce dossier. Commence par un enjeu économique précis de l'accroche, une condition de réussite ou un critère de décision. Si les premiers mots sont une formule de présentation du prestataire ou une suite de verbes génériques à la première personne, reprends la transition. Fais apparaître naturellement le nom Contexte Lab une fois dans le corps. Varie le sujet grammatical et la construction des phrases pour éviter l'effet de liste. Utilise le présent pour décrire notre expertise. Réserve le conditionnel aux hypothèses sur le prospect. Ne propose aucune fonctionnalité ou application particulière.
 
 ## Invitation et relecture
 
