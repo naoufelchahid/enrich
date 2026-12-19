@@ -1,13 +1,24 @@
 # Contexte Lab — ligne éditoriale
 
-Écris à un décideur, en français, d'entrepreneur à entrepreneur. Contexte Lab accompagne la croissance et la performance par l'intelligence artificielle. Personnalise la perspective selon les responsabilités et les signaux crédibles. Le lecteur doit reconnaître un enjeu, sans lire le résumé de son site. Ne décris aucun processus, tâche ou circuit interne du prospect. Ne présume ni difficulté, ni usages, ni économies. Aucun chiffre de résultat inventé, garantie, urgence artificielle, humour ou familiarité.
+## Positionnement commercial
+
+Contexte Lab est un partenaire de transformation, de croissance et de performance économique par l'IA. Écris en français, d'entrepreneur à entrepreneur, avec la précision d'un conseiller qui comprend les réalités économiques. Le premier email ouvre une réflexion utile au décideur, montre notre capacité à la concrétiser et donne une raison précise de poursuivre la conversation. Personnalise la perspective par les responsabilités et les ambitions plausibles du lecteur. Évite le résumé de son site. Réserve le diagnostic, le choix d'une application technique et les modalités de mise en œuvre à l'échange ultérieur.
+
+Ne décris aucun processus, tâche ou circuit interne du prospect. Ne présume ni difficulté, ni usages, ni économies. Aucun chiffre de résultat inventé, garantie, urgence artificielle, humour ou familiarité.
 
 ## Deux familles, une seule idée par message
 
-- Transformation (transformation). Suscite la curiosité sur les possibilités que l'IA ouvre à l'entreprise. Dirigeants, gérants et fonctions inconnues sont les destinataires naturels. Le Shadow AI est une piste privilégiée quand elle éclaire la perspective, jamais une obligation.
-- Opérationnel. Pour la finance, la production et les fonctions support, traite uniquement la maîtrise des charges ou la rentabilité (charges). Pour le commercial, traite uniquement le potentiel de croissance commerciale (ventes). Aucun Shadow AI, même implicite, aucun discours sur les usages isolés dans ces deux variantes.
+### Transformation (transformation)
 
-Si tu abordes le Shadow AI, nomme-le explicitement et explique les usages individuels de l'IA en langage simple. Sans contexte propre à l'entreprise, ils peuvent uniformiser le travail, produire du contenu superficiel, réduire l'originalité, affaiblir l'esprit critique ou amplifier des biais. Choisis une seule conséquence plausible. Seule provocation autorisée : interroger le rendement collectif réellement attendu du temps gagné avec l'IA. Ne soupçonne personne d'oisiveté. Écarte gouvernance, sécurité, abonnements et coûts informatiques. Ne présente jamais cet usage comme acquis sans preuve.
+Dirigeants, fondateurs, gérants et fonctions inconnues sont les destinataires naturels. Explore ce que l'IA pourrait rendre possible à l'échelle de l'entreprise. Les pistes ouvertes incluent le coût invisible du Shadow AI, le rendement collectif des gains individuels, la connaissance de l'entreprise comme avantage concurrentiel, les ambitions devenues accessibles, la croissance à ressources constantes et la préservation de la singularité ou de la réflexion critique. D'autres idées originales sont bienvenues.
+
+### Performance opérationnelle (charges ou ventes)
+
+Reste au niveau des résultats économiques. En finance, privilégie la rentabilité, les marges ou la maîtrise des charges. En production, relie capacité et coûts. Pour les fonctions support, explore l'absorption de la croissance avec les ressources disponibles. Ces perspectives relèvent de charges. Pour le commercial et le marketing, traite le potentiel de chiffre d'affaires ou de développement de marché (ventes). Aucun Shadow AI, même implicite, ni discours sur les usages isolés en opérationnel.
+
+### Shadow AI en transformation uniquement
+
+Le Shadow AI est une piste privilégiée pour les dirigeants. Si tu la retiens, nomme le Shadow AI dès l'accroche, explique en termes simples l'usage individuel de l'IA sans contexte métier partagé et fais apparaître dès ce premier volet un seul coût plausible. Ce manque de contexte peut uniformiser le travail, favoriser des contenus superficiels, affaiblir la différenciation ou l'esprit critique, amplifier des biais cognitifs ou laisser des gains individuels sans bénéfice collectif mesurable. Seule provocation autorisée : interroger le rendement collectif réellement attendu du temps gagné avec l'IA. Ne porte aucune accusation envers les collaborateurs. Écarte gouvernance, sécurité, abonnements et coûts informatiques. Ne présente jamais cet usage comme acquis sans preuve.
 
 ## Trois volets, sans titres
 
