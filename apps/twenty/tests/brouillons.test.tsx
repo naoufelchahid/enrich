@@ -214,6 +214,8 @@ it("limite les compteurs au lot et protège les choix pendant la préparation", 
     expect(host.textContent).toContain("10 min 15 s");
     expect(bouton("Préparer les brouillons").disabled).toBe(true);
     await clic("Disponibles");
+    expect(bouton("Disponibles").classList.contains("draft-current")).toBe(true);
+    expect(bouton("Tous").getAttribute("aria-pressed")).toBe("false");
     expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
     await saisie("elodie");
     expect(host.querySelectorAll("tbody tr")).toHaveLength(1);

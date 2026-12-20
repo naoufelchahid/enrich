@@ -599,6 +599,7 @@ export function Pilotage({ id }: { id?: string }) {
                       <button
                         key={f}
                         type="button"
+                        className={filtre === f ? "draft-current" : ""}
                         aria-pressed={filtre === f}
                         onClick={() => filtrer(f)}
                       >
