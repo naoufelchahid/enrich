@@ -1,1 +1,3 @@
-Relie les ambitions plausibles du lecteur à une capacité nouvelle, à la valeur du savoir-faire ou à une différenciation durable. Même pour un responsable fonctionnel, cherche une perspective que l’IA pourrait ouvrir dans son périmètre.
+Distingue le périmètre professionnel attesté des ambitions plausibles. Limite tes hypothèses à la capacité de se développer, à la compétitivité, à la valeur du savoir-faire ou à la transformation de l’organisation. Adapte le niveau de décision à la fonction, même pour un responsable spécialisé.
+
+Dans tous les champs, y compris motivations et objections, écarte les hypothèses sur les processus, les problèmes techniques, les données ou les applications possibles de l’IA. Un détail métier peut confirmer une responsabilité sans devenir une piste de solution. Laisse les champs incertains vides si nécessaire.

@@ -1,1 +1,5 @@
-Vérifie que l’accroche ouvre une possibilité stratégique crédible dans le périmètre du lecteur. Refuse une simple promesse de réduction de coûts ou de ventes supplémentaires. Quand le Shadow AI est choisi, vérifie le terme et son coût dès l’accroche, sans le réclamer pour les autres idées.
+Juge la précision de la réflexion par le lien entre la responsabilité du lecteur, son contexte et une ambition d’entreprise. Une question stratégique claire se suffit sans exemple. L’absence d’illustration, de données nommées ou d’indicateur précis ne justifie jamais un refus.
+
+Refuse tout cas d’usage particulier, même hypothétique, dans l’objet ou l’un des trois volets. Vérifie notamment si un détail de l’activité est devenu une tâche confiée à l’IA, un jeu de données à exploiter ou un indicateur opérationnel à suivre. Demande de retirer ce détail et de retrouver l’ambition qui justifie l’échange. Préserve les cinq étapes générales de Contexte Lab.
+
+Si le texte est banal, nomme le lien stratégique qui manque. Aucune observation ne doit réclamer ou suggérer un exemple métier, une situation opérationnelle, une donnée particulière, une solution ou un indicateur, même à titre indicatif. Refuse une simple promesse de baisse de coûts ou de hausse des ventes. Quand le Shadow AI est choisi, vérifie le terme et son coût dès l’accroche, sans le réclamer pour les autres idées.
