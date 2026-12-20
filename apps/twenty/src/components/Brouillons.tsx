@@ -19,7 +19,19 @@ type Ligne = {
   date?: string;
   ecart?: number;
 };
+const approches = {
+  transformation: {
+    label: "Transformationnelle",
+    detail: "Nouvelles possibilités, différenciation et rendement collectif de l’IA.",
+  },
+  operationnelle: {
+    label: "Opérationnelle",
+    detail: "Maîtrise des charges ou croissance commerciale selon la fonction.",
+  },
+} as const;
+type Approche = keyof typeof approches;
 type Reglages = {
+  approche?: Approche | null;
   campagnes: string[];
   choix: string[];
   debut: string;
@@ -45,7 +57,7 @@ const erreurs: Record<number, string> = {
   401: "Session invalide. Reconnectez-vous à Twenty.",
   403: "Accès refusé. Vérifiez le compte et les droits dans Twenty.",
   409: "Plan ou sélection en conflit. Actualisez et vérifiez les contacts éligibles.",
-  422: "Paramètres refusés. Vérifiez les jours, les horaires et les limites.",
+  422: "Paramètres refusés. Vérifiez l’approche, les jours, les horaires et les limites.",
   429: "Trop de requêtes. Patientez avant d’actualiser.",
   502: "Réponse du service invalide.",
   503: "Service de prospection ou CRM indisponible.",
@@ -223,6 +235,35 @@ export function Pilotage({ id }: { id?: string }) {
                   </div>
                 </fieldset>
               )}
+              {!id && (
+                <fieldset className="draft-approach" disabled={busy || etat.verrou || etat.actif}>
+                  <legend>Approche pour tous les contacts</legend>
+                  {etat.actif && !options.approche ? (
+                    <span>Opération en cours avec le choix automatique initial.</span>
+                  ) : (
+                    <div>
+                      {(Object.keys(approches) as Approche[]).map((approche) => (
+                        <label key={approche} className={options.approche === approche ? "chosen" : ""}>
+                          <input
+                            type="radio"
+                            name="approche"
+                            value={approche}
+                            checked={options.approche === approche}
+                            onChange={() => regler({ approche })}
+                          />
+                          <span>
+                            <strong>{approches[approche].label}</strong>
+                            <small>{approches[approche].detail}</small>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                  {!etat.actif && !options.approche && (
+                    <small>Choisissez une approche avant de lancer la campagne.</small>
+                  )}
+                </fieldset>
+              )}
               <div className="draft-progress">
                 <strong>{faits.length} déposés</strong>
                 <span>{prets.length} sélectionnés en attente</span>
@@ -354,14 +395,14 @@ export function Pilotage({ id }: { id?: string }) {
                 !etat.verrou &&
                 !etat.actif &&
                 prets.length > 0 &&
-                (confirmation ? (
+                (confirmation && options.approche ? (
                   <>
                     <button
                       disabled={busy}
                       className="ev-btn ev-btn-primary"
                       onClick={() => void action("demarrer")}
                     >
-                      Confirmer le dépôt de {prets.length} brouillon(s)
+                      Confirmer le dépôt de {prets.length} brouillon(s) · {approches[options.approche].label}
                     </button>
                     <button className="ev-btn" onClick={() => confirmer(false)}>
                       Annuler
@@ -370,7 +411,7 @@ export function Pilotage({ id }: { id?: string }) {
                 ) : (
                   <button
                     className="ev-btn ev-btn-primary"
-                    disabled={busy}
+                    disabled={busy || !options.approche}
                     onClick={() => confirmer(true)}
                   >
                     Lancer la campagne

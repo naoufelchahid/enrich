@@ -273,6 +273,7 @@ def test_motif_relecture_transmis_apres_arret_zeroshot(tmp_path, monkeypatch):
             assert task == "debut"
             (dossier / "prise.json").write_text(json.dumps(plan["fiche"]))
             return "pilote"
+        assert kwargs["approche"] == "operationnelle"
         raw = json.dumps(
             {
                 "parcours_id": plan["parcours_id"],
@@ -295,7 +296,7 @@ def test_motif_relecture_transmis_apres_arret_zeroshot(tmp_path, monkeypatch):
         graphes.preparer(
             SimpleNamespace(data_dir=tmp_path),
             {"id": "contact"},
-            SimpleNamespace(model_dump=dict),
+            SimpleNamespace(model_dump=dict, approche="operationnelle"),
             datetime.fromisoformat("2026-12-18T12:00:00Z"),
         )
 
@@ -353,3 +354,59 @@ def test_trois_refus_et_controles_de_forme(tmp_path):
     assert resultat["refus"] and "corps" not in resultat
     assert resultat["examen"]["corps"] == corps
     assert len(resultat["examen"]["motifs"]) == 3
+
+
+@pytest.mark.parametrize(
+    "approche,autre,angles",
+    [
+        ("operationnelle", "transformation", ["charges", "ventes"]),
+        ("transformation", "operationnelle", ["transformation"]),
+    ],
+)
+def test_approches_isolees(tmp_path, approche, autre, angles):
+    g, _ = configuration("individuelle", tmp_path, approche)
+    roles = dict(agents(g["root"]))
+    assert len(roles) == 6
+    for role, texte in roles.items():
+        assert f"approches/{approche}/{role}.md sha256=" in texte
+        assert f"approches/{autre}/" not in texte
+        assert "compatibilite.md" not in texte and "50/50" not in texte
+        if role in {"angle", "writer", "reviewer"}:
+            assert f"approches/{approche}/profil.md sha256=" in texte
+    schema = json.loads(roles["angle"].split("Schéma JSON des propriétés : ")[-1])
+    assert schema["angle"]["enum"] == angles
+
+
+@pytest.mark.parametrize(
+    "approche,angle",
+    [("operationnelle", "transformation"), ("transformation", "ventes")],
+)
+def test_refus_angle_hors_approche(tmp_path, approche, angle):
+    plan = {"parcours_id": "p", "options": {"approche": approche}}
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    (tmp_path / "prise.json").write_text(json.dumps({"id": "contact"}))
+    decision = {
+        "angle": angle,
+        "enjeu": "e",
+        "emotion": "c",
+        "mecanisme": "m",
+        "idee": "i",
+        "cta": "appel",
+        "justification": "j",
+    }
+    reponse = {
+        "parcours_id": "p",
+        "revision": 1,
+        "role": "angle",
+        "etat": "ok",
+        "motif": None,
+        "resultat": decision,
+    }
+    with pytest.raises(ValueError, match="Angle incompatible"):
+        noeud(
+            "sortie_angle",
+            tmp_path,
+            {"task": "contact", "out_angle": json.dumps(reponse)},
+        )
+    assert (tmp_path / "angle_incompatible.json").exists()
+    assert not (tmp_path / "angle.json").exists()

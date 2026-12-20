@@ -12,6 +12,7 @@ from uuid import uuid4
 from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
+    ANGLES,
     EntreeBrouillon,
     RevueInterrompue,
     extraire_resultat,
@@ -55,11 +56,11 @@ def joindre_avant_persona(racine, runtime):
     racine["children"].insert(1, analyse)
 
 
-def configuration(nom, travail):
+def configuration(nom, travail, approche=None):
     base = RACINE / "graphs" / ("prospection-" + nom)
     g, r = [json.loads((base / f"{k}.json").read_text()) for k in ("graph", "runtime")]
     if nom == "individuelle":
-        instructions = instructions_brouillons(RACINE)
+        instructions = instructions_brouillons(RACINE, approche)
         charges = set()
         # Relier le worker natif directement au point de jonction des branches.
         branche = next(
@@ -129,8 +130,8 @@ def configuration(nom, travail):
     return g, r
 
 
-def lancer(nom, travail, task, *, valider=False, donnees=None):
-    g, r = configuration(nom, travail)
+def lancer(nom, travail, task, *, valider=False, donnees=None, approche=None):
+    g, r = configuration(nom, travail, approche)
     ident = uuid4().hex
     args = [
         "zeroshot",
@@ -230,11 +231,16 @@ def preparer(settings, ligne, plan, maintenant):
                 "individuelle",
                 d,
                 fiche["id"],
+                approche=plan.approche,
                 donnees={
                     "recherche_valide": entree_entreprise(fiche, parcours, maintenant)
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
+            if (d / "angle_incompatible.json").exists():
+                raise RevueInterrompue(
+                    "Angle incompatible avec l’approche choisie. Aucun dépôt pour ce contact."
+                ) from None
             incident = d / "revue_interrompue.json"
             if incident.exists():
                 raise RevueInterrompue(json.loads(incident.read_text())) from None
@@ -347,6 +353,11 @@ def noeud(nom, d, raw):
             raise
         if not isinstance(v, dict) or not v:
             raise ValueError(role)
+        if role == "angle":
+            approche = lire("plan").get("options", {}).get("approche")
+            if approche is not None and v["angle"] not in ANGLES[approche]:
+                garder("angle_incompatible", True)
+                raise ValueError("Angle incompatible avec le plan")
         if role == "writer":
             v = {k: v[k].strip() for k in ("objet", "corps")}
             garder("writer", v)

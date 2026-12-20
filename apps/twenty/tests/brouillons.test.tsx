@@ -83,7 +83,20 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
     await clic("Fermer");
     await clic("Tout sélectionner");
+    const lancer = [...host.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Lancer la campagne"),
+    )!;
+    expect(lancer.disabled).toBe(true);
+    const choisir = (nom: string) => act(async () => {
+      host.querySelector<HTMLInputElement>(`input[value="${nom}"]`)!.click();
+    });
+    await choisir("transformation");
     await clic("Lancer la campagne");
+    expect(host.textContent).toContain("brouillon(s) · Transformationnelle");
+    await choisir("operationnelle");
+    expect(host.textContent).not.toContain("Confirmer le dépôt");
+    await clic("Lancer la campagne");
+    expect(host.textContent).toContain("brouillon(s) · Opérationnelle");
     expect(post).toHaveBeenCalledTimes(2);
     for (const [status, message] of [
       [403, "Accès refusé"],
@@ -105,7 +118,10 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     expect(post).toHaveBeenLastCalledWith(
       "/s/prospection",
       expect.objectContaining({
-        donnees: expect.objectContaining({ mode: "demarrer" }),
+        donnees: expect.objectContaining({
+          mode: "demarrer",
+          options: expect.objectContaining({ approche: "operationnelle" }),
+        }),
       }),
     );
     await clic("Actualiser");

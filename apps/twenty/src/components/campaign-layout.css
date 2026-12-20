@@ -282,3 +282,40 @@
     }
   }
 }
+.draft-approach {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.draft-approach legend {
+  padding: 0 0 6px;
+  font-weight: 600;
+}
+.draft-approach > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.draft-approach label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  border: 1px solid #8996a559;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+.draft-approach label.chosen {
+  border-color: #128673;
+  background: #12867312;
+}
+.draft-approach input {
+  accent-color: #128673;
+}
+.draft-approach small {
+  display: block;
+  margin-top: 4px;
+}
+.draft-approach:disabled label {
+  cursor: default;
+}

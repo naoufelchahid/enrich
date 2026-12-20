@@ -8,6 +8,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from .brouillons import Approche
 from .enveloppes import Ferme, Sortie
 from .outils_brouillons import mission
 
@@ -85,7 +86,13 @@ FORMATS = {
 }
 
 
-def instructions_brouillons(repo):
+ANGLES = {
+    "transformation": ("transformation",),
+    "operationnelle": ("charges", "ventes"),
+}
+
+
+def instructions_brouillons(repo, approche: Approche | None = None):
     """Résout HEAD une seule fois, même si le dépôt évolue pendant le parcours."""
 
     def git(*args):
@@ -102,6 +109,8 @@ def instructions_brouillons(repo):
             raise ValueError(f"Ressource vide : {chemin}")
         return f"{chemin} sha256={sha256(blob).hexdigest()}\n{texte}"
 
+    if approche is not None and approche not in ANGLES:
+        raise ValueError("Approche inconnue")
     instructions = {}
     for role, projection in FORMATS.items():
         ressources = [
@@ -111,6 +120,16 @@ def instructions_brouillons(repo):
         ]
         if role in {"angle", "writer", "reviewer"}:
             ressources.append(piece("brouillons/profil-commercial.md"))
+            profil = f"{approche}/profil" if approche else "compatibilite"
+            ressources.append(piece(f"brouillons/approches/{profil}.md"))
+        if approche:
+            ressources.append(piece(f"brouillons/approches/{approche}/{role}.md"))
+            if role == "angle":
+                # Une projection locale évite de modifier le schéma des autres plans.
+                projection = {
+                    **projection,
+                    "angle": {**projection["angle"], "enum": ANGLES[approche]},
+                }
         instructions[role] = "\n\n".join(
             [
                 f"Ressources Enrich du rôle {role}, commit {commit}. Le skill est fourni intégralement ci-dessous.",

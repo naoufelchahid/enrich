@@ -75,7 +75,7 @@ def banc(tmp_path, monkeypatch):
     monkeypatch.setattr(depot, "thunderbird", appel)
     monkeypatch.setattr(depot, "controler", lambda *_: ("", "drafts"))
 
-    def plan(mode, version=0, droits=None):
+    def plan(mode, version=0, droits=None, approche="transformation"):
         with store.transaction() as db:
             return piloter(
                 db,
@@ -83,7 +83,7 @@ def banc(tmp_path, monkeypatch):
                 Commande(
                     mode=mode,
                     version=version,
-                    options=Options(choix=ids, campagnes=["c"]),
+                    options=Options(choix=ids, campagnes=["c"], approche=approche),
                 ),
                 set(ids) if droits is None else droits,
                 rows,
@@ -228,3 +228,22 @@ def test_examen_humain_sans_depot_et_poursuite(banc, monkeypatch):
     tick(600)
     assert plan("lire")["options"]["choix"][0] == "2"
     assert not appels
+
+
+def test_choix_approche_obligatoire_uniquement_au_lancement(banc):
+    plan, tick, appels = banc
+    assert Etat.model_validate({"options": {}}).options.approche is None
+    assert not plan("sauver", approche=None)["actif"]
+    with pytest.raises(ValueError, match="approche"):
+        plan("demarrer", 1, approche=None)
+    with pytest.raises(ValueError, match="approche"):
+        plan("demarrer", 1, approche="automatique")
+    plan("demarrer", 1, approche="operationnelle")
+    with pytest.raises(Conflit):
+        plan("sauver", 2)
+    tick(0)
+    etat = plan("lire")
+    assert etat["options"]["approche"] == "operationnelle"
+    assert appels == ["saveDraft"]
+    pause = plan("pause", etat["version"])
+    assert pause["options"]["approche"] == "operationnelle"

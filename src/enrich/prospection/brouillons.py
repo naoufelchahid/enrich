@@ -18,7 +18,12 @@ BOITE = "n.chahid@contextelab.ma"
 ZONE = ZoneInfo("Africa/Casablanca")
 
 
+Approche = Literal["transformation", "operationnelle"]
+
+
 class Options(Ferme):
+    # Une ancienne opération active peut encore se terminer en mode automatique.
+    approche: Approche | None = None
     campagnes: list[str] = Field(default_factory=list)
     choix: list[str] = Field(default_factory=list)
     debut: str = "09:00"
@@ -50,6 +55,12 @@ class Commande(Ferme):
     mode: Literal["lire", "sauver", "demarrer", "pause"]
     version: int | None = None
     options: Options | None = None
+
+    @model_validator(mode="after")
+    def verifier_approche(self):
+        if self.mode == "demarrer" and (not self.options or not self.options.approche):
+            raise ValueError("Choisissez une approche avant le lancement.")
+        return self
 
 
 class Examen(Ferme):
