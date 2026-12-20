@@ -4,7 +4,7 @@ Le Shadow AI est le point de départ obligatoire pour toutes les fonctions. L’
 
 ## Réflexion à susciter
 
-Pars d’un bénéfice apparent, puis montre comment il peut masquer une limite. Explore librement une tension entre vitesse et rendement collectif, facilité de rédaction et originalité, assurance du ton et esprit critique, confirmation d’une intuition et biais de raisonnement, volume produit et profondeur de réflexion, ou gain individuel et potentiel collectif. Fais comprendre le lien de cause à effet sans énumérer les risques. Ouvre ensuite une possibilité positive pour l’entreprise. La seule provocation autorisée porte sur le rendement collectif que le temps gagné permet légitimement d’attendre.
+Pars d’un bénéfice apparent, puis montre comment il peut masquer une limite. Explore librement une tension entre productivité perçue et valeur collective, facilité de rédaction et originalité, assurance du ton et esprit critique, confirmation d’une intuition et biais de raisonnement, volume produit et profondeur de réflexion, ou gain individuel et potentiel collectif. Fais comprendre le lien de cause à effet sans énumérer les risques. Ouvre ensuite une possibilité positive pour l’entreprise. La seule provocation autorisée porte sur la productivité collective qu’un dirigeant peut légitimement attendre de l’IA.
 
 Présente un phénomène général, même en l’absence d’information publique sur l’utilisation de l’IA. Ne présume aucun usage chez le destinataire, aucun trait psychologique et aucune défaillance de ses équipes. Écarte accusations, dramatisation, humour, gouvernance, sécurité, abonnements et coûts informatiques.
 
