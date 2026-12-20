@@ -262,13 +262,42 @@ def preparer(settings, ligne, plan, maintenant):
         return {**resultat, "runs": [pilote, individuel, retour]}
 
 
-def shadow_dans_accroche(corps):
-    """Vérifie la présence du terme, le sens et le coût relèvent du Reviewer."""
-    texte = re.sub(
-        r"^bonjour\b[^,\n]*,?\s*", "", corps.strip(), count=1, flags=re.IGNORECASE
-    )
-    accroche = re.split(r"\n\s*\n", texte, maxsplit=1)[0]
-    return bool(re.search(r"\bshadow\s+ai\b", accroche, re.IGNORECASE))
+ECONOMIE_TEMPS = re.compile(
+    r"\b(?:temps (?:gagn[ée]s?|économisé|épargné|libéré)|gains? de temps"
+    r"|(?:gagn\w*|économis\w*|épargn\w*) (?:du |de la |davantage de |en )?temps)\b",
+    re.IGNORECASE,
+)
+
+
+def verifier_redaction(objet, corps, approche):
+    """Contrôles de forme. Le Reviewer juge la pertinence de la productivité."""
+    erreurs = []
+    blocs = re.split(r"\n\s*\n", corps.strip().replace("\r\n", "\n"))
+    salutation = re.fullmatch(r"Bonjour(?: [^,\r\n]+)?,", blocs[0], re.IGNORECASE)
+    if not salutation or len(blocs) != 5:
+        erreurs.append(
+            "Isolez la salutation puis écrivez quatre paragraphes séparés par une ligne "
+            "vide : accroche, productivité, accompagnement, invitation."
+        )
+    else:
+        if approche == "transformation" and not re.search(
+            r"\bshadow\s+ai\b", blocs[1], re.IGNORECASE
+        ):
+            erreurs.append(
+                "Nommez le Shadow AI dans le premier paragraphe après la salutation, "
+                "expliquez son sens et un coût plausible."
+            )
+        if not re.search(r"\bproductivité\b", blocs[2], re.IGNORECASE):
+            erreurs.append(
+                "Nommez la productivité dans le deuxième paragraphe et reliez-la "
+                "à la valeur créée pour les moyens engagés."
+            )
+    if any(ECONOMIE_TEMPS.search(" ".join(t.split())) for t in (objet, corps)):
+        erreurs.append(
+            "Retirez les expressions de gain de temps de l’objet et du corps. "
+            "Parlez de productivité."
+        )
+    return erreurs
 
 
 def noeud(nom, d, raw):
@@ -387,11 +416,7 @@ def noeud(nom, d, raw):
             if operationnel and "shadow ai" in " ".join(contenu.split()):
                 erreurs.append("Retirer le Shadow AI de cet angle opérationnel.")
             approche = lire("plan").get("options", {}).get("approche")
-            if approche == "transformation" and not shadow_dans_accroche(w["corps"]):
-                erreurs.append(
-                    "Nommez le Shadow AI dans le premier paragraphe après la salutation, "
-                    "expliquez son sens et un coût plausible."
-                )
+            erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))
             if erreurs:
                 v = {"accepte": False, "observations": v["observations"] + erreurs}
             if not v["accepte"]:

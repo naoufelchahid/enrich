@@ -10,6 +10,7 @@ from enrich.prospection.graphes_brouillons import (
     configuration,
     entree_entreprise,
     noeud,
+    verifier_redaction,
 )
 from enrich.prospection.ressources_brouillons import DOSSIER, extraire_resultat
 
@@ -204,7 +205,9 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         justification="Finance",
     )
     script("ouvrir")
-    texte = "Bonjour, " + "mot " * 89 + "Fin."
+    texte = (
+        "Bonjour,\n\nEnjeu.\n\nProductivité collective.\n\n" + "mot " * 89 + "\n\nFin."
+    )
     premier = agent("writer", objet="Une marge supplémentaire", corps=texte)
     assert premier["decision"]["cta"] == "audit"
     assert premier["dossier"]["identification"]["fonction"] == "Direction"
@@ -426,7 +429,11 @@ def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
     tmp_path, approche, accroche, attendu
 ):
     # L’objet et le second paragraphe ne peuvent compenser une omission.
-    corps = f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI " + "mot " * 90
+    corps = (
+        f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI et productivité.\r\n\r\n"
+        + "mot " * 90
+        + "\r\n\r\nInvitation."
+    )
     for cle, valeur in {
         "plan": {"parcours_id": "p", "options": {"approche": approche}},
         "prise": {"id": "c"},
@@ -447,3 +454,38 @@ def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
     assert resultat["accepte"] is attendu
     if not attendu:
         assert "premier paragraphe" in resultat["observations"][0]
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "Temps gagné",
+        "temps\u00a0gagné",
+        "gain de temps",
+        "Gagner du temps",
+        "temps économisé",
+        "gagnez en temps",
+        "gains de temps",
+    ],
+)
+def test_proscrire_temps_objet_et_corps(expression):
+    texte = "Bonjour,\n\nAccroche.\n\nProductivité.\n\nAccompagnement.\n\nAppel de 15 minutes ?"
+    for objet, corps in [
+        (expression, texte),
+        ("Notre offre", texte + " " + expression),
+    ]:
+        assert len(verifier_redaction(objet, corps, "operationnelle")) == 1
+
+
+def test_quatre_paragraphes_distincts_apres_salutation():
+    texte = "Bonjour,\n\nShadow AI.\n\nLa productivité\ncollective.\n\nMéthode.\n\nAppel de 15 minutes ?"
+    assert not verifier_redaction("Le jugement collectif", texte, "transformation")
+    for invalide in [
+        texte.replace("Bonjour,\n\n", ""),
+        texte.replace("productivité", "rapidité"),
+        texte.replace("Méthode.\n\n", ""),
+        texte + "\n\nPost-scriptum",
+    ]:
+        assert verifier_redaction(
+            "Productivité et croissance", invalide, "transformation"
+        )
