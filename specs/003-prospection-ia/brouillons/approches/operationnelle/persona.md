@@ -1,0 +1,1 @@
+Distingue les responsabilités qui concernent la marge, les charges ou la capacité disponible de celles liées aux ventes. Pour un profil mixte, explique les limites des indices disponibles. Évite toute hypothèse sur les habitudes des équipes.

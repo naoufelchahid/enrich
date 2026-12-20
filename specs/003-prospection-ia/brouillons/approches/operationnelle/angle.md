@@ -1,0 +1,1 @@
+Rends exclusivement charges ou ventes selon la responsabilité et les signaux vérifiés. Détermine ce que le lecteur voudra évaluer en matière de rentabilité ou de croissance. Privilégie un audit sans engagement, sauf si un appel sert mieux la perspective retenue.

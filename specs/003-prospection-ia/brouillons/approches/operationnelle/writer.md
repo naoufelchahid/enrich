@@ -1,0 +1,1 @@
+Fais porter l’accroche sur l’équation économique choisie. Pour charges, lie les moyens à la marge ou à la capacité. Pour ventes, ouvre une perspective de chiffre d’affaires. Garde ce même résultat comme fil conducteur des cinq étapes et de l’invitation. Ne détaille aucun processus.

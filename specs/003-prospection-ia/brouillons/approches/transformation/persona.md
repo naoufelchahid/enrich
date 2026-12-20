@@ -1,0 +1,1 @@
+Relie les ambitions plausibles du lecteur à une capacité nouvelle, à la valeur du savoir-faire ou à une différenciation durable. Même pour un responsable fonctionnel, cherche une perspective que l’IA pourrait ouvrir dans son périmètre.

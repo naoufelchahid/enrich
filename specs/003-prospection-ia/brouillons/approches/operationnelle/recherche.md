@@ -1,0 +1,1 @@
+Privilégie les signaux économiques publics utiles à la rentabilité ou au développement commercial. Capacités annoncées, évolution de l’offre ou débouchés peuvent éclairer ces enjeux. Ne déduis ni charges excessives ni ventes insuffisantes. Aucune donnée financière n’est indispensable.

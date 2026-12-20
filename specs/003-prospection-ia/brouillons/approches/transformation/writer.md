@@ -1,0 +1,1 @@
+L’accroche fait entrevoir une ambition ou une possibilité jusqu’ici peu visible. Si le brief choisit le Shadow AI, son nom et une conséquence plausible figurent dès le premier volet. Relie les cinq étapes à la capacité qu’il s’agit de développer. Termine sur ce que le décideur pourrait découvrir.

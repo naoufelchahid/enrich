@@ -1,0 +1,1 @@
+Cherche les indices d’une ambition, d’une singularité ou d’un changement d’échelle. Un savoir-faire distinctif, une expansion ou un objectif déclaré peuvent éclairer une possibilité nouvelle. Une ambition annoncée ne prouve aucun usage de l’IA. Ces pistes restent facultatives.

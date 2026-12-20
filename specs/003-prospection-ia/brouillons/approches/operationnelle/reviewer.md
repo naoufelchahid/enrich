@@ -1,0 +1,1 @@
+Exige un seul résultat économique cohérent avec la décision charges ou ventes, jusque dans l’invitation. Refuse tout détour par les usages individuels de l’IA, toute description de processus du prospect et tout diagnostic de sous-performance présumé.

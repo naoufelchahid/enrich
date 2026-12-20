@@ -1,0 +1,1 @@
+Vérifie que l’accroche ouvre une possibilité stratégique crédible dans le périmètre du lecteur. Refuse une simple promesse de réduction de coûts ou de ventes supplémentaires. Quand le Shadow AI est choisi, vérifie le terme et son coût dès l’accroche, sans le réclamer pour les autres idées.

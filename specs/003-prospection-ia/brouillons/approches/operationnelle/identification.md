@@ -1,0 +1,1 @@
+Vérifie le métier effectivement exercé et les responsabilités cumulées éventuelles. Distingue responsabilité commerciale, production, finance et support si les sources le permettent. Ne déduis aucun objectif chiffré.
