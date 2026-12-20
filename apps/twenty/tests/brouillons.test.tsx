@@ -48,7 +48,7 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     await act(async () => root.render(<Pilotage />));
     expect(host.textContent).toContain("Brouillons uniquement");
     expect(host.querySelector("table")).toBeNull();
-    await clic("Choisir des valeurs");
+    await clic("Choisir les campagnes");
     await act(async () =>
       host
         .querySelector<HTMLInputElement>(
@@ -72,7 +72,7 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
       }),
     );
     expect(host.querySelector("table")).toBeNull();
-    await clic("Choisir des valeurs");
+    await clic("Choisir les campagnes");
     await act(async () =>
       host
         .querySelector<HTMLInputElement>(
@@ -84,19 +84,20 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     await clic("Fermer");
     await clic("Tout sélectionner");
     const lancer = [...host.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Lancer la campagne"),
+      b.textContent?.includes("Préparer les brouillons"),
     )!;
     expect(lancer.disabled).toBe(true);
-    const choisir = (nom: string) => act(async () => {
-      host.querySelector<HTMLInputElement>(`input[value="${nom}"]`)!.click();
-    });
+    const choisir = (nom: string) =>
+      act(async () => {
+        host.querySelector<HTMLInputElement>(`input[value="${nom}"]`)!.click();
+      });
     await choisir("transformation");
-    await clic("Lancer la campagne");
-    expect(host.textContent).toContain("brouillon(s) · Transformationnelle");
+    await clic("Préparer les brouillons");
+    expect(host.textContent).toContain("brouillon · Transformationnelle");
     await choisir("operationnelle");
     expect(host.textContent).not.toContain("Confirmer le dépôt");
-    await clic("Lancer la campagne");
-    expect(host.textContent).toContain("brouillon(s) · Opérationnelle");
+    await clic("Préparer les brouillons");
+    expect(host.textContent).toContain("brouillon · Opérationnelle");
     expect(post).toHaveBeenCalledTimes(2);
     for (const [status, message] of [
       [403, "Accès refusé"],
@@ -104,7 +105,7 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
       [422, "Paramètres refusés"],
       [504, "Délai de réponse dépassé"],
     ] as const) {
-      if (status !== 403) await clic("Lancer la campagne");
+      if (status !== 403) await clic("Préparer les brouillons");
       post.mockRejectedValueOnce({ status, body: "détail privé" });
       await clic("Confirmer le dépôt de 1");
       const alerte = host.querySelector('[role="alert"]')?.textContent;
@@ -112,7 +113,7 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
       expect(alerte).toContain(message);
       expect(alerte).not.toContain("détail privé");
     }
-    expect(host.textContent).not.toContain("Lancer la campagne");
+    expect(host.textContent).not.toContain("Préparer les brouillons");
     expect(host.textContent).toContain("État à vérifier");
     expect(post).toHaveBeenCalledTimes(6);
     expect(post).toHaveBeenLastCalledWith(
@@ -127,6 +128,123 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     await clic("Actualiser");
     expect(host.querySelector('[role="alert"]')).toBeNull();
     expect(host.textContent).toContain("À l’arrêt");
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  }
+});
+
+it("limite les compteurs au lot et protège les choix pendant la préparation", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("main");
+  document.body.append(host);
+  const root = createRoot(host);
+  const post = vi.spyOn(crm, "post").mockResolvedValue({
+    version: 1,
+    actif: false,
+    verrou: false,
+    options: {
+      choix: [],
+      campagnes: ["c"],
+      approche: "transformation",
+      jours: [1],
+      debut: "09:00",
+      fin: "18:00",
+      minutes: 10,
+      plafond: 8,
+    },
+    lignes: [
+      {
+        id: "a",
+        origine: "c",
+        campagne: "Lot",
+        nom: "Élodie",
+        poste: "Direction",
+      },
+      { id: "b", origine: "c", campagne: "Lot", nom: "Noé", societe: "Essai" },
+      {
+        id: "c",
+        origine: "c",
+        campagne: "Lot",
+        nom: "Zoé",
+        motif: "Adresse réservée",
+      },
+      {
+        id: "d",
+        origine: "c",
+        campagne: "Lot",
+        nom: "Luc",
+        motif: "Déposé",
+        date: "hier",
+        ecart: 615,
+      },
+      { id: "e", origine: "x", campagne: "Autre", nom: "Max", date: "hier" },
+    ],
+  });
+  const bouton = (texte: string) =>
+    [...host.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes(texte),
+    )!;
+  const clic = (texte: string) =>
+    act(async () => {
+      bouton(texte).click();
+    });
+  const saisie = (valeur: string) =>
+    act(async () => {
+      const champ = host.querySelector<HTMLInputElement>(
+        'input[type="search"]',
+      )!;
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!.call(champ, valeur);
+      champ.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  try {
+    await act(async () => root.render(<Pilotage />));
+    expect(host.textContent).toContain("Shadow AI");
+    expect(bouton("Déposés").textContent).toContain("1");
+    expect(bouton("Disponibles").textContent).toContain("2");
+    expect(bouton("Exclus").textContent).toContain("1");
+    expect(host.querySelector("tbody")!.textContent).toContain(
+      "Adresse réservée",
+    );
+    expect(host.textContent).toContain("10 min 15 s");
+    expect(bouton("Préparer les brouillons").disabled).toBe(true);
+    await clic("Disponibles");
+    expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
+    await saisie("elodie");
+    expect(host.querySelectorAll("tbody tr")).toHaveLength(1);
+    await clic("Sélectionner les résultats");
+    await saisie("essai");
+    await clic("Sélectionner les résultats");
+    expect(bouton("Sélectionnés").textContent).toContain("2");
+    expect(host.textContent).toContain("Modifications non enregistrées");
+    await clic("Actualiser");
+    await clic("Conserver mes choix");
+    expect(post).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      host
+        .querySelector<HTMLButtonElement>('[aria-label="Retirer Lot"]')!
+        .click();
+    });
+    expect(host.textContent).toContain("décochera 2 contacts");
+    await clic("Conserver la campagne");
+    expect(bouton("Préparer les brouillons").disabled).toBe(false);
+    expect(host.querySelector("#draft-schedule")).toBeNull();
+    await clic("Modifier");
+    await act(async () => {
+      host.querySelector<HTMLInputElement>(".draft-days input")!.click();
+    });
+    expect(bouton("Préparer les brouillons").disabled).toBe(true);
+    expect(bouton("Enregistrer sans lancer").disabled).toBe(true);
+    await clic("Actualiser");
+    await clic("Abandonner et actualiser");
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(host.textContent).not.toContain("Modifications non enregistrées");
+    expect(bouton("Sélectionnés").textContent).toContain("0");
   } finally {
     await act(async () => root.unmount());
     host.remove();

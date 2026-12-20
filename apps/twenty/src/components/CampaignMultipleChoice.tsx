@@ -7,8 +7,10 @@ export function MultipleChoice({
   options,
   selected,
   toggle,
+  placeholder,
 }: {
   field: string;
+  placeholder?: string;
   label: string;
   options: string[];
   selected: string[];
@@ -80,7 +82,7 @@ export function MultipleChoice({
               ? count
               : searchable
                 ? "Choisir des secteurs"
-                : "Choisir des valeurs"}
+                : (placeholder ?? "Choisir des valeurs")}
           </span>{" "}
           <span aria-hidden="true">⌄</span>
         </button>

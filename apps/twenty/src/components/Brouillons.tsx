@@ -22,7 +22,8 @@ type Ligne = {
 const approches = {
   transformation: {
     label: "Transformationnelle",
-    detail: "Nouvelles possibilités, différenciation et rendement collectif de l’IA.",
+    detail:
+      "Shadow AI dès l’accroche, coût possible et potentiel de transformation.",
   },
   operationnelle: {
     label: "Opérationnelle",
@@ -70,6 +71,57 @@ const operations: Record<string, string> = {
   pause: "Pause",
 };
 
+const filtres = [
+  "Tous",
+  "Disponibles",
+  "Sélectionnés",
+  "Déposés",
+  "Exclus",
+] as const;
+type Filtre = (typeof filtres)[number];
+
+function verifierRythme(o: Reglages) {
+  if (!o.jours.length) return "Choisissez au moins un jour.";
+  if (!o.debut || !o.fin || o.debut >= o.fin)
+    return "Indiquez une fin après l’heure de début.";
+  if (!Number.isInteger(o.minutes) || o.minutes < 1 || o.minutes > 1440)
+    return "L’intervalle doit être compris entre 1 et 1 440 minutes entières.";
+  if (!Number.isInteger(o.plafond) || o.plafond < 1 || o.plafond > 1000)
+    return "Le maximum par jour doit être un entier de 1 à 1 000.";
+  return "";
+}
+function resume(o: Reglages) {
+  const actifs = jours.filter((_, i) => o.jours.includes(i + 1));
+  const periode =
+    actifs.length === 7
+      ? "Tous les jours"
+      : actifs.join() === jours.slice(0, 5).join()
+        ? "Lun – Ven"
+        : actifs.join(", ");
+  return [
+    periode,
+    o.debut + " – " + o.fin,
+    o.minutes + " min minimum",
+    o.plafond + " max. / jour",
+  ].join(" · ");
+}
+function duree(s: number) {
+  const h = Math.floor(s / 3600);
+  return [
+    h ? h + " h" : "",
+    Math.floor((s % 3600) / 60) + " min",
+    (s % 60) + " s",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+function normaliser(t: string) {
+  return t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 export function Pilotage({ id }: { id?: string }) {
   const [etat, setEtat] = useState<Etat>(),
     [options, setOptions] = useState<Reglages>(),
@@ -77,8 +129,15 @@ export function Pilotage({ id }: { id?: string }) {
     [erreur, setErreur] = useState(""),
     [incertain, setIncertain] = useState(false),
     [info, setInfo] = useState(""),
+    [filtre, filtrer] = useState<Filtre>("Tous"),
+    [recherche, chercher] = useState(""),
+    [rythme, ouvrirRythme] = useState(false),
+    [actualisation, demanderLecture] = useState(false),
+    [retrait, demanderRetrait] = useState<string>(),
     [confirmation, confirmer] = useState(false);
   async function action(mode: string) {
+    demanderLecture(false);
+    demanderRetrait(undefined);
     setBusy(true);
     setErreur("");
     setInfo("");
@@ -99,7 +158,19 @@ export function Pilotage({ id }: { id?: string }) {
         throw new Error("Réponse invalide");
       setIncertain(false);
       setEtat(res);
-      setOptions(res.options);
+      if (
+        mode === "lire" &&
+        incertain &&
+        res.version === etat?.version &&
+        !res.actif &&
+        !res.verrou
+      ) {
+        setInfo(
+          "Aucun changement enregistré sur le serveur. Vos réglages locaux sont conservés.",
+        );
+      } else {
+        setOptions(res.options);
+      }
       if (mode === "sauver")
         setInfo("Configuration enregistrée. Le dépôt reste arrêté.");
     } catch (error) {
@@ -143,10 +214,58 @@ export function Pilotage({ id }: { id?: string }) {
     etat?.lignes.filter((l) =>
       id ? l.id === id : options?.campagnes.includes(l.origine),
     ) ?? [];
-  const prets = visibles.filter(
-    (l) => !l.motif && options?.choix.includes(l.id),
+  const selection = new Set(options?.choix);
+  const disponibles = visibles.filter((l) => !l.motif && !l.date);
+  const prets = disponibles.filter((l) => selection.has(l.id));
+  const listes = {
+    Tous: visibles,
+    Disponibles: disponibles,
+    Sélectionnés: prets,
+    Déposés: visibles.filter((l) => l.date),
+    Exclus: visibles.filter((l) => l.motif && !l.date),
+  };
+  const requete = normaliser(recherche);
+  const lignes = listes[filtre].filter(
+    (l) =>
+      !requete ||
+      normaliser([l.nom, l.poste, l.societe].join(" ")).includes(requete),
   );
-  const faits = etat?.lignes.filter((x) => x.date) ?? [];
+  const eligibles = lignes.filter((l) => !l.motif && !l.date);
+  const nbRetires = retrait
+    ? prets.filter((l) => l.origine === retrait).length
+    : 0;
+  const modifie =
+    !!etat && JSON.stringify(options) !== JSON.stringify(etat.options);
+  const bloque =
+    busy ||
+    etat?.actif ||
+    etat?.verrou ||
+    incertain ||
+    actualisation ||
+    !!retrait;
+  const invalidite = options ? verifierRythme(options) : "";
+  const aide = !options?.campagnes.length
+    ? "Choisissez une campagne."
+    : !disponibles.length
+      ? "Aucun contact disponible dans cette sélection de campagnes."
+      : !prets.length
+        ? "Cochez au moins un contact disponible."
+        : !options.approche
+          ? "Choisissez une approche."
+          : invalidite;
+  function changerCampagne(cle: string) {
+    if (!options) return;
+    const campagnes = basculer(options.campagnes, cle);
+    const ids = new Set(
+      etat?.lignes
+        .filter((l) => campagnes.includes(l.origine))
+        .map((l) => l.id),
+    );
+    regler({ campagnes, choix: options.choix.filter((i) => ids.has(i)) });
+    filtrer("Tous");
+    chercher("");
+    demanderRetrait(undefined);
+  }
   function regler(delta: Partial<Reglages>) {
     if (options) setOptions({ ...options, ...delta });
     confirmer(false);
@@ -156,30 +275,47 @@ export function Pilotage({ id }: { id?: string }) {
     <main className="prospect-drafts">
       <div className="draft-heading">
         <h2>Prospection</h2>
+        {modifie && <small role="status">Modifications non enregistrées</small>}
         <button
           className="ev-btn"
-          disabled={busy}
-          onClick={() => void action("lire")}
+          disabled={busy || !!retrait || actualisation}
+          onClick={() => {
+            confirmer(false);
+            if (modifie && !incertain) demanderLecture(true);
+            else void action("lire");
+          }}
         >
           Actualiser
         </button>
       </div>
+      {actualisation && (
+        <div className="draft-warning" role="alert">
+          <span>Actualiser effacera vos modifications non enregistrées.</span>
+          <button className="ev-btn" onClick={() => demanderLecture(false)}>
+            Conserver mes choix
+          </button>
+          <button className="ev-btn" onClick={() => void action("lire")}>
+            Abandonner et actualiser
+          </button>
+        </div>
+      )}
       <div className="draft-notice">
         <strong>
           Brouillons uniquement ·{" "}
-          {incertain || !etat
-            ? "État à vérifier"
-            : etat.verrou
-              ? "Vérification du dépôt"
-              : etat?.actif
-                ? "En cours"
-                : "À l’arrêt"}
+          {!etat && busy
+            ? "Chargement"
+            : incertain || !etat
+              ? "État à vérifier"
+              : etat.verrou
+                ? "Vérification du dépôt"
+                : etat?.actif
+                  ? "En cours"
+                  : "À l’arrêt"}
         </strong>
-        <br />
-        Thunderbird · n.chahid@contextelab.ma · Champ À vide
-        <br />
-        Aucun envoi, aucune invitation LinkedIn. Les brouillons sont rédigés
-        après le lancement.
+        <span>
+          Thunderbird · n.chahid@contextelab.ma · Destinataire laissé vide
+        </span>
+        <span>Aucun envoi ni invitation LinkedIn.</span>
       </div>
       {busy && (
         <p role="status">
@@ -195,36 +331,26 @@ export function Pilotage({ id }: { id?: string }) {
       {info && <p role="status">{info}</p>}
       {etat && options && (
         <>
-          <div className={id ? "draft-person" : "draft-settings"}>
-            <div className="draft-selection">
-              {!id && (
-                <fieldset
-                  disabled={busy || etat.verrou || etat.actif}
-                  className="draft-picker"
-                >
+          {!id && (
+            <div className="draft-settings">
+              <div className="draft-selection">
+                <fieldset disabled={bloque} className="draft-picker">
                   <div className="campaign-form">
                     {noms.size ? (
                       <MultipleChoice
                         field="prospection_campaigns"
                         label="Campagnes"
+                        placeholder="Choisir les campagnes"
                         options={[...noms.keys()]}
                         selected={[...noms]
                           .filter(([, cle]) => options.campagnes.includes(cle))
                           .map(([nom]) => nom)}
                         toggle={(nom) => {
-                          const campagnes = basculer(
-                            options.campagnes,
-                            noms.get(nom)!,
-                          );
-                          regler({
-                            campagnes,
-                            choix: options.choix.filter((i) =>
-                              etat.lignes.some(
-                                (l) =>
-                                  l.id === i && campagnes.includes(l.origine),
-                              ),
-                            ),
-                          });
+                          const cle = noms.get(nom)!;
+                          if (prets.some((l) => l.origine === cle)) {
+                            confirmer(false);
+                            demanderRetrait(cle);
+                          } else changerCampagne(cle);
                         }}
                       />
                     ) : (
@@ -234,193 +360,309 @@ export function Pilotage({ id }: { id?: string }) {
                     )}
                   </div>
                 </fieldset>
-              )}
-              {!id && (
-                <fieldset className="draft-approach" disabled={busy || etat.verrou || etat.actif}>
-                  <legend>Approche pour tous les contacts</legend>
-                  {etat.actif && !options.approche ? (
-                    <span>Opération en cours avec le choix automatique initial.</span>
-                  ) : (
-                    <div>
-                      {(Object.keys(approches) as Approche[]).map((approche) => (
-                        <label key={approche} className={options.approche === approche ? "chosen" : ""}>
-                          <input
-                            type="radio"
-                            name="approche"
-                            value={approche}
-                            checked={options.approche === approche}
-                            onChange={() => regler({ approche })}
-                          />
-                          <span>
-                            <strong>{approches[approche].label}</strong>
-                            <small>{approches[approche].detail}</small>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  )}
-                  {!etat.actif && !options.approche && (
-                    <small>Choisissez une approche avant de lancer la campagne.</small>
-                  )}
-                </fieldset>
-              )}
-              <div className="draft-progress">
-                <strong>{faits.length} déposés</strong>
-                <span>{prets.length} sélectionnés en attente</span>
-                {etat.prochain && (
-                  <span>Prochain dépôt au plus tôt le {etat.prochain}</span>
-                )}
-                {(etat.actif || etat.verrou) && (
-                  <button
-                    className="ev-btn ev-btn-primary"
-                    disabled={busy}
-                    onClick={() => void action("pause")}
-                  >
-                    Mettre en pause
-                  </button>
-                )}
               </div>
-              {etat.incident && (
-                <p
-                  className="ev-alert ev-alert-error ev-alert-soft"
-                  role="alert"
-                >
-                  {etat.incident}
-                </p>
-              )}
-            </div>
-            {!id && (
-              <fieldset
-                className="draft-schedule"
-                disabled={busy || etat.verrou || etat.actif}
-              >
-                <legend>Rythme · Africa/Casablanca</legend>
-                <div className="draft-days">
-                  {jours.map((j, i) => (
-                    <label key={j}>
-                      <input
-                        className="ev-checkbox ev-checkbox-primary"
-                        type="checkbox"
-                        checked={options.jours.includes(i + 1)}
-                        onChange={() =>
-                          regler({ jours: basculer(options.jours, i + 1) })
-                        }
-                      />
-                      {j}
-                    </label>
-                  ))}
-                </div>
-                <div className="draft-hours">
-                  <label>
-                    De{" "}
-                    <input
-                      className="ev-input"
-                      type="time"
-                      value={options.debut}
-                      onChange={(e) => regler({ debut: e.target.value })}
-                    />
-                  </label>
-                  <label>
-                    à{" "}
-                    <input
-                      className="ev-input"
-                      type="time"
-                      value={options.fin}
-                      onChange={(e) => regler({ fin: e.target.value })}
-                    />
-                  </label>
-                  <label>
-                    Intervalle (min){" "}
-                    <input
-                      className="ev-input"
-                      type="number"
-                      min={1}
-                      max={1440}
-                      value={options.minutes}
-                      onChange={(e) =>
-                        regler({ minutes: Number(e.target.value) })
-                      }
-                    />
-                  </label>
-                  <label>
-                    Maximum par jour{" "}
-                    <input
-                      className="ev-input"
-                      type="number"
-                      min={1}
-                      max={1000}
-                      value={options.plafond}
-                      onChange={(e) =>
-                        regler({ plafond: Number(e.target.value) })
-                      }
-                    />
-                  </label>
-                </div>
-                <small>
-                  Traitement individuel dans la plage choisie. L’intervalle
-                  minimum entre deux dossiers tient compte de la fin du
-                  précédent.
-                </small>
-              </fieldset>
-            )}
-          </div>
-          {!id && visibles.length > 0 && (
-            <div className="draft-actions">
-              <button
-                className="ev-btn"
-                disabled={etat.actif || etat.verrou || busy}
-                onClick={() =>
-                  regler({
-                    choix: visibles.filter((x) => !x.motif).map((x) => x.id),
-                  })
-                }
-              >
-                Tout sélectionner
-              </button>
-              <button
-                className="ev-btn"
-                disabled={etat.actif || etat.verrou || busy}
-                onClick={() => regler({ choix: [] })}
-              >
-                Tout décocher
-              </button>
-              <button
-                className="ev-btn draft-save"
-                disabled={incertain || etat.actif || etat.verrou || busy}
-                onClick={() => void action("sauver")}
-              >
-                Enregistrer sans lancer
-              </button>
-              {!incertain &&
-                !etat.verrou &&
-                !etat.actif &&
-                prets.length > 0 &&
-                (confirmation && options.approche ? (
-                  <>
-                    <button
-                      disabled={busy}
-                      className="ev-btn ev-btn-primary"
-                      onClick={() => void action("demarrer")}
-                    >
-                      Confirmer le dépôt de {prets.length} brouillon(s) · {approches[options.approche].label}
-                    </button>
-                    <button className="ev-btn" onClick={() => confirmer(false)}>
-                      Annuler
-                    </button>
-                  </>
+              <fieldset className="draft-approach" disabled={bloque}>
+                <legend>Approche pour tous les contacts</legend>
+                {etat.actif && !options.approche ? (
+                  <span>
+                    Opération en cours avec le choix automatique initial.
+                  </span>
                 ) : (
-                  <button
-                    className="ev-btn ev-btn-primary"
-                    disabled={busy || !options.approche}
-                    onClick={() => confirmer(true)}
-                  >
-                    Lancer la campagne
-                  </button>
-                ))}
+                  <div>
+                    {(Object.keys(approches) as Approche[]).map((approche) => (
+                      <label
+                        key={approche}
+                        className={
+                          options.approche === approche ? "chosen" : ""
+                        }
+                      >
+                        <input
+                          type="radio"
+                          name="approche"
+                          value={approche}
+                          checked={options.approche === approche}
+                          onChange={() => regler({ approche })}
+                        />
+                        <span>
+                          <strong>{approches[approche].label}</strong>
+                          <small>{approches[approche].detail}</small>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                {!etat.actif && !options.approche && (
+                  <small>
+                    Choisissez une approche avant de lancer la campagne.
+                  </small>
+                )}
+              </fieldset>
             </div>
           )}
+          {retrait && (
+            <div role="alert" className="draft-warning">
+              <span>
+                Retirer « {groupes.get(retrait)} » décochera {nbRetires}{" "}
+                {nbRetires === 1 ? "contact" : "contacts"}.
+              </span>
+              <button
+                className="ev-btn"
+                onClick={() => demanderRetrait(undefined)}
+              >
+                Conserver la campagne
+              </button>
+              <button
+                className="ev-btn"
+                onClick={() => changerCampagne(retrait)}
+              >
+                Retirer et décocher
+              </button>
+            </div>
+          )}
+          {!id && (
+            <div className="draft-timing">
+              <div className="draft-summary">
+                <strong>Rythme</strong>
+                <span>{invalidite || resume(options)} · Casablanca</span>
+                <button
+                  className="ev-btn ev-btn-ghost"
+                  aria-expanded={rythme}
+                  aria-controls="draft-schedule"
+                  onClick={() => ouvrirRythme(!rythme)}
+                >
+                  {rythme ? "Replier" : bloque ? "Détails" : "Modifier"}
+                </button>
+              </div>
+              {rythme && (
+                <fieldset
+                  id="draft-schedule"
+                  className="draft-schedule"
+                  disabled={bloque}
+                >
+                  <legend>Jours et horaires de Casablanca</legend>
+                  <div className="draft-days">
+                    {jours.map((j, i) => (
+                      <label key={j}>
+                        <input
+                          className="ev-checkbox ev-checkbox-primary"
+                          type="checkbox"
+                          checked={options.jours.includes(i + 1)}
+                          onChange={() =>
+                            regler({ jours: basculer(options.jours, i + 1) })
+                          }
+                        />
+                        {j}
+                      </label>
+                    ))}
+                  </div>
+                  <div className="draft-hours">
+                    <label>
+                      De{" "}
+                      <input
+                        className="ev-input"
+                        type="time"
+                        value={options.debut}
+                        onChange={(e) => regler({ debut: e.target.value })}
+                      />
+                    </label>
+                    <label>
+                      à{" "}
+                      <input
+                        className="ev-input"
+                        type="time"
+                        value={options.fin}
+                        onChange={(e) => regler({ fin: e.target.value })}
+                      />
+                    </label>
+                    <label>
+                      Intervalle (min){" "}
+                      <input
+                        className="ev-input"
+                        type="number"
+                        min={1}
+                        max={1440}
+                        value={options.minutes}
+                        onChange={(e) =>
+                          regler({ minutes: Number(e.target.value) })
+                        }
+                      />
+                    </label>
+                    <label>
+                      Maximum par jour{" "}
+                      <input
+                        className="ev-input"
+                        type="number"
+                        min={1}
+                        max={1000}
+                        value={options.plafond}
+                        onChange={(e) =>
+                          regler({ plafond: Number(e.target.value) })
+                        }
+                      />
+                    </label>
+                  </div>
+                  <small>
+                    L’intervalle commence à la fin du dossier précédent. La
+                    rédaction du suivant s’ajoute à ce délai.
+                  </small>
+                </fieldset>
+              )}
+            </div>
+          )}
+          {etat.incident && (
+            <p className="ev-alert ev-alert-error ev-alert-soft" role="alert">
+              {etat.incident}
+            </p>
+          )}
+          {(etat.actif || etat.verrou) && (
+            <div className="draft-progress">
+              <strong>{prets.length} en attente</strong>
+              {etat.prochain && (
+                <span>Prochain dossier au plus tôt le {etat.prochain}</span>
+              )}
+              <button
+                className="ev-btn ev-btn-primary"
+                disabled={busy}
+                onClick={() => void action("pause")}
+              >
+                Mettre en pause
+              </button>
+            </div>
+          )}
+          {!id && (
+            <>
+              <div className="draft-actions">
+                <h3>Contacts</h3>
+                {!etat.actif &&
+                  !etat.verrou &&
+                  !incertain &&
+                  (confirmation && options.approche && !aide ? (
+                    <>
+                      <button
+                        className="ev-btn"
+                        onClick={() => confirmer(false)}
+                      >
+                        Annuler
+                      </button>
+                      <button
+                        className="ev-btn ev-btn-primary"
+                        disabled={bloque}
+                        onClick={() => void action("demarrer")}
+                      >
+                        Confirmer le dépôt de {prets.length}{" "}
+                        {prets.length === 1 ? "brouillon" : "brouillons"} ·{" "}
+                        {approches[options.approche].label}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        className="ev-btn"
+                        disabled={
+                          bloque ||
+                          !!invalidite ||
+                          (!modifie && !visibles.length)
+                        }
+                        onClick={() => void action("sauver")}
+                      >
+                        Enregistrer sans lancer
+                      </button>
+                      <button
+                        className="ev-btn ev-btn-primary"
+                        aria-describedby="draft-help"
+                        disabled={bloque || !!aide}
+                        onClick={() => confirmer(true)}
+                      >
+                        Préparer les brouillons
+                        {prets.length ? " (" + prets.length + ")" : ""}
+                      </button>
+                    </>
+                  ))}
+              </div>
+              <div id="draft-help" role="status">
+                {!etat.actif &&
+                  !etat.verrou &&
+                  !incertain &&
+                  (aide ||
+                    (confirmation
+                      ? "Tous les contacts cochés seront traités, même ceux masqués par les filtres."
+                      : "La préparation inclut tous les contacts cochés."))}
+              </div>
+              {visibles.length > 0 && (
+                <>
+                  <div
+                    className="draft-filters"
+                    role="group"
+                    aria-label="Contacts des campagnes choisies"
+                  >
+                    {filtres.map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        aria-pressed={filtre === f}
+                        onClick={() => filtrer(f)}
+                      >
+                        {f} <strong>{listes[f].length}</strong>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="draft-tools">
+                    <input
+                      className="ev-input"
+                      type="search"
+                      aria-label="Rechercher un contact"
+                      placeholder="Nom, fonction ou entreprise"
+                      value={recherche}
+                      onChange={(e) => chercher(e.target.value)}
+                    />
+                    <button
+                      className="ev-btn ev-btn-ghost"
+                      disabled={
+                        bloque || !eligibles.some((l) => !selection.has(l.id))
+                      }
+                      onClick={() =>
+                        regler({
+                          choix: [
+                            ...new Set([
+                              ...options.choix,
+                              ...eligibles.map((l) => l.id),
+                            ]),
+                          ],
+                        })
+                      }
+                    >
+                      {requete || filtre !== "Tous"
+                        ? "Sélectionner les résultats"
+                        : "Tout sélectionner"}
+                    </button>
+                    <button
+                      className="ev-btn ev-btn-ghost"
+                      disabled={bloque || !prets.length}
+                      onClick={() => regler({ choix: [] })}
+                    >
+                      Tout décocher
+                    </button>
+                  </div>
+                </>
+              )}
+            </>
+          )}
           {visibles.length > 0 && (
-            <div className="draft-contacts">
+            <div className={id ? "draft-contacts" : "draft-contacts draft-lot"}>
+              {!lignes.length && (
+                <p>
+                  Aucun contact pour ces filtres.{" "}
+                  <button
+                    className="ev-btn"
+                    onClick={() => {
+                      chercher("");
+                      filtrer("Tous");
+                    }}
+                  >
+                    Afficher tous les contacts
+                  </button>
+                </p>
+              )}
               <table
                 className="ev-table"
                 style={{
@@ -435,10 +677,11 @@ export function Pilotage({ id }: { id?: string }) {
                     <th>Nom du contact</th>
                     <th>Titre</th>
                     <th>Entreprise</th>
+                    <th>Statut</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {visibles.map((l) => (
+                  {lignes.map((l) => (
                     <tr key={l.id} style={{ borderTop: "1px solid #8996a535" }}>
                       {!id && (
                         <td
@@ -449,10 +692,9 @@ export function Pilotage({ id }: { id?: string }) {
                             className="ev-checkbox ev-checkbox-primary"
                             type="checkbox"
                             aria-label={"Inclure " + l.nom}
-                            checked={options.choix.includes(l.id)}
-                            disabled={
-                              busy || etat.actif || etat.verrou || !!l.motif
-                            }
+                            aria-describedby={"statut-" + l.id}
+                            checked={selection.has(l.id)}
+                            disabled={bloque || !!l.motif || !!l.date}
                             onChange={() =>
                               regler({ choix: basculer(options.choix, l.id) })
                             }
@@ -462,6 +704,14 @@ export function Pilotage({ id }: { id?: string }) {
                       <td>{l.nom}</td>
                       <td>{l.poste || "—"}</td>
                       <td>{l.societe || "—"}</td>
+                      <td id={"statut-" + l.id}>
+                        {l.date
+                          ? "Déjà déposé"
+                          : l.motif ||
+                            (selection.has(l.id)
+                              ? "Sélectionné"
+                              : "Disponible")}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -474,7 +724,7 @@ export function Pilotage({ id }: { id?: string }) {
                     .map((l) => (
                       <div key={l.id}>
                         {l.nom} · {l.motif} {l.date}{" "}
-                        {l.ecart ? " · " + l.ecart + " s" : ""}
+                        {l.ecart ? " · " + duree(l.ecart) : ""}
                         {l.examen && (
                           <details>
                             <summary>

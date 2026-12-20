@@ -133,16 +133,12 @@
     font-size: 14px;
     font-variant-numeric: tabular-nums;
   }
-  .draft-progress span:nth-of-type(2) {
-    flex-basis: 100%;
-  }
+
   .draft-actions {
     margin: 24px 0 16px;
     gap: 8px;
   }
-  .draft-save {
-    margin-inline-start: auto;
-  }
+
   .draft-contacts {
     margin-top: 16px;
     overflow-wrap: anywhere;
@@ -152,10 +148,10 @@
   }
   .draft-contacts td,
   .draft-contacts th {
-    padding: 12px 16px;
+    padding: 10px 12px;
   }
   .draft-contacts td[title],
-  .draft-settings ~ .draft-contacts th:first-child {
+  .draft-lot th:first-child {
     width: 5rem;
     text-align: center;
   }
@@ -229,11 +225,9 @@
   @container drafts (min-width: 840px) {
     .draft-settings {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(34rem, 3fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1fr) minmax(34rem, 2.2fr);
+      gap: 24px;
       align-items: start;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--t-border-color-medium, #d4dfda);
     }
     .draft-schedule {
       padding: 0;
@@ -296,21 +290,24 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.draft-approach label {
+.prospect-drafts .draft-approach label {
   display: flex;
+  flex-direction: row;
   gap: 8px;
-  align-items: baseline;
+  align-items: flex-start;
   border: 1px solid #8996a559;
   border-radius: 8px;
   padding: 10px;
   cursor: pointer;
 }
-.draft-approach label.chosen {
+.prospect-drafts .draft-approach label.chosen {
   border-color: #128673;
   background: #12867312;
 }
 .draft-approach input {
   accent-color: #128673;
+  margin: 4px 0 0;
+  flex: none;
 }
 .draft-approach small {
   display: block;
@@ -318,4 +315,155 @@
 }
 .draft-approach:disabled label {
   cursor: default;
+}
+
+.prospect-drafts {
+  --draft-line: var(--t-border-color-medium, #d4dfda);
+  --draft-accent: var(--t-font-color-primary, #155a50);
+  --draft-quiet: var(--t-font-color-secondary, #506360);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.prospect-drafts .draft-heading {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.draft-heading h2,
+.draft-actions h3,
+.draft-progress strong {
+  margin-inline-end: auto;
+}
+.draft-heading small,
+.draft-approach small,
+#draft-help,
+.draft-summary span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--draft-quiet);
+}
+.prospect-drafts .draft-notice,
+.draft-warning,
+.draft-summary,
+.draft-tools,
+.draft-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.prospect-drafts .draft-notice {
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.draft-warning {
+  padding: 12px;
+  border: 1px solid var(--draft-line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.draft-warning span {
+  margin-right: auto;
+}
+.prospect-drafts .draft-approach legend,
+.prospect-drafts .draft-picker .campaign-label {
+  padding: 0 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 22px;
+}
+.draft-picker .ev-btn[aria-controls] {
+  width: 100%;
+}
+.draft-timing {
+  border-block: 1px solid var(--draft-line);
+}
+.draft-summary {
+  padding-block: 6px;
+}
+.draft-summary button {
+  margin-inline-start: auto;
+}
+.prospect-drafts .draft-schedule {
+  padding: 8px 0 16px;
+  border: 0;
+  margin: 0;
+}
+.prospect-drafts .draft-schedule legend {
+  font-size: 14px;
+  padding: 0;
+}
+.prospect-drafts .draft-actions,
+.prospect-drafts .draft-progress {
+  margin: 14px 0 4px;
+}
+.draft-actions h3 {
+  font-size: 18px;
+  line-height: 24px;
+  margin-block: 0;
+}
+.prospect-drafts .ev-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.prospect-drafts .draft-actions .ev-btn-primary:disabled {
+  background: var(--t-background-secondary, #e1ede9);
+  color: var(--draft-quiet);
+  border: 1px solid var(--draft-line);
+  opacity: 1;
+}
+.draft-filters {
+  gap: 4px 18px;
+  border-bottom: 1px solid var(--draft-line);
+  margin: 6px 0 10px;
+}
+.draft-filters button {
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 9px 2px;
+  font: inherit;
+  color: var(--draft-quiet);
+}
+.draft-filters button[aria-pressed="true"] {
+  border-bottom-color: #128673;
+  color: var(--draft-accent);
+  font-weight: 650;
+}
+.draft-filters strong {
+  margin-inline-start: 4px;
+  font-weight: 600;
+}
+.draft-filters button:hover,
+.draft-contacts tr:has(input:checked),
+.draft-contacts tbody tr:hover {
+  background: #1286730d;
+}
+.prospect-drafts :is(button, input, summary):focus-visible {
+  outline: 2px solid #128673;
+  outline-offset: 2px;
+}
+.draft-tools .ev-input {
+  width: 19rem;
+  max-width: 100%;
+  height: 36px;
+  margin-right: auto;
+  font-size: 14px;
+}
+.prospect-drafts .draft-contacts {
+  margin-top: 10px;
+}
+.draft-contacts td:last-child {
+  width: 20%;
+  font-size: 13px;
+}
+.draft-contacts td:last-child,
+.draft-contacts .ev-table td {
+  white-space: normal;
+}
+.draft-contacts tr:has(input:enabled) td:last-child {
+  color: var(--draft-accent);
+  font-weight: 600;
 }
