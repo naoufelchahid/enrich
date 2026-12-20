@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -261,6 +262,15 @@ def preparer(settings, ligne, plan, maintenant):
         return {**resultat, "runs": [pilote, individuel, retour]}
 
 
+def shadow_dans_accroche(corps):
+    """Vérifie la présence du terme, le sens et le coût relèvent du Reviewer."""
+    texte = re.sub(
+        r"^bonjour\b[^,\n]*,?\s*", "", corps.strip(), count=1, flags=re.IGNORECASE
+    )
+    accroche = re.split(r"\n\s*\n", texte, maxsplit=1)[0]
+    return bool(re.search(r"\bshadow\s+ai\b", accroche, re.IGNORECASE))
+
+
 def noeud(nom, d, raw):
     def lire(k):
         return json.loads((d / (k + ".json")).read_text())
@@ -376,6 +386,12 @@ def noeud(nom, d, raw):
             operationnel = lire("decision")["angle"] != "transformation"
             if operationnel and "shadow ai" in " ".join(contenu.split()):
                 erreurs.append("Retirer le Shadow AI de cet angle opérationnel.")
+            approche = lire("plan").get("options", {}).get("approche")
+            if approche == "transformation" and not shadow_dans_accroche(w["corps"]):
+                erreurs.append(
+                    "Nommez le Shadow AI dans le premier paragraphe après la salutation, "
+                    "expliquez son sens et un coût plausible."
+                )
             if erreurs:
                 v = {"accepte": False, "observations": v["observations"] + erreurs}
             if not v["accepte"]:

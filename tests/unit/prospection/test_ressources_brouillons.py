@@ -410,3 +410,40 @@ def test_refus_angle_hors_approche(tmp_path, approche, angle):
         )
     assert (tmp_path / "angle_incompatible.json").exists()
     assert not (tmp_path / "angle.json").exists()
+
+
+@pytest.mark.parametrize(
+    "approche,accroche,attendu",
+    [
+        ("transformation", "Une ambition sans précision.", False),
+        ("transformation", "Le Shadow aide.", False),
+        ("transformation", "Le Shadow AI peut uniformiser le travail.", True),
+        ("transformation", "Le Shadow\u00a0AI peut limiter le recul.", True),
+        (None, "Une ambition sans précision.", True),
+    ],
+)
+def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
+    tmp_path, approche, accroche, attendu
+):
+    # L’objet et le second paragraphe ne peuvent compenser une omission.
+    corps = f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI " + "mot " * 90
+    for cle, valeur in {
+        "plan": {"parcours_id": "p", "options": {"approche": approche}},
+        "prise": {"id": "c"},
+        "decision": {"angle": "transformation"},
+        "writer": {"objet": "Le Shadow AI", "corps": corps},
+    }.items():
+        (tmp_path / f"{cle}.json").write_text(json.dumps(valeur))
+    revue = {
+        "role": "reviewer",
+        "parcours_id": "p",
+        "revision": 1,
+        "etat": "ok",
+        "motif": None,
+        "resultat": {"accepte": True, "observations": []},
+    }
+    noeud("sortie_reviewer", tmp_path, {"task": "c", "out_reviewer": json.dumps(revue)})
+    resultat = json.loads((tmp_path / "reviewer.json").read_text())
+    assert resultat["accepte"] is attendu
+    if not attendu:
+        assert "premier paragraphe" in resultat["observations"][0]
