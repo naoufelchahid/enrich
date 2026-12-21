@@ -9,12 +9,12 @@ from enrich.prospection.graphes_brouillons import (
     RACINE,
     configuration,
     entree_entreprise,
+    executer_noeud,
     noeud,
     verifier_redaction,
 )
 from enrich.prospection.ressources_brouillons import (
     DOSSIER,
-    ExamenCommercial,
     extraire_resultat,
 )
 
@@ -273,10 +273,11 @@ def test_decision_incompatible(tmp_path, axe, code, ligne):
             "justification": "Test",
         },
     }
-    with pytest.raises(ExamenCommercial):
-        noeud(
-            "sortie_decision", tmp_path, {"task": "c", "out_decision": json.dumps(raw)}
-        )
+    resultat = executer_noeud(
+        "sortie_decision", tmp_path, {"task": "c", "out_decision": json.dumps(raw)}
+    )
+    assert resultat["signals"]["decision"] == "examen"
+    assert "refus" in json.loads((tmp_path / "validation.json").read_text())
     assert not (tmp_path / "decision.json").exists()
 
 
@@ -312,13 +313,12 @@ def test_suspension_relecture(tmp_path, etat, resultat):
         "resultat": resultat,
     }
     if etat == "examen":
-        with pytest.raises(ExamenCommercial):
-            noeud(
-                "sortie_reviewer",
-                tmp_path,
-                {"task": "contact", "out_reviewer": json.dumps(revue)},
-            )
-        assert (tmp_path / "examen_commercial.json").exists()
+        raw = {"task": "contact", "out_reviewer": json.dumps(revue)}
+        assert executer_noeud("sortie_reviewer", tmp_path, raw) is None
+        assert executer_noeud("correction", tmp_path, raw)["signals"]["decision"] == "fin"
+        fin = executer_noeud("validation", tmp_path, raw)
+        assert fin["signals"]["decision"] == "examen"
+        assert "refus" in json.loads((tmp_path / "validation.json").read_text())
         return
     with pytest.raises(RevueInterrompue):
         noeud(
@@ -549,12 +549,21 @@ def test_arret_identification(tmp_path, monkeypatch, etat):
         )
         with pytest.raises(ValueError, match="hors parcours"):
             extraire_resultat(raw, "autre", "identification")
-        with pytest.raises(ValueError):
-            noeud(
-                "sortie_identification",
-                dossier,
-                {"task": task, "out_identification": raw},
+        entree = {"task": task, "out_identification": raw}
+        if etat == "examen":
+            executer_noeud("sortie_identification", dossier, entree)
+            recherche = json.dumps({
+                "parcours_id": plan["parcours_id"], "revision": 1,
+                "role": "recherche", "etat": "ok", "motif": None,
+                "resultat": {"faits": [], "incertitudes": []},
+            })
+            fin = executer_noeud(
+                "entree_decision", dossier, {"task": task, "recherche_valide": recherche}
             )
+            assert fin["signals"]["decision"] == "examen"
+            return "individuel"
+        with pytest.raises(graphes.RevueInterrompue):
+            executer_noeud("sortie_identification", dossier, entree)
         raise subprocess.CalledProcessError(1, "zeroshot")
 
     monkeypatch.setattr(graphes, "lancer", simuler)
@@ -569,7 +578,7 @@ def test_arret_identification(tmp_path, monkeypatch, etat):
         resultat = graphes.preparer(*args)
         assert "Examen humain" in resultat["refus"]
         assert "privée" not in resultat["refus"]
-        assert resultat["runs"] == ["pilote"]
+        assert resultat["runs"] == ["pilote", "individuel"]
     else:
         with pytest.raises(graphes.RevueInterrompue, match=f"Identification · {etat}"):
             graphes.preparer(*args)
@@ -634,9 +643,9 @@ def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu)
     }
     raw = {"task": "c", "recherche_valide": json.dumps(r)}
     if not attendu:
-        with pytest.raises(ValueError, match="Effectif"):
-            noeud("entree_decision", tmp_path, raw)
-        assert (tmp_path / "taille_inconnue.json").exists()
+        fin = executer_noeud("entree_decision", tmp_path, raw)
+        assert fin["signals"]["decision"] == "examen"
+        assert "Effectif" in json.loads((tmp_path / "validation.json").read_text())["refus"]
     else:
         entree = noeud("entree_decision", tmp_path, raw)
         assert json.loads(entree["valeur"])["donnees"]["taille"] == attendu

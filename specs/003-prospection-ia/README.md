@@ -26,6 +26,12 @@ L’assemblage reprend tels quels les paragraphes 1, 3 et 4. La salutation utili
 
 Le graphe individuel se termine après validation. Le service de dépôt applique les horaires et l’intervalle de la campagne. Il prépare les brouillons sans envoi. Dans Twenty, dépliez le code du modèle après traitement pour consulter la justification. Les anciens dépôts sans décision enregistrée conservent leur affichage antérieur.
 
+## Lire le résultat dans ZeroShot
+
+Un parcours terminé avec succès peut prendre deux directions. La sortie `brouillon_valide` autorise le retour au pilotage pour dépôt. Les sorties `examen_humain_collecte`, `examen_humain_decision` et `examen_humain_redaction` écartent le contact sans dépôt. Le motif reste disponible dans Twenty. Le prochain contact suit l’intervalle prévu.
+
+Une panne, une dépendance indisponible ou une réponse invalide reste une erreur technique. La campagne se met alors en pause pour vérification.
+
 ## Maintenance
 
 Chaque fichier de modèle contient cinq blocs séparés par une ligne vide, dans l’ordre suivant.

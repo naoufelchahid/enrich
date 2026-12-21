@@ -94,6 +94,13 @@ def joindre_decision(g, runtime):
     return adapter(g), adapter(runtime)
 
 
+CONTROLES_EXAMEN = {
+    "entree_decision": "collecte",
+    "sortie_decision": "decision",
+    "validation": "redaction",
+}
+
+
 def configuration(nom, travail, approche=None):
     base = RACINE / "graphs" / ("prospection-" + nom)
     g, r = [json.loads((base / f"{k}.json").read_text()) for k in ("graph", "runtime")]
@@ -139,6 +146,29 @@ def configuration(nom, travail, approche=None):
             if isinstance(n, dict):
                 if "identification_valide" in n.get("state", {}).get("fields", {}):
                     n["state"]["fields"]["identification_valide"]["required"] = True
+                nom_noeud = n.get("name", "")
+                if n.get("kind") == "step" and nom_noeud in CONTROLES_EXAMEN:
+                    n.update(
+                        kind="verifier",
+                        signals={"decision": ["continuer", "examen"]},
+                        diagnostic={"kind": "null"},
+                    )
+                controle = nom_noeud.removesuffix("_check")
+                if n.get("kind") == "choice" and controle in CONTROLES_EXAMEN:
+                    # La branche d'erreur technique existante reste prioritaire.
+                    n["branches"].append({
+                        "when": {
+                            "kind": "in",
+                            "value": {"name": controle, "source": "signal", "field": "decision"},
+                            "labels": ["examen"],
+                        },
+                        "node": {
+                            "kind": "succeed",
+                            "name": "examen_humain_" + CONTROLES_EXAMEN[controle],
+                            "output": {"kind": "null"},
+                            "bindings": [],
+                        },
+                    })
                 if n.get("name") == "after_validation":
                     n["children"] = [
                         {
@@ -323,16 +353,6 @@ def preparer(settings, ligne, plan, maintenant):
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
-            if (d / "examen_commercial.json").exists():
-                return {
-                    "refus": json.loads((d / "examen_commercial.json").read_text()),
-                    "runs": [pilote],
-                }
-            if (d / "taille_inconnue.json").exists():
-                return {"refus": TAILLE_INCONNUE, "runs": [pilote]}
-            examen = d / "identite_a_verifier.json"
-            if examen.exists():
-                return {"refus": json.loads(examen.read_text()), "runs": [pilote]}
             incident = d / "revue_interrompue.json"
             if incident.exists():
                 raise RevueInterrompue(json.loads(incident.read_text())) from None
@@ -348,6 +368,9 @@ def preparer(settings, ligne, plan, maintenant):
                 logging.getLogger(__name__).warning(
                     "Trace Tool Correctness indisponible pour %s", parcours
                 )
+        validation = json.loads((d / "validation.json").read_text())
+        if validation.get("refus"):
+            return {**validation, "runs": [pilote, individuel]}
         retour = lancer("pilotage", d, "retour")
         resultat = json.loads((d / "termine.json").read_text())
         return {**resultat, "runs": [pilote, individuel, retour]}
@@ -491,8 +514,10 @@ def noeud(nom, d, raw):
         raise ValueError("Identité")
 
     def refuser(motif):
-        garder("examen_commercial", motif)
-        raise ExamenCommercial(motif)
+        garder("validation", {"refus": motif})
+        if nom in CONTROLES_EXAMEN or nom == "sortie_identification":
+            return sortie("examen")
+        return None
 
     if nom.startswith("entree_"):
         role = nom[7:]
@@ -515,18 +540,19 @@ def noeud(nom, d, raw):
                     avec_effectif=inconnu,
                 )
             except ExamenCommercial as exc:
-                refuser(str(exc))
+                return refuser(str(exc))
             except RevueInterrompue as exc:
                 garder("revue_interrompue", str(exc))
                 raise
+            if (d / "validation.json").exists():
+                return sortie("examen")
             taille = (
                 segment_recherche(recherche)
                 if inconnu
                 else segmenter(fiche.get("effectif"))
             )
             if inconnu and not taille:
-                garder("taille_inconnue", True)
-                raise ValueError(TAILLE_INCONNUE)
+                return refuser(TAILLE_INCONNUE)
             identite = lire("identification")
             faits = [x.strip()[:320] for x in recherche["faits"] if x.strip()][:3]
             impose = fiche.get("axe_impose")
@@ -571,11 +597,8 @@ def noeud(nom, d, raw):
         except CollecteInterrompue:
             garder("collecte_interrompue", role)
             raise
-        except IdentiteAVerifier as exc:
-            garder("identite_a_verifier", str(exc))
-            raise
-        except ExamenCommercial as exc:
-            refuser(str(exc))
+        except (IdentiteAVerifier, ExamenCommercial) as exc:
+            return refuser(str(exc))
         except RevueInterrompue as exc:
             garder("revue_interrompue", str(exc))
             raise
@@ -593,7 +616,7 @@ def noeud(nom, d, raw):
                 or not v["intention"].strip()
                 or re.search(r"https?://|www\.", v["secteur"] + " " + v["intention"], re.I)
             ):
-                refuser(
+                return refuser(
                     "Examen humain · Axe, modèle ou intention sectorielle incompatible."
                 )
             v["angle"] = next(k for k, a in AXES.items() if a == v["axe"])
@@ -660,12 +683,16 @@ def noeud(nom, d, raw):
     if nom == "auteur":
         return signal("writer" if lire("tour") % 2 == 0 else "reviewer")
     if nom == "correction":
+        if (d / "validation.json").exists():
+            return signal("fin")
         n = lire("tour") + 1
         garder("tour", n)
         if n % 2 == 0 and (lire("reviewer")["accepte"] or n >= 6):
             return signal("fin")
         return signal("continuer")
     if nom == "validation":
+        if (d / "validation.json").exists():
+            return sortie("examen")
         v = (
             lire("writer")
             if lire("reviewer")["accepte"]
@@ -686,5 +713,18 @@ def noeud(nom, d, raw):
     raise ValueError(nom)
 
 
+def executer_noeud(nom, dossier, raw):
+    resultat = noeud(nom, dossier, raw)
+    if nom not in CONTROLES_EXAMEN:
+        return resultat
+    fichier = dossier / "validation.json"
+    examen = fichier.exists() and json.loads(fichier.read_text()).get("refus")
+    return {
+        "output": resultat,
+        "signals": {"decision": "examen" if examen else "continuer"},
+        "diagnostic": None,
+    }
+
+
 if __name__ == "__main__":
-    print(encoder(noeud(sys.argv[1], Path(sys.argv[2]), json.load(sys.stdin))))
+    print(encoder(executer_noeud(sys.argv[1], Path(sys.argv[2]), json.load(sys.stdin))))
