@@ -21,7 +21,7 @@ from enrich.storage import Store
 def banc(tmp_path, monkeypatch):
     store = Store(tmp_path / "test.sqlite")
     Journal(store)
-    settings = SimpleNamespace(data_dir=tmp_path, workspace_id="w")
+    settings = SimpleNamespace(data_dir=tmp_path, workspace_id="w", account_id="m")
     ids = [str(i) for i in range(25)]
     rows = []
     with store.transaction() as db:
@@ -411,35 +411,37 @@ def test_aucun_deuxieme_depot_si_confirmation_absente(banc, monkeypatch):
 
 
 @pytest.mark.parametrize("perime", [False, True])
-def test_validation_humaine_differee(banc, monkeypatch, catalogue_test, perime):
+def test_validation_humaine_differee(
+    banc, monkeypatch, catalogue_test, perime, tmp_path
+):
     plan, tick, appels = banc
     versions = [
-        dict(
-            objet="Objet 0",
-            corps="Bonjour,\n\n" + "\n\n".join(blocs),
-            decision=dict(
-                combinaison=cle,
-                angle="petite",
-                axe="formation",
-                pattern="P1",
-                justification="test",
-            ),
-            erreurs=[] if i == 0 else ["format"],
-        )
+        {
+            "objet": "Objet 0",
+            "corps": "Bonjour,\n\n" + "\n\n".join(blocs),
+            "decision": {
+                "combinaison": cle,
+                "angle": "petite",
+                "axe": "formation",
+                "pattern": "P1",
+                "justification": "test",
+            },
+            "erreurs": [] if i == 0 else ["format"],
+        }
         for i, (cle, blocs) in enumerate(catalogue_test["mails"].items())
     ]
 
     def rejet(*args):
-        return dict(
-            refus="Examen humain · trois versions refusées",
-            runs=["p", "i"],
-            examen=dict(
-                objet="Objet 0",
-                corps=versions[-1]["corps"],
-                motifs=[["ton"], ["format"]],
-                versions=versions,
-            ),
-        )
+        return {
+            "refus": "Examen humain · trois versions refusées",
+            "runs": ["p", "i"],
+            "examen": {
+                "objet": "Objet 0",
+                "corps": versions[-1]["corps"],
+                "motifs": [["ton"], ["format"]],
+                "versions": versions,
+            },
+        }
 
     monkeypatch.setattr(depot, "preparer", rejet)
     plan("demarrer", selection=["0"])
@@ -451,6 +453,11 @@ def test_validation_humaine_differee(banc, monkeypatch, catalogue_test, perime):
     r = plan("valider", 2, cible="0", numero=1)
     assert not r["actif"] and r["options"]["choix"] == ["0"]
     assert r["lignes"][0]["approuvee"] == 1
+    with Store(tmp_path / "test.sqlite").transaction() as db:
+        rows = db.execute(
+            "SELECT compte,action,numero,combinaison,length(empreinte_texte) FROM decisions_brouillons"
+        ).fetchall()
+        assert [tuple(r) for r in rows] == [("m", "valider", 1, "P1-A-A", 64)]
     monkeypatch.setattr(depot, "preparer", lambda *_: pytest.fail("réécriture"))
     monkeypatch.setattr(
         depot, "deposer", lambda resultat, dossier: appels.append(resultat["corps"])

@@ -1,5 +1,7 @@
 # Prospection en mode brouillon
 
+[Revue de production et mode opératoire de validation humaine](revue-production.md)
+
 Dans Twenty, choisissez une campagne et cochez les contacts. En mode Auto, la taille affichée est indicative. La décision tient compte de la fonction et des faits recueillis. Un choix manuel impose l’axe à tous les contacts de la même entreprise. Le choix du modèle reste individuel.
 
 | Taille indicative | Axe | Modèles |

@@ -394,13 +394,36 @@ def remettre_en_file(db, settings, cmd, droits, lot, e):
     ):
         raise Conflit()
     if cmd.mode == "valider":
-        version_autorisee(settings.data_dir, e, fiche, cmd.numero)
+        version = version_autorisee(settings.data_dir, e, fiche, cmd.numero)
         e.approbations[p] = cmd.numero
     else:
         e.examens.pop(p, None)
         e.approbations.pop(p, None)
         e.decisions.pop(p, None)
         e.angles.pop(p, None)
+    db.execute("""CREATE TABLE IF NOT EXISTS decisions_brouillons(
+        espace TEXT NOT NULL, horodatage TEXT NOT NULL, compte TEXT NOT NULL,
+        contact TEXT NOT NULL, action TEXT NOT NULL, version_plan INTEGER NOT NULL,
+        motif TEXT NOT NULL, numero INTEGER, combinaison TEXT, empreinte_texte TEXT)""")
+    db.execute(
+        """INSERT INTO decisions_brouillons
+        (espace,horodatage,compte,contact,action,version_plan,motif,numero,combinaison,empreinte_texte)
+        VALUES(?,?,?,?,?,?,?,?,?,?)""",
+        (
+            settings.workspace_id,
+            datetime.now(UTC).isoformat(),
+            settings.account_id,
+            p,
+            cmd.mode,
+            e.version,
+            e.refus[p],
+            cmd.numero,
+            version.decision["combinaison"] if cmd.numero else None,
+            sha256((version.objet + "\n" + version.corps).encode()).hexdigest()
+            if cmd.numero
+            else None,
+        ),
+    )
     del e.refus[p]
     e.options.choix.append(p)
     e.empreintes[p] = empreinte(fiche)
@@ -455,7 +478,7 @@ def piloter(db, settings, cmd, droits, lot):
         if id in e.approbations:
             ligne["approuvee"] = e.approbations[id]
         if (
-            id in e.refus
+            e.refus.get(id, "").startswith("Examen humain")
             and id in e.examens
             and e.examens[id].empreinte
             in (

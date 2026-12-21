@@ -534,3 +534,16 @@
   font-size: 13px;
   color: var(--draft-quiet);
 }
+@media (min-width: 1024px) {
+  .prospect-drafts .draft-segment {
+    width: 11rem;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .prospect-drafts .draft-contacts td:last-child:not([colspan]) {
+    width: 25%;
+  }
+  .draft-contacts td[colspan] {
+    width: auto;
+  }
+}
