@@ -1,25 +1,25 @@
 P1|Comprendre les mécanismes
 Consommer l’IA ou la maîtriser ?
 Qu’est-ce qui distingue la consommation de l’IA d’un usage expert ? Savoir comment l’IA construit une réponse et ce qui la rend pertinente.
-Contexte Lab forme vos équipes à choisir les connaissances, les méthodes métier et les outils à mobiliser. Vous repartez avec une sélection d’usages de l’IA à tester en priorité.
+J’accompagne vos équipes dans le choix des connaissances, des méthodes métier et des outils à mobiliser. Vous repartez avec une sélection d’usages de l’IA à tester en priorité.
 Je vous propose un appel de 15 minutes pour identifier les compétences à développer en priorité.
 
 P2|Le rôle du contexte
 Même question, deux réponses différentes
 Deux personnes posent la même question au même outil d’IA. L’une obtient une réponse banale, l’autre une analyse utile. D’où vient cet écart ?
-Chez Contexte Lab, vos équipes apprennent à repérer le contexte qui manque à l’IA et à choisir ses sources. Nous définissons ensemble les informations à fournir à l’IA pour chaque usage retenu.
+J’accompagne vos équipes pour repérer ce qui manque à l’IA et choisir les sources pertinentes. Nous définissons ensemble les informations à fournir à l’IA pour chaque usage retenu.
 Auriez-vous 15 minutes pour échanger sur les bases à maîtriser ?
 
 P3|Transmettre une méthode
 Comment transmettre votre savoir-faire à l’IA ?
 Un professionnel expérimenté sait quelles informations chercher et dans quel ordre les examiner. Comment apprendre à l’IA à suivre son raisonnement ?
-Contexte Lab forme vos collaborateurs à expliciter leurs méthodes et à tester les réponses de l’IA avec les outils du métier. Ensemble, nous précisons quelles étapes confier à l’IA et lesquelles garder sous contrôle humain.
+J’accompagne vos collaborateurs pour décrire leurs méthodes et tester les réponses de l’IA avec leurs outils métier. Ensemble, nous précisons quelles étapes confier à l’IA et lesquelles garder sous contrôle humain.
 Je vous propose un échange de 15 minutes pour choisir une première compétence à transmettre.
 
 P4|Fiabilité des réponses
 D’où viennent les chiffres de l’IA ?
 Quand l’IA donne un chiffre précis, comment savoir si elle l’a estimé ou si elle a utilisé un outil de calcul ?
-Avec Contexte Lab, vos équipes apprennent à retracer les sources d’une réponse et à vérifier la méthode employée. Nous établissons ensemble les contrôles à effectuer avant de retenir un résultat.
+J’accompagne vos équipes pour retrouver les sources d’une réponse et vérifier la méthode employée. Nous établissons ensemble les contrôles à effectuer avant de retenir un résultat.
 Auriez-vous 15 minutes pour discuter des vérifications à enseigner en priorité ?
 
 M1|Différenciation
