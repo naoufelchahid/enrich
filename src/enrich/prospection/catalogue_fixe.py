@@ -19,7 +19,7 @@ VARIANTES = {
 
 
 class Choix(Ferme):
-    combinaison: str = Field(pattern=r"^SEC[0-9]{2}-[PMG][1-5]-[ABC]$")
+    combinaison: str = Field(pattern=r"^SEC[0-9]{2}-(?:P[1-4]|[MG][1-5])-[ABC]$")
     justification: str = Field(min_length=1, max_length=240)
 
 

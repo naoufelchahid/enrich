@@ -40,7 +40,7 @@ class Identification(Ferme):
 
 class DecisionEditoriale(Ferme):
     axe: Literal["formation", "transformation", "collectif"]
-    pattern: str = Field(pattern="^[PMG][1-5]$")
+    pattern: str = Field(pattern="^(?:P[1-4]|[MG][1-5])$")
     secteur: str = Field(max_length=100)
     ligne_directrice: str = Field(pattern="^[FTS][1-5]$")
     intention: str = Field(min_length=1, max_length=280)
@@ -115,7 +115,7 @@ def piece(repo, commit, nom):
 def bibliotheque(repo, commit):
     catalogue = {}
     for prefixe in PREFIXES.values():
-        for n in range(1, 6):
+        for n in range(1, 5 if prefixe == "P" else 6):
             code = f"{prefixe}{n}"
             signal, objet, p1, p3, p4 = piece(repo, commit, f"patterns/{code}").split(
                 "\n\n"

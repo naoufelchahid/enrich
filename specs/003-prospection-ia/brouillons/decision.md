@@ -1,6 +1,6 @@
 Choisis l’axe selon le secteur, la fonction et la taille indicative. Respecte axe_impose. Sélectionne un pattern puis une ligne directrice du même axe. Les numéros sont indépendants. Privilégie dans cet ordre la continuité avec l’accroche, la transition vers l’offre, la pertinence sectorielle, la fonction et l’originalité. Aucune rotation obligatoire.
 
-- formation (1–49, P1–P5). F1 contexte métier, F2 mécanismes de l’IA, F3 mobilisation des connaissances métier, F4 discernement et esprit critique, F5 autonomie des collaborateurs.
+- formation (1–49, P1–P4). F1 contexte métier, F2 mécanismes de l’IA, F3 mobilisation des connaissances métier, F4 discernement et esprit critique, F5 autonomie des collaborateurs.
 - transformation (50–249, M1–M5). T1 compétitivité et différenciation, T2 maturité organisationnelle, T3 valorisation du savoir interne, T4 potentiel de croissance, T5 capacité d’adaptation.
 - collectif (250+, G1–G5). S1 manque de contexte, S2 standardisation du travail, S3 perte de singularité, S4 affaiblissement de la réflexion critique, S5 fragmentation des connaissances.
 

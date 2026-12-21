@@ -143,7 +143,7 @@ def test_sorties_hors_contrat_bloquees():
 
 
 @pytest.mark.parametrize(
-    "code", [f"{lettre}{n}" for lettre in "PMG" for n in range(1, 6)]
+    "code", [f"{lettre}{n}" for lettre in "PMG" for n in range(1, 5 if lettre == "P" else 6)]
 )
 def test_parcours_cinq_agents_et_relecture(tmp_path, code):
     configuration("individuelle", tmp_path, "petite")
@@ -202,7 +202,7 @@ def test_parcours_cinq_agents_et_relecture(tmp_path, code):
     req = entree(
         "decision", recherche_valide=reponse("recherche", faits=faits, incertitudes=[])
     )
-    assert len(req["patterns"]) == 15 and "privé" not in str(req)
+    assert len(req["patterns"]) == 14 and "P5" not in req["patterns"] and "privé" not in str(req)
     axe = {"P": "formation", "M": "transformation", "G": "collectif"}[code[0]]
     # La ligne directrice est choisie indépendamment du numéro du modèle.
     ligne = {"P": "F", "M": "T", "G": "S"}[code[0]] + str(int(code[1]) % 5 + 1)

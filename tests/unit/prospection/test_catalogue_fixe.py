@@ -20,7 +20,8 @@ def catalogue():
 
 
 def test_toutes_les_combinaisons(catalogue):
-    assert len(catalogue["mails"]) == 720
+    assert "P5" not in catalogue["modeles"]
+    assert len(catalogue["mails"]) == 672
     assert len(set(catalogue["mails"].values())) == 144
     for cle, texte in catalogue["mails"].items():
         code = cle.split("-")[1]

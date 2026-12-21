@@ -22,12 +22,6 @@ Quand l’IA donne un chiffre précis, comment savoir si elle l’a estimé ou s
 Avec Contexte Lab, vos équipes apprennent à retracer les sources d’une réponse et à vérifier la méthode employée. Ensemble, nous inscrivons ces pratiques dans votre feuille de route.
 Auriez-vous 15 minutes pour discuter des vérifications à enseigner en priorité ?
 
-P5|Apprendre entre collègues
-Que transmettre à une nouvelle recrue ?
-Si une nouvelle recrue utilisait l’IA dès son premier jour, quel réflexe un collègue expérimenté voudrait-il lui enseigner ?
-Contexte Lab forme vos collaborateurs à confronter les réponses de l’IA à leur expérience. Nous retenons les pratiques que chacun peut transmettre pour construire votre feuille de route.
-Un échange de 15 minutes vous conviendrait-il pour identifier les premiers apprentissages utiles ?
-
 M1|Différenciation
 Quand tous vos concurrents auront l’IA
 Si demain vos concurrents disposent des mêmes outils d’IA que vous, sur quoi reposera encore votre avantage concurrentiel ?
