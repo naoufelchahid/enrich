@@ -1,9 +1,9 @@
-P1|Comprendre les mécanismes|Consommation,Fiabilité,Dossier délicat|Usages prioritaires,Évaluation,Pratique métier
+P1|Comprendre les mécanismes|Consommation,Fiabilité,Dossier délicat|Usage réfléchi,Évaluation,Pratique métier
 Consommer l’IA ou la maîtriser ?
 Qu’est-ce qui distingue la consommation de l’IA d’un usage expert ? Savoir comment l’IA construit une réponse et ce qui la rend pertinente.
 On peut consommer des réponses de l’IA tous les jours sans savoir ce qui les rend fiables. Où commence la maîtrise ?
 Si l’IA devait donner un avis sur un dossier délicat, sauriez-vous quelles connaissances et quels outils mettre à sa disposition ?
-J’accompagne vos équipes dans le choix des connaissances, des méthodes métier et des outils à mobiliser. Vous repartez avec une sélection d’usages de l’IA à tester en priorité.
+J’accompagne vos équipes dans le choix des connaissances, des méthodes métier et des outils à mobiliser. Elles acquièrent ainsi les bases nécessaires pour évaluer les réponses de l’IA et les utiliser avec discernement.
 J’accompagne vos équipes pour comprendre comment l’IA construit une réponse. Nous choisissons ensuite un premier usage et les critères qui permettront de le juger.
 J’accompagne vos équipes sur des cas de leur métier. Elles apprennent à choisir les informations à fournir à l’IA et les outils à lui faire utiliser.
 Je vous propose un appel de 15 minutes pour identifier les compétences à développer en priorité.
