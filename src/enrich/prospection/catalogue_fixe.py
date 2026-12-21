@@ -34,18 +34,25 @@ def catalogue_fixe(repo, commit):
     modeles, secteurs, mails = {}, {}, {}
     for entete, objet, p1, p3, p4 in blocs("modeles"):
         code, titre = entete.split("|")
-        modeles[code] = dict(titre=titre, objet=objet, p1=p1, p3=p3, p4=p4)
+        modeles[code] = {"titre": titre, "objet": objet, "p1": p1, "p3": p3, "p4": p4}
     for entete, *paragraphes in blocs("secteurs"):
         cle, nom, alias = entete.split("|")
-        secteurs[cle] = dict(nom=nom, alias=alias.split(",") if alias else [])
+        secteurs[cle] = {"nom": nom, "alias": alias.split(",") if alias else []}
         if len(paragraphes) != 9:
             raise ValueError(cle)
         for code in modeles:
             i = "PMG".index(code[0]) * 3
-            for lettre, p2 in zip("ABC", paragraphes[i:i + 3], strict=True):
+            for lettre, p2 in zip("ABC", paragraphes[i : i + 3], strict=True):
                 mails[f"{cle}-{code}-{lettre}"] = p2
-    catalogue = dict(modeles=modeles, secteurs=secteurs, mails=mails, variantes=VARIANTES)
-    revision = hashlib.sha256(json.dumps(catalogue, sort_keys=True).encode()).hexdigest()
+    catalogue = {
+        "modeles": modeles,
+        "secteurs": secteurs,
+        "mails": mails,
+        "variantes": VARIANTES,
+    }
+    revision = hashlib.sha256(
+        json.dumps(catalogue, sort_keys=True).encode()
+    ).hexdigest()
     return dict(catalogue, revision=revision)
 
 
@@ -65,10 +72,10 @@ def valider_selection(catalogue, selection):
 def proposer(catalogue, secteur, impose, exclus):
     noms = catalogue["secteurs"]
     connus = {
-        k for k, v in noms.items()
-        if (secteur or "").strip().casefold() in {
-            a.casefold() for a in [v["nom"], *v["alias"]]
-        }
+        k
+        for k, v in noms.items()
+        if (secteur or "").strip().casefold()
+        in {a.casefold() for a in [v["nom"], *v["alias"]]}
     }
     options = {}
     for cle, texte in catalogue["mails"].items():
@@ -95,7 +102,9 @@ def boucle_fixe(g, runtime):
     cycle = boucle["body"]
     _, roles, correction = cycle["children"]
     if (ouvrir["name"], roles["name"], correction["name"]) != (
-        "ouvrir", "role_redaction", "correction"
+        "ouvrir",
+        "role_redaction",
+        "correction",
     ):
         raise ValueError("Structure incompatible avec la sélection sectorielle")
     ouvrir.update(name="writer", worker="writer.script@1")

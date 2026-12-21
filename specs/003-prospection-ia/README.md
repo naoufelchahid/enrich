@@ -10,7 +10,19 @@ Dans Twenty, choisissez une campagne et cochez les contacts. En mode Auto, la ta
 
 Sans effectif exploitable ni choix manuel, la [recherche d’effectif](brouillons/effectif.md) complète la recherche habituelle. Une taille encore indéterminée nécessite une vérification. La répartition des modèles n’est soumise à aucun quota de diversité.
 
-## Parcours d’un contact
+## Comparer et activer les mails figés
+
+Ouvrir le [comparateur local](http://127.0.0.1:18747/). Pour le redémarrer depuis la racine du dépôt, utiliser `.venv/bin/python -m enrich.prospection.comparateur_sectoriel`. Le service écoute uniquement sur la machine locale.
+
+1. Choisir le secteur, l’axe et le modèle. Les trois colonnes présentent le même objet, la même accroche, la même offre et la même invitation. Seul le deuxième paragraphe varie.
+2. Choisir les versions complètes à conserver. Les choix provisoires restent dans le navigateur. Prévoir plusieurs choix par secteur et par axe pour permettre une seconde proposition. Le secteur transversal offre des variantes de repli.
+3. Ouvrir **Ma sélection**, relire les choix et cliquer sur **Activer la sélection**. Cette action remplace la liste active lorsque la campagne est arrêtée. Elle ne lance aucun parcours.
+
+L’activation écrit les identifiants et l’empreinte du catalogue dans `selection-active.json` du répertoire de données Enrich. Une modification des textes impose une nouvelle validation. Sans fichier actif, le parcours initial reste en place. Une sélection active sans combinaison adaptée donne lieu à un examen humain.
+
+Le [décideur](brouillons/decision_fixe.md) choisit parmi les combinaisons autorisées. Chaque identifiant associe un secteur, un [modèle](selection/modeles.txt) et une variante de [paragraphe sectoriel](selection/secteurs.txt). Les secteurs correspondent à trois groupes de trois lignes par bloc, dans l’ordre formation, transformation et Shadow IA. Le Writer assemble les textes à l’identique et personnalise la salutation selon les données vérifiées. Cette étape utilise un script, sans appel à un modèle. Humanizer intervient lors de la préparation des textes uniquement. Après un refus du [Reviewer](brouillons/reviewer_fixe.md), le décideur reçoit le motif et choisit une autre combinaison. Les choix déjà refusés sont exclus pour ce contact. Trois essais maximum.
+
+## Parcours initial avant activation
 
 Les cinq agents reçoivent les [règles communes](brouillons/commun.md), leur consigne et un schéma de réponse. Les deux premières lectures se font en parallèle.
 

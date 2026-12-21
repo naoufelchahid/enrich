@@ -11,6 +11,13 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .brouillons import TAILLE_INCONNUE, segmenter
+from .catalogue_fixe import (
+    ACTIF,
+    boucle_fixe,
+    catalogue_fixe,
+    proposer,
+    valider_selection,
+)
 from .journal import encoder
 from .linkedin_brouillons import tentatives_epuisees
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
@@ -27,7 +34,6 @@ from .ressources_brouillons import (
     instructions_brouillons,
     version,
 )
-from .catalogue_fixe import ACTIF, boucle_fixe, catalogue_fixe, proposer, valider_selection
 from .traces_outils import noter, publier
 
 RACINE = Path(__file__).resolve().parents[3]
@@ -680,7 +686,7 @@ def noeud(nom, d, raw):
                 or fiche.get("axe_impose") not in (None, v["axe"])
                 or not v["ligne_directrice"].startswith(LIGNES[v["axe"]])
                 or not v["intention"].strip()
-                or re.search(r"https?://|www\.", v["secteur"] + " " + v["intention"], re.I)
+                or re.search(r"https?://|www\.", v["secteur"] + " " + v["intention"], re.IGNORECASE)
             ):
                 return refuser(
                     "Examen humain · Axe, modèle ou intention sectorielle incompatible."
