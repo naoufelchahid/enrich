@@ -15,6 +15,7 @@ from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     ANGLES,
     EntreeBrouillon,
+    IdentiteAVerifier,
     RevueInterrompue,
     extraire_resultat,
     instructions_brouillons,
@@ -238,6 +239,9 @@ def preparer(settings, ligne, plan, maintenant):
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
+            examen = d / "identite_a_verifier.json"
+            if examen.exists():
+                return {"refus": json.loads(examen.read_text()), "runs": [pilote]}
             if (d / "angle_incompatible.json").exists():
                 raise RevueInterrompue(
                     "Angle incompatible avec l’approche choisie. Aucun dépôt pour ce contact."
@@ -398,6 +402,9 @@ def noeud(nom, d, raw):
             raise
         try:
             v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
+        except IdentiteAVerifier as exc:
+            garder("identite_a_verifier", str(exc))
+            raise
         except RevueInterrompue as exc:
             garder("revue_interrompue", str(exc))
             raise

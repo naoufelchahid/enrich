@@ -502,3 +502,54 @@ def test_quatre_paragraphes_distincts_apres_salutation():
         assert verifier_redaction(
             "Productivité et croissance", invalide, "transformation"
         )
+
+
+@pytest.mark.parametrize("etat", ["examen", "attente", "panne"])
+def test_arret_identification(tmp_path, monkeypatch, etat):
+    import subprocess
+    from types import SimpleNamespace
+
+    from enrich.prospection import graphes_brouillons as graphes
+
+    def simuler(nom, dossier, task, **kwargs):
+        plan = json.loads((dossier / "plan.json").read_text())
+        if nom == "pilotage":
+            assert task == "debut"
+            (dossier / "prise.json").write_text(json.dumps(plan["fiche"]))
+            return "pilote"
+        raw = json.dumps(
+            {
+                "parcours_id": plan["parcours_id"],
+                "revision": 1,
+                "role": "identification",
+                "etat": etat,
+                "motif": "Information privée",
+                "resultat": None,
+            }
+        )
+        with pytest.raises(ValueError, match="hors parcours"):
+            extraire_resultat(raw, "autre", "identification")
+        with pytest.raises(ValueError):
+            noeud(
+                "sortie_identification",
+                dossier,
+                {"task": task, "out_identification": raw},
+            )
+        raise subprocess.CalledProcessError(1, "zeroshot")
+
+    monkeypatch.setattr(graphes, "lancer", simuler)
+    monkeypatch.setattr(graphes, "publier", lambda *_: None)
+    args = (
+        SimpleNamespace(data_dir=tmp_path),
+        {"id": "contact"},
+        SimpleNamespace(model_dump=dict, approche="transformation"),
+        datetime.fromisoformat("2026-12-21T09:10:00Z"),
+    )
+    if etat == "examen":
+        resultat = graphes.preparer(*args)
+        assert "Examen humain" in resultat["refus"]
+        assert "privée" not in resultat["refus"]
+        assert resultat["runs"] == ["pilote"]
+    else:
+        with pytest.raises(graphes.RevueInterrompue, match=f"Identification · {etat}"):
+            graphes.preparer(*args)

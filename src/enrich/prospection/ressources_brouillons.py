@@ -144,6 +144,10 @@ def instructions_brouillons(repo, approche: Approche | None = None):
     return instructions
 
 
+class IdentiteAVerifier(ValueError):
+    """La fiche seule nécessite un examen humain."""
+
+
 class RevueInterrompue(ValueError):
     """Motif de suspension de la relecture destiné à Twenty."""
 
@@ -158,6 +162,16 @@ def extraire_resultat(raw, parcours_id, role):
         reponse = SortieBrouillon[RESULTATS[role]].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")
+    if role == "identification" and reponse.etat != "ok":
+        if reponse.etat == "examen" and reponse.resultat is None:
+            raise IdentiteAVerifier(
+                "Examen humain · Vérifiez l’identité, l’entreprise et le poste "
+                "actuels dans Twenty et LinkedIn avant toute prospection."
+            )
+        raise RevueInterrompue(
+            f"Identification · {reponse.etat} · Vérifiez la lecture du profil "
+            "avant de reprendre."
+        )
     if role == "reviewer" and reponse.etat != "ok":
         motif = " ".join(reponse.motif.split())[:400]
         raise RevueInterrompue(f"Relecture · {reponse.etat} · {motif}")

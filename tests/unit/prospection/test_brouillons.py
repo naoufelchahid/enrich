@@ -252,3 +252,22 @@ def test_choix_approche_obligatoire_uniquement_au_lancement(banc):
     assert appels == ["saveDraft"]
     pause = plan("pause", etat["version"])
     assert pause["options"]["approche"] == "operationnelle"
+
+
+def test_examen_identification_sans_angle(banc, monkeypatch):
+    plan, tick, appels = banc
+    plan("demarrer")
+
+    def examiner(*args):
+        return {"refus": "Examen humain · Identification", "runs": ["pilote"]}
+
+    monkeypatch.setattr(depot, "preparer", examiner)
+    tick(0)
+    tick(599)
+    etat = plan("lire")
+    assert etat["actif"] and not etat["incident"]
+    assert etat["lignes"][0]["motif"] == "Examen humain · Identification"
+    assert len(etat["options"]["choix"]) == 24
+    tick(600)
+    assert len(plan("lire")["options"]["choix"]) == 23
+    assert not appels

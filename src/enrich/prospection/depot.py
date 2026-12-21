@@ -24,7 +24,6 @@ from .graphes_brouillons import preparer
 from .outils_brouillons import CollecteInterrompue
 from .ressources_brouillons import RevueInterrompue
 
-
 SIGNATURE = (
     "Chahid Naoufel\n"
     "Consultant en transformation digitale, Data et IA\n"
@@ -190,7 +189,8 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
             return
         if resultat:
             e.traces[id] = resultat["runs"]
-            e.angles[id] = resultat["angle"]
+            if "angle" in resultat:
+                e.angles[id] = resultat["angle"]
         refus = refus or motif(db, e, l)
         if refus:
             e.dernier = horloge().timestamp()
