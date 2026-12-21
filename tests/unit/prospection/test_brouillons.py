@@ -65,9 +65,14 @@ def banc(tmp_path, monkeypatch):
         assert args == {
             "from": BOITE,
             "subject": "Objet " + str(len(appels)),
-            "body": "Corps",
+            "body": (
+                "Corps\n\n-- \nChahid Naoufel\n"
+                "Consultant en transformation digitale, Data et IA\n"
+                "Contexte Lab\n+212 7 64 47 69 26\ncontextelab.ma\n"
+                "n.chahid@contextelab.ma\nlinkedin.com/in/naoufel-chahid"
+            ),
             "isHtml": False,
-            "includeSignature": True,
+            "includeSignature": False,
         }
         appels.append(nom)
         return {"success": True, "folderPath": "drafts"}

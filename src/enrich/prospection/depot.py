@@ -25,6 +25,17 @@ from .outils_brouillons import CollecteInterrompue
 from .ressources_brouillons import RevueInterrompue
 
 
+SIGNATURE = (
+    "Chahid Naoufel\n"
+    "Consultant en transformation digitale, Data et IA\n"
+    "Contexte Lab\n"
+    "+212 7 64 47 69 26\n"
+    "contextelab.ma\n"
+    f"{BOITE}\n"
+    "linkedin.com/in/naoufel-chahid"
+)
+
+
 def thunderbird(nom, **arguments):
     if nom not in {"listAccounts", "listFolders", "searchMessages", "saveDraft"}:
         raise ValueError()
@@ -32,6 +43,7 @@ def thunderbird(nom, **arguments):
         set(arguments) != {"from", "subject", "body", "isHtml", "includeSignature"}
         or arguments["from"] != BOITE
         or arguments["isHtml"] is not False
+        or arguments["includeSignature"] is not False
     ):
         raise ValueError()
     req = [
@@ -136,9 +148,9 @@ def deposer(l, dossier):
         **{
             "from": BOITE,
             "subject": l["objet"],
-            "body": l["corps"],
+            "body": l["corps"].rstrip() + "\n\n-- \n" + SIGNATURE,
             "isHtml": False,
-            "includeSignature": True,
+            "includeSignature": False,
         },
     )
     if r.get("success") is not True or r.get("folderPath") != dossier:
