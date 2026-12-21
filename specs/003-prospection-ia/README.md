@@ -4,7 +4,7 @@ Dans Twenty, choisissez une campagne et cochez les contacts. En mode Auto, la ta
 
 | Taille indicative | Axe | Modèles |
 | --- | --- | --- |
-| 1 à 49 personnes | Formation à l’usage expert de l’IA et feuille de route | P1 à P4 |
+| 1 à 49 personnes | Formation et mise en pratique de l’IA | P1 à P4 |
 | 50 à 249 | Maturité et transformation digitale | M1 à M5 |
 | 250 et plus | Shadow IA et adoption collective | G1 à G5 |
 

@@ -29,7 +29,7 @@ const segments = {
   petite: {
     label: "Petite",
     taille: "1–49",
-    detail: "Formation et feuille de route · Appel de 15 min",
+    detail: "Formation et mise en pratique de l’IA · Appel de 15 min",
   },
   moyenne: {
     label: "Moyenne",
