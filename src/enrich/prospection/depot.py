@@ -4,6 +4,7 @@ import fcntl
 import json
 import os
 import subprocess
+import time
 from datetime import UTC, datetime
 
 from enrich.config import Settings
@@ -19,8 +20,10 @@ from .brouillons import (
     lire,
     motif,
     prochaine,
+    version_autorisee,
 )
 from .graphes_brouillons import preparer
+from .journal import Conflit
 from .outils_brouillons import CollecteInterrompue
 from .ressources_brouillons import RevueInterrompue
 
@@ -141,7 +144,32 @@ def controler(settings, l):
     return "", dossier
 
 
+def ids_brouillons(dossier, objet):
+    resultat = thunderbird(
+        "searchMessages",
+        folderPath=dossier,
+        includeSubfolders=False,
+        query="",
+        offset=0,
+        maxResults=200,
+        sortOrder="desc",
+        dedupByMessageId=False,
+    )
+    if resultat.get("truncated"):
+        raise RuntimeError()
+    return {
+        m["id"]
+        for m in resultat["messages"]
+        if m.get("folderPath") == dossier
+        and m.get("subject") == objet
+        and BOITE in m.get("author", "").lower()
+        and not m.get("recipients")
+        and not m.get("ccList")
+    }
+
+
 def deposer(l, dossier):
+    avant = ids_brouillons(dossier, l["objet"])
     r = thunderbird(
         "saveDraft",
         **{
@@ -154,6 +182,14 @@ def deposer(l, dossier):
     )
     if r.get("success") is not True or r.get("folderPath") != dossier:
         raise RuntimeError()
+    for attente in (0, 1, 2, 4, 8):
+        time.sleep(attente)
+        nouveaux = ids_brouillons(dossier, l["objet"]) - avant
+        if len(nouveaux) == 1:
+            return
+        if nouveaux:
+            break
+    raise RuntimeError("Dépôt non confirmé dans Thunderbird")
 
 
 def passage(store, settings, horloge=lambda: datetime.now(UTC)):
@@ -179,8 +215,20 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
                     or prochaine(e, horloge()) > horloge()
                 ):
                     return
-            resultat = preparer(settings, l, e.options, horloge())
-            refus = resultat.get("refus", "")
+            if id in e.approbations:
+                try:
+                    v = version_autorisee(settings.data_dir, e, l, e.approbations[id])
+                    resultat = {
+                        **v.decision,
+                        "objet": v.objet,
+                        "corps": v.corps,
+                        "runs": e.traces.get(id, []),
+                    }
+                except Conflit:
+                    refus = "Examen humain · Version approuvée périmée. Relancez les contrôles."
+            else:
+                resultat = preparer(settings, l, e.options, horloge())
+                refus = resultat.get("refus", "")
             if not refus:
                 refus, dossier = controler(settings, l)
     with store.transaction() as db:
@@ -193,8 +241,12 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
                 e.decisions[id] = {
                     k: resultat[k]
                     for k in (
-                        "axe", "pattern", "justification",
-                        "accroche", "offre", "combinaison",
+                        "axe",
+                        "pattern",
+                        "justification",
+                        "accroche",
+                        "offre",
+                        "combinaison",
                     )
                     if k in resultat
                 }
@@ -204,6 +256,7 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
         if refus:
             e.dernier = horloge().timestamp()
             e.refus[id] = refus
+            e.approbations.pop(id, None)
             if "examen" in resultat:
                 e.examens[id] = Examen(empreinte=e.empreintes[id], **resultat["examen"])
             e.options.choix.remove(id)

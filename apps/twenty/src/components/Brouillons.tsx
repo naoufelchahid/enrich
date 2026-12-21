@@ -1,13 +1,22 @@
 import "./daisy.css";
 import "./controls.css";
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { crm } from "./campaign-client";
 
 import { MultipleChoice } from "./CampaignMultipleChoice";
 import "./campaign-form.css";
 import "./campaign-layout.css";
 
+type Reprise = { cible: string; numero?: number };
+type VersionRefusee = {
+  objet: string;
+  corps: string;
+  erreurs: string[];
+  decision: { combinaison: string; justification: string };
+};
 type Ligne = {
+  reprogrammable?: boolean;
+  approuvee?: number;
   id: string;
   nom: string;
   campagne: string;
@@ -28,7 +37,12 @@ type Ligne = {
   poste: string;
   origine: string;
   motif: string;
-  examen?: { objet: string; corps: string; motifs: string[][] };
+  examen?: {
+    objet: string;
+    corps: string;
+    motifs: string[][];
+    versions?: VersionRefusee[];
+  };
   date?: string;
   ecart?: number;
 };
@@ -92,6 +106,8 @@ const erreurs: Record<number, string> = {
 };
 const operations: Record<string, string> = {
   lire: "Actualisation",
+  valider: "Approbation",
+  reprogrammer: "Reprogrammation",
   sauver: "Enregistrement",
   demarrer: "Lancement",
   pause: "Pause",
@@ -161,8 +177,9 @@ export function Pilotage({ id }: { id?: string }) {
     [rythme, ouvrirRythme] = useState(false),
     [actualisation, demanderLecture] = useState(false),
     [retrait, demanderRetrait] = useState<string>(),
+    [revue, ouvrirRevue] = useState<string>(),
     [confirmation, confirmer] = useState(false);
-  async function action(mode: string) {
+  async function action(mode: string, reprise?: Reprise) {
     demanderLecture(false);
     demanderRetrait(undefined);
     setBusy(true);
@@ -175,14 +192,16 @@ export function Pilotage({ id }: { id?: string }) {
         donnees:
           mode === "lire"
             ? { mode }
-            : {
-                mode,
-                version: etat?.version,
-                options:
-                  mode === "pause"
-                    ? options
-                    : { ...options, approche: "segmentation" },
-              },
+            : reprise
+              ? { mode, version: etat?.version, ...reprise }
+              : {
+                  mode,
+                  version: etat?.version,
+                  options:
+                    mode === "pause"
+                      ? options
+                      : { ...options, approche: "segmentation" },
+                },
       });
       if (
         !res?.options ||
@@ -204,6 +223,19 @@ export function Pilotage({ id }: { id?: string }) {
         );
       } else {
         setOptions(res.options);
+      }
+      if (reprise) {
+        ouvrirRevue(undefined);
+        filtrer("Sélectionnés");
+        chercher("");
+        setInfo(
+          (reprise.numero
+            ? "Version " + reprise.numero + " approuvée. "
+            : "Les contrôles seront repris. ") +
+            (res.actif
+              ? "Contact ajouté en fin de file au rythme prévu."
+              : "Contact ajouté au plan. Le dépôt reste arrêté."),
+        );
       }
       if (mode === "sauver")
         setInfo("Configuration enregistrée. Le dépôt reste arrêté.");
@@ -309,6 +341,16 @@ export function Pilotage({ id }: { id?: string }) {
   const segmentDe = (l: Ligne) =>
     (l.entreprise && options?.segments?.[l.entreprise]) || l.segment;
   const inconnus = prets.filter((l) => !segmentDe(l)).length;
+  const revueBloquee =
+    busy ||
+    incertain ||
+    modifie ||
+    !!alerte ||
+    !!etat?.verrou ||
+    !!etat?.etape ||
+    !!retrait ||
+    actualisation ||
+    confirmation;
   function changerSegment(entreprise: string, valeur: string) {
     const exceptions = { ...options?.segments };
     if (valeur) exceptions[entreprise] = valeur as Segment;
@@ -619,7 +661,10 @@ export function Pilotage({ id }: { id?: string }) {
               <strong>
                 {etat.depotsJour} / {etat.options.plafond} dépôts aujourd’hui
               </strong>
-              <span>Toutes campagnes · Casablanca</span>
+              <span>
+                Historique toutes campagnes · Les suppressions dans Thunderbird
+                ne réduisent pas le quota.
+              </span>
               {etat.depotsJour >= etat.options.plafond && (
                 <b>Plafond atteint</b>
               )}
@@ -635,7 +680,8 @@ export function Pilotage({ id }: { id?: string }) {
                   {courant && " · " + courant.nom}
                 </strong>
                 <small>
-                  {prets.length} dossier(s) restant(s)
+                  {prets.length}{" "}
+                  {prets.length === 1 ? "dossier restant" : "dossiers restants"}
                   {etat.prochain &&
                     " · Prochain dossier au plus tôt le " + etat.prochain}
                   {etat.etape && " · Dernière étape observée"}
@@ -710,6 +756,13 @@ export function Pilotage({ id }: { id?: string }) {
               </div>
               {visibles.length > 0 && (
                 <>
+                  {filtre === "À vérifier" && (
+                    <p className="draft-guide">
+                      Ouvrez un dossier pour relire les versions refusées ou
+                      relancer les contrôles. Les contacts sans texte doivent
+                      repasser par le graphe.
+                    </p>
+                  )}
                   <div
                     className="draft-filters"
                     role="group"
@@ -804,115 +857,156 @@ export function Pilotage({ id }: { id?: string }) {
                 </thead>
                 <tbody>
                   {lignes.map((l) => (
-                    <tr key={l.id} style={{ borderTop: "1px solid #8996a535" }}>
-                      {!id && (
-                        <td
-                          style={{ padding: "10px 0" }}
-                          title={l.motif || "Inclure dans la campagne"}
-                        >
-                          <input
-                            className="ev-checkbox ev-checkbox-primary"
-                            type="checkbox"
-                            aria-label={"Inclure " + l.nom}
-                            aria-describedby={"statut-" + l.id}
-                            checked={selection.has(l.id)}
-                            disabled={bloque || !!l.motif || !!l.date}
-                            onChange={() =>
-                              regler({ choix: basculer(options.choix, l.id) })
-                            }
-                          />
-                        </td>
-                      )}
-                      <td>{l.nom}</td>
-                      <td>{l.poste || "—"}</td>
-                      <td>
-                        {l.societe || "—"}
-                        {l.effectif ? (
-                          <small style={{ display: "block" }}>
-                            {l.effectif} salarié(s)
-                          </small>
-                        ) : null}
-                      </td>
-                      <td>
-                        {l.date ||
-                        (l.motif && !l.tailleAVerifier) ||
-                        !l.entreprise ||
-                        id ||
-                        (etat.actif && options.approche !== "segmentation") ? (
-                          l.decision ? (
-                            <details>
-                              <summary>
-                                {l.decision.combinaison || l.decision.pattern} ·{" "}
-                                {l.decision.axe}
-                              </summary>
-                              {l.decision.accroche && l.decision.offre && (
-                                <small>
-                                  Accroche {l.decision.accroche} · Offre{" "}
-                                  {l.decision.offre}
-                                </small>
-                              )}
-                              {l.decision.justification}
-                            </details>
-                          ) : l.segmentTraite ? (
-                            segments[l.segmentTraite].label
-                          ) : (
-                            "—"
-                          )
-                        ) : (
-                          <select
-                            className="draft-segment"
-                            aria-label={
-                              "Segment de " + l.societe + " pour " + l.nom
-                            }
-                            disabled={bloque}
-                            value={options.segments?.[l.entreprise] ?? ""}
-                            onChange={(e) =>
-                              changerSegment(l.entreprise!, e.target.value)
-                            }
+                    <Fragment key={l.id}>
+                      <tr style={{ borderTop: "1px solid #8996a535" }}>
+                        {!id && (
+                          <td
+                            style={{ padding: "10px 0" }}
+                            title={l.motif || "Inclure dans la campagne"}
                           >
-                            <option value="">
-                              Auto ·{" "}
-                              {l.segment
-                                ? segments[l.segment].label
-                                : "À rechercher"}
-                            </option>
-                            {tailles.map((k) => (
-                              <option key={k} value={k}>
-                                {segments[k].label} ·{" "}
-                                {segments[k].detail.split(" · ")[0]}
-                              </option>
-                            ))}
-                          </select>
+                            <input
+                              className="ev-checkbox ev-checkbox-primary"
+                              type="checkbox"
+                              aria-label={"Inclure " + l.nom}
+                              aria-describedby={"statut-" + l.id}
+                              checked={selection.has(l.id)}
+                              disabled={bloque || !!l.motif || !!l.date}
+                              onChange={() =>
+                                regler({ choix: basculer(options.choix, l.id) })
+                              }
+                            />
+                          </td>
                         )}
-                      </td>
-                      <td id={"statut-" + l.id}>
-                        {l.date ? (
-                          <>
-                            <b className="draft-done">Déposé</b>
-                            <small>{l.date}</small>
-                          </>
-                        ) : l.motif ? (
-                          <>
-                            <b className={examen(l) ? "draft-review" : ""}>
-                              {examen(l) ? "À vérifier" : "Exclu"}
-                            </b>
-                            <small>
-                              {l.motif.replace(/^Examen humain · /, "")}
+                        <td>{l.nom}</td>
+                        <td>{l.poste || "—"}</td>
+                        <td>
+                          {l.societe || "—"}
+                          {l.effectif ? (
+                            <small style={{ display: "block" }}>
+                              {l.effectif} salarié(s)
                             </small>
-                          </>
-                        ) : courant?.id === l.id ? (
-                          etat.etape || "Prochain dossier"
-                        ) : selection.has(l.id) ? (
-                          etat.actif ? (
-                            "En attente"
+                          ) : null}
+                        </td>
+                        <td>
+                          {l.date ||
+                          (l.motif && !l.tailleAVerifier) ||
+                          !l.entreprise ||
+                          id ||
+                          (etat.actif &&
+                            options.approche !== "segmentation") ? (
+                            l.decision ? (
+                              <details>
+                                <summary>
+                                  {l.decision.combinaison || l.decision.pattern}{" "}
+                                  · {l.decision.axe}
+                                </summary>
+                                {l.decision.accroche && l.decision.offre && (
+                                  <small>
+                                    Accroche {l.decision.accroche} · Offre{" "}
+                                    {l.decision.offre}
+                                  </small>
+                                )}
+                                {l.decision.justification}
+                              </details>
+                            ) : l.segmentTraite ? (
+                              segments[l.segmentTraite].label
+                            ) : (
+                              "—"
+                            )
                           ) : (
-                            "Sélectionné"
-                          )
-                        ) : (
-                          "Disponible"
-                        )}
-                      </td>
-                    </tr>
+                            <select
+                              className="draft-segment"
+                              aria-label={
+                                "Segment de " + l.societe + " pour " + l.nom
+                              }
+                              disabled={bloque}
+                              value={options.segments?.[l.entreprise] ?? ""}
+                              onChange={(e) =>
+                                changerSegment(l.entreprise!, e.target.value)
+                              }
+                            >
+                              <option value="">
+                                Auto ·{" "}
+                                {l.segment
+                                  ? segments[l.segment].label
+                                  : "À rechercher"}
+                              </option>
+                              {tailles.map((k) => (
+                                <option key={k} value={k}>
+                                  {segments[k].label} ·{" "}
+                                  {segments[k].detail.split(" · ")[0]}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </td>
+                        <td id={"statut-" + l.id}>
+                          {l.date ? (
+                            <>
+                              <b className="draft-done">Déposé</b>
+                              <small>{l.date}</small>
+                            </>
+                          ) : l.motif ? (
+                            <>
+                              <b className={examen(l) ? "draft-review" : ""}>
+                                {examen(l) ? "À vérifier" : "Exclu"}
+                              </b>
+                              <small>
+                                {l.tailleAVerifier
+                                  ? "Effectif non vérifié. Relancez la recherche ou choisissez un segment à l’arrêt."
+                                  : l.motif.replace(/^Examen humain · /, "")}
+                              </small>
+                              {(l.reprogrammable || l.examen) && (
+                                <button
+                                  className="ev-btn ev-btn-ghost"
+                                  type="button"
+                                  aria-expanded={revue === l.id}
+                                  onClick={() =>
+                                    ouvrirRevue(
+                                      revue === l.id ? undefined : l.id,
+                                    )
+                                  }
+                                >
+                                  {revue === l.id
+                                    ? "Fermer le dossier"
+                                    : "Examiner"}
+                                </button>
+                              )}
+                            </>
+                          ) : l.approuvee ? (
+                            <b>Version {l.approuvee} approuvée · En file</b>
+                          ) : courant?.id === l.id ? (
+                            etat.etape || "Prochain dossier"
+                          ) : selection.has(l.id) ? (
+                            etat.actif ? (
+                              "En attente"
+                            ) : (
+                              "Sélectionné"
+                            )
+                          ) : (
+                            "Disponible"
+                          )}
+                        </td>
+                      </tr>
+                      {revue === l.id && (l.reprogrammable || l.examen) && (
+                        <tr>
+                          <td colSpan={id ? 5 : 6}>
+                            <Dossier
+                              key={etat.version}
+                              ligne={l}
+                              actif={etat.actif}
+                              bloque={revueBloquee}
+                              decider={(r) =>
+                                void action(
+                                  r.numero ? "valider" : "reprogrammer",
+                                  r,
+                                )
+                              }
+                            />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   ))}
                 </tbody>
               </table>
@@ -925,7 +1019,7 @@ export function Pilotage({ id }: { id?: string }) {
                       <div key={l.id}>
                         {l.nom} · {l.motif} {l.date}{" "}
                         {l.ecart ? " · " + duree(l.ecart) : ""}
-                        {l.examen && (
+                        {l.examen && !l.examen.versions?.length && (
                           <details>
                             <summary>
                               Relire la dernière version et les motifs
@@ -951,5 +1045,108 @@ export function Pilotage({ id }: { id?: string }) {
         </>
       )}
     </main>
+  );
+}
+
+function Dossier({
+  ligne,
+  actif,
+  bloque,
+  decider,
+}: {
+  ligne: Ligne;
+  actif: boolean;
+  bloque: boolean;
+  decider: (r: Reprise) => void;
+}) {
+  const [choix, choisir] = useState<number>();
+  const versions = ligne.examen?.versions;
+  return (
+    <section className="draft-dossier">
+      <strong>
+        {ligne.nom} · {ligne.societe}
+      </strong>
+      {versions?.length ? (
+        versions.map((v, i) => (
+          <details key={i}>
+            <summary>
+              Version {i + 1} · {v.decision.combinaison} · {v.objet}
+            </summary>
+            <p style={{ whiteSpace: "pre-wrap" }}>{v.corps}</p>
+            <p>
+              <b>Avis du relecteur</b> · {ligne.examen?.motifs[i]?.join(" ")}
+            </p>
+            {v.erreurs.length ? (
+              <small>
+                Contrôle de forme non satisfait. Cette version doit être
+                régénérée.
+              </small>
+            ) : (
+              ligne.reprogrammable && (
+                <button
+                  className="ev-btn"
+                  disabled={bloque}
+                  onClick={() => choisir(i + 1)}
+                >
+                  Approuver la version {i + 1}
+                </button>
+              )
+            )}
+          </details>
+        ))
+      ) : ligne.examen ? (
+        <p>
+          Ancienne version sans historique complet. Relisez-la dans « Suivi et
+          exclusions » puis relancez les contrôles.
+        </p>
+      ) : (
+        <p>
+          Aucun texte à approuver. Vérifiez la fiche dans Twenty avant de
+          relancer la recherche et l’identification.
+        </p>
+      )}
+      {ligne.reprogrammable && (
+        <button className="ev-btn" disabled={bloque} onClick={() => choisir(0)}>
+          Reprogrammer les contrôles
+        </button>
+      )}
+      {bloque && (
+        <small>
+          Terminez les modifications ou attendez la fin du traitement en cours
+          avant de décider.
+        </small>
+      )}
+      {choix !== undefined && (
+        <div role="alert" className="draft-warning">
+          <span>
+            {choix
+              ? "Utiliser la version " +
+                choix +
+                " sans réécriture après contrôle de la fiche et des antécédents."
+              : "Relancer tout le parcours. Les éventuels textes refusés seront remplacés."}{" "}
+            {actif
+              ? "Ajout en fin de file selon le rythme et le plafond actuels."
+              : "Ajout au plan sans démarrage."}{" "}
+            Brouillon uniquement.
+          </span>
+          <button className="ev-btn" onClick={() => choisir(undefined)}>
+            Annuler
+          </button>
+          <button
+            className="ev-btn ev-btn-primary"
+            disabled={bloque}
+            onClick={() =>
+              decider(
+                choix
+                  ? { cible: ligne.id, numero: choix }
+                  : { cible: ligne.id },
+              )
+            }
+          >
+            Confirmer pour {ligne.nom}
+          </button>
+        </div>
+      )}
+    </section>
   );
 }

@@ -396,6 +396,9 @@ def test_trois_refus_et_controles_de_forme(tmp_path):
     assert resultat["refus"] and "corps" not in resultat
     assert resultat["examen"]["corps"] == corps
     assert len(resultat["examen"]["motifs"]) == 3
+    versions = resultat["examen"]["versions"]
+    assert len(versions) == 3 and versions[0]["corps"] == "Bonjour ?"
+    assert all(v["erreurs"] for v in versions)
 
 
 @pytest.mark.parametrize(

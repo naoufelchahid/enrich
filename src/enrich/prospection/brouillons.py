@@ -1,5 +1,6 @@
 """Essai local isolé du Sender, de ses sélections et de son plafond."""
 
+import fcntl
 import json
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
@@ -16,6 +17,7 @@ from .catalogue_fixe import ACTIF, catalogue_fixe, valider_selection
 from .enveloppes import Ferme
 from .journal import Conflit, opposition
 from .plan import Plage, Plan, creneau
+from .ressources_brouillons import AXES, PREFIXES
 
 BOITE = "n.chahid@contextelab.ma"
 ZONE = ZoneInfo("Africa/Casablanca")
@@ -73,12 +75,23 @@ class Options(Ferme):
 
 
 class Commande(Ferme):
-    mode: Literal["lire", "sauver", "demarrer", "pause"]
+    mode: Literal["lire", "sauver", "demarrer", "pause", "valider", "reprogrammer"]
+    cible: str | None = None
+    numero: int | None = Field(default=None, ge=1, le=3, strict=True)
     version: int | None = None
     options: Options | None = None
 
     @model_validator(mode="after")
     def verifier_approche(self):
+        if self.mode in ("valider", "reprogrammer"):
+            if (
+                not self.cible
+                or self.options
+                or (self.mode == "valider") != (self.numero is not None)
+            ):
+                raise ValueError("Décision incomplète")
+        elif self.cible is not None or self.numero is not None:
+            raise ValueError("Décision inattendue")
         if self.mode == "demarrer" and (
             not self.options or self.options.approche != "segmentation"
         ):
@@ -88,7 +101,15 @@ class Commande(Ferme):
         return self
 
 
+class VersionRefusee(Ferme):
+    objet: str
+    corps: str
+    decision: dict[str, str]
+    erreurs: list[str]
+
+
 class Examen(Ferme):
+    versions: list[VersionRefusee] = Field(default_factory=list)
     empreinte: str
     objet: str
     corps: str
@@ -101,6 +122,7 @@ class Etat(Ferme):
     options: Options = Field(default_factory=Options)
     dates: dict[str, float] = Field(default_factory=dict)
     refus: dict[str, str] = Field(default_factory=dict)
+    approbations: dict[str, int] = Field(default_factory=dict)
     examens: dict[str, Examen] = Field(default_factory=dict)
     incident: str = ""
     en_cours: str = ""
@@ -234,13 +256,13 @@ def empreinte(ligne, approche="segmentation"):
     return sha256(json.dumps(ligne, sort_keys=True).encode()).hexdigest()
 
 
-def motif(db, e, l):
+def motif(db, e, l, *, ignorer_refus=False):
     p = l["id"]
     if p in e.dates:
         return "Déposé"
     if p == e.en_cours:
         return "Dépôt à vérifier"
-    if p in e.refus:
+    if not ignorer_refus and p in e.refus:
         return e.refus[p]
     if l["motif"]:
         return l["motif"]
@@ -322,9 +344,82 @@ def etape_observee(dossier, e, maintenant):
     return None
 
 
+def version_autorisee(dossier, e, fiche, numero):
+    """Seul le jugement éditorial peut être remplacé par une décision humaine."""
+    examen = e.examens.get(fiche["id"])
+    if (
+        not examen
+        or examen.empreinte != empreinte(fiche)
+        or not 1 <= numero <= len(examen.versions)
+    ):
+        raise Conflit()
+    v = examen.versions[numero - 1]
+    try:
+        cat = catalogue_fixe(Path(__file__).resolve().parents[3], "HEAD")
+        ids = valider_selection(cat, json.loads((dossier / ACTIF).read_text()))
+        cle = v.decision["combinaison"]
+        axe = AXES[v.decision["angle"]]
+        impose = e.options.segments.get(fiche.get("entreprise"))
+        if (
+            v.erreurs
+            or cle not in ids
+            or not cle.startswith(PREFIXES[axe])
+            or (impose and AXES[impose] != axe)
+            or v.objet != cat["modeles"][cle.split("-")[0]]["objet"]
+            or v.corps.split("\n\n")[1:] != cat["mails"][cle]
+        ):
+            raise Conflit()
+    except (OSError, CalledProcessError, KeyError, TypeError, ValueError) as exc:
+        raise Conflit() from exc
+    return v
+
+
+def remettre_en_file(db, settings, cmd, droits, lot, e):
+    p = cmd.cible
+    fiches = {l["id"]: l for l in lot if l["id"] in droits}
+    fiche = fiches.get(p)
+    if (
+        not fiche
+        or e.en_cours
+        or e.options.approche != "segmentation"
+        or not e.refus.get(p, "").startswith("Examen humain")
+        or fiche["origine"] not in e.options.campagnes
+        or p in e.options.choix
+        or any(
+            i not in fiches or fiches[i]["adresse"] == fiche["adresse"]
+            for i in e.options.choix
+        )
+        or motif(db, e, fiche, ignorer_refus=True)
+        or variantes_actives(settings.data_dir)["etat"] != "active"
+    ):
+        raise Conflit()
+    if cmd.mode == "valider":
+        version_autorisee(settings.data_dir, e, fiche, cmd.numero)
+        e.approbations[p] = cmd.numero
+    else:
+        e.examens.pop(p, None)
+        e.approbations.pop(p, None)
+        e.decisions.pop(p, None)
+        e.angles.pop(p, None)
+    del e.refus[p]
+    e.options.choix.append(p)
+    e.empreintes[p] = empreinte(fiche)
+    ecrire(db, settings.workspace_id, e)
+
+
 def piloter(db, settings, cmd, droits, lot):
     espace = settings.workspace_id
     e = lire(db, espace)
+    if cmd.mode in ("valider", "reprogrammer"):
+        if cmd.version != e.version:
+            raise Conflit()
+        with (settings.data_dir / "brouillons.lock").open("a") as verrou:
+            try:
+                fcntl.flock(verrou, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise Conflit() from exc
+            remettre_en_file(db, settings, cmd, droits, lot, e)
+        cmd = Commande(mode="lire")
     lignes = []
     dernier = None
     ecarts = {}
@@ -350,11 +445,27 @@ def piloter(db, settings, cmd, droits, lot):
             tailleAVerifier=e.refus.get(id) == TAILLE_INCONNUE,
         )
         ligne["motif"] = motif(db, e, l)
-        if id in e.examens and e.examens[id].empreinte in (
-            empreinte(l),
-            empreinte(l, None),
+        if e.refus.get(id, "").startswith("Examen humain") and not motif(
+            db, e, l, ignorer_refus=True
         ):
-            ligne["examen"] = e.examens[id].model_dump(exclude={"empreinte"})
+            ligne["reprogrammable"] = (
+                l["origine"] in e.options.campagnes
+                and e.options.approche == "segmentation"
+            )
+        if id in e.approbations:
+            ligne["approuvee"] = e.approbations[id]
+        if (
+            id in e.refus
+            and id in e.examens
+            and e.examens[id].empreinte
+            in (
+                empreinte(l),
+                empreinte(l, None),
+            )
+        ):
+            ligne["examen"] = e.examens[id].model_dump(
+                exclude={"empreinte"}, exclude_defaults=True
+            )
         if id in e.dates:
             ligne.update(
                 date=afficher(datetime.fromtimestamp(e.dates[id], UTC)),
@@ -401,6 +512,13 @@ def piloter(db, settings, cmd, droits, lot):
                 or len({l["adresse"] for l in fiches.values()}) != len(fiches)
             ):
                 raise Conflit("Campagne invalide ou doublon")
+            for p in list(e.approbations):
+                if p not in fiches:
+                    if p not in e.dates:
+                        e.refus[p] = "Examen humain · Version retirée du plan"
+                        del e.approbations[p]
+                elif e.empreintes[p] != empreinte(fiches[p], o.approche):
+                    raise Conflit()
             e.empreintes = {p: empreinte(l, o.approche) for p, l in fiches.items()}
             e.options = o
             e.actif = cmd.mode == "demarrer"
@@ -408,6 +526,7 @@ def piloter(db, settings, cmd, droits, lot):
                 raise Conflit()
             e.incident = ""
         ecrire(db, espace, e)
+        return piloter(db, settings, Commande(mode="lire"), droits, lot)
     opts = e.options.model_dump()
     opts["segments"] = {
         k: v

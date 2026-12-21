@@ -507,3 +507,30 @@
 .draft-structure {
   font-weight: 600;
 }
+.draft-quota strong {
+  flex-shrink: 0;
+}
+.draft-quota b {
+  white-space: nowrap;
+}
+.draft-contacts .draft-dossier {
+  padding: 14px 18px;
+  background: var(--t-background-secondary, #f2f6f4);
+  border-inline-start: 3px solid var(--draft-accent);
+  font-size: 14px;
+}
+.draft-dossier details {
+  margin-top: 4px;
+  border-bottom: 1px solid var(--draft-line);
+}
+.draft-dossier p {
+  max-width: 76ch;
+}
+.draft-dossier .ev-btn,
+.draft-dossier .draft-warning {
+  margin-block: 8px;
+}
+.draft-guide {
+  font-size: 13px;
+  color: var(--draft-quiet);
+}

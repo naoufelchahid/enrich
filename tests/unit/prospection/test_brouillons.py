@@ -63,6 +63,19 @@ def banc(tmp_path, monkeypatch):
     appels = []
 
     def appel(nom, **args):
+        if nom == "searchMessages":
+            return {
+                "messages": [
+                    {
+                        "id": i,
+                        "subject": f"Objet {i}",
+                        "author": BOITE,
+                        "folderPath": "drafts",
+                        "recipients": "",
+                    }
+                    for i in range(len(appels))
+                ]
+            }
         assert nom == "saveDraft"
         assert args == {
             "from": BOITE,
@@ -82,7 +95,16 @@ def banc(tmp_path, monkeypatch):
     monkeypatch.setattr(depot, "thunderbird", appel)
     monkeypatch.setattr(depot, "controler", lambda *_: ("", "drafts"))
 
-    def plan(mode, version=0, droits=None, approche="segmentation", segments=None):
+    def plan(
+        mode,
+        version=0,
+        droits=None,
+        approche="segmentation",
+        segments=None,
+        cible=None,
+        numero=None,
+        selection=None,
+    ):
         with store.transaction() as db:
             return piloter(
                 db,
@@ -90,8 +112,11 @@ def banc(tmp_path, monkeypatch):
                 Commande(
                     mode=mode,
                     version=version,
-                    options=Options(
-                        choix=ids,
+                    **({"cible": cible, "numero": numero} if cible else {}),
+                    options=None
+                    if cible
+                    else Options(
+                        choix=ids if selection is None else selection,
                         campagnes=["c"],
                         approche=approche,
                         segments=segments or {},
@@ -328,3 +353,113 @@ def test_variantes_et_jalon_du_dossier_courant(tmp_path, monkeypatch):
     assert b.etape_observee(tmp_path, e, instant) == "Relecture"
     e.dernier = instant.timestamp()
     assert b.etape_observee(tmp_path, e, instant) is None
+
+
+@pytest.fixture
+def catalogue_test(tmp_path, monkeypatch):
+    from enrich.prospection import brouillons as b
+
+    (tmp_path / b.ACTIF).write_text('{"ids":["P1-A-A","P1-A-B"],"revision":"v1"}')
+    cat = {
+        "revision": "v1",
+        "mails": {"P1-A-A": ["A", "B", "C"], "P1-A-B": ["A", "D", "C"]},
+        "modeles": {"P1": {"objet": "Objet 0"}},
+    }
+    monkeypatch.setattr(b, "catalogue_fixe", lambda *_: cat)
+    return cat
+
+
+def test_reprogrammer_examen_pas_exclusion(banc, monkeypatch, catalogue_test):
+    plan, tick, appels = banc
+    monkeypatch.setattr(
+        depot,
+        "preparer",
+        lambda *_: {"refus": "Examen humain · Identification", "runs": ["a"]},
+    )
+    plan("demarrer")
+    tick(0)
+    with pytest.raises(Conflit):
+        plan("reprogrammer", 2, droits={"1"}, cible="0")
+    r = plan("reprogrammer", 2, cible="0")
+    assert r["actif"] and r["options"]["choix"][-1] == "0"
+    assert not appels and not r["lignes"][0]["motif"]
+    with pytest.raises(Conflit):
+        plan("reprogrammer", 2, cible="0")
+    monkeypatch.setattr(depot, "controler", lambda *_: ("Déjà contacté", None))
+    tick(600)
+    with pytest.raises(Conflit):
+        plan("reprogrammer", 4, cible="1")
+
+
+def test_aucun_deuxieme_depot_si_confirmation_absente(banc, monkeypatch):
+    plan, tick, _ = banc
+    appels = []
+
+    def sans_trace(nom, **kwargs):
+        if nom == "searchMessages":
+            return {"messages": []}
+        appels.append(nom)
+        return {"success": True, "folderPath": "drafts"}
+
+    monkeypatch.setattr(depot, "thunderbird", sans_trace)
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    plan("demarrer")
+    with pytest.raises(RuntimeError):
+        tick(0)
+    tick(900)
+    assert appels == ["saveDraft"] and plan("lire")["verrou"]
+
+
+@pytest.mark.parametrize("perime", [False, True])
+def test_validation_humaine_differee(banc, monkeypatch, catalogue_test, perime):
+    plan, tick, appels = banc
+    versions = [
+        dict(
+            objet="Objet 0",
+            corps="Bonjour,\n\n" + "\n\n".join(blocs),
+            decision=dict(
+                combinaison=cle,
+                angle="petite",
+                axe="formation",
+                pattern="P1",
+                justification="test",
+            ),
+            erreurs=[] if i == 0 else ["format"],
+        )
+        for i, (cle, blocs) in enumerate(catalogue_test["mails"].items())
+    ]
+
+    def rejet(*args):
+        return dict(
+            refus="Examen humain · trois versions refusées",
+            runs=["p", "i"],
+            examen=dict(
+                objet="Objet 0",
+                corps=versions[-1]["corps"],
+                motifs=[["ton"], ["format"]],
+                versions=versions,
+            ),
+        )
+
+    monkeypatch.setattr(depot, "preparer", rejet)
+    plan("demarrer", selection=["0"])
+    tick(0)
+    with pytest.raises(Conflit):
+        plan("valider", 2, cible="0", numero=2)
+    with pytest.raises(Conflit):
+        plan("valider", 2, cible="0", numero=3)
+    r = plan("valider", 2, cible="0", numero=1)
+    assert not r["actif"] and r["options"]["choix"] == ["0"]
+    assert r["lignes"][0]["approuvee"] == 1
+    monkeypatch.setattr(depot, "preparer", lambda *_: pytest.fail("réécriture"))
+    monkeypatch.setattr(
+        depot, "deposer", lambda resultat, dossier: appels.append(resultat["corps"])
+    )
+    plan("demarrer", 3, selection=["0"])
+    tick(599)
+    assert not appels
+    if perime:
+        catalogue_test["revision"] = "v2"
+    tick(600)
+    assert appels == ([] if perime else [versions[0]["corps"]])
+    assert ("date" in plan("lire")["lignes"][0]) is not perime

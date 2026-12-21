@@ -367,3 +367,88 @@ it("affiche la sélection active, le suivi et les motifs sans déclencher le tra
     vi.unstubAllGlobals();
   }
 });
+
+it.each([true, false])(
+  "confirme une reprise ciblée sans relancer le plan, avec texte %s",
+  async (texte) => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    const host = document.createElement("main");
+    const root = createRoot(host);
+    const etat = {
+      version: 5,
+      actif: false,
+      verrou: false,
+      options: {
+        approche: "segmentation",
+        choix: [],
+        campagnes: ["c"],
+        jours: [1],
+        plafond: 8,
+        debut: "09:00",
+        fin: "18:00",
+        minutes: 5,
+      },
+      lignes: [
+        {
+          id: "a",
+          nom: "Alice",
+          origine: "c",
+          campagne: "Lot",
+          motif: "Examen humain · Vérifier",
+          reprogrammable: true,
+          examen: texte
+            ? {
+                motifs: [["Ton"], ["Format"]],
+                versions: [
+                  {
+                    objet: "Une question",
+                    corps: "Lettre A",
+                    decision: { combinaison: "P1-A-A" },
+                    erreurs: [],
+                  },
+                  {
+                    objet: "Autre question",
+                    corps: "Lettre B",
+                    decision: { combinaison: "P2-A-A" },
+                    erreurs: ["Format"],
+                  },
+                ],
+              }
+            : undefined,
+        },
+      ],
+    };
+    const post = vi.spyOn(crm, "post").mockResolvedValue(etat);
+    async function clic(t: string) {
+      const b = [...host.querySelectorAll("button")].find((n) =>
+        n.textContent?.includes(t),
+      )!;
+      expect(b.disabled).toBe(false);
+      await act(async () => b.click());
+    }
+    try {
+      await act(async () => root.render(<Pilotage />));
+      await clic("Examiner");
+      expect(host.textContent).not.toContain("Approuver la version 2");
+      await clic(
+        texte ? "Approuver la version 1" : "Reprogrammer les contrôles",
+      );
+      expect(post).toHaveBeenCalledTimes(1);
+      await clic("Confirmer pour Alice");
+      expect(post).toHaveBeenLastCalledWith("/s/prospection", {
+        route: "brouillons",
+        donnees: {
+          mode: texte ? "valider" : "reprogrammer",
+          version: 5,
+          cible: "a",
+          ...(texte ? { numero: 1 } : {}),
+        },
+      });
+      expect(host.textContent).toContain("Le dépôt reste arrêté");
+    } finally {
+      await act(async () => root.unmount());
+      post.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  },
+);

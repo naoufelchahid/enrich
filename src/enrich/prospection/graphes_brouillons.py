@@ -705,6 +705,9 @@ def noeud(nom, d, raw):
                     v["observations"] or ["Refus sans précision du relecteur."]
                 )
                 garder("motifs", historique)
+                versions = lire("versions") if (d / "versions.json").exists() else []
+                versions.append({**w, "decision":lire("decision"), "erreurs":erreurs})
+                garder("versions",versions)
             garder("reviewer", v)
             return None
         garder(role, v)
@@ -722,7 +725,7 @@ def noeud(nom, d, raw):
             if lire("reviewer")["accepte"]
             else {
                 "refus": "Examen humain · trois versions refusées",
-                "examen": {**lire("writer"), "motifs": lire("motifs")},
+                "examen": {**lire("writer"), "motifs": lire("motifs"), "versions":lire("versions")},
             }
         )
         choix = lire("decision")
