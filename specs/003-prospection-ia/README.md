@@ -14,29 +14,25 @@ Sans effectif exploitable ni choix manuel, la [recherche d’effectif](brouillon
 
 Ouvrir le [comparateur local](http://127.0.0.1:18747/). Pour le redémarrer depuis la racine du dépôt, utiliser `.venv/bin/python -m enrich.prospection.comparateur_sectoriel`. Le service écoute uniquement sur la machine locale.
 
-1. Choisir le secteur, l’axe et le modèle. Les trois colonnes présentent le même objet, la même accroche, la même offre et la même invitation. Seul le deuxième paragraphe varie.
-2. Choisir les versions complètes à conserver. Les choix provisoires restent dans le navigateur. Prévoir plusieurs choix par secteur et par axe pour permettre une seconde proposition. Le secteur transversal offre des variantes de repli.
-3. Ouvrir **Ma sélection**, relire les choix et cliquer sur **Activer la sélection**. Cette action remplace la liste active lorsque la campagne est arrêtée. Elle ne lance aucun parcours.
+1. Choisir l’axe et le modèle. **Comparer les accroches** présente trois ouvertures pour une même offre. **Comparer les offres** fait varier le deuxième paragraphe pour une même accroche. Les boutons A, B et C changent le paragraphe commun.
+2. Choisir les mails complets à conserver. Les choix provisoires restent dans le navigateur. Les anciens choix sectoriels servent uniquement de repères. Prévoir plusieurs choix par axe pour permettre une nouvelle proposition.
+3. Dans **Ma sélection**, relire puis **Activer la sélection**. La campagne doit être arrêtée. Cette action ne lance aucun traitement.
 
-L’activation écrit les identifiants et l’empreinte du catalogue dans `selection-active.json` du répertoire de données Enrich. Une modification des textes impose une nouvelle validation. Sans fichier actif, le parcours initial reste en place. Une sélection active sans combinaison adaptée donne lieu à un examen humain.
+Les 14 modèles offrent chacun neuf combinaisons. Le code `P1-B-C` désigne le modèle P1, l’accroche B et l’offre C. L’objet et l’invitation restent propres au modèle. La sélection active est enregistrée dans `selection-active.json` dans le répertoire de données Enrich. Une modification des textes nécessite une nouvelle validation. Sans sélection valide, le traitement est suspendu avant les appels aux agents. Un axe imposé sans combinaison disponible conduit à un examen humain.
 
-Le [décideur](brouillons/decision_fixe.md) choisit parmi les combinaisons autorisées. Chaque identifiant associe un secteur, un [modèle](selection/modeles.txt) et une variante de [paragraphe sectoriel](selection/secteurs.txt). Les secteurs correspondent à trois groupes de trois lignes par bloc, dans l’ordre formation, transformation et Shadow IA. Le Writer assemble les textes à l’identique et personnalise la salutation selon les données vérifiées. Cette étape utilise un script, sans appel à un modèle. Humanizer intervient lors de la préparation des textes uniquement. Après un refus du [Reviewer](brouillons/reviewer_fixe.md), le décideur reçoit le motif et choisit une autre combinaison. Les choix déjà refusés sont exclus pour ce contact. Trois essais maximum.
+## Parcours d’un contact
 
-## Parcours initial avant activation
+Les lectures se font en parallèle. Les agents reçoivent les [règles communes](brouillons/commun.md) et les consignes de leur rôle.
 
-Les cinq agents reçoivent les [règles communes](brouillons/commun.md), leur consigne et un schéma de réponse. Les deux premières lectures se font en parallèle.
-
-| Agent | Modèle et effort | Travail |
+| Étape | Exécution | Travail |
 | --- | --- | --- |
-| [Recherche](brouillons/recherche.md) | GPT‑6.2 Sol low | Jusqu’à trois faits avec source et date via TinyFish. Le secteur déclaré peut servir de repli. |
-| [Identification](brouillons/identification.md) | GPT‑6.2 Sol low | Vérification LinkedIn de l’identité, de la fonction et de la civilité. |
-| [Décision](brouillons/decision.md) | GPT‑6.3 Astra medium | Choix de l’axe puis d’un [modèle](brouillons/patterns/) à partir des indications courtes. Choix indépendant d’une des cinq lignes directrices de cet axe, formulation d’une intention sectorielle et justification. |
-| [Writer](brouillons/writer.md) | GPT‑6.2 Sol medium | Un objet de 3 à 8 mots et un paragraphe de 15 à 22 mots à partir de l’axe, du code modèle, du secteur, de la ligne directrice, de l’intention et des blocs du modèle choisi. Les faits bruts restent chez le décideur. [Humanizer adapté](brouillons/skills/humanizer/SKILL.md) intervient ici. |
-| [Reviewer](brouillons/reviewer.md) | GPT‑6.3 Astra medium | Lecture du message assemblé, contrôle du fil conducteur, de l’objet et de la portée générale du paragraphe 2. Toute allusion à un fait spécifique de l’entreprise dans ce paragraphe ou dans l’objet est refusée. Deux corrections possibles avant examen humain. |
+| [Recherche](brouillons/recherche.md) | GPT‑6.2 Sol low | Recherche de faits et vérification de l’effectif si nécessaire. |
+| [Identification](brouillons/identification.md) | GPT‑6.2 Sol low | Vérification LinkedIn du contact, de la fonction et de la civilité. |
+| [Décision](brouillons/decision.md) | GPT‑6.3 Astra medium | Choix parmi les combinaisons activées. Le secteur et les faits orientent uniquement la sélection. |
+| [Writer](../../src/enrich/prospection/graphes_brouillons.py) | Script | Salutation puis exactement trois paragraphes figés, dans l’ordre accroche, accompagnement et invitation. |
+| [Reviewer](brouillons/reviewer.md) | GPT‑6.3 Astra medium | Vérification du fil conducteur. Un refus renvoie au décideur en excluant les versions refusées, jusqu’à trois essais. |
 
-L’assemblage reprend tels quels les paragraphes 1, 3 et 4. La salutation utilise la civilité uniquement si elle figure avec le nom complet dans la source. À défaut, le nom complet suffit. Si le nom est incomplet, la formule devient « Bonjour, ». La signature est ajoutée séparément.
-
-Le graphe individuel se termine après validation. Le service de dépôt applique les horaires et l’intervalle de la campagne. Il prépare les brouillons sans envoi. Dans Twenty, dépliez le code du modèle après traitement pour consulter la justification. Les anciens dépôts sans décision enregistrée conservent leur affichage antérieur.
+La civilité exige une preuve avec le nom complet. Sans preuve, le nom complet suffit. Sans nom complet, la salutation devient « Bonjour, ». La signature est ajoutée séparément au dépôt. Les anciens brouillons restent inchangés.
 
 ## Lire le résultat dans ZeroShot
 
@@ -48,13 +44,7 @@ Une panne, une dépendance indisponible ou une réponse invalide reste une erreu
 
 ## Maintenance
 
-Chaque fichier de modèle contient cinq blocs séparés par une ligne vide, dans l’ordre suivant.
-
-1. Indication pour la décision
-2. Objet suggéré
-3. Accroche
-4. Offre
-5. Invitation
+Les [modèles](selection/modeles.txt) sont séparés par une ligne vide. Chaque bloc comprend un en-tête (code, titre et repères courts pour le décideur), un objet, trois accroches, trois offres et une invitation. Les textes retirés sont [archivés](../../archives/2026-12-21/avant-trois-paragraphes/).
 
 Les [ressources](../../src/enrich/prospection/ressources_brouillons.py) sont lues dans Git au commit courant au moment de construire le [graphe de brouillons](../../src/enrich/prospection/graphes_brouillons.py). Une modification locale des consignes doit donc être commitée avant vérification. Les graphes de base sont adaptés à l’exécution.
 
