@@ -194,7 +194,7 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
                     k: resultat[k]
                     for k in (
                         "axe", "pattern", "justification", "secteur",
-                        "ligne_directrice", "intention",
+                        "ligne_directrice", "intention", "combinaison",
                     )
                     if k in resultat
                 }

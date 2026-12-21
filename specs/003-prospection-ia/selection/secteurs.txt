@@ -1,0 +1,175 @@
+SEC02|Électricité et électronique|Electrical/electronic Manufacturing
+En électricité, une recommandation dépend des conditions d’exploitation et des caractéristiques des équipements auxquels elle s’applique.
+Dans les métiers de l’électricité, vérifier une estimation commence par retrouver les hypothèses de charge retenues.
+En électronique, savoir quelles mesures comparer avant de conclure fait partie des réflexes que les techniciens se transmettent.
+Dans l’industrie électrique, la connaissance des contraintes d’exploitation donne au conseil technique une valeur difficile à reproduire.
+Dans le secteur électrique, servir davantage de clients exige de préserver la précision du conseil technique.
+Dans l’électronique, les enseignements des essais gagnent à circuler entre les bureaux d’études et la production.
+En électricité, une même recommandation peut changer de sens selon les conditions réelles d’utilisation des équipements.
+Dans l’électronique, des réponses uniformes risquent d’effacer les choix de conception qui distinguent un fabricant.
+Dans l’industrie électrique, les regards croisés des études et de la maintenance permettent de repérer des hypothèses fragiles.
+
+SEC06|Agroalimentaire|Food Production
+Dans l’agroalimentaire, les propriétés des matières premières déterminent quelles données sont utiles pour interpréter une variation de qualité.
+Dans l’agroalimentaire, une moyenne peut masquer des écarts importants entre lots si l’on oublie de vérifier leur origine.
+Dans l’agroalimentaire, reconnaître les variations saisonnières qui méritent attention fait partie du savoir transmis entre collègues.
+Dans l’agroalimentaire, le savoir accumulé sur les matières premières contribue à la régularité qui fidélise les clients.
+Dans l’agroalimentaire, augmenter les volumes tout en préservant la régularité des produits demande une connaissance fine des approvisionnements.
+Dans l’agroalimentaire, chaque saison enrichit la compréhension des variations de qualité, à condition de conserver les observations utiles.
+Dans l’agroalimentaire, les variations entre récoltes peuvent rendre une recommandation pertinente une saison et inadaptée la suivante.
+Dans l’agroalimentaire, les nuances de goût qui distinguent une gamme se prêtent mal aux descriptions standardisées.
+Dans l’agroalimentaire, confronter les observations de la production à celles de la qualité aide à expliquer les écarts entre lots.
+
+SEC13|Immobilier|Real Estate
+En immobilier, la valeur d’une comparaison dépend des caractéristiques du bien et du périmètre géographique retenu.
+En immobilier, un prix moyen au mètre carré mérite qu’on examine les transactions qui ont servi au calcul.
+En immobilier, savoir quelles différences entre deux biens justifient un ajustement de prix s’apprend au contact du terrain.
+En immobilier, la connaissance fine d’un quartier donne aux estimations une précision que les moyennes locales masquent parfois.
+En immobilier, suivre davantage de dossiers exige de garder en mémoire les critères propres à chaque acquéreur.
+En immobilier, les écarts entre estimations et transactions conclues offrent de précieuses occasions d’affiner les méthodes d’évaluation.
+En immobilier, quelques rues suffisent parfois à modifier la pertinence des références retenues pour estimer un bien.
+En immobilier, des descriptions interchangeables rendent moins perceptible le regard qu’une agence porte sur les biens qu’elle présente.
+En immobilier, croiser les observations des visites avec les données de transaction aide à nuancer une estimation.
+
+SEC01|Industrie et production|Mechanical Or Industrial Engineering,Mining & Metals,Textiles
+Dans l’industrie, le choix des données à examiner dépend souvent des conditions dans lesquelles les machines ont fonctionné.
+Dans l’industrie, un taux de rendement prend tout son sens quand on sait quels arrêts entrent dans son calcul.
+Dans l’industrie, repérer les premiers signes d’une dérive de production relève souvent d’un savoir transmis entre collègues.
+Dans l’industrie, la connaissance des causes de défauts permet de préserver une qualité que les clients reconnaissent.
+Dans l’industrie, augmenter les volumes suppose de maintenir le niveau de qualité attendu sur chaque série.
+Dans l’industrie, les écarts observés sur plusieurs séries peuvent orienter les choix de production à venir.
+Dans l’industrie, des équipements similaires peuvent réagir différemment selon leur historique de maintenance et leurs conditions d’utilisation.
+Dans l’industrie, les réglages acquis par l’expérience font souvent la différence entre un produit courant et un produit distinctif.
+Dans l’industrie, confronter les observations des opérateurs aux mesures de contrôle permet de mieux interpréter une dérive.
+
+SEC03|BTP et construction|Construction
+Dans le BTP, les conditions d’accès au chantier déterminent en partie les ressources à prévoir pour une intervention.
+Dans la construction, la fiabilité d’un chiffrage dépend notamment des hypothèses prises pour estimer les quantités.
+Sur un chantier, savoir quelles contraintes vérifier avant de fixer un délai fait partie des acquis de l’expérience.
+Dans le BTP, la connaissance des aléas de chantier donne aux engagements pris auprès des clients une crédibilité particulière.
+Dans la construction, multiplier les chantiers exige de maintenir une coordination précise entre les différents corps de métier.
+Dans le BTP, les écarts entre devis et coûts réels offrent une base précieuse pour préparer les prochains projets.
+Dans le BTP, les particularités du terrain peuvent remettre en cause une estimation pourtant cohérente sur le papier.
+Dans la construction, les arbitrages entre durabilité et coût reflètent une expertise que les recommandations standardisées rendent peu visible.
+Sur un chantier, croiser les observations du terrain avec les hypothèses du bureau d’études aide à anticiper les difficultés.
+
+SEC15|Énergie et environnement|Oil & Energy
+Dans l’énergie, interpréter une courbe de consommation demande de connaître les usages et la période de référence.
+Dans l’énergie, une économie annoncée dépend du scénario de référence choisi pour la calculer et des hypothèses associées.
+Dans les métiers de l’environnement, savoir interpréter une mesure suppose de comprendre les conditions du prélèvement.
+Dans l’énergie, la connaissance des usages locaux permet de proposer des solutions adaptées aux contraintes des clients.
+Dans l’énergie, suivre davantage de sites nécessite de conserver une lecture précise des besoins propres à chacun.
+Dans l’énergie, plusieurs saisons de mesures permettent d’affiner progressivement la compréhension des besoins de chaque installation.
+Dans l’énergie, une prévision fondée sur des moyennes peut négliger les pointes de consommation propres à un site.
+Dans l’environnement, des évaluations trop uniformes risquent de gommer les particularités écologiques qui distinguent chaque territoire.
+Dans l’énergie, les équipes d’exploitation peuvent expliquer des variations que les seules courbes de consommation laissent sans réponse.
+
+SEC00|Transversal|
+Dans chaque métier, la qualité d’une réponse dépend des connaissances disponibles et de la façon de les mobiliser.
+Pour apprécier la fiabilité d’une réponse, encore faut-il pouvoir retrouver les sources et les hypothèses qui la soutiennent.
+L’expérience apprend à reconnaître les situations où la méthode habituelle mérite d’être adaptée avant de poursuivre.
+La connaissance des attentes des clients se construit au fil des échanges et donne sa valeur au conseil.
+Accompagner un nombre croissant de clients demande de préserver la qualité des réponses apportées à chacun.
+Chaque décision passée offre une occasion d’apprendre si les équipes peuvent en retrouver les raisons et les résultats.
+Une consigne apparemment simple peut prendre un sens différent selon les contraintes du métier qui doit l’appliquer.
+Les choix qui font la singularité d’une entreprise sont souvent les plus difficiles à retrouver dans une réponse générique.
+La confrontation des expériences permet de repérer les hypothèses que chacun tient spontanément pour acquises dans son métier.
+
+SEC04|Commerce et distribution|Retail,Wholesale
+Dans la distribution, la pertinence d’une recommandation dépend du profil des acheteurs et des habitudes locales de consommation.
+Dans le commerce, une hausse des ventes demande à être interprétée en tenant compte des promotions et de la saison.
+Dans la distribution, savoir repérer une évolution durable des préférences des clients s’apprend au fil des saisons.
+Dans le commerce, la connaissance des habitudes locales aide une enseigne à composer une offre qui lui ressemble.
+Dans la distribution, développer les ventes sur plusieurs canaux exige de garder une vision cohérente du parcours client.
+Dans le commerce, les réactions des acheteurs à chaque nouvelle offre permettent de mieux préparer les suivantes.
+Dans la distribution, une tendance nationale peut masquer des habitudes d’achat très différentes d’un point de vente à l’autre.
+Dans le commerce, des recommandations interchangeables peuvent affaiblir la personnalité que les clients associent à une enseigne.
+Dans la distribution, les observations des vendeurs éclairent parfois les variations que les chiffres de vente expliquent mal.
+
+SEC05|Transport et logistique|Logistics and Supply Chain,Transportation
+Dans le transport, la pertinence d’un itinéraire dépend des horaires de livraison et des conditions d’accès aux destinations.
+En logistique, une moyenne de livraison mérite d’être rapprochée des écarts entre les trajets les plus fréquents.
+Dans le transport, reconnaître les contraintes susceptibles de compromettre un horaire tient beaucoup à la pratique du terrain.
+Dans le transport, la connaissance des contraintes locales donne une valeur particulière aux engagements de livraison.
+En logistique, absorber davantage de commandes exige de préserver la fiabilité des délais annoncés à chaque client.
+Dans le transport, les écarts entre trajets prévus et réalisés permettent d’affiner les estimations au fil des tournées.
+En logistique, un itinéraire apparemment optimal peut négliger les restrictions d’accès qui déterminent la durée réelle d’une livraison.
+Dans le transport, des offres uniformes rendent peu visibles les adaptations qui font la qualité du service.
+En logistique, les retours des conducteurs permettent aux équipes de planification de vérifier leurs hypothèses sur les délais.
+
+SEC07|Agriculture|Farming,Agriculture
+En agriculture, interpréter une variation de rendement demande de rapprocher les observations du sol des conditions climatiques.
+En agriculture, comparer deux rendements suppose de vérifier les surfaces retenues et les périodes prises en compte.
+En agriculture, repérer les indices qui méritent une observation supplémentaire reste un savoir qui se transmet sur le terrain.
+En agriculture, la connaissance des parcelles acquise au fil des saisons donne une valeur particulière aux décisions culturales.
+En agriculture, élargir les surfaces exploitées demande de préserver la précision du suivi de chaque parcelle.
+En agriculture, la comparaison des campagnes successives permet de mieux comprendre les écarts de rendement entre parcelles.
+En agriculture, les moyennes régionales peuvent masquer des différences de sol déterminantes pour interpréter une récolte.
+En agriculture, les pratiques propres à un terroir s’effacent facilement derrière des recommandations conçues pour une région entière.
+En agriculture, confronter les relevés aux observations des équipes sur place aide à distinguer une anomalie d’une variation saisonnière.
+
+SEC08|Santé et pharmacie|Pharmaceuticals,Hospital & Health Care
+Dans la santé, la portée d’une synthèse dépend des sources retenues et de la date de leur mise à jour.
+Dans le secteur pharmaceutique, interpréter un pourcentage exige de vérifier la population et la période auxquelles il se rapporte.
+Dans la santé, reconnaître les limites d’une publication fait partie des compétences que les professionnels transmettent à leurs collègues.
+Dans la santé, la connaissance des parcours individuels contribue à la qualité de l’accueil et du suivi.
+Dans la santé, accueillir davantage de personnes demande une coordination attentive entre les services qui assurent leur suivi.
+Dans le secteur pharmaceutique, conserver les raisons des décisions passées facilite l’examen des nouvelles informations disponibles.
+Dans la santé, une synthèse peut paraître rigoureuse tout en laissant de côté les limites des études consultées.
+Dans la santé, une communication trop uniforme peut effacer les nuances qui rendent une explication accessible à chacun.
+Dans la santé, la lecture croisée des sources par plusieurs métiers aide à repérer les limites d’une interprétation.
+
+SEC09|Banque, assurance et finance|Banking,Insurance,Financial Services
+En finance, le choix des hypothèses et de l’horizon étudié oriente sensiblement les conclusions d’une projection.
+En finance, une prévision précise mérite qu’on vérifie comment le résultat évolue lorsque les hypothèses changent.
+En assurance, reconnaître les situations qui exigent une lecture approfondie du dossier relève souvent de l’expérience du métier.
+Dans les services financiers, la connaissance du parcours des clients donne au conseil une pertinence difficile à reproduire.
+En assurance, développer un portefeuille demande de préserver la qualité du suivi lorsque les besoins des assurés évoluent.
+En finance, rapprocher les projections passées des résultats observés permet aux équipes de mieux apprécier leurs hypothèses.
+En assurance, une clause particulière peut modifier sensiblement la portée d’une réponse formulée en termes généraux.
+Dans les services financiers, des analyses trop semblables risquent de masquer les différences entre les profils de risque.
+En finance, la confrontation des hypothèses entre métiers aide à repérer les risques qu’une projection optimiste laisse dans l’ombre.
+
+SEC10|Conseil et services professionnels|Management Consulting,Legal Services
+Dans le conseil, le choix des références pertinentes dépend des contraintes du client et de la décision à éclairer.
+Dans le conseil, une projection convaincante mérite qu’on puisse retracer les hypothèses qui soutiennent chaque estimation.
+Dans le conseil, apprendre à repérer les limites d’une comparaison fait partie de la transmission du métier.
+Dans le conseil, les enseignements tirés des missions passées donnent une profondeur particulière aux recommandations du cabinet.
+Dans le conseil, accompagner davantage de clients suppose de préserver la finesse d’analyse attendue pour chaque mission.
+Dans le conseil, les retours des clients permettent de distinguer les recommandations applicables de celles qui restent théoriques.
+Dans le conseil, une recommandation séduisante peut négliger les contraintes qui conditionnent sa mise en pratique chez le client.
+Dans le conseil, des analyses interchangeables risquent d’effacer le jugement qui fait la réputation d’un cabinet.
+Dans le conseil, soumettre une première interprétation à un collègue permet souvent de découvrir un angle mort.
+
+SEC11|Informatique et télécommunications|Computer Software,Telecommunications,Information Technology and Services
+En informatique, la pertinence d’une solution dépend des versions utilisées et des contraintes de compatibilité entre systèmes.
+Dans les télécommunications, un débit moyen demande à être rapproché des conditions dans lesquelles les mesures ont été réalisées.
+En informatique, savoir quelles informations réunir avant d’analyser un incident s’apprend souvent auprès de collègues expérimentés.
+En informatique, la connaissance des systèmes existants donne aux recommandations une pertinence difficile à obtenir avec une documentation générique.
+Dans les télécommunications, servir davantage d’abonnés exige de conserver une vision précise des incidents qui affectent leur expérience.
+En informatique, l’analyse des incidents passés permet d’améliorer la pertinence des réponses apportées aux demandes suivantes.
+En informatique, une solution courante peut se révéler inadaptée à cause d’une dépendance propre à l’environnement concerné.
+Dans les services informatiques, des réponses standardisées peuvent masquer la compréhension des usages qui distingue un prestataire.
+En informatique, confronter les observations du support à celles des développeurs aide à comprendre les incidents récurrents.
+
+SEC12|Tourisme et hôtellerie|Hospitality,Leisure,Travel & Tourism
+Dans le tourisme, la pertinence d’une proposition dépend de la saison et des préférences exprimées par les voyageurs.
+Dans l’hôtellerie, un taux d’occupation se lit différemment selon les chambres disponibles et la période de comparaison.
+Dans l’hôtellerie, reconnaître une attente que le voyageur exprime à demi-mot fait partie des subtilités du métier.
+Dans l’hôtellerie, le souvenir des préférences d’un client donne à son prochain séjour une attention particulière.
+Dans le tourisme, accueillir davantage de voyageurs exige de préserver la qualité des attentions individuelles en haute saison.
+Dans l’hôtellerie, les retours des clients d’une saison aident les équipes à préparer les services de la suivante.
+Dans le tourisme, une recommandation séduisante peut perdre son intérêt si elle ignore les contraintes de la saison.
+Dans l’hôtellerie, des messages trop uniformes peuvent effacer le ton et les attentions qui distinguent une maison.
+Dans l’hôtellerie, rapprocher les remarques des voyageurs des observations des équipes aide à comprendre les motifs d’insatisfaction.
+
+SEC14|Éducation et formation|Education Management,Higher Education
+Dans l’enseignement, la pertinence d’une explication dépend des acquis des apprenants et des difficultés qu’ils rencontrent.
+Dans la formation, un taux de réussite demande à être rapproché des objectifs et des critères d’évaluation retenus.
+Dans l’enseignement, reconnaître ce qui empêche un apprenant de progresser est une compétence qui se développe avec la pratique.
+Dans la formation, la connaissance des difficultés récurrentes des apprenants donne une valeur particulière aux méthodes pédagogiques.
+Dans la formation, accueillir davantage d’apprenants suppose de conserver une attention précise à la progression de chacun.
+Dans l’enseignement, les difficultés observées au fil des promotions permettent de revoir les explications qui prêtent à confusion.
+Dans l’enseignement, une explication exacte peut rester inaccessible si elle suppose des connaissances que les apprenants maîtrisent mal.
+Dans la formation, des supports trop uniformes risquent de gommer la diversité des approches qui favorise la compréhension.
+Dans l’enseignement, comparer les observations de plusieurs formateurs aide à distinguer une difficulté individuelle d’un obstacle pédagogique.

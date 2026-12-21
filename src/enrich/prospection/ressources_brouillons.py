@@ -124,15 +124,21 @@ def bibliotheque(repo, commit):
     return catalogue
 
 
-def instructions_brouillons(repo, approche=None, *, commit=None):
+def instructions_brouillons(repo, approche=None, *, commit=None, fixe=False):
     commit = commit or version(repo)
     commun = piece(repo, commit, "commun")
     instructions = {}
     for role, modele in RESULTATS.items():
+        if fixe and role == "writer":
+            continue
+        if fixe and role == "decision":
+            from .catalogue_fixe import Choix
+            modele = Choix
+        nom = role + "_fixe" if fixe and role in ("decision", "reviewer") else role
         blocs = [
             f"Ressources Enrich du rôle {role}, commit {commit}.",
             commun,
-            piece(repo, commit, role),
+            piece(repo, commit, nom),
         ]
         if role == "recherche" and approche == "inconnue":
             blocs.append(piece(repo, commit, "effectif"))
@@ -165,7 +171,7 @@ class RevueInterrompue(ValueError):
 
 
 def extraire_resultat(
-    raw, parcours_id, role, *, avec_effectif=False, lecture_epuisee=False
+    raw, parcours_id, role, *, avec_effectif=False, lecture_epuisee=False, fixe=False
 ):
     if role == "reviewer":
         enveloppe = SortieBrouillon[dict].model_validate_json(raw)
@@ -178,6 +184,9 @@ def extraire_resultat(
             if role == "recherche" and avec_effectif
             else RESULTATS[role]
         )
+        if fixe and role == "decision":
+            from .catalogue_fixe import Choix
+            modele = Choix
         reponse = SortieBrouillon[modele].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")

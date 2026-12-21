@@ -1,0 +1,89 @@
+P1|Comprendre les mécanismes
+Consommer l’IA ou la maîtriser ?
+Qu’est-ce qui distingue la consommation de l’IA d’un usage expert ? Savoir comment l’IA construit une réponse et ce qui la rend pertinente.
+Contexte Lab forme vos équipes à choisir les connaissances, les méthodes métier et les outils à mobiliser. Nous construisons ensemble une feuille de route pour les mettre en pratique.
+Je vous propose un appel de 15 minutes pour identifier les compétences à développer en priorité.
+
+P2|Le rôle du contexte
+Même question, deux réponses différentes
+Deux personnes posent la même question au même outil d’IA. L’une obtient une réponse banale, l’autre une analyse utile. D’où vient cet écart ?
+Chez Contexte Lab, vos équipes apprennent à repérer le contexte qui manque à l’IA et à choisir ses sources. Ces premiers essais orientent votre feuille de route.
+Auriez-vous 15 minutes pour échanger sur les bases à maîtriser ?
+
+P3|Transmettre une méthode
+Comment transmettre votre savoir-faire à l’IA ?
+Un professionnel expérimenté sait quelles informations chercher et dans quel ordre les examiner. Comment apprendre à l’IA à suivre son raisonnement ?
+Contexte Lab forme vos collaborateurs à expliciter leurs méthodes et à tester les réponses de l’IA avec les outils du métier. Ces méthodes guident votre feuille de route.
+Je vous propose un échange de 15 minutes pour choisir une première compétence à transmettre.
+
+P4|Fiabilité des réponses
+D’où viennent les chiffres de l’IA ?
+Quand l’IA donne un chiffre précis, comment savoir si elle l’a estimé ou si elle a utilisé un outil de calcul ?
+Avec Contexte Lab, vos équipes apprennent à retracer les sources d’une réponse et à vérifier la méthode employée. Ensemble, nous inscrivons ces pratiques dans votre feuille de route.
+Auriez-vous 15 minutes pour discuter des vérifications à enseigner en priorité ?
+
+P5|Apprendre entre collègues
+Que transmettre à une nouvelle recrue ?
+Si une nouvelle recrue utilisait l’IA dès son premier jour, quel réflexe un collègue expérimenté voudrait-il lui enseigner ?
+Contexte Lab forme vos collaborateurs à confronter les réponses de l’IA à leur expérience. Nous retenons les pratiques que chacun peut transmettre pour construire votre feuille de route.
+Un échange de 15 minutes vous conviendrait-il pour identifier les premiers apprentissages utiles ?
+
+M1|Différenciation
+Quand tous vos concurrents auront l’IA
+Si demain vos concurrents disposent des mêmes outils d’IA que vous, sur quoi reposera encore votre avantage concurrentiel ?
+À l’ère de l’IA, la transformation digitale devient indispensable pour rendre ce savoir accessible. Contexte Lab évalue comment vos équipes pourraient l’exploiter dans leurs décisions.
+Je vous propose un audit de maturité digitale sans engagement pour repérer les connaissances à valoriser en priorité.
+
+M2|Capacité de croissance
+Grandir sans alourdir l’organisation
+Quelle croissance pourriez-vous envisager si l’IA permettait à vos équipes d’accompagner davantage de clients avec la même attention ?
+Cette ambition donne une direction à la transformation digitale. Contexte Lab évalue si vos données et vos compétences permettent de soutenir cette croissance.
+Un audit de maturité digitale sans engagement vous aiderait à identifier le premier obstacle à lever.
+
+M3|Apprentissage collectif
+Le coût d’une année d’attente
+Dans un an, les outils d’IA auront encore évolué. Les entreprises qui commencent aujourd’hui auront aussi une année d’apprentissage derrière elles.
+Engager sa transformation digitale dès maintenant permet d’accumuler cette expérience. Contexte Lab examine les compétences et les données sur lesquelles bâtir un premier projet.
+Je vous propose un audit de maturité digitale sans engagement pour en définir le périmètre.
+
+M4|Évolution des attentes
+Qui fixe les attentes de vos clients ?
+Vos clients découvrent parfois ailleurs ce qu’ils attendront demain de vous. Avec l’IA, un service personnalisé peut vite devenir la norme.
+Pour tenir cette promesse, la transformation digitale devient essentielle. Contexte Lab évalue comment vos équipes peuvent mieux exploiter les informations dont elles disposent déjà.
+Un audit de maturité digitale sans engagement permettrait de cibler les améliorations les plus visibles pour vos clients.
+
+M5|Capacité de transformation
+Votre entreprise est-elle prête pour l’IA ?
+À l’ère de l’IA, la transformation digitale s’impose. Comment savoir si votre entreprise a les moyens de réussir celle qu’elle envisage ?
+Contexte Lab confronte vos ambitions à la qualité des données disponibles et aux compétences de vos équipes pour établir un ordre de priorité.
+Je vous propose un audit de maturité digitale sans engagement pour distinguer les projets accessibles dès aujourd’hui de ceux à préparer.
+
+G1|Contexte métier
+Ce que l’IA ignore du terrain
+Le Shadow IA, cet usage individuel de l’IA sans cadre commun, peut produire des réponses convaincantes auxquelles manque une connaissance essentielle du terrain.
+Contexte Lab aide vos équipes à identifier ces repères métier et à les partager pour que l’IA en tienne compte dans ses réponses.
+Je vous propose un audit sans engagement pour évaluer le potentiel digital de ces connaissances mises en commun.
+
+G2|Singularité
+Le risque de se ressembler
+Comment préserver la signature d’une entreprise quand chacun consulte les mêmes modèles que ses concurrents ? Le Shadow IA, usage individuel sans cadre commun, peut effacer cette singularité.
+Contexte Lab accompagne vos équipes dans la définition des repères à préserver quand elles utilisent l’IA ensemble.
+Un audit sans engagement permettrait de révéler le potentiel digital de ce savoir-faire distinctif.
+
+G3|Diversité des raisonnements
+Quand les raisonnements se ressemblent
+Le Shadow IA désigne l’usage individuel de l’IA sans cadre commun. À force de consulter les mêmes modèles, des équipes différentes pourraient privilégier les mêmes raisonnements.
+Contexte Lab structure l’usage collectif de l’IA pour que chaque métier puisse confronter les réponses à sa propre expérience.
+Un audit sans engagement vous permettrait d’évaluer le potentiel digital de cette complémentarité.
+
+G4|Esprit critique
+Une réponse convaincante suffit-elle ?
+Le Shadow IA, l’usage individuel de l’IA sans cadre commun, peut affaiblir un réflexe précieux. Plus une réponse paraît convaincante, moins on pense à la vérifier.
+Contexte Lab aide vos équipes à définir ensemble les hypothèses à vérifier et les décisions qui exigent un regard métier.
+Je vous propose un audit sans engagement pour évaluer le potentiel digital d’une adoption collective de l’IA.
+
+G5|Productivité collective
+Plus de productivité, pour quel résultat ?
+Le Shadow IA, usage individuel de l’IA sans cadre commun, facilite la production de chacun. Comment savoir si l’entreprise en tire un bénéfice collectif ?
+Contexte Lab accompagne vos équipes pour choisir ensemble les usages de l’IA dont elles pourront mesurer les effets sur la qualité du travail.
+Un audit sans engagement permettrait de révéler le potentiel digital de ces usages partagés.

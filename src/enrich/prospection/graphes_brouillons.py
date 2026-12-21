@@ -27,6 +27,7 @@ from .ressources_brouillons import (
     instructions_brouillons,
     version,
 )
+from .catalogue_fixe import ACTIF, boucle_fixe, catalogue_fixe, proposer, valider_selection
 from .traces_outils import noter, publier
 
 RACINE = Path(__file__).resolve().parents[3]
@@ -107,8 +108,15 @@ def configuration(nom, travail, approche=None):
     g, r = [json.loads((base / f"{k}.json").read_text()) for k in ("graph", "runtime")]
     if nom == "individuelle":
         commit = version(RACINE)
-        instructions = instructions_brouillons(RACINE, approche, commit=commit)
-        (travail / "catalogue.json").write_text(encoder(bibliotheque(RACINE, commit)))
+        fixe = (travail / ACTIF).exists()
+        instructions = instructions_brouillons(RACINE, approche, commit=commit, fixe=fixe)
+        if fixe:
+            catalogue = catalogue_fixe(RACINE, commit)
+            ids = valider_selection(catalogue, json.loads((travail / ACTIF).read_text()))
+            catalogue["mails"] = {k: catalogue["mails"][k] for k in ids}
+        else:
+            catalogue = bibliotheque(RACINE, commit)
+        (travail / "catalogue.json").write_text(encoder(catalogue))
         charges = set()
         # Relier le worker natif directement au point de jonction des branches.
         branche = next(
@@ -187,6 +195,8 @@ def configuration(nom, travail, approche=None):
                 for v in n.values():
                     adapter(v)
 
+        if fixe:
+            boucle_fixe(g, r)
         adapter(g["root"])
         if charges != instructions.keys():
             raise ValueError("Rôles incomplets dans le graphe brouillons")
@@ -340,6 +350,9 @@ def preparer(settings, ligne, plan, maintenant):
                 }
             )
         )
+        selection = settings.data_dir / ACTIF
+        if selection.exists():
+            (d / ACTIF).write_bytes(selection.read_bytes())
         pilote = lancer("pilotage", d, "debut")
         if json.loads((d / "prise.json").read_text()) != fiche:
             raise RuntimeError("Passage incomplet")
@@ -514,6 +527,8 @@ def noeud(nom, d, raw):
     if raw.get("task") != fiche["id"]:
         raise ValueError("Identité")
 
+    fixe = (d / ACTIF).exists()
+
     def refuser(motif):
         garder("validation", {"refus": motif})
         if nom in CONTROLES_EXAMEN or nom == "sortie_identification":
@@ -564,20 +579,37 @@ def noeud(nom, d, raw):
                 "taille": taille,
                 "axe_impose": impose,
                 "faits": faits,
-                "patterns": {
-                    code: p["signal"]
-                    for code, p in lire("catalogue").items()
-                    if not impose or code.startswith(PREFIXES[impose])
-                },
             }
+            catalogue = lire("catalogue")
+            if fixe:
+                essais = lire("essais") if (d / "essais.json").exists() else []
+                options = proposer(catalogue, fiche.get("secteur"), impose, essais)
+                if not options:
+                    return refuser("Examen humain · Aucune combinaison approuvée disponible.")
+                garder("options", list(options))
+                codes = sorted({k.split("-")[1] for k in options})
+                req["modeles"] = {k: catalogue["modeles"][k]["titre"] for k in codes}
+                req["secteurs"] = {
+                    k: v["nom"] for k, v in catalogue["secteurs"].items()
+                    if any(c.startswith(k + "-") for c in options)
+                }
+                req["combinaisons"] = list(options)
+                if essais:
+                    req["refus"] = lire("motifs")[-1]
+            else:
+                req["patterns"] = {
+                    code: p["signal"]
+                    for code, p in catalogue.items()
+                    if not impose or code.startswith(PREFIXES[impose])
+                }
         else:
             choix = lire("decision")
-            ref = lire("catalogue")[choix["pattern"]]
             req = {
                 k: choix[k]
                 for k in ("axe", "pattern", "secteur", "ligne_directrice", "intention")
             }
             if role == "writer":
+                ref = lire("catalogue")[choix["pattern"]]
                 req["modele"] = {k: ref[k] for k in ("objet", "p1", "p3", "p4")}
                 if (d / "reviewer.json").exists():
                     req["version_precedente"] = lire("modifications")
@@ -589,6 +621,18 @@ def noeud(nom, d, raw):
                 parcours_id=plan["parcours_id"], revision=1, role=role, donnees=req
             ).model_dump()
         )
+    if fixe and nom == "writer":
+        choix = lire("decision")
+        catalogue = lire("catalogue")
+        modele = catalogue["modeles"][choix["pattern"]]
+        p2 = catalogue["mails"][choix["combinaison"]]
+        corps = "\n\n".join([
+            salutation(d, fiche, lire("identification")),
+            modele["p1"], p2, modele["p3"], modele["p4"],
+        ])
+        garder("modifications", {"objet": modele["objet"], "paragraphe_2": p2})
+        garder("writer", {"objet": modele["objet"], "corps": corps})
+        return None
     if nom.startswith("sortie_"):
         role = nom[7:]
         noter(d, role, "sortie")
@@ -597,6 +641,7 @@ def noeud(nom, d, raw):
                 raw["out_" + role],
                 lire("plan")["parcours_id"],
                 role,
+                fixe=fixe,
                 lecture_epuisee=role == "identification" and tentatives_epuisees(d),
             )
             verifier_collecte(d, role)
@@ -614,7 +659,22 @@ def noeud(nom, d, raw):
                 f"Réponse de {role} invalide. Vérifiez le contrat du rôle.",
             )
             raise RevueInterrompue("Réponse invalide") from exc
-        if role == "decision":
+        if role == "decision" and fixe:
+            cle = v["combinaison"]
+            if cle not in lire("options"):
+                return refuser("Examen humain · Combinaison non autorisée.")
+            sec, code, variante = cle.split("-")
+            axe = next(k for k, prefixe in PREFIXES.items() if prefixe == code[0])
+            catalogue = lire("catalogue")
+            v.update(
+                pattern=code, axe=axe, secteur=sec,
+                ligne_directrice=variante,
+                intention=catalogue["variantes"][code[0]]["ABC".index(variante)],
+                angle=next(k for k, a in AXES.items() if a == axe),
+            )
+            essais = lire("essais") if (d / "essais.json").exists() else []
+            garder("essais", [*essais, cle])
+        elif role == "decision":
             if (
                 not v["pattern"].startswith(PREFIXES[v["axe"]])
                 or fiche.get("axe_impose") not in (None, v["axe"])
@@ -691,6 +751,9 @@ def noeud(nom, d, raw):
     if nom == "correction":
         if (d / "validation.json").exists():
             return signal("fin")
+        if fixe:
+            fin = lire("reviewer")["accepte"] or len(lire("essais")) >= 3
+            return signal("fin" if fin else "continuer")
         n = lire("tour") + 1
         garder("tour", n)
         if n % 2 == 0 and (lire("reviewer")["accepte"] or n >= 6):

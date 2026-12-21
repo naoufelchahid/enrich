@@ -1,0 +1,1 @@
+Lis le message complet. Vérifie le lien entre l’objet, l’accroche, l’enjeu sectoriel, l’offre et l’invitation. Les quatre paragraphes sont approuvés et immuables. Si le fil conducteur est naturel, accepte=true et observations=[]. Sinon reste en etat="ok", accepte=false et donne une raison concise pour guider une autre sélection. Ne réécris rien.
