@@ -16,6 +16,7 @@ type Ligne = {
   effectif?: number | null;
   segment?: Segment | null;
   tailleAVerifier?: boolean;
+  decision?: { axe: string; pattern: string; justification: string } | null;
   segmentTraite?: Segment | null;
   poste: string;
   origine: string;
@@ -400,7 +401,7 @@ export function Pilotage({ id }: { id?: string }) {
                 </fieldset>
               </div>
               <fieldset className="draft-approach">
-                <legend>Segment par entreprise</legend>
+                <legend>Axe commercial par entreprise</legend>
                 {etat.actif && options.approche !== "segmentation" ? (
                   <span>
                     Ancienne approche en cours. Segmentation au prochain
@@ -423,9 +424,9 @@ export function Pilotage({ id }: { id?: string }) {
                       ))}
                     </div>
                     <small>
-                      Calcul selon l’effectif. Modifier le segment dans le
-                      tableau l’applique à tous les contacts de la même
-                      entreprise.
+                      En mode Auto, l’effectif suggère un axe. Le modèle choisit
+                      l’axe et le message selon les faits recueillis. Une
+                      sélection manuelle impose l’axe à toute l’entreprise.
                     </small>
                     {inconnus > 0 && (
                       <small role="status">
@@ -589,8 +590,7 @@ export function Pilotage({ id }: { id?: string }) {
                         onClick={() => void action("demarrer")}
                       >
                         Confirmer le dépôt de {prets.length}{" "}
-                        {prets.length === 1 ? "brouillon" : "brouillons"} par
-                        segment
+                        {prets.length === 1 ? "brouillon" : "brouillons"}
                       </button>
                     </>
                   ) : (
@@ -717,7 +717,7 @@ export function Pilotage({ id }: { id?: string }) {
                     <th>Nom du contact</th>
                     <th>Titre</th>
                     <th>Entreprise</th>
-                    <th>Segment</th>
+                    <th>Axe commercial</th>
                     <th>Statut</th>
                   </tr>
                 </thead>
@@ -758,7 +758,14 @@ export function Pilotage({ id }: { id?: string }) {
                         !l.entreprise ||
                         id ||
                         (etat.actif && options.approche !== "segmentation") ? (
-                          l.segmentTraite ? (
+                          l.decision ? (
+                            <details>
+                              <summary>
+                                {l.decision.pattern} · {l.decision.axe}
+                              </summary>
+                              {l.decision.justification}
+                            </details>
+                          ) : l.segmentTraite ? (
                             segments[l.segmentTraite].label
                           ) : (
                             "—"
@@ -783,7 +790,8 @@ export function Pilotage({ id }: { id?: string }) {
                             </option>
                             {tailles.map((k) => (
                               <option key={k} value={k}>
-                                {segments[k].label}
+                                {segments[k].label} ·{" "}
+                                {segments[k].detail.split(" · ")[0]}
                               </option>
                             ))}
                           </select>

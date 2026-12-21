@@ -39,6 +39,11 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
         campagne: "Lot",
         nom: "B",
         motif: "Exclusion",
+        decision: {
+          pattern: "P1",
+          axe: "formation",
+          justification: "Formation demandée",
+        },
         examen: {
           objet: "Version refusée",
           corps: "Dernière proposition",
@@ -68,6 +73,8 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
     expect(host.textContent).toContain("Dernière proposition");
     expect(host.textContent).toContain("Accroche banale");
+    expect(host.textContent).toContain("P1 · formation");
+    expect(host.textContent).toContain("Formation demandée");
     await clic("Fermer");
     await clic("Tout sélectionner");
     await clic("Enregistrer sans lancer");
@@ -99,7 +106,7 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     const select = host.querySelector<HTMLSelectElement>(".draft-segment")!;
     expect(select.textContent).toContain("Auto · Petite");
     await clic("Préparer les brouillons");
-    expect(host.textContent).toContain("brouillon par segment");
+    expect(host.textContent).toContain("Confirmer le dépôt de 1 brouillon");
     await act(async () => {
       select.value = "grande";
       select.dispatchEvent(new Event("change", { bubbles: true }));
