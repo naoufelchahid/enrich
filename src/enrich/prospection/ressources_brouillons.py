@@ -4,7 +4,7 @@ import json
 import subprocess
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from .enveloppes import Ferme, Sortie
 from .outils_brouillons import mission
@@ -35,6 +35,7 @@ class Identification(Ferme):
     fonction: str | None
     civilite: Literal["Madame", "Monsieur"] | None = None
     preuve_civilite: str | None = None
+    source: str | None = Field(default=None, max_length=2048)
 
 
 class DecisionEditoriale(Ferme):
@@ -56,6 +57,25 @@ class Relecture(Ferme):
 
 class SortieBrouillon[T: Ferme](Sortie[T]):
     role: RoleBrouillon
+
+    @model_validator(mode="before")
+    @classmethod
+    def normaliser_source_identification(cls, data):
+        # Compatibilité avec la réponse observée avant clarification du prompt.
+        if (
+            isinstance(data, dict)
+            and data.get("role") == "identification"
+            and data.get("etat") == "ok"
+            and "source" in data
+            and isinstance(data.get("resultat"), dict)
+        ):
+            data = data.copy()
+            source = data.pop("source")
+            resultat = data["resultat"]
+            if "source" in resultat and resultat["source"] != source:
+                raise ValueError("Sources d’identification contradictoires")
+            data["resultat"] = {**resultat, "source": source}
+        return data
 
 
 RESULTATS = {

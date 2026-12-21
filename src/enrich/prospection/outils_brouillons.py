@@ -8,7 +8,7 @@ from .capacites import OUTILS
 from .journal import encoder
 from .traces_outils import noter, outils_brouillons
 
-LECTURE_IDENTIFICATION = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses."""
+LECTURE_IDENTIFICATION = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Distingue toujours les hypothèses."""
 MISSIONS = {
     "identification": LECTURE_IDENTIFICATION,
 }

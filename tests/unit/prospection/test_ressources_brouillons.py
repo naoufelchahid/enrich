@@ -646,3 +646,43 @@ def test_invitations_par_segment():
     assert verifier_redaction("Notre réflexion", petite, "moyenne")
     assert verifier_redaction("Notre réflexion", moyenne, "grande")
     assert verifier_redaction("Notre réflexion", grande, "petite")
+
+
+def test_source_identification_dans_resultat_ou_a_la_racine():
+    source = "https://www.linkedin.com/in/exemple/"
+    resultat = {"fonction": "Direction", "civilite": None, "preuve_civilite": None}
+    base = dict(
+        parcours_id="p", revision=1, role="identification", etat="ok", motif=None
+    )
+    attendu = {**resultat, "source": source}
+    for reponse in (
+        dict(base, resultat=resultat, source=source),
+        dict(base, resultat=attendu),
+    ):
+        assert extraire_resultat(json.dumps(reponse), "p", "identification") == attendu
+    for reponse in (
+        dict(base, resultat=attendu, source="autre"),
+        dict(base, resultat=resultat, source=["url"]),
+        dict(base, resultat=attendu, autre=True),
+    ):
+        with pytest.raises(ValueError):
+            extraire_resultat(json.dumps(reponse), "p", "identification")
+
+
+@pytest.mark.parametrize(
+    "role,resultat",
+    [
+        ("recherche", dict(faits=[], incertitudes=[])),
+        ("decision", dict(axe="formation", pattern="P1", indice_fait=0, justification="ok")),
+        ("writer", dict(objet="Objet du message", paragraphe_2="Texte")),
+        ("reviewer", dict(accepte=True, observations=[])),
+    ],
+)
+def test_source_interdite_hors_identification(role, resultat):
+    base = dict(
+        parcours_id="p", revision=1, role=role, etat="ok", motif=None, resultat=resultat
+    )
+    assert extraire_resultat(json.dumps(base), "p", role) == resultat
+    for reponse in (dict(base, source="url"), dict(base, resultat=dict(resultat, source="url"))):
+        with pytest.raises(ValueError):
+            extraire_resultat(json.dumps(reponse), "p", role)
