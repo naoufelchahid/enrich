@@ -287,27 +287,28 @@
 }
 .draft-approach > div {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-.prospect-drafts .draft-approach label {
+.draft-approach section {
   display: flex;
-  flex-direction: row;
-  gap: 8px;
-  align-items: flex-start;
+  flex-direction: column;
   border: 1px solid #8996a559;
   border-radius: 8px;
   padding: 10px;
-  cursor: pointer;
 }
-.prospect-drafts .draft-approach label.chosen {
-  border-color: #128673;
-  background: #12867312;
+.draft-approach b {
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 6px;
 }
-.draft-approach input {
-  accent-color: #128673;
-  margin: 4px 0 0;
-  flex: none;
+.draft-segment {
+  padding: 5px;
+  border: 1px solid #8996a577;
+  border-radius: 6px;
+  color: inherit;
+  background: var(--t-background-primary, white);
+  font: inherit;
 }
 .draft-approach small {
   display: block;

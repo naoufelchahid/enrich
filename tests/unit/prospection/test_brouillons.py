@@ -43,6 +43,8 @@ def banc(tmp_path, monkeypatch):
                     "campagne": "C",
                     "origine": "c",
                     "societe": "S",
+                    "entreprise": "soc",
+                    "effectif": 32,
                     "poste": "P",
                 }
             )
@@ -80,7 +82,7 @@ def banc(tmp_path, monkeypatch):
     monkeypatch.setattr(depot, "thunderbird", appel)
     monkeypatch.setattr(depot, "controler", lambda *_: ("", "drafts"))
 
-    def plan(mode, version=0, droits=None, approche="transformation"):
+    def plan(mode, version=0, droits=None, approche="segmentation", segments=None):
         with store.transaction() as db:
             return piloter(
                 db,
@@ -88,7 +90,12 @@ def banc(tmp_path, monkeypatch):
                 Commande(
                     mode=mode,
                     version=version,
-                    options=Options(choix=ids, campagnes=["c"], approche=approche),
+                    options=Options(
+                        choix=ids,
+                        campagnes=["c"],
+                        approche=approche,
+                        segments=segments or {},
+                    ),
                 ),
                 set(ids) if droits is None else droits,
                 rows,
@@ -243,15 +250,17 @@ def test_choix_approche_obligatoire_uniquement_au_lancement(banc):
         plan("demarrer", 1, approche=None)
     with pytest.raises(ValueError, match="approche"):
         plan("demarrer", 1, approche="automatique")
-    plan("demarrer", 1, approche="operationnelle")
+    with pytest.raises(ValueError, match="approche"):
+        plan("demarrer", 1, approche="operationnelle")
+    plan("demarrer", 1, approche="segmentation")
     with pytest.raises(Conflit):
         plan("sauver", 2)
     tick(0)
     etat = plan("lire")
-    assert etat["options"]["approche"] == "operationnelle"
+    assert etat["options"]["approche"] == "segmentation"
     assert appels == ["saveDraft"]
     pause = plan("pause", etat["version"])
-    assert pause["options"]["approche"] == "operationnelle"
+    assert pause["options"]["approche"] == "segmentation"
 
 
 def test_examen_identification_sans_angle(banc, monkeypatch):
@@ -271,3 +280,14 @@ def test_examen_identification_sans_angle(banc, monkeypatch):
     tick(600)
     assert len(plan("lire")["options"]["choix"]) == 23
     assert not appels
+
+
+def test_segment_entreprise_et_droits(banc):
+    plan, _, _ = banc
+    with pytest.raises(Conflit):
+        plan("sauver", segments={"autre": "grande"})
+    r = plan("sauver", segments={"soc": "moyenne"})
+    assert r["lignes"][0]["effectif"] == 32
+    assert r["lignes"][0]["segment"] == "petite"
+    assert plan("lire")["options"]["segments"] == {"soc": "moyenne"}
+    assert plan("lire", droits=set())["options"]["segments"] == {}

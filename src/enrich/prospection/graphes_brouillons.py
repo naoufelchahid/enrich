@@ -10,10 +10,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from .brouillons import TAILLE_INCONNUE, segmenter
 from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     ANGLES,
+    CTA,
     EntreeBrouillon,
     IdentiteAVerifier,
     RevueInterrompue,
@@ -197,6 +199,30 @@ def entree_entreprise(fiche, parcours, maintenant):
     )
 
 
+def segment_fiche(ligne, plan):
+    if plan.approche != "segmentation":
+        return plan.approche
+    return (
+        plan.segments.get(ligne.get("entreprise"))
+        or segmenter(ligne.get("effectif"))
+        or "inconnue"
+    )
+
+
+def segment_recherche(r):
+    bas, haut = r.get("effectif_min"), r.get("effectif_max")
+    if (
+        bas
+        and haut
+        and 0 < bas <= haut
+        and segmenter(bas) == segmenter(haut)
+        and re.match(r"https?://[^/\s]+", r.get("source_effectif") or "")
+        and r.get("faits")
+    ):
+        return segmenter(bas)
+    return None
+
+
 def preparer(settings, ligne, plan, maintenant):
     with TemporaryDirectory(dir=settings.data_dir) as tmp:
         d = Path(tmp)
@@ -214,12 +240,17 @@ def preparer(settings, ligne, plan, maintenant):
                 "description",
             )
         }
+        approche = segment_fiche(ligne, plan)
+        if plan.approche == "segmentation":
+            fiche["effectif"] = ligne.get("effectif")
+            fiche["secteur"] = ligne.get("secteur_entreprise") or fiche["secteur"]
         parcours = uuid4().hex
         (d / "plan.json").write_text(
             encoder(
                 {
                     "parcours_id": parcours,
                     "options": plan.model_dump(),
+                    "profil": approche,
                     "instant": maintenant.isoformat(),
                     "fiche": fiche,
                 }
@@ -233,12 +264,14 @@ def preparer(settings, ligne, plan, maintenant):
                 "individuelle",
                 d,
                 fiche["id"],
-                approche=plan.approche,
+                approche=approche,
                 donnees={
                     "recherche_valide": entree_entreprise(fiche, parcours, maintenant)
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
+            if (d / "taille_inconnue.json").exists():
+                return {"refus": TAILLE_INCONNUE, "runs": [pilote]}
             examen = d / "identite_a_verifier.json"
             if examen.exists():
                 return {"refus": json.loads(examen.read_text()), "runs": [pilote]}
@@ -284,15 +317,15 @@ def verifier_redaction(objet, corps, approche):
             "vide : accroche, enjeu, accompagnement, invitation."
         )
     else:
-        if approche == "transformation" and not re.search(
+        if approche in ("grande", "transformation") and not re.search(
             r"\bshadow\s+(?:ai|ia)\b", blocs[1], re.IGNORECASE
         ):
             erreurs.append(
                 "Nommez le Shadow IA dans le premier paragraphe après la salutation, "
                 "expliquez son sens et un coût plausible."
             )
-        if approche == "transformation":
-            invitation = " ".join(blocs[4].casefold().split())
+        invitation = " ".join(blocs[4].casefold().split())
+        if approche in ("grande", "transformation"):
             if (
                 "audit sans engagement" not in invitation
                 or "potentiel digital" not in invitation
@@ -301,6 +334,21 @@ def verifier_redaction(objet, corps, approche):
                 erreurs.append(
                     "Proposez uniquement un audit sans engagement pour révéler "
                     "le potentiel digital de l’entreprise au quatrième paragraphe."
+                )
+        elif approche == "petite":
+            if (
+                not re.search(r"\b(?:15|quinze) minutes?\b", invitation)
+                or "audit" in invitation
+            ):
+                erreurs.append("Proposez uniquement un appel de 15 minutes.")
+        elif approche == "moyenne":
+            if (
+                "audit" not in invitation
+                or "sans engagement" not in invitation
+                or re.search(r"\b(?:appel|15 minutes|quinze minutes)\b", invitation)
+            ):
+                erreurs.append(
+                    "Proposez uniquement un audit de maturité digitale sans engagement."
                 )
         elif not re.search(r"\bproductivité\b", blocs[2], re.IGNORECASE):
             erreurs.append(
@@ -365,6 +413,13 @@ def noeud(nom, d, raw):
     fiche = lire("prise")
     if raw.get("task") != fiche["id"]:
         raise ValueError("Identité")
+
+    def profil():
+        plan = lire("plan")
+        if (d / "segment.json").exists():
+            return lire("segment")
+        return plan.get("profil", plan.get("options", {}).get("approche"))
+
     if nom.startswith("entree_"):
         role = nom[7:]
         noter(d, role, "entree")
@@ -374,9 +429,21 @@ def noeud(nom, d, raw):
             fiche.pop("linkedin", None)
         if role == "persona":
             req["identification"] = lire("identification")
+            inconnu = plan.get("profil") == "inconnue"
             req["recherche"] = extraire_resultat(
-                raw["recherche_valide"], plan["parcours_id"], "recherche"
+                raw["recherche_valide"],
+                plan["parcours_id"],
+                "recherche",
+                avec_effectif=inconnu,
             )
+            if inconnu:
+                segment = segment_recherche(req["recherche"])
+                if not segment:
+                    garder("taille_inconnue", True)
+                    raise ValueError(TAILLE_INCONNUE)
+                garder("segment", segment)
+        if role in ("persona", "angle", "writer", "reviewer") and profil() in CTA:
+            req["segment"] = profil()
         if role in ("angle", "writer", "reviewer"):
             req["dossier"] = lire("dossier")
         if role in ("writer", "reviewer"):
@@ -411,8 +478,11 @@ def noeud(nom, d, raw):
         if not isinstance(v, dict) or not v:
             raise ValueError(role)
         if role == "angle":
-            approche = lire("plan").get("options", {}).get("approche")
-            if approche is not None and v["angle"] not in ANGLES[approche]:
+            approche = profil()
+            if approche is not None and (
+                v["angle"] not in ANGLES[approche]
+                or (approche in CTA and v["cta"] != CTA[approche])
+            ):
                 garder("angle_incompatible", True)
                 raise ValueError("Angle incompatible avec le plan")
         if role == "writer":
@@ -430,10 +500,10 @@ def noeud(nom, d, raw):
             if not 70 <= len(w["corps"].split()) <= 100 or w["corps"].count("?") > 2:
                 erreurs.append("Corps de 70 à 100 mots avec deux questions maximum.")
             contenu = (w["objet"] + " " + w["corps"]).casefold()
-            operationnel = lire("decision")["angle"] != "transformation"
+            operationnel = lire("decision")["angle"] not in ("transformation", "grande")
             if operationnel and re.search(r"\bshadow\s+(?:ai|ia)\b", contenu):
-                erreurs.append("Retirer le Shadow AI de cet angle opérationnel.")
-            approche = lire("plan").get("options", {}).get("approche")
+                erreurs.append("Retirer le Shadow IA de ce message.")
+            approche = profil()
             erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))
             if erreurs:
                 v = {"accepte": False, "observations": v["observations"] + erreurs}
@@ -452,7 +522,10 @@ def noeud(nom, d, raw):
             "identification": lire("identification"),
             "persona": lire("persona"),
             "recherche": extraire_resultat(
-                raw["recherche_valide"], lire("plan")["parcours_id"], "recherche"
+                raw["recherche_valide"],
+                lire("plan")["parcours_id"],
+                "recherche",
+                avec_effectif=lire("plan").get("profil") == "inconnue",
             ),
         }
         garder("dossier", dossier)

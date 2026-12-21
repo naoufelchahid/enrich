@@ -18,12 +18,30 @@ BOITE = "n.chahid@contextelab.ma"
 ZONE = ZoneInfo("Africa/Casablanca")
 
 
-Approche = Literal["transformation", "operationnelle"]
+Approche = Literal["transformation", "operationnelle", "segmentation"]
+Segment = Literal["petite", "moyenne", "grande"]
+TAILLE_INCONNUE = "Examen humain · Effectif non vérifié. Choisissez un segment et enregistrez le plan."
+
+
+def effectif(valeur):
+    texte = str(valeur or "").strip()
+    if texte.isdecimal() and len(texte) <= 9 and int(texte) > 0:
+        return int(texte)
+    return None
+
+
+def segmenter(nombre: int | None) -> Segment | None:
+    if not nombre or nombre < 1:
+        return None
+    if nombre < 50:
+        return "petite"
+    return "moyenne" if nombre < 250 else "grande"
 
 
 class Options(Ferme):
     # Une ancienne opération active peut encore se terminer en mode automatique.
     approche: Approche | None = None
+    segments: dict[str, Segment] = Field(default_factory=dict)
     campagnes: list[str] = Field(default_factory=list)
     choix: list[str] = Field(default_factory=list)
     debut: str = "09:00"
@@ -58,8 +76,12 @@ class Commande(Ferme):
 
     @model_validator(mode="after")
     def verifier_approche(self):
-        if self.mode == "demarrer" and (not self.options or not self.options.approche):
-            raise ValueError("Choisissez une approche avant le lancement.")
+        if self.mode == "demarrer" and (
+            not self.options or self.options.approche != "segmentation"
+        ):
+            raise ValueError(
+                "Actualisez le plan pour utiliser la nouvelle approche par segment."
+            )
         return self
 
 
@@ -187,6 +209,9 @@ def catalogue(settings):
                     "linkedin": (p.get("linkedinLink") or {}).get("primaryLinkUrl"),
                     "site": (co.get("domainName") or {}).get("primaryLinkUrl"),
                     "description": (co.get("apifyCompanyDescription") or "")[:3500],
+                    "effectif": effectif(co.get("sectorCompanySize"))
+                    or effectif(co.get("apifyCompanySize")),
+                    "secteur_entreprise": co.get("activitySector"),
                     "secteur": (p.get("sectorPersonSource") or {}).get("industry"),
                     "statut": p.get("campaignStatus"),
                     "motif": motif,
@@ -195,7 +220,13 @@ def catalogue(settings):
         return lignes
 
 
-def empreinte(ligne):
+def empreinte(ligne, approche="segmentation"):
+    if approche != "segmentation":
+        ligne = {
+            k: v
+            for k, v in ligne.items()
+            if k not in ("effectif", "secteur_entreprise")
+        }
     return sha256(json.dumps(ligne, sort_keys=True).encode()).hexdigest()
 
 
@@ -245,8 +276,20 @@ def piloter(db, settings, cmd, droits, lot):
         ligne = {
             k: l[k] for k in ("id", "nom", "campagne", "origine", "societe", "poste")
         }
+        ligne.update(
+            entreprise=l.get("entreprise"),
+            effectif=l.get("effectif"),
+            segment=segmenter(l.get("effectif")),
+            segmentTraite=e.angles.get(id)
+            if e.angles.get(id) in ("petite", "moyenne", "grande")
+            else None,
+            tailleAVerifier=e.refus.get(id) == TAILLE_INCONNUE,
+        )
         ligne["motif"] = motif(db, e, l)
-        if id in e.examens and e.examens[id].empreinte == empreinte(l):
+        if id in e.examens and e.examens[id].empreinte in (
+            empreinte(l),
+            empreinte(l, None),
+        ):
             ligne["examen"] = e.examens[id].model_dump(exclude={"empreinte"})
         if id in e.dates:
             ligne.update(
@@ -265,6 +308,24 @@ def piloter(db, settings, cmd, droits, lot):
             if e.actif or e.en_cours or not o or not set(o.choix) <= eligibles:
                 raise Conflit()
             groupes = {l["origine"] for l in lignes}
+            autorisees = {
+                l["entreprise"]
+                for l in lignes
+                if l["origine"] in o.campagnes and l.get("entreprise")
+            }
+            if not set(o.segments) <= autorisees:
+                raise Conflit("Segment hors campagne")
+            for ligne in lignes:
+                if (
+                    ligne["origine"] in o.campagnes
+                    and ligne["tailleAVerifier"]
+                    and (ligne["entreprise"] in o.segments or ligne["segment"])
+                ):
+                    del e.refus[ligne["id"]]
+                    ligne["tailleAVerifier"] = False
+                    ligne["motif"] = motif(
+                        db, e, next(l for l in lot if l["id"] == ligne["id"])
+                    )
             fiches = {
                 l["id"]: l
                 for l in lot
@@ -276,7 +337,7 @@ def piloter(db, settings, cmd, droits, lot):
                 or len({l["adresse"] for l in fiches.values()}) != len(fiches)
             ):
                 raise Conflit("Campagne invalide ou doublon")
-            e.empreintes = {p: empreinte(l) for p, l in fiches.items()}
+            e.empreintes = {p: empreinte(l, o.approche) for p, l in fiches.items()}
             e.options = o
             e.actif = cmd.mode == "demarrer"
             if e.actif and not o.choix:
@@ -284,6 +345,13 @@ def piloter(db, settings, cmd, droits, lot):
             e.incident = ""
         ecrire(db, espace, e)
     opts = e.options.model_dump()
+    opts["segments"] = {
+        k: v
+        for k, v in opts["segments"].items()
+        if any(l["entreprise"] == k for l in lignes)
+    }
+    if not e.actif and not e.en_cours:
+        opts["approche"] = "segmentation"
     opts["choix"] = [p for p in e.options.choix if p in eligibles]
     return {
         "version": e.version,

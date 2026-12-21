@@ -167,7 +167,7 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
     l = next((x for x in catalogue(settings) if x["id"] == id), None)
     resultat = {}
     refus = "Fiche retirée ou modifiée"
-    if l and empreinte(l) == e.empreintes[id]:
+    if l and empreinte(l, e.options.approche) == e.empreintes[id]:
         with store.transaction() as db:
             refus = motif(db, e, l)
         if not refus:

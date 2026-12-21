@@ -594,3 +594,105 @@ def test_arret_identification(tmp_path, monkeypatch, etat):
     else:
         with pytest.raises(graphes.RevueInterrompue, match=f"Identification · {etat}"):
             graphes.preparer(*args)
+
+
+@pytest.mark.parametrize(
+    "valeur,attendu",
+    [
+        ("1", "petite"),
+        ("49", "petite"),
+        (50, "moyenne"),
+        ("249", "moyenne"),
+        ("250", "grande"),
+        (1500, "grande"),
+        ("0", "inconnue"),
+        ("11-50", "inconnue"),
+        (None, "inconnue"),
+    ],
+)
+def test_segmentation_et_exception(valeur, attendu):
+    from enrich.prospection.brouillons import Options, effectif
+    from enrich.prospection.graphes_brouillons import segment_fiche
+
+    plan = Options(approche="segmentation")
+    ligne = {"entreprise": "soc", "effectif": effectif(valeur)}
+    assert segment_fiche(ligne, plan) == attendu
+    plan.segments["soc"] = "moyenne"
+    assert segment_fiche(ligne, plan) == "moyenne"
+
+
+@pytest.mark.parametrize(
+    "segment,cta", [("petite", "appel"), ("moyenne", "audit"), ("grande", "audit")]
+)
+def test_profils_segments(tmp_path, segment, cta):
+    g, _ = configuration("individuelle", tmp_path, segment)
+    roles = dict(agents(g["root"]))
+    for role in ("angle", "persona", "writer", "reviewer"):
+        assert f"segments/{segment}.md sha256=" in roles[role]
+        assert roles[role].count("brouillons/segments/") == 1
+        assert "approches/" not in roles[role]
+    schema = json.loads(roles["angle"].split("Schéma JSON des propriétés : ")[-1])
+    assert schema["angle"]["enum"] == [segment]
+    assert schema["cta"]["enum"] == [cta]
+    assert "effectif.md" not in roles["recherche"]
+
+
+@pytest.mark.parametrize(
+    "bas,haut,source,attendu",
+    [
+        (50, 200, "https://exemple.test", "moyenne"),
+        (49, 50, "https://exemple.test", None),
+        (10, 20, None, None),
+        (None, None, None, None),
+    ],
+)
+def test_recherche_effectif_avant_persona(tmp_path, bas, haut, source, attendu):
+    plan = {"parcours_id": "p", "instant": "2026-12-21", "profil": "inconnue"}
+    for cle, valeur in {
+        "plan": plan,
+        "prise": {"id": "c"},
+        "identification": {},
+    }.items():
+        (tmp_path / f"{cle}.json").write_text(json.dumps(valeur))
+    r = {
+        "parcours_id": "p",
+        "revision": 1,
+        "role": "recherche",
+        "etat": "ok",
+        "motif": None,
+        "resultat": {
+            "faits": ["Effectif déclaré"],
+            "incertitudes": [],
+            "effectif_min": bas,
+            "effectif_max": haut,
+            "source_effectif": source,
+        },
+    }
+    raw = {"task": "c", "recherche_valide": json.dumps(r)}
+    if not attendu:
+        with pytest.raises(ValueError, match="Effectif"):
+            noeud("entree_persona", tmp_path, raw)
+        assert (tmp_path / "taille_inconnue.json").exists()
+    else:
+        entree = noeud("entree_persona", tmp_path, raw)
+        assert json.loads(entree["valeur"])["donnees"]["segment"] == attendu
+        assert json.loads((tmp_path / "segment.json").read_text()) == attendu
+
+
+def test_invitations_par_segment():
+    base = "Bonjour,\n\nAccroche.\n\nEnjeu.\n\nContexte Lab.\n\n"
+    petite = base + "Un appel de 15 minutes ?"
+    moyenne = base + "Un audit de maturité digitale sans engagement ?"
+    grande = (
+        base.replace("Accroche", "Shadow IA")
+        + "Un audit sans engagement pour révéler votre potentiel digital ?"
+    )
+    for segment, corps in [
+        ("petite", petite),
+        ("moyenne", moyenne),
+        ("grande", grande),
+    ]:
+        assert not verifier_redaction("Notre réflexion", corps, segment)
+    assert verifier_redaction("Notre réflexion", petite, "moyenne")
+    assert verifier_redaction("Notre réflexion", moyenne, "grande")
+    assert verifier_redaction("Notre réflexion", grande, "petite")

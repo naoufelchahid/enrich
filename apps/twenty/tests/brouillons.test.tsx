@@ -23,7 +23,16 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
       minutes: 10,
     },
     lignes: [
-      { id: "a", origine: "c", campagne: "Lot", nom: "A" },
+      {
+        id: "a",
+        origine: "c",
+        campagne: "Lot",
+        nom: "A",
+        entreprise: "e",
+        societe: "Exemple",
+        segment: "petite",
+        effectif: 32,
+      },
       {
         id: "b",
         origine: "c",
@@ -86,18 +95,17 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
     const lancer = [...host.querySelectorAll("button")].find((b) =>
       b.textContent?.includes("Préparer les brouillons"),
     )!;
-    expect(lancer.disabled).toBe(true);
-    const choisir = (nom: string) =>
-      act(async () => {
-        host.querySelector<HTMLInputElement>(`input[value="${nom}"]`)!.click();
-      });
-    await choisir("transformation");
+    expect(lancer.disabled).toBe(false);
+    const select = host.querySelector<HTMLSelectElement>(".draft-segment")!;
+    expect(select.textContent).toContain("Auto · Petite");
     await clic("Préparer les brouillons");
-    expect(host.textContent).toContain("brouillon · Transformationnelle");
-    await choisir("operationnelle");
+    expect(host.textContent).toContain("brouillon par segment");
+    await act(async () => {
+      select.value = "grande";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
     expect(host.textContent).not.toContain("Confirmer le dépôt");
     await clic("Préparer les brouillons");
-    expect(host.textContent).toContain("brouillon · Opérationnelle");
     expect(post).toHaveBeenCalledTimes(2);
     for (const [status, message] of [
       [403, "Accès refusé"],
@@ -121,7 +129,10 @@ it("la sélection et la sauvegarde ne lancent aucun dépôt", async () => {
       expect.objectContaining({
         donnees: expect.objectContaining({
           mode: "demarrer",
-          options: expect.objectContaining({ approche: "operationnelle" }),
+          options: expect.objectContaining({
+            approche: "segmentation",
+            segments: { e: "grande" },
+          }),
         }),
       }),
     );
@@ -204,7 +215,7 @@ it("limite les compteurs au lot et protège les choix pendant la préparation", 
     });
   try {
     await act(async () => root.render(<Pilotage />));
-    expect(host.textContent).toContain("Shadow AI");
+    expect(host.textContent).toContain("Shadow IA");
     expect(bouton("Déposés").textContent).toContain("1");
     expect(bouton("Disponibles").textContent).toContain("2");
     expect(bouton("Exclus").textContent).toContain("1");
@@ -214,7 +225,9 @@ it("limite les compteurs au lot et protège les choix pendant la préparation", 
     expect(host.textContent).toContain("10 min 15 s");
     expect(bouton("Préparer les brouillons").disabled).toBe(true);
     await clic("Disponibles");
-    expect(bouton("Disponibles").classList.contains("draft-current")).toBe(true);
+    expect(bouton("Disponibles").classList.contains("draft-current")).toBe(
+      true,
+    );
     expect(bouton("Tous").getAttribute("aria-pressed")).toBe("false");
     expect(host.querySelectorAll("tbody tr")).toHaveLength(2);
     await saisie("elodie");

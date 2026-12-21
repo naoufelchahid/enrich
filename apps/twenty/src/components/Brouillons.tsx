@@ -12,6 +12,11 @@ type Ligne = {
   nom: string;
   campagne: string;
   societe: string;
+  entreprise?: string;
+  effectif?: number | null;
+  segment?: Segment | null;
+  tailleAVerifier?: boolean;
+  segmentTraite?: Segment | null;
   poste: string;
   origine: string;
   motif: string;
@@ -19,20 +24,28 @@ type Ligne = {
   date?: string;
   ecart?: number;
 };
-const approches = {
-  transformation: {
-    label: "Transformationnelle",
-    detail:
-      "Shadow AI dès l’accroche, coût possible et potentiel de transformation.",
+const segments = {
+  petite: {
+    label: "Petite",
+    taille: "1–49",
+    detail: "Formation et feuille de route · Appel de 15 min",
   },
-  operationnelle: {
-    label: "Opérationnelle",
-    detail: "Maîtrise des charges ou croissance commerciale selon la fonction.",
+  moyenne: {
+    label: "Moyenne",
+    taille: "50–249",
+    detail: "Maturité digitale · Audit sans engagement",
+  },
+  grande: {
+    label: "Grande",
+    taille: "250 et plus",
+    detail: "Shadow IA et adoption collective · Audit sans engagement",
   },
 } as const;
-type Approche = keyof typeof approches;
+type Segment = keyof typeof segments;
+const tailles = Object.keys(segments) as Segment[];
 type Reglages = {
-  approche?: Approche | null;
+  approche?: string | null;
+  segments?: Record<string, Segment>;
   campagnes: string[];
   choix: string[];
   debut: string;
@@ -58,7 +71,7 @@ const erreurs: Record<number, string> = {
   401: "Session invalide. Reconnectez-vous à Twenty.",
   403: "Accès refusé. Vérifiez le compte et les droits dans Twenty.",
   409: "Plan ou sélection en conflit. Actualisez et vérifiez les contacts éligibles.",
-  422: "Paramètres refusés. Vérifiez l’approche, les jours, les horaires et les limites.",
+  422: "Paramètres refusés. Vérifiez les segments, les jours, les horaires et les limites.",
   429: "Trop de requêtes. Patientez avant d’actualiser.",
   502: "Réponse du service invalide.",
   503: "Service de prospection ou CRM indisponible.",
@@ -148,7 +161,14 @@ export function Pilotage({ id }: { id?: string }) {
         donnees:
           mode === "lire"
             ? { mode }
-            : { mode, version: etat?.version, options },
+            : {
+                mode,
+                version: etat?.version,
+                options:
+                  mode === "pause"
+                    ? options
+                    : { ...options, approche: "segmentation" },
+              },
       });
       if (
         !res?.options ||
@@ -250,9 +270,16 @@ export function Pilotage({ id }: { id?: string }) {
       ? "Aucun contact disponible dans cette sélection de campagnes."
       : !prets.length
         ? "Cochez au moins un contact disponible."
-        : !options.approche
-          ? "Choisissez une approche."
-          : invalidite;
+        : invalidite;
+  const segmentDe = (l: Ligne) =>
+    (l.entreprise && options?.segments?.[l.entreprise]) || l.segment;
+  const inconnus = prets.filter((l) => !segmentDe(l)).length;
+  function changerSegment(entreprise: string, valeur: string) {
+    const exceptions = { ...options?.segments };
+    if (valeur) exceptions[entreprise] = valeur as Segment;
+    else delete exceptions[entreprise];
+    regler({ segments: exceptions });
+  }
   function changerCampagne(cle: string) {
     if (!options) return;
     const campagnes = basculer(options.campagnes, cle);
@@ -261,7 +288,18 @@ export function Pilotage({ id }: { id?: string }) {
         .filter((l) => campagnes.includes(l.origine))
         .map((l) => l.id),
     );
-    regler({ campagnes, choix: options.choix.filter((i) => ids.has(i)) });
+    const entreprises = new Set(
+      etat?.lignes.filter((l) => ids.has(l.id)).map((l) => l.entreprise),
+    );
+    regler({
+      campagnes,
+      choix: options.choix.filter((i) => ids.has(i)),
+      segments: Object.fromEntries(
+        Object.entries(options.segments ?? {}).filter(([k]) =>
+          entreprises.has(k),
+        ),
+      ),
+    });
     filtrer("Tous");
     chercher("");
     demanderRetrait(undefined);
@@ -361,40 +399,41 @@ export function Pilotage({ id }: { id?: string }) {
                   </div>
                 </fieldset>
               </div>
-              <fieldset className="draft-approach" disabled={bloque}>
-                <legend>Approche pour tous les contacts</legend>
-                {etat.actif && !options.approche ? (
+              <fieldset className="draft-approach">
+                <legend>Segment par entreprise</legend>
+                {etat.actif && options.approche !== "segmentation" ? (
                   <span>
-                    Opération en cours avec le choix automatique initial.
+                    Ancienne approche en cours. Segmentation au prochain
+                    lancement.
                   </span>
                 ) : (
-                  <div>
-                    {(Object.keys(approches) as Approche[]).map((approche) => (
-                      <label
-                        key={approche}
-                        className={
-                          options.approche === approche ? "chosen" : ""
-                        }
-                      >
-                        <input
-                          type="radio"
-                          name="approche"
-                          value={approche}
-                          checked={options.approche === approche}
-                          onChange={() => regler({ approche })}
-                        />
-                        <span>
-                          <strong>{approches[approche].label}</strong>
-                          <small>{approches[approche].detail}</small>
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                )}
-                {!etat.actif && !options.approche && (
-                  <small>
-                    Choisissez une approche avant de lancer la campagne.
-                  </small>
+                  <>
+                    <div>
+                      {tailles.map((k) => (
+                        <section key={k}>
+                          <strong>
+                            {segments[k].label} · {segments[k].taille}
+                          </strong>
+                          <small>{segments[k].detail}</small>
+                          <b>
+                            {prets.filter((l) => segmentDe(l) === k).length}{" "}
+                            sélectionné(s)
+                          </b>
+                        </section>
+                      ))}
+                    </div>
+                    <small>
+                      Calcul selon l’effectif. Modifier le segment dans le
+                      tableau l’applique à tous les contacts de la même
+                      entreprise.
+                    </small>
+                    {inconnus > 0 && (
+                      <small role="status">
+                        Effectif à rechercher pour {inconnus} contact(s). Sans
+                        source fiable, la fiche passe en examen humain.
+                      </small>
+                    )}
+                  </>
                 )}
               </fieldset>
             </div>
@@ -536,7 +575,7 @@ export function Pilotage({ id }: { id?: string }) {
                 {!etat.actif &&
                   !etat.verrou &&
                   !incertain &&
-                  (confirmation && options.approche && !aide ? (
+                  (confirmation && !aide ? (
                     <>
                       <button
                         className="ev-btn"
@@ -550,8 +589,8 @@ export function Pilotage({ id }: { id?: string }) {
                         onClick={() => void action("demarrer")}
                       >
                         Confirmer le dépôt de {prets.length}{" "}
-                        {prets.length === 1 ? "brouillon" : "brouillons"} ·{" "}
-                        {approches[options.approche].label}
+                        {prets.length === 1 ? "brouillon" : "brouillons"} par
+                        segment
                       </button>
                     </>
                   ) : (
@@ -678,6 +717,7 @@ export function Pilotage({ id }: { id?: string }) {
                     <th>Nom du contact</th>
                     <th>Titre</th>
                     <th>Entreprise</th>
+                    <th>Segment</th>
                     <th>Statut</th>
                   </tr>
                 </thead>
@@ -704,7 +744,51 @@ export function Pilotage({ id }: { id?: string }) {
                       )}
                       <td>{l.nom}</td>
                       <td>{l.poste || "—"}</td>
-                      <td>{l.societe || "—"}</td>
+                      <td>
+                        {l.societe || "—"}
+                        {l.effectif ? (
+                          <small style={{ display: "block" }}>
+                            {l.effectif} salarié(s)
+                          </small>
+                        ) : null}
+                      </td>
+                      <td>
+                        {l.date ||
+                        (l.motif && !l.tailleAVerifier) ||
+                        !l.entreprise ||
+                        id ||
+                        (etat.actif && options.approche !== "segmentation") ? (
+                          l.segmentTraite ? (
+                            segments[l.segmentTraite].label
+                          ) : (
+                            "—"
+                          )
+                        ) : (
+                          <select
+                            className="draft-segment"
+                            aria-label={
+                              "Segment de " + l.societe + " pour " + l.nom
+                            }
+                            disabled={bloque}
+                            value={options.segments?.[l.entreprise] ?? ""}
+                            onChange={(e) =>
+                              changerSegment(l.entreprise!, e.target.value)
+                            }
+                          >
+                            <option value="">
+                              Auto ·{" "}
+                              {l.segment
+                                ? segments[l.segment].label
+                                : "À rechercher"}
+                            </option>
+                            {tailles.map((k) => (
+                              <option key={k} value={k}>
+                                {segments[k].label}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </td>
                       <td id={"statut-" + l.id}>
                         {l.date
                           ? "Déjà déposé"

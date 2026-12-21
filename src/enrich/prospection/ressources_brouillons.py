@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from .brouillons import Approche
+from .brouillons import Segment
 from .enveloppes import Ferme, Sortie
 from .outils_brouillons import mission
 
@@ -30,6 +30,12 @@ class Recherche(Ferme):
     incertitudes: list[str]
 
 
+class RechercheEffectif(Recherche):
+    effectif_min: int | None = None
+    effectif_max: int | None = None
+    source_effectif: str | None = None
+
+
 class Identification(Ferme):
     fonction: str | None
     limites: str
@@ -47,7 +53,7 @@ class Persona(Ferme):
 
 
 class DecisionEditoriale(Ferme):
-    angle: Literal["transformation", "ventes", "charges"]
+    angle: Literal["transformation", "ventes", "charges"] | Segment
     enjeu: str = Field(min_length=1)
     emotion: str = Field(min_length=1)
     mecanisme: str = Field(min_length=1)
@@ -91,13 +97,16 @@ FORMATS = {
 }
 
 
+CTA = {"petite": "appel", "moyenne": "audit", "grande": "audit"}
 ANGLES = {
+    **{k: (k,) for k in CTA},
+    "inconnue": tuple(CTA),
     "transformation": ("transformation",),
     "operationnelle": ("charges", "ventes"),
 }
 
 
-def instructions_brouillons(repo, approche: Approche | None = None):
+def instructions_brouillons(repo, approche: str | None = None):
     """Résout HEAD une seule fois, même si le dépôt évolue pendant le parcours."""
 
     def git(*args):
@@ -125,18 +134,35 @@ def instructions_brouillons(repo, approche: Approche | None = None):
         ]
         if role in {"angle", "writer", "reviewer"}:
             ressources.append(piece("brouillons/profil-commercial.md"))
-            profil = f"{approche}/profil" if approche else "compatibilite"
-            ressources.append(piece(f"brouillons/approches/{profil}.md"))
-        if approche:
-            ressources.append(piece(f"brouillons/approches/{approche}/{role}.md"))
-            if role == "angle":
-                # Une projection locale évite de modifier le schéma des autres plans.
-                projection = {
-                    **projection,
-                    "angle": {**projection["angle"], "enum": ANGLES[approche]},
+        if approche in CTA or approche == "inconnue":
+            if role == "recherche" and approche == "inconnue":
+                ressources.append(piece("brouillons/segments/effectif.md"))
+                projection = RechercheEffectif.model_json_schema()["properties"]
+            if role in ("persona", "angle", "writer", "reviewer"):
+                ressources.append(
+                    "Applique exclusivement le segment indiqué par donnees.segment. La taille oriente l’offre, sans prouver une maturité, un budget ou un usage de l’IA."
+                )
+                for segment in CTA if approche == "inconnue" else [approche]:
+                    ressources.append(
+                        f"Uniquement pour segment = {segment}\n"
+                        + piece(f"brouillons/segments/{segment}.md")
+                    )
+        else:
+            if role in {"angle", "writer", "reviewer"}:
+                profil = f"{approche}/profil" if approche else "compatibilite"
+                ressources.append(piece(f"brouillons/approches/{profil}.md"))
+            if approche:
+                ressources.append(piece(f"brouillons/approches/{approche}/{role}.md"))
+        if approche and role == "angle":
+            projection = {
+                **projection,
+                "angle": {"type": "string", "enum": ANGLES[approche]},
+            }
+            if approche in CTA or approche == "transformation":
+                projection["cta"] = {
+                    **projection["cta"],
+                    "enum": [CTA.get(approche, "audit")],
                 }
-                if approche == "transformation":
-                    projection["cta"] = {**projection["cta"], "enum": ["audit"]}
         instructions[role] = "\n\n".join(
             [
                 f"Ressources Enrich du rôle {role}, commit {commit}. Le skill est fourni intégralement ci-dessous.",
@@ -157,14 +183,19 @@ class RevueInterrompue(ValueError):
     """Motif de suspension de la relecture destiné à Twenty."""
 
 
-def extraire_resultat(raw, parcours_id, role):
+def extraire_resultat(raw, parcours_id, role, *, avec_effectif=False):
     if role == "reviewer":
         enveloppe = SortieBrouillon[dict].model_validate_json(raw)
         if enveloppe.etat != "ok" and enveloppe.resultat == {}:
             enveloppe.resultat = None
         reponse = SortieBrouillon[Relecture].model_validate(enveloppe.model_dump())
     else:
-        reponse = SortieBrouillon[RESULTATS[role]].model_validate_json(raw)
+        modele = (
+            RechercheEffectif
+            if role == "recherche" and avec_effectif
+            else RESULTATS[role]
+        )
+        reponse = SortieBrouillon[modele].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")
     if role == "identification" and reponse.etat != "ok":
