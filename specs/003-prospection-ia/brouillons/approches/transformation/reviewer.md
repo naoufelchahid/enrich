@@ -1,5 +1,5 @@
-Refuse si le premier paragraphe après la salutation omet le terme Shadow AI, son sens ou une conséquence plausible clairement expliquée. Une mention dans l’objet ou plus loin ne compense pas l’omission. Refuse aussi une simple étiquette de risque. Le lecteur doit comprendre pourquoi le bénéfice apparent pourrait masquer un coût, sans accusation ni usage supposé. Vérifie ce qui peut influencer le jugement ou la perception du progrès. Si le texte se contente de déplacer une charge entre personnes, demande de faire ressentir le décalage entre l’impression initiale et ce que l’entreprise en retire.
-
-Refuse une accroche générique sur la croissance, une méthode de Contexte Lab sans lien avec la tension ou une invitation qui ne laisse aucune possibilité utile à explorer. Vérifie la continuité entre la prise de conscience, les cinq étapes et la perspective positive finale.
-
-Refuse tout cas d’usage particulier, processus, jeu de données ou indicateur opérationnel, même hypothétique. Demande de retirer le détail et de retrouver l’enjeu stratégique. Pour chaque correction, précise le lien intellectuel manquant. Ne suggère jamais d’exemple métier ni de solution technique. Si le brief oublie le Shadow AI, exige sa réintroduction dans la même perspective transformationnelle.
+Contrôle chaque paragraphe selon le profil transformationnel.
+1. Exige la définition du Shadow IA et l’explication d’un seul risque autorisé. Refuse tout risque supplémentaire ou usage imputé au lecteur.
+2. Vérifie la personnalisation contre le dossier. Si changer le nom de la société et du secteur laisse le propos intact malgré des faits disponibles, précise quel fait permet de le rendre pertinent. Refuse les difficultés internes inventées. Accepte une hypothèse prudente si le secteur manque.
+3. Vérifie que l’apport de Contexte Lab répond à cette difficulté. Refuse une présentation interchangeable ou une application technique.
+4. Exige une seule proposition d’audit sans engagement pour révéler le potentiel digital de l’entreprise. Refuse toute invitation à un appel.

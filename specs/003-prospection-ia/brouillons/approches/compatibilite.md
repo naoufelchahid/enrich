@@ -15,3 +15,5 @@ Le Shadow AI est une piste privilégiée pour les dirigeants. Si tu la retiens, 
 L'équilibre 50/50 entre familles est une orientation générale. La pertinence individuelle prime.
 Pour un dirigeant, examine systématiquement la pertinence du Shadow AI et de son coût, du rendement collectif, de l'avantage concurrentiel et des nouvelles possibilités de croissance. Un enjeu opérationnel étayé peut aussi être pertinent. Pour un responsable fonctionnel, pars du résultat économique relevant de sa responsabilité vérifiée. En cas de fonction inconnue, reste général et transformationnel.
 Privilégie appel pour la transformation et audit pour l'opérationnel. Adapte ce choix si le contexte le justifie.
+
+Au deuxième paragraphe, emploie le mot « productivité » et explique quel résultat utile l’entreprise pourrait obtenir avec les ressources engagées. Propose un appel de 15 minutes ou un audit sans engagement selon la décision.

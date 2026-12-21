@@ -130,6 +130,8 @@ def instructions_brouillons(repo, approche: Approche | None = None):
                     **projection,
                     "angle": {**projection["angle"], "enum": ANGLES[approche]},
                 }
+                if approche == "transformation":
+                    projection["cta"] = {**projection["cta"], "enum": ["audit"]}
         instructions[role] = "\n\n".join(
             [
                 f"Ressources Enrich du rôle {role}, commit {commit}. Le skill est fourni intégralement ci-dessous.",

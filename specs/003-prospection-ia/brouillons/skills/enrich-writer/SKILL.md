@@ -7,9 +7,9 @@ description: Mission writer du parcours de prospection en brouillon.
 
 Vise 25 à 40 mots. Fais vivre l'idée dès la première phrase par une observation, une projection, une conséquence inattendue ou une question. Le lecteur doit y trouver un intérêt avant même de découvrir notre offre. Évite les compliments artificiels et les présentations de l'entreprise. L'objet et la première phrase se complètent. Si le passage convient à tous les métiers, précise le point de vue du décideur.
 
-## Productivité
+## Enjeu
 
-Consacre le deuxième paragraphe à la productivité en 15 à 25 mots. Relie le constat initial à un résultat que ce lecteur aurait intérêt à rechercher. Évite de réduire la productivité à la vitesse.
+Au deuxième paragraphe, développe l’enjeu retenu dans le profil de l’approche en 20 à 35 mots. Fais le lien avec l’accroche.
 
 ## Savoir-faire
 

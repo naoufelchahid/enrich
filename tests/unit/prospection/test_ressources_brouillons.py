@@ -378,6 +378,10 @@ def test_approches_isolees(tmp_path, approche, autre, angles):
             assert f"approches/{approche}/profil.md sha256=" in texte
     schema = json.loads(roles["angle"].split("Schéma JSON des propriétés : ")[-1])
     assert schema["angle"]["enum"] == angles
+    if approche == "transformation":
+        assert schema["cta"]["enum"] == ["audit"]
+    else:
+        assert set(schema["cta"]["enum"]) == {"audit", "appel"}
 
 
 @pytest.mark.parametrize(
@@ -421,7 +425,7 @@ def test_refus_angle_hors_approche(tmp_path, approche, angle):
         ("transformation", "Une ambition sans précision.", False),
         ("transformation", "Le Shadow aide.", False),
         ("transformation", "Le Shadow AI peut uniformiser le travail.", True),
-        ("transformation", "Le Shadow\u00a0AI peut limiter le recul.", True),
+        ("transformation", "Le Shadow\u00a0IA peut manquer de contexte.", True),
         (None, "Une ambition sans précision.", True),
     ],
 )
@@ -432,7 +436,7 @@ def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
     corps = (
         f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI et productivité.\r\n\r\n"
         + "mot " * 90
-        + "\r\n\r\nInvitation."
+        + "\r\n\r\nUn audit sans engagement pour révéler votre potentiel digital ?"
     )
     for cle, valeur in {
         "plan": {"parcours_id": "p", "options": {"approche": approche}},
@@ -479,10 +483,19 @@ def test_proscrire_temps_objet_et_corps(expression):
 
 def test_quatre_paragraphes_distincts_apres_salutation():
     texte = "Bonjour,\n\nShadow AI.\n\nLa productivité\ncollective.\n\nMéthode.\n\nAppel de 15 minutes ?"
+    assert verifier_redaction("Le jugement collectif", texte, "transformation")
+    texte = texte.replace(
+        "La productivité\ncollective.", "Un enjeu du secteur."
+    ).replace(
+        "Appel de 15 minutes ?",
+        "Un audit sans engagement pour révéler votre potentiel digital ?",
+    )
     assert not verifier_redaction("Le jugement collectif", texte, "transformation")
     for invalide in [
         texte.replace("Bonjour,\n\n", ""),
-        texte.replace("productivité", "rapidité"),
+        texte.replace("sans engagement", "gratuit"),
+        texte.replace("potentiel digital", "potentiel"),
+        texte + " Ou un appel ?",
         texte.replace("Méthode.\n\n", ""),
         texte + "\n\nPost-scriptum",
     ]:

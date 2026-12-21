@@ -270,24 +270,35 @@ ECONOMIE_TEMPS = re.compile(
 
 
 def verifier_redaction(objet, corps, approche):
-    """Contrôles de forme. Le Reviewer juge la pertinence de la productivité."""
+    """Contrôles de forme. Le Reviewer juge le fond selon l’approche."""
     erreurs = []
     blocs = re.split(r"\n\s*\n", corps.strip().replace("\r\n", "\n"))
     salutation = re.fullmatch(r"Bonjour(?: [^,\r\n]+)?,", blocs[0], re.IGNORECASE)
     if not salutation or len(blocs) != 5:
         erreurs.append(
             "Isolez la salutation puis écrivez quatre paragraphes séparés par une ligne "
-            "vide : accroche, productivité, accompagnement, invitation."
+            "vide : accroche, enjeu, accompagnement, invitation."
         )
     else:
         if approche == "transformation" and not re.search(
-            r"\bshadow\s+ai\b", blocs[1], re.IGNORECASE
+            r"\bshadow\s+(?:ai|ia)\b", blocs[1], re.IGNORECASE
         ):
             erreurs.append(
-                "Nommez le Shadow AI dans le premier paragraphe après la salutation, "
+                "Nommez le Shadow IA dans le premier paragraphe après la salutation, "
                 "expliquez son sens et un coût plausible."
             )
-        if not re.search(r"\bproductivité\b", blocs[2], re.IGNORECASE):
+        if approche == "transformation":
+            invitation = " ".join(blocs[4].casefold().split())
+            if (
+                "audit sans engagement" not in invitation
+                or "potentiel digital" not in invitation
+                or re.search(r"\b(?:appel|15 minutes|quinze minutes)\b", invitation)
+            ):
+                erreurs.append(
+                    "Proposez uniquement un audit sans engagement pour révéler "
+                    "le potentiel digital de l’entreprise au quatrième paragraphe."
+                )
+        elif not re.search(r"\bproductivité\b", blocs[2], re.IGNORECASE):
             erreurs.append(
                 "Nommez la productivité dans le deuxième paragraphe et reliez-la "
                 "à la valeur créée pour les moyens engagés."
@@ -413,7 +424,7 @@ def noeud(nom, d, raw):
                 erreurs.append("Corps de 90 à 150 mots avec deux questions maximum.")
             contenu = (w["objet"] + " " + w["corps"]).casefold()
             operationnel = lire("decision")["angle"] != "transformation"
-            if operationnel and "shadow ai" in " ".join(contenu.split()):
+            if operationnel and re.search(r"\bshadow\s+(?:ai|ia)\b", contenu):
                 erreurs.append("Retirer le Shadow AI de cet angle opérationnel.")
             approche = lire("plan").get("options", {}).get("approche")
             erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))

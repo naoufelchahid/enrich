@@ -11,9 +11,9 @@ Ne décris aucun processus, tâche ou circuit interne du prospect. Ne présume n
 La salutation est seule sur sa ligne et ne compte pas parmi les quatre paragraphes. Sépare chaque bloc par une ligne vide. L’objet reste à part. Aucune signature.
 
 1. L'angle fait l'accroche. Ouvre une perspective qui intéresse ce décideur par une projection, une possibilité méconnue, une observation ou une question. Une idée originale et compréhensible dès la première lecture. Aucune dramatisation.
-2. Donne un sens économique à la productivité. Emploie le mot « productivité » dans ce paragraphe et explique, en lien avec l’accroche, quel résultat utile l’entreprise pourrait obtenir avec les ressources mobilisées. Ce paragraphe ouvre une perspective positive sans annoncer les services ni répéter le premier.
+2. Développe l’enjeu défini par le profil de l’approche, sans annoncer les services ni répéter le premier paragraphe.
 3. Rends lisible la chaîne de valeur de Contexte Lab dans cet ordre. Repérer une opportunité économique, préparer les données utiles, concevoir une solution sur mesure, accompagner son adoption par les équipes, mesurer les résultats. Relie ces cinq maillons à l'enjeu de départ dans une narration naturelle. Le « nous » porte l'accompagnement, le « je » peut introduire l'échange. Varie les formulations.
-4. Une seule invitation, interrogative ou affirmative. Un appel de 15 minutes pour explorer la perspective ou un audit sans engagement pour évaluer le potentiel. L'audit est un diagnostic exploratoire des opportunités, de la faisabilité et du potentiel économique avec restitution synthétique. Ne promets ni gratuité ni délai.
+4. Une seule invitation, conforme au CTA de l’approche. L'audit est un diagnostic exploratoire des opportunités, de la faisabilité et du potentiel économique avec restitution synthétique. Ne promets ni gratuité ni délai.
 
 ## Forme
 
