@@ -17,7 +17,7 @@ La salutation est seule sur sa ligne et ne compte pas parmi les quatre paragraph
 
 ## Forme
 
-Objet fidèle à l'idée, de 3 à 9 mots sur une ligne. Corps de 90 à 150 mots, salutation incluse, sans signature. Deux questions maximum dans le corps, une en accroche et une en conclusion au plus. Si la civilité et le nom de famille sont établis, salue par « Bonjour Monsieur » ou « Bonjour Madame » suivi du nom et d'une virgule. Sinon « Bonjour, ». N'infère jamais la civilité du prénom. Le nom de l'entreprise est facultatif.
+Objet fidèle à l'idée, de 3 à 9 mots sur une ligne. Corps de 70 à 100 mots, salutation incluse, sans signature. Deux questions maximum dans le corps, une en accroche et une en conclusion au plus. Si la civilité et le nom de famille sont établis, salue par « Bonjour Monsieur » ou « Bonjour Madame » suivi du nom et d'une virgule. Sinon « Bonjour, ». N'infère jamais la civilité du prénom. Le nom de l'entreprise est facultatif.
 
 Dans l’objet et le corps, proscris « temps gagné », « gain de temps », « gagner du temps » et leurs variantes. Écarte aussi les promesses de rapidité, d’heures économisées ou de travail plus vite accompli. Parle de la valeur, de la qualité ou du résultat obtenu pour les moyens engagés. La durée de l’appel reste autorisée.
 

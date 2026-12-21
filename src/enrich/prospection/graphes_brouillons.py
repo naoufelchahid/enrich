@@ -427,8 +427,8 @@ def noeud(nom, d, raw):
                 or not 3 <= len(w["objet"].split()) <= 9
             ):
                 erreurs.append("Objet sur une ligne de 3 à 9 mots.")
-            if not 90 <= len(w["corps"].split()) <= 150 or w["corps"].count("?") > 2:
-                erreurs.append("Corps de 90 à 150 mots avec deux questions maximum.")
+            if not 70 <= len(w["corps"].split()) <= 100 or w["corps"].count("?") > 2:
+                erreurs.append("Corps de 70 à 100 mots avec deux questions maximum.")
             contenu = (w["objet"] + " " + w["corps"]).casefold()
             operationnel = lire("decision")["angle"] != "transformation"
             if operationnel and re.search(r"\bshadow\s+(?:ai|ia)\b", contenu):

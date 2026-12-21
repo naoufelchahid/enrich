@@ -429,15 +429,18 @@ def test_refus_angle_hors_approche(tmp_path, approche, angle):
         (None, "Une ambition sans précision.", True),
     ],
 )
-def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
-    tmp_path, approche, accroche, attendu
+@pytest.mark.parametrize("longueur", [69, 70, 100, 101])
+def test_accroche_et_longueur_du_brouillon(
+    tmp_path, approche, accroche, attendu, longueur
 ):
     # L’objet et le second paragraphe ne peuvent compenser une omission.
     corps = (
         f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI et productivité.\r\n\r\n"
-        + "mot " * 90
+        + "{methode}"
         + "\r\n\r\nUn audit sans engagement pour révéler votre potentiel digital ?"
     )
+    corps = corps.format(methode="mot " * (longueur - len(corps.split()) + 1))
+    assert len(corps.split()) == longueur
     for cle, valeur in {
         "plan": {"parcours_id": "p", "options": {"approche": approche}},
         "prise": {"id": "c"},
@@ -455,9 +458,12 @@ def test_shadow_obligatoire_uniquement_en_accroche_transformationnelle(
     }
     noeud("sortie_reviewer", tmp_path, {"task": "c", "out_reviewer": json.dumps(revue)})
     resultat = json.loads((tmp_path / "reviewer.json").read_text())
-    assert resultat["accepte"] is attendu
+    longueur_valide = 70 <= longueur <= 100
+    assert resultat["accepte"] is (attendu and longueur_valide)
+    if not longueur_valide:
+        assert "70 à 100 mots" in resultat["observations"][0]
     if not attendu:
-        assert "premier paragraphe" in resultat["observations"][0]
+        assert "premier paragraphe" in resultat["observations"][-1]
 
 
 @pytest.mark.parametrize(
