@@ -171,10 +171,7 @@ def extraire_resultat(
             f"Identification · {reponse.etat} · Vérifiez la lecture du profil "
             "avant de reprendre."
         )
-    if (
-        role in ("decision", "recherche", "reviewer")
-        and reponse.etat == "examen"
-    ):
+    if role in ("decision", "recherche", "reviewer") and reponse.etat == "examen":
         raise ExamenCommercial(
             f"Examen humain · {role} · Vérifiez les faits et la pertinence du modèle."
         )

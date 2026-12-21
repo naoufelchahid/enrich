@@ -115,7 +115,9 @@ def configuration(nom, travail, approche=None):
         instructions = instructions_brouillons(RACINE, approche, commit=commit)
         catalogue = catalogue_fixe(RACINE, commit)
         if (travail / ACTIF).exists():
-            ids = valider_selection(catalogue, json.loads((travail / ACTIF).read_text()))
+            ids = valider_selection(
+                catalogue, json.loads((travail / ACTIF).read_text())
+            )
             catalogue["mails"] = {k: catalogue["mails"][k] for k in ids}
         else:
             # L’aperçu ZeroShot est visible avant validation, sans texte autorisé.
@@ -169,19 +171,25 @@ def configuration(nom, travail, approche=None):
                 controle = nom_noeud.removesuffix("_check")
                 if n.get("kind") == "choice" and controle in CONTROLES_EXAMEN:
                     # La branche d'erreur technique existante reste prioritaire.
-                    n["branches"].append({
-                        "when": {
-                            "kind": "in",
-                            "value": {"name": controle, "source": "signal", "field": "decision"},
-                            "labels": ["examen"],
-                        },
-                        "node": {
-                            "kind": "succeed",
-                            "name": "examen_humain_" + CONTROLES_EXAMEN[controle],
-                            "output": {"kind": "null"},
-                            "bindings": [],
-                        },
-                    })
+                    n["branches"].append(
+                        {
+                            "when": {
+                                "kind": "in",
+                                "value": {
+                                    "name": controle,
+                                    "source": "signal",
+                                    "field": "decision",
+                                },
+                                "labels": ["examen"],
+                            },
+                            "node": {
+                                "kind": "succeed",
+                                "name": "examen_humain_" + CONTROLES_EXAMEN[controle],
+                                "output": {"kind": "null"},
+                                "bindings": [],
+                            },
+                        }
+                    )
                 if n.get("name") == "after_validation":
                     n["children"] = [
                         {
@@ -357,12 +365,18 @@ def preparer(settings, ligne, plan, maintenant):
         if selection.exists():
             contenu = selection.read_bytes()
             try:
-                valider_selection(catalogue_fixe(RACINE, version(RACINE)), json.loads(contenu))
+                valider_selection(
+                    catalogue_fixe(RACINE, version(RACINE)), json.loads(contenu)
+                )
             except (ValueError, KeyError, TypeError) as exc:
-                raise RevueInterrompue("Sélection périmée. Validez les messages dans le comparateur.") from exc
+                raise RevueInterrompue(
+                    "Sélection périmée. Validez les messages dans le comparateur."
+                ) from exc
             (d / ACTIF).write_bytes(contenu)
         elif plan.approche == "segmentation":
-            raise RevueInterrompue("Activez les messages à trois paragraphes dans le comparateur avant de reprendre.")
+            raise RevueInterrompue(
+                "Activez les messages à trois paragraphes dans le comparateur avant de reprendre."
+            )
         pilote = lancer("pilotage", d, "debut")
         if json.loads((d / "prise.json").read_text()) != fiche:
             raise RuntimeError("Passage incomplet")
@@ -537,7 +551,6 @@ def noeud(nom, d, raw):
     if raw.get("task") != fiche["id"]:
         raise ValueError("Identité")
 
-
     def refuser(motif):
         garder("validation", {"refus": motif})
         if nom in CONTROLES_EXAMEN or nom == "sortie_identification":
@@ -593,11 +606,14 @@ def noeud(nom, d, raw):
             essais = lire("essais") if (d / "essais.json").exists() else []
             options = proposer(catalogue, impose, essais)
             if not options:
-                return refuser("Examen humain · Aucune autre combinaison approuvée disponible.")
+                return refuser(
+                    "Examen humain · Aucune autre combinaison approuvée disponible."
+                )
             garder("options", options)
             req["combinaisons"] = options
             req["modeles"] = {
-                code: {k: m[k] for k in ("titre", "angles", "methodes")} for code, m in catalogue["modeles"].items()
+                code: {k: m[k] for k in ("titre", "angles", "methodes")}
+                for code, m in catalogue["modeles"].items()
                 if any(k.startswith(code + "-") for k in options)
             }
             if essais:
@@ -615,7 +631,9 @@ def noeud(nom, d, raw):
         catalogue = lire("catalogue")
         modele = catalogue["modeles"][choix["pattern"]]
         paragraphes = catalogue["mails"][choix["combinaison"]]
-        corps = "\n\n".join([salutation(d, fiche, lire("identification")), *paragraphes])
+        corps = "\n\n".join(
+            [salutation(d, fiche, lire("identification")), *paragraphes]
+        )
         garder("writer", {"objet": modele["objet"], "corps": corps})
         return None
     if nom.startswith("sortie_"):
@@ -650,7 +668,10 @@ def noeud(nom, d, raw):
             code, accroche, offre = cle.split("-")
             axe = next(k for k, prefixe in PREFIXES.items() if prefixe == code[0])
             v.update(
-                pattern=code, axe=axe, accroche=accroche, offre=offre,
+                pattern=code,
+                axe=axe,
+                accroche=accroche,
+                offre=offre,
                 angle=next(k for k, a in AXES.items() if a == axe),
             )
             essais = lire("essais") if (d / "essais.json").exists() else []
@@ -670,11 +691,11 @@ def noeud(nom, d, raw):
                 erreurs.append("Corps de 40 à 100 mots avec deux questions maximum.")
             approche = lire("decision")["angle"]
             if approche != "grande" and re.search(
-                r"\bshadow\s+(?:ai|ia)\b", w["objet"] + " " + w["corps"].partition("\n\n")[2], re.IGNORECASE
+                r"\bshadow\s+(?:ai|ia)\b",
+                w["objet"] + " " + w["corps"].partition("\n\n")[2],
+                re.IGNORECASE,
             ):
-                erreurs.append(
-                    "Retirez le Shadow IA de l’objet et du corps."
-                )
+                erreurs.append("Retirez le Shadow IA de l’objet et du corps.")
             erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))
             if erreurs or v["observations"]:
                 v = {"accepte": False, "observations": v["observations"] + erreurs}

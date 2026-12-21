@@ -21,27 +21,27 @@ def catalogue():
 
 def test_toutes_les_combinaisons(catalogue):
     assert "P5" not in catalogue["modeles"]
-    assert len(catalogue["mails"]) == 672
-    assert len(set(catalogue["mails"].values())) == 144
-    for cle, texte in catalogue["mails"].items():
-        code = cle.split("-")[1]
+    assert len(catalogue["mails"]) == 126
+    assert len({v[0] for v in catalogue["mails"].values()}) == 42
+    assert len({v[1] for v in catalogue["mails"].values()}) == 42
+    for cle, blocs in catalogue["mails"].items():
+        code, x, y = cle.split("-")
         ref = catalogue["modeles"][code]
+        assert blocs == [ref["accroches"][x], ref["offres"][y], ref["invitation"]]
         assert 3 <= len(ref["objet"].split()) <= 8
-        assert 15 <= len(texte.split()) <= 22 and "?" not in texte
-        corps = "\n\n".join(["Bonjour,", ref["p1"], texte, ref["p3"], ref["p4"]])
-        assert 70 <= len(corps.split()) <= 95 and corps.count("?") <= 2
+        corps = "\n\n".join(["Bonjour,", *blocs])
+        assert 40 <= len(corps.split()) <= 100 and corps.count("?") <= 2
         taille = {"P": "petite", "M": "moyenne", "G": "grande"}[code[0]]
         assert not verifier_redaction(ref["objet"], corps, taille)
 
 
-def test_priorite_secteur_et_axe(catalogue):
-    options = proposer(catalogue, "Food Production", "collectif", ["SEC06-G2-A"])
-    assert len(options) == 14
-    assert all(k.startswith("SEC06-G") for k in options)
-    assert "SEC06-G2-A" not in options
-    catalogue["mails"] = {"SEC00-P1-A": "test", "SEC02-P1-A": "test"}
-    assert list(proposer(catalogue, "Construction", None, [])) == ["SEC00-P1-A"]
-    assert not proposer(catalogue, "Construction", "collectif", [])
+def test_priorite_axe(catalogue):
+    options = proposer(catalogue, "collectif", ["G2-A-B"])
+    assert len(options) == 44
+    assert all(k.startswith("G") for k in options)
+    assert "G2-A-B" not in options
+    catalogue["mails"] = {"P1-B-A": []}
+    assert not proposer(catalogue, "collectif", [])
 
 
 def test_activation_explicite(tmp_path, catalogue):
@@ -51,7 +51,7 @@ def test_activation_explicite(tmp_path, catalogue):
         db.execute("INSERT INTO campagnes_brouillons VALUES (?)", ('{"actif":true}',))
     client = TestClient(application(tmp_path), base_url=ORIGINE)
     url = "/activer"
-    choix = {"revision": catalogue["revision"], "ids": ["SEC02-P1-B"]}
+    choix = {"revision": catalogue["revision"], "ids": ["P1-A-B"]}
     assert client.get("/catalogue").json()["actif"] is None
     assert client.post(url, json=choix).status_code == 403
     client.headers.update({"Origin": ORIGINE})
@@ -88,7 +88,7 @@ def test_writer_assemble_et_le_decideur_rechoisit(tmp_path, catalogue):
             }
         )
 
-    ids = ["SEC02-P1-A", "SEC02-P2-B"]
+    ids = ["P1-A-A", "P2-C-B"]
     ecrire(ACTIF, {"revision": catalogue["revision"], "ids": ids})
     ecrire("plan.json", {"parcours_id": "test", "profil": "petite"})
     ecrire(
@@ -113,14 +113,11 @@ def test_writer_assemble_et_le_decideur_rechoisit(tmp_path, catalogue):
         noeud("sortie_decision", out_decision=choix)
         noeud("writer")
         texte = lire("writer.json")
-        m = catalogue["modeles"][cle.split("-")[1]]
+        m = catalogue["modeles"][cle.split("-")[0]]
         assert texte["objet"] == m["objet"]
         assert texte["corps"].split("\n\n") == [
             "Bonjour Lina Test,",
-            m["p1"],
-            catalogue["mails"][cle],
-            m["p3"],
-            m["p4"],
+            *catalogue["mails"][cle],
         ]
         revue = sortie("reviewer", accepte=bool(i), observations=[] if i else ["Refus"])
         noeud("sortie_reviewer", out_reviewer=revue)
@@ -137,7 +134,7 @@ def test_choix_hors_selection(tmp_path):
         ACTIF: {},
         "plan.json": {"parcours_id": "p"},
         "prise.json": {"id": "c"},
-        "options.json": ["SEC02-P1-A"],
+        "options.json": ["P1-A-A"],
     }.items():
         (tmp_path / nom).write_text(json.dumps(valeur))
     sortie = json.dumps(
@@ -147,7 +144,7 @@ def test_choix_hors_selection(tmp_path):
             "parcours_id": "p",
             "etat": "ok",
             "motif": None,
-            "resultat": {"combinaison": "SEC02-P1-B", "justification": "Test"},
+            "resultat": {"combinaison": "P1-A-B", "justification": "Test"},
         }
     )
     rep = executer_noeud(
@@ -155,3 +152,20 @@ def test_choix_hors_selection(tmp_path):
     )
     assert rep["signals"]["decision"] == "examen"
     assert not (tmp_path / "writer.json").exists()
+
+
+def test_aucun_ancien_mode_avant_activation(tmp_path):
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from enrich.prospection.brouillons import Options
+    from enrich.prospection.graphes_brouillons import preparer
+    from enrich.prospection.ressources_brouillons import RevueInterrompue
+
+    with pytest.raises(RevueInterrompue, match="Activez"):
+        preparer(
+            SimpleNamespace(data_dir=tmp_path),
+            {"id": "contact", "effectif": 20},
+            Options(approche="segmentation"),
+            datetime.fromisoformat("2026-12-21T10:00:00Z"),
+        )

@@ -208,9 +208,9 @@ def test_graphes_brouillons_uniquement(tmp_path):
         "recherche",
         "identification",
         "decision",
-        "writer",
         "reviewer",
     }
+    assert r["nodes"]["writer"]["kind"] == "script"
 
 
 def test_examen_humain_sans_depot_et_poursuite(banc, monkeypatch):

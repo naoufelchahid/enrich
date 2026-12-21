@@ -2,7 +2,6 @@ import json
 import tomllib
 from datetime import datetime
 
-
 import pytest
 
 from enrich.prospection.graphes_brouillons import (
@@ -37,14 +36,13 @@ def test_instructions_figees_par_role(tmp_path):
         "recherche",
         "identification",
         "decision",
-        "writer",
         "reviewer",
     }
     for role, texte in roles.items():
         assert texte.startswith(f"ROLE_{role}\n")
         for nom in ("commun", role):
             assert (RACINE / DOSSIER / f"{nom}.md").read_text().strip() in texte
-        assert ("Humanizer" in texte) == (role == "writer")
+        assert "Humanizer" not in texte
         assert "archives/" not in texte
         node = runtime["nodes"][role]
         assert node["effort"] == (
@@ -119,16 +117,16 @@ def test_donnees_separees_du_prompt(tmp_path):
 
 
 def test_sorties_hors_contrat_bloquees():
-    resultat = {"objet": "Test", "paragraphe_2": "Question ?"}
+    resultat = {"combinaison": "P2-A-C", "justification": "Test"}
     ok = {
-        "role": "writer",
+        "role": "decision",
         "parcours_id": "p",
         "revision": 1,
         "etat": "ok",
         "motif": None,
         "resultat": resultat,
     }
-    assert extraire_resultat(json.dumps(ok), "p", "writer") == resultat
+    assert extraire_resultat(json.dumps(ok), "p", "decision") == resultat
     for entree in [
         resultat,
         {**ok, "parcours_id": "autre"},
@@ -139,13 +137,21 @@ def test_sorties_hors_contrat_bloquees():
         {**ok, "resultat": {"objet": True}},
     ]:
         with pytest.raises(ValueError):
-            extraire_resultat(json.dumps(entree), "p", "writer")
+            extraire_resultat(json.dumps(entree), "p", "decision")
 
 
 @pytest.mark.parametrize(
-    "code", [f"{lettre}{n}" for lettre in "PMG" for n in range(1, 5 if lettre == "P" else 6)]
+    "code",
+    [f"{lettre}{n}" for lettre in "PMG" for n in range(1, 5 if lettre == "P" else 6)],
 )
 def test_parcours_cinq_agents_et_relecture(tmp_path, code):
+    from enrich.prospection.catalogue_fixe import ACTIF, catalogue_fixe
+
+    catalogue = catalogue_fixe(RACINE, "HEAD")
+    ids = [code + "-A-B", code + "-C-A"]
+    (tmp_path / ACTIF).write_text(
+        json.dumps({"revision": catalogue["revision"], "ids": ids})
+    )
     configuration("individuelle", tmp_path, "petite")
     plan = {"parcours_id": "p", "instant": "2026-12-21", "profil": "petite"}
     fiche = {
@@ -199,44 +205,22 @@ def test_parcours_cinq_agents_et_relecture(tmp_path, code):
         preuve_civilite="Madame Lina Test",
     )
     faits = ["Expertise des marchés locaux", "Donnée secondaire"]
-    req = entree(
-        "decision", recherche_valide=reponse("recherche", faits=faits, incertitudes=[])
-    )
-    assert len(req["patterns"]) == 14 and "P5" not in req["patterns"] and "privé" not in str(req)
-    axe = {"P": "formation", "M": "transformation", "G": "collectif"}[code[0]]
-    # La ligne directrice est choisie indépendamment du numéro du modèle.
-    ligne = {"P": "F", "M": "T", "G": "S"}[code[0]] + str(int(code[1]) % 5 + 1)
-    orientation = dict(
-        axe=axe,
-        pattern=code,
-        secteur="Distribution",
-        ligne_directrice=ligne,
-        intention="Relier la diversité des marchés aux besoins du métier.",
-    )
-    sortie("decision", **orientation, justification="Pertinent")
-    script("ouvrir")
-    demande = entree("writer")
-    assert demande == {**orientation, "modele": demande["modele"]}
-    assert all(f not in str(demande) for f in faits + ["Exemple", "Direction"])
-    assert "justification" not in demande and "description" not in demande
-    ref = lire("catalogue")[code]
-    p2 = "Dans la distribution, les attentes des clients peuvent varier considérablement d’un marché local à un autre."
-    for i in range(2):
+    for i, cle in enumerate(ids):
+        req = entree(
+            "decision",
+            recherche_valide=reponse("recherche", faits=faits, incertitudes=[]),
+        )
+        assert req["combinaisons"] == ids[i:] and "privé" not in str(req)
         if i:
-            correction = entree("writer")
-            assert correction["corrections"] == ["Revoir le lien"]
-            assert all(correction[k] == v for k, v in demande.items())
-            assert all(f not in str(correction) for f in faits)
-        sortie("writer", objet="Votre expertise du marché", paragraphe_2=p2)
-        script("correction")
+            assert req["refus"] == ["Revoir le lien"]
+        sortie("decision", combinaison=cle, justification="Pertinent")
+        script("writer")
         revue = entree("reviewer")
-        assert revue == {**orientation, "texte": revue["texte"]}
+        assert set(revue) == {"axe", "texte"}
+        assert all(f not in str(revue) for f in faits + ["Exemple", "Direction"])
         assert revue["texte"]["corps"].split("\n\n") == [
             "Bonjour Madame Lina Test,",
-            ref["p1"],
-            p2,
-            ref["p3"],
-            ref["p4"],
+            *catalogue["mails"][cle],
         ]
         sortie(
             "reviewer", accepte=bool(i), observations=[] if i else ["Revoir le lien"]
@@ -244,41 +228,21 @@ def test_parcours_cinq_agents_et_relecture(tmp_path, code):
         script("correction")
     script("validation")
     assert lire("validation")["corps"] == revue["texte"]["corps"]
-    assert lire("validation")["pattern"] == code
-    assert lire("validation")["ligne_directrice"] == ligne
+    assert lire("validation")["combinaison"] == ids[1]
 
 
-@pytest.mark.parametrize(
-    "axe,code,ligne",
-    [("formation", "M1", "F2"), ("collectif", "G2", "S1"), ("formation", "P3", "T1")],
-)
-def test_decision_incompatible(tmp_path, axe, code, ligne):
-    for k, v in {
-        "plan": {"parcours_id": "p"},
-        "prise": {"id": "c", "axe_impose": "formation"},
-    }.items():
-        (tmp_path / f"{k}.json").write_text(json.dumps(v))
+@pytest.mark.parametrize("cle", ["P5-A-A", "SEC02-P1-B", "M1-D-A"])
+def test_decision_incompatible(cle):
     raw = {
         "role": "decision",
         "parcours_id": "p",
         "revision": 1,
         "etat": "ok",
         "motif": None,
-        "resultat": {
-            "axe": axe,
-            "pattern": code,
-            "ligne_directrice": ligne,
-            "secteur": "",
-            "intention": "Un enjeu transversal",
-            "justification": "Test",
-        },
+        "resultat": {"combinaison": cle, "justification": "Test"},
     }
-    resultat = executer_noeud(
-        "sortie_decision", tmp_path, {"task": "c", "out_decision": json.dumps(raw)}
-    )
-    assert resultat["signals"]["decision"] == "examen"
-    assert "refus" in json.loads((tmp_path / "validation.json").read_text())
-    assert not (tmp_path / "decision.json").exists()
+    with pytest.raises(ValueError):
+        extraire_resultat(json.dumps(raw), "p", "decision")
 
 
 def test_salutation_preuve_obligatoire(tmp_path):
@@ -315,7 +279,9 @@ def test_suspension_relecture(tmp_path, etat, resultat):
     if etat == "examen":
         raw = {"task": "contact", "out_reviewer": json.dumps(revue)}
         assert executer_noeud("sortie_reviewer", tmp_path, raw) is None
-        assert executer_noeud("correction", tmp_path, raw)["signals"]["decision"] == "fin"
+        assert (
+            executer_noeud("correction", tmp_path, raw)["signals"]["decision"] == "fin"
+        )
         fin = executer_noeud("validation", tmp_path, raw)
         assert fin["signals"]["decision"] == "examen"
         assert "refus" in json.loads((tmp_path / "validation.json").read_text())
@@ -379,7 +345,8 @@ def test_motif_relecture_transmis_apres_arret_zeroshot(tmp_path, monkeypatch):
 
 def test_jonction_identification_et_recherche(tmp_path):
     g, r = configuration("individuelle", tmp_path)
-    collecte, entree, _ = g["root"]["children"]
+    collecte, boucle, _, _ = g["root"]["children"]
+    entree = boucle["body"]["children"][0]
     assert collecte["join"]["kind"] == "all"
     assert set(entree["input"]["fields"]) == {
         "task",
@@ -400,8 +367,6 @@ def test_trois_refus_et_controles_de_forme(tmp_path):
             "pattern": "M2",
             "justification": "test",
         },
-        "modifications": {"paragraphe_2": "court"},
-        "tour": 0,
     }.items():
         (tmp_path / f"{nom}.json").write_text(json.dumps(contenu))
 
@@ -413,7 +378,7 @@ def test_trois_refus_et_controles_de_forme(tmp_path):
     ):
         texte = {"objet": "Un objet valide", "corps": corps}
         (tmp_path / "writer.json").write_text(json.dumps(texte))
-        script("correction")
+        (tmp_path / "essais.json").write_text(json.dumps(list(range(i + 1))))
         reponse = {
             "role": "reviewer",
             "parcours_id": "p",
@@ -442,13 +407,13 @@ def test_trois_refus_et_controles_de_forme(tmp_path):
         ("grande", "Le Shadow\u00a0IA peut manquer de contexte.", True),
     ],
 )
-@pytest.mark.parametrize("longueur", [69, 70, 100, 101])
+@pytest.mark.parametrize("longueur", [39, 40, 100, 101])
 def test_accroche_et_longueur_du_brouillon(
     tmp_path, approche, accroche, attendu, longueur
 ):
     # L’objet et le second paragraphe ne peuvent compenser une omission.
     corps = (
-        f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI et productivité.\r\n\r\n"
+        f"Bonjour Madame Test,\r\n\r\n{accroche}\r\n  \r\nShadow AI et productivité. "
         + "{methode}"
         + "\r\n\r\nUn audit sans engagement pour révéler votre potentiel digital ?"
     )
@@ -458,7 +423,6 @@ def test_accroche_et_longueur_du_brouillon(
         "plan": {"parcours_id": "p", "options": {"approche": approche}},
         "prise": {"id": "c"},
         "decision": {"angle": "grande" if approche else "transformation"},
-        "modifications": {"paragraphe_2": "mot " * 16},
         "writer": {"objet": "Le Shadow AI", "corps": corps},
     }.items():
         (tmp_path / f"{cle}.json").write_text(json.dumps(valeur))
@@ -472,10 +436,10 @@ def test_accroche_et_longueur_du_brouillon(
     }
     noeud("sortie_reviewer", tmp_path, {"task": "c", "out_reviewer": json.dumps(revue)})
     resultat = json.loads((tmp_path / "reviewer.json").read_text())
-    longueur_valide = 70 <= longueur <= 100
+    longueur_valide = 40 <= longueur <= 100
     assert resultat["accepte"] is (attendu and longueur_valide)
     if not longueur_valide:
-        assert "70 à 100 mots" in resultat["observations"][0]
+        assert "40 à 100 mots" in resultat["observations"][0]
     if not attendu:
         assert "premier paragraphe" in resultat["observations"][-1]
 
@@ -493,7 +457,7 @@ def test_accroche_et_longueur_du_brouillon(
     ],
 )
 def test_proscrire_temps_objet_et_corps(expression):
-    texte = "Bonjour,\n\nAccroche.\n\nProductivité.\n\nAccompagnement.\n\nAppel de 15 minutes ?"
+    texte = "Bonjour,\n\nAccroche.\n\nProductivité.\n\nAppel de 15 minutes ?"
     for objet, corps in [
         (expression, texte),
         ("Notre offre", texte + " " + expression),
@@ -501,12 +465,10 @@ def test_proscrire_temps_objet_et_corps(expression):
         assert len(verifier_redaction(objet, corps, "operationnelle")) == 1
 
 
-def test_quatre_paragraphes_distincts_apres_salutation():
+def test_trois_paragraphes_distincts_apres_salutation():
     texte = "Bonjour,\n\nShadow AI.\n\nLa productivité\ncollective.\n\nMéthode.\n\nAppel de 15 minutes ?"
     assert verifier_redaction("Le jugement collectif", texte, "transformation")
-    texte = texte.replace(
-        "La productivité\ncollective.", "Un enjeu du secteur."
-    ).replace(
+    texte = texte.replace("La productivité\ncollective.\n\n", "").replace(
         "Appel de 15 minutes ?",
         "Un audit sans engagement pour révéler votre potentiel digital ?",
     )
@@ -552,13 +514,20 @@ def test_arret_identification(tmp_path, monkeypatch, etat):
         entree = {"task": task, "out_identification": raw}
         if etat == "examen":
             executer_noeud("sortie_identification", dossier, entree)
-            recherche = json.dumps({
-                "parcours_id": plan["parcours_id"], "revision": 1,
-                "role": "recherche", "etat": "ok", "motif": None,
-                "resultat": {"faits": [], "incertitudes": []},
-            })
+            recherche = json.dumps(
+                {
+                    "parcours_id": plan["parcours_id"],
+                    "revision": 1,
+                    "role": "recherche",
+                    "etat": "ok",
+                    "motif": None,
+                    "resultat": {"faits": [], "incertitudes": []},
+                }
+            )
             fin = executer_noeud(
-                "entree_decision", dossier, {"task": task, "recherche_valide": recherche}
+                "entree_decision",
+                dossier,
+                {"task": task, "recherche_valide": recherche},
             )
             assert fin["signals"]["decision"] == "examen"
             return "individuel"
@@ -619,6 +588,12 @@ def test_segmentation_et_exception(valeur, attendu):
     ],
 )
 def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu):
+    from enrich.prospection.catalogue_fixe import ACTIF, catalogue_fixe
+
+    catalogue = catalogue_fixe(RACINE, "HEAD")
+    (tmp_path / ACTIF).write_text(
+        json.dumps({"revision": catalogue["revision"], "ids": ["M1-A-B"]})
+    )
     configuration("individuelle", tmp_path, "inconnue")
     plan = {"parcours_id": "p", "instant": "2026-12-21", "profil": "inconnue"}
     for cle, valeur in {
@@ -645,14 +620,17 @@ def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu)
     if not attendu:
         fin = executer_noeud("entree_decision", tmp_path, raw)
         assert fin["signals"]["decision"] == "examen"
-        assert "Effectif" in json.loads((tmp_path / "validation.json").read_text())["refus"]
+        assert (
+            "Effectif"
+            in json.loads((tmp_path / "validation.json").read_text())["refus"]
+        )
     else:
         entree = noeud("entree_decision", tmp_path, raw)
         assert json.loads(entree["valeur"])["donnees"]["taille"] == attendu
 
 
 def test_invitations_par_segment():
-    base = "Bonjour,\n\nAccroche.\n\nEnjeu.\n\nContexte Lab.\n\n"
+    base = "Bonjour,\n\nAccroche.\n\nContexte Lab.\n\n"
     petite = base + "Un appel de 15 minutes ?"
     moyenne = base + "Un audit de maturité digitale sans engagement ?"
     grande = (
@@ -673,9 +651,13 @@ def test_invitations_par_segment():
 def test_source_identification_dans_resultat_ou_a_la_racine():
     source = "https://www.linkedin.com/in/exemple/"
     resultat = {"fonction": "Direction", "civilite": None, "preuve_civilite": None}
-    base = dict(
-        parcours_id="p", revision=1, role="identification", etat="ok", motif=None
-    )
+    base = {
+        "parcours_id": "p",
+        "revision": 1,
+        "role": "identification",
+        "etat": "ok",
+        "motif": None,
+    }
     attendu = {**resultat, "source": source}
     for reponse in (
         dict(base, resultat=resultat, source=source),
@@ -694,20 +676,24 @@ def test_source_identification_dans_resultat_ou_a_la_racine():
 @pytest.mark.parametrize(
     "role,resultat",
     [
-        ("recherche", dict(faits=[], incertitudes=[])),
-        ("decision", dict(
-            axe="formation", pattern="P1", secteur="", ligne_directrice="F4",
-            intention="Développer le discernement", justification="ok",
-        )),
-        ("writer", dict(objet="Objet du message", paragraphe_2="Texte")),
-        ("reviewer", dict(accepte=True, observations=[])),
+        ("recherche", {"faits": [], "incertitudes": []}),
+        ("decision", {"combinaison": "P1-A-A", "justification": "ok"}),
+        ("reviewer", {"accepte": True, "observations": []}),
     ],
 )
 def test_source_interdite_hors_identification(role, resultat):
-    base = dict(
-        parcours_id="p", revision=1, role=role, etat="ok", motif=None, resultat=resultat
-    )
+    base = {
+        "parcours_id": "p",
+        "revision": 1,
+        "role": role,
+        "etat": "ok",
+        "motif": None,
+        "resultat": resultat,
+    }
     assert extraire_resultat(json.dumps(base), "p", role) == resultat
-    for reponse in (dict(base, source="url"), dict(base, resultat=dict(resultat, source="url"))):
+    for reponse in (
+        dict(base, source="url"),
+        dict(base, resultat=dict(resultat, source="url")),
+    ):
         with pytest.raises(ValueError):
             extraire_resultat(json.dumps(reponse), "p", role)

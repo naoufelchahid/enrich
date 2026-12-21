@@ -1,9 +1,7 @@
 """Catalogue de textes fixes, validation explicite et routage par combinaison."""
 
 import hashlib
-import json
 import subprocess
-
 
 from .ressources_brouillons import PREFIXES
 
@@ -20,13 +18,16 @@ def catalogue_fixe(repo, commit):
     for bloc in texte.strip().split("\n\n"):
         entete, objet, a, b, c, x, y, z, invitation = bloc.splitlines()
         code, titre, sujets, methodes = entete.split("|")
-        accroches = dict(zip("ABC", (a,b,c), strict=True))
-        offres = dict(zip("ABC", (x,y,z), strict=True))
+        accroches = dict(zip("ABC", (a, b, c), strict=True))
+        offres = dict(zip("ABC", (x, y, z), strict=True))
         modeles[code] = {
             "angles": dict(zip("ABC", sujets.split(","), strict=True)),
             "methodes": dict(zip("ABC", methodes.split(","), strict=True)),
-            "titre": titre, "objet": objet, "accroches": accroches,
-            "offres": offres, "invitation": invitation,
+            "titre": titre,
+            "objet": objet,
+            "accroches": accroches,
+            "offres": offres,
+            "invitation": invitation,
         }
         for i, accroche in accroches.items():
             for j, offre in offres.items():
@@ -50,7 +51,8 @@ def valider_selection(catalogue, selection):
 
 def proposer(catalogue, impose, exclus):
     return [
-        cle for cle in catalogue["mails"]
+        cle
+        for cle in catalogue["mails"]
         if cle not in exclus and (not impose or cle.startswith(PREFIXES[impose]))
     ]
 

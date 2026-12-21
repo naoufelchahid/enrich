@@ -6,7 +6,7 @@ Si l’IA devait donner un avis sur un dossier délicat, sauriez-vous quelles co
 J’accompagne vos équipes dans le choix des connaissances, des méthodes métier et des outils à mobiliser. Vous repartez avec une sélection d’usages de l’IA à tester en priorité.
 J’accompagne vos équipes pour comprendre comment l’IA construit une réponse. Nous choisissons ensuite un premier usage et les critères qui permettront de le juger.
 J’accompagne vos équipes sur des cas de leur métier. Elles apprennent à choisir les informations à fournir à l’IA et les outils à lui faire utiliser.
-Auriez-vous 15 minutes pour identifier les compétences à développer en priorité ?
+Je vous propose un appel de 15 minutes pour identifier les compétences à développer en priorité.
 
 P2|Le rôle du contexte|Écart de qualité,Information manquante,Règles internes|Sources,Comparaison,Règles métier
 Même question, deux réponses différentes
@@ -16,7 +16,7 @@ Que répondrait l’IA à votre place si elle connaissait les règles et les con
 J’accompagne vos équipes pour repérer ce qui manque à l’IA et choisir les sources pertinentes. Nous définissons ensemble les informations à fournir à l’IA pour chaque usage retenu.
 J’accompagne vos équipes pour comparer les réponses obtenues avec différentes sources. Elles découvrent ainsi quelles données métier rendent une analyse plus pertinente.
 J’accompagne vos collaborateurs pour identifier les règles de votre métier que l’IA ignore. Nous testons leur influence sur la qualité des réponses.
-Je vous propose un échange de 15 minutes sur les bases à maîtriser.
+Auriez-vous 15 minutes pour échanger sur les bases à maîtriser ?
 
 P3|Transmettre une méthode|Expertise,Questions clés,Méthode spécialiste|Répartition des tâches,Test du raisonnement,Contrôles
 Comment transmettre votre savoir-faire à l’IA ?
@@ -26,7 +26,7 @@ Si vous deviez confier une analyse à l’IA, sauriez-vous lui indiquer la méth
 J’accompagne vos collaborateurs pour décrire leurs méthodes et tester les réponses de l’IA avec leurs outils métier. Ensemble, nous précisons quelles étapes confier à l’IA et lesquelles garder sous contrôle humain.
 J’accompagne vos équipes pour rendre leur raisonnement explicite. Nous le testons avec l’IA sur des cas connus afin de voir où le jugement humain reste décisif.
 J’accompagne vos équipes dans le choix d’une première méthode à transmettre à l’IA. Elles apprennent à en préciser les étapes et à contrôler le résultat.
-Je vous propose un échange de 15 minutes pour choisir une première méthode à tester.
+Je vous propose un échange de 15 minutes pour choisir une première compétence à transmettre.
 
 P4|Fiabilité des réponses|Estimation,Décimales,Valeur pour décider|Sources,Hypothèses,Vérification
 D’où viennent les chiffres de l’IA ?
@@ -36,7 +36,7 @@ Un chiffre peut être exact au regard du calcul et faux pour la décision à pre
 J’accompagne vos équipes pour retrouver les sources d’une réponse et vérifier la méthode employée. Nous établissons ensemble les contrôles à effectuer avant de retenir un résultat.
 J’accompagne vos équipes pour distinguer une estimation d’un calcul vérifiable. Nous remontons du résultat aux données et aux hypothèses qui le déterminent.
 J’accompagne vos collaborateurs pour tester les chiffres produits par l’IA sur des cas connus et choisir les outils qui permettent de les vérifier.
-Je vous propose un échange de 15 minutes sur les vérifications à enseigner en priorité.
+Auriez-vous 15 minutes pour discuter des vérifications à enseigner en priorité ?
 
 M1|Différenciation|Concurrents,Avantage distinctif,Expérience|Connaissances,Accès au savoir,Décisions
 Quand tous vos concurrents auront l’IA
