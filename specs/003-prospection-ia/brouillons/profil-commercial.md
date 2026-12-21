@@ -12,7 +12,7 @@ La salutation est seule sur sa ligne et ne compte pas parmi les quatre paragraph
 
 1. L'angle fait l'accroche. Ouvre une perspective qui intéresse ce décideur par une projection, une possibilité méconnue, une observation ou une question. Une idée originale et compréhensible dès la première lecture. Aucune dramatisation.
 2. Développe l’enjeu défini par le profil de l’approche, sans annoncer les services ni répéter le premier paragraphe.
-3. Rends lisible la chaîne de valeur de Contexte Lab dans cet ordre. Repérer une opportunité économique, préparer les données utiles, concevoir une solution sur mesure, accompagner son adoption par les équipes, mesurer les résultats. Relie ces cinq maillons à l'enjeu de départ dans une narration naturelle. Le « nous » porte l'accompagnement, le « je » peut introduire l'échange. Varie les formulations.
+3. Présente l’apport de Contexte Lab qui répond à la question soulevée par les deux premiers paragraphes. Notre savoir-faire couvre la détection des opportunités économiques, la préparation des données, la conception sur mesure, l’accompagnement des équipes et la mesure des résultats. Sélectionne uniquement les éléments utiles à l’idée directrice. Aucune obligation de présenter toute la méthode.
 4. Une seule invitation, conforme au CTA de l’approche. L'audit est un diagnostic exploratoire des opportunités, de la faisabilité et du potentiel économique avec restitution synthétique. Ne promets ni gratuité ni délai.
 
 ## Forme

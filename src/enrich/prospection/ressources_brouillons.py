@@ -4,7 +4,7 @@ import json
 import subprocess
 from functools import lru_cache
 from hashlib import sha256
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -52,6 +52,11 @@ class DecisionEditoriale(Ferme):
     emotion: str = Field(min_length=1)
     mecanisme: str = Field(min_length=1)
     idee: str = Field(min_length=1)
+    idee_directrice: str = Field(pattern=r"\S")
+    fil_conducteur: str = Field(pattern=r"\S")
+    progression_argumentative: list[Annotated[str, Field(pattern=r"\S")]] = Field(
+        min_length=4, max_length=4
+    )
     cta: Literal["appel", "audit"]
     justification: str = Field(min_length=1)
 

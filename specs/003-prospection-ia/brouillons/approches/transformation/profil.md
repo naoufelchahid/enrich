@@ -7,7 +7,7 @@ Construis les quatre paragraphes autour d’un même enjeu.
    - Perte de singularité. Ce qui rend l’entreprise reconnaissable peut disparaître derrière des formulations interchangeables.
    - Manque de contexte. Une recommandation plausible peut ignorer les contraintes propres à l’entreprise.
 2. Personnalise pour la société. Relie un fait vérifié sur son activité, son marché ou son positionnement à une difficulté caractéristique de son secteur que ce risque peut accentuer. Présente la difficulté comme un enjeu sectoriel ouvert. N’attribue à la société ni usage de l’IA ni problème interne. Si seul le secteur est connu, limite-toi à cette échelle. Si le secteur est inconnu, pars du périmètre attesté et formule une hypothèse prudente sans inventer de métier.
-3. Explique ce que Contexte Lab apporte face à cet enjeu. Relie les cinq étapes du profil commercial à un bénéfice concret pour cette société, sans promesse de résultat.
+3. Explique ce que Contexte Lab apporte face à cet enjeu. Montre comment une IA adaptée à la société pourrait limiter le risque initial. Le fait sectoriel éclaire ce risque. Il ne doit pas devenir une nouvelle offre d’optimisation opérationnelle.
 4. Propose uniquement un audit sans engagement pour révéler le potentiel digital de l’entreprise. Rattache cette découverte à l’enjeu sectoriel. Aucun appel ni autre invitation.
 
 Garde la réflexion au niveau stratégique. Évite tout scénario d’utilisation de l’IA, description de processus interne, diagnostic anticipé ou exemple technique.

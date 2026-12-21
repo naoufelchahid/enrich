@@ -12,7 +12,11 @@ from enrich.prospection.graphes_brouillons import (
     noeud,
     verifier_redaction,
 )
-from enrich.prospection.ressources_brouillons import DOSSIER, extraire_resultat
+from enrich.prospection.ressources_brouillons import (
+    DOSSIER,
+    DecisionEditoriale,
+    extraire_resultat,
+)
 
 
 def agents(obj):
@@ -201,6 +205,14 @@ def test_parcours_six_agents_et_relecture(tmp_path):
         emotion="Curiosité",
         mecanisme="Projection",
         idee="Rentabilité",
+        idee_directrice="La capacité disponible peut préserver la marge.",
+        fil_conducteur="Capacité disponible",
+        progression_argumentative=[
+            "Marge et capacité",
+            "Productivité à moyens constants",
+            "Repérer les capacités disponibles",
+            "Évaluer leur effet sur la marge",
+        ],
         cta="audit",
         justification="Finance",
     )
@@ -213,12 +225,25 @@ def test_parcours_six_agents_et_relecture(tmp_path):
     assert premier["dossier"]["identification"]["fonction"] == "Direction"
     assert premier["decision"]["angle"] == "charges"
     assert "candidats" not in premier
+    for champ, valeur in (
+        ("idee_directrice", " "),
+        ("fil_conducteur", ""),
+        ("progression_argumentative", ["A", "B", "C"]),
+        ("progression_argumentative", ["A", "B", "C", " "]),
+        ("progression_argumentative", ["A", "B", "C", "D", "E"]),
+    ):
+        with pytest.raises(ValueError, match=champ):
+            DecisionEditoriale.model_validate({**premier["decision"], champ: valeur})
     script("correction")
     revue = agent("reviewer", accepte=False, observations=["Préciser"])
     assert revue["version"] == 1
+    assert revue["decision"] == premier["decision"]
+    assert revue["decision"]["fil_conducteur"] == "Capacité disponible"
+    assert len(revue["decision"]["progression_argumentative"]) == 4
     script("correction")
     second = agent("writer", objet="Une autre idée", corps=texte)
     assert second["version"] == 2
+    assert second["decision"] == premier["decision"]
     assert second["corrections"]["observations"] == ["Préciser"]
     script("correction")
     agent("reviewer", accepte=True, observations=[])
@@ -378,6 +403,13 @@ def test_approches_isolees(tmp_path, approche, autre, angles):
             assert f"approches/{approche}/profil.md sha256=" in texte
     schema = json.loads(roles["angle"].split("Schéma JSON des propriétés : ")[-1])
     assert schema["angle"]["enum"] == angles
+    progression = schema["progression_argumentative"]
+    assert progression["minItems"] == progression["maxItems"] == 4
+    for champ in ("idee_directrice", "fil_conducteur", "progression_argumentative"):
+        assert champ in roles["angle"]
+    for role in ("writer", "reviewer"):
+        assert "cinq maillons" not in roles[role]
+        assert "cinq étapes" not in roles[role]
     if approche == "transformation":
         assert schema["cta"]["enum"] == ["audit"]
     else:
@@ -398,6 +430,9 @@ def test_refus_angle_hors_approche(tmp_path, approche, angle):
         "emotion": "c",
         "mecanisme": "m",
         "idee": "i",
+        "idee_directrice": "d",
+        "fil_conducteur": "f",
+        "progression_argumentative": ["a", "b", "c", "d"],
         "cta": "appel",
         "justification": "j",
     }
