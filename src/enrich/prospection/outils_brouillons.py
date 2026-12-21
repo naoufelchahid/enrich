@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .capacites import OUTILS
 from .journal import encoder
+from .linkedin_brouillons import DUREE_OUTIL
 from .traces_outils import noter, outils_brouillons
 
 LECTURE_IDENTIFICATION = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Distingue toujours les hypothèses."""
@@ -59,7 +60,8 @@ def serveur(role, travail):
         + ",tools={"
         + autorisations
         + "}"
-        + ",required=true,startup_timeout_sec=60,tool_timeout_sec=150}}"
+        + f",required=true,startup_timeout_sec=60,tool_timeout_sec={DUREE_OUTIL}"
+        + "}}"
     )
 
 

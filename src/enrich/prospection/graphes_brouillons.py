@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from .brouillons import TAILLE_INCONNUE, segmenter
 from .journal import encoder
+from .linkedin_brouillons import tentatives_epuisees
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     AXES,
@@ -592,7 +593,12 @@ def noeud(nom, d, raw):
         role = nom[7:]
         noter(d, role, "sortie")
         try:
-            v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
+            v = extraire_resultat(
+                raw["out_" + role],
+                lire("plan")["parcours_id"],
+                role,
+                lecture_epuisee=role == "identification" and tentatives_epuisees(d),
+            )
             verifier_collecte(d, role)
         except CollecteInterrompue:
             garder("collecte_interrompue", role)

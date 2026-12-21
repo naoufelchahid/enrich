@@ -30,6 +30,8 @@ Le graphe individuel se termine après validation. Le service de dépôt appliqu
 
 Un parcours terminé avec succès peut prendre deux directions. La sortie `brouillon_valide` autorise le retour au pilotage pour dépôt. Les sorties `examen_humain_collecte`, `examen_humain_decision` et `examen_humain_redaction` écartent le contact sans dépôt. Le motif reste disponible dans Twenty. Le prochain contact suit l’intervalle prévu.
 
+Après une page LinkedIn en erreur, vide ou hors délai, le connecteur réessaie après 30 puis 60 secondes. Après trois essais infructueux, la fiche passe en examen humain sans bloquer la suivante. Le délai de campagne reste applicable.
+
 Une panne, une dépendance indisponible ou une réponse invalide reste une erreur technique. La campagne se met alors en pause pour vérification.
 
 ## Maintenance

@@ -164,7 +164,9 @@ class RevueInterrompue(ValueError):
     """Motif de suspension de la relecture destiné à Twenty."""
 
 
-def extraire_resultat(raw, parcours_id, role, *, avec_effectif=False):
+def extraire_resultat(
+    raw, parcours_id, role, *, avec_effectif=False, lecture_epuisee=False
+):
     if role == "reviewer":
         enveloppe = SortieBrouillon[dict].model_validate_json(raw)
         if enveloppe.etat != "ok" and enveloppe.resultat == {}:
@@ -179,6 +181,11 @@ def extraire_resultat(raw, parcours_id, role, *, avec_effectif=False):
         reponse = SortieBrouillon[modele].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")
+    if role == "identification" and lecture_epuisee:
+        raise IdentiteAVerifier(
+            "Examen humain · Profil LinkedIn inaccessible après trois tentatives. "
+            "Vérifiez le profil avant de reprendre ce contact."
+        )
     if role == "identification" and reponse.etat != "ok":
         if reponse.etat == "examen" and reponse.resultat is None:
             raise IdentiteAVerifier(

@@ -12,6 +12,48 @@ from .journal import encoder
 LIEN = re.compile(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/in/([\w-]+)", re.IGNORECASE)
 
 
+DELAIS = (0, 30, 60)
+DUREE_LECTURE = 125
+DUREE_OUTIL = sum(DELAIS) + len(DELAIS) * DUREE_LECTURE + 45
+
+
+class PageIndisponible(RuntimeError):
+    """Lecture LinkedIn temporairement inexploitable."""
+
+
+def page_indisponible(outil, rep):
+    sections = rep.get("sections") if isinstance(rep, dict) else None
+    if not isinstance(sections, dict) or not sections:
+        return True
+    valeurs = (
+        [sections.get("experience")]
+        if outil == "get_person_profile"
+        else sections.values()
+    )
+    textes = [" ".join(str(v).casefold().split()) for v in valeurs if v]
+    return not any(textes) or any(
+        re.match(
+            r"^(?:il y a un problème|une erreur est survenue|something went wrong|"
+            r"we encountered a problem|rafraîchir la page|refresh the page|"
+            r"réessayer|try again)\b",
+            texte,
+        )
+        for texte in textes
+    )
+
+
+def tentatives_epuisees(dossier):
+    for outil in ("get_person_profile", "search_people"):
+        fichier = dossier / f"{outil}.json"
+        if fichier.exists():
+            resultat = json.loads(fichier.read_text())["resultat"]
+            return (
+                resultat.get("etat") == "indisponible"
+                and resultat.get("tentatives") == len(DELAIS)
+            )
+    return False
+
+
 async def lire_linkedin(outil, arguments):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
@@ -56,19 +98,28 @@ class LinkedIn:
                 if cache["args"] != args:
                     raise PermissionError("Un seul profil individuel par parcours")
                 return cache["resultat"]
-            try:
-                async with asyncio.timeout(125):
-                    rep = await lire_linkedin(outil, args)
-                if not isinstance(rep, dict) or not isinstance(
-                    rep.get("sections"), dict
-                ):
-                    raise TypeError("Réponse non exploitable")
-                resultat = {"etat": "ok", "contenu": encoder(rep)[:28000]}
-            except Exception:  # noqa: BLE001 - ne pas exposer les données du connecteur
-                resultat = {
-                    "etat": "indisponible",
-                    "motif": "Profil non vérifié. Ne pas conclure à un départ.",
-                }
+            for numero, delai in enumerate(DELAIS, start=1):
+                if delai:
+                    await asyncio.sleep(delai)
+                try:
+                    async with asyncio.timeout(DUREE_LECTURE):
+                        rep = await lire_linkedin(outil, args)
+                    if page_indisponible(outil, rep):
+                        raise PageIndisponible()
+                    resultat = {"etat": "ok", "contenu": encoder(rep)[:28000]}
+                    break
+                except (PageIndisponible, TimeoutError):
+                    resultat = {
+                        "etat": "indisponible",
+                        "tentatives": numero,
+                        "motif": "Lecture impossible après trois essais. Examen humain requis.",
+                    }
+                except Exception:  # noqa: BLE001 - ne pas divulguer les erreurs internes
+                    resultat = {
+                        "etat": "panne",
+                        "motif": "Connecteur LinkedIn indisponible.",
+                    }
+                    break
             path.write_text(encoder({"args": args, "resultat": resultat}))
             return resultat
 

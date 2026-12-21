@@ -141,3 +141,79 @@ def test_trace_native_limitee_au_parcours(dossier, monkeypatch):
     assert trace["termine"] and trace["appels"] == ["get_wallet", "fetch_content"]
     assert "confidentiel" not in json.dumps(trace)
     assert not lecture_native(dossier, "autre")["appels"]
+
+
+@pytest.mark.parametrize("succes", [1, 2, 3, None])
+def test_reprises_linkedin_et_cache(dossier, monkeypatch, succes):
+    from enrich.prospection import linkedin_brouillons as li
+    from enrich.prospection.graphes_brouillons import executer_noeud
+
+    appels, pauses = [], []
+
+    async def attendre(secondes):
+        pauses.append(secondes)
+
+    async def lecture(outil, args):
+        appels.append((outil, args))
+        if len(appels) == succes:
+            return {"sections": {"experience": "Direction commerciale"}}
+        return {"sections": {"experience": "Il y a un problème\n\nRafraîchir la page\n\nRéessayer"}}
+
+    monkeypatch.setattr(li, "lire_linkedin", lecture)
+    monkeypatch.setattr(li.asyncio, "sleep", attendre)
+    service = li.LinkedIn(dossier, {"linkedin": "https://linkedin.com/in/exemple"})
+    resultat = asyncio.run(service.get_person_profile("exemple"))
+    assert asyncio.run(service.get_person_profile("exemple")) == resultat
+    assert len(appels) == (succes or 3)
+    assert pauses == [30, 60][:len(appels) - 1]
+    assert li.tentatives_epuisees(dossier) == (succes is None)
+    if succes:
+        assert resultat["etat"] == "ok"
+        assert "Direction commerciale" in resultat["contenu"]
+        return
+    assert resultat["etat"] == "indisponible"
+    (dossier / "plan.json").write_text(json.dumps({"parcours_id": "test"}))
+    for etat in ("attente", "examen", "ok"):
+        reponse = dict(
+            role="identification", parcours_id="test", revision=1, etat=etat,
+            motif=None if etat == "ok" else "Profil LinkedIn indisponible.",
+            resultat={"fonction": None} if etat == "ok" else None,
+        )
+        executer_noeud(
+            "sortie_identification", dossier,
+            {"task": "p", "out_identification": json.dumps(reponse)},
+        )
+        validation = json.loads((dossier / "validation.json").read_text())
+        assert "trois tentatives" in validation["refus"]
+        assert not (dossier / "identification.json").exists()
+
+
+@pytest.mark.parametrize("erreur", [TimeoutError, RuntimeError])
+def test_distinction_delai_et_panne_linkedin(dossier, monkeypatch, erreur):
+    from enrich.prospection import linkedin_brouillons as li
+
+    pauses = []
+
+    async def attendre(secondes):
+        pauses.append(secondes)
+
+    async def lecture(outil, args):
+        raise erreur("Donnée privée")
+
+    monkeypatch.setattr(li, "lire_linkedin", lecture)
+    monkeypatch.setattr(li.asyncio, "sleep", attendre)
+    service = li.LinkedIn(dossier, {"nom": "Contact", "societe": "Entreprise"})
+    resultat = asyncio.run(service.search_people())
+    assert "privée" not in str(resultat)
+    if erreur is TimeoutError:
+        assert pauses == [30, 60] and li.tentatives_epuisees(dossier)
+    else:
+        assert pauses == [] and not li.tentatives_epuisees(dossier)
+        assert resultat["etat"] == "panne"
+
+
+@pytest.mark.parametrize("texte", ["", "  ", None, "Something went wrong\nTry again"])
+def test_experience_absente_ou_inexploitable(texte):
+    from enrich.prospection.linkedin_brouillons import page_indisponible
+
+    assert page_indisponible("get_person_profile", {"sections": {"experience": texte}})
