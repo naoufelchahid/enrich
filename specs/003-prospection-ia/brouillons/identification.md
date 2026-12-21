@@ -1,3 +1,1 @@
-# Identification
-
-Établis le rattachement actuel et la fonction à partir des éléments déclarés et de la lecture LinkedIn autorisée. Rends les limites de cette vérification explicites. Laisse fonction à null lorsque le poste reste indéterminé. N'élabore aucun argument commercial.
+Vérifie le nom, l’employeur et la fonction actuels. Contradiction avérée → examen. Si doute, fonction ou civilite à null. N’infère jamais la civilité. Pour Madame ou Monsieur, copie dans preuve_civilite la mention explicite avec le nom complet du profil. Sinon null.

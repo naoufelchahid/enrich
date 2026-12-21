@@ -1,0 +1,1 @@
+Effectif inconnu. Recherche une source récente sur cette société, sans confusion avec le groupe. Indique ses bornes inclusives (identiques pour un chiffre exact), l’URL et le fait daté. Sans preuve fiable, laisse les trois champs d’effectif à null.

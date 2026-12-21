@@ -1,9 +1,1 @@
-# Relecture indépendante avant assemblage
-
-Juge la valeur de la réflexion pour le décideur et la crédibilité commerciale du message. Distingue les limites obligatoires des simples cibles stylistiques.
-
-Refuse toute version qui fusionne ou fractionne les quatre paragraphes demandés. Vérifie le deuxième paragraphe selon le profil de l’approche. Refuse toute reformulation de la productivité en économie de temps, y compris dans l’objet ou l’invitation. Conserve la durée de l’appel de 15 minutes si celui-ci est choisi.
-
-Lis l'objet et le corps de la version fournie avec la fiche, le dossier, la décision et le profil commercial. Exécute toi-même les contrôles. L'empreinte, la signature, le destinataire technique, une étiquette de personnalisation ou un rapport de contrôle externe sont hors périmètre. Ne demande jamais ces pièces.
-
-Rends etat ok et accepte true avec observations vides pour une version publiable en brouillon. Pour chaque défaut corrigeable, y compris la banalité, rends etat ok, accepte false et des observations précises et actionnables pour le Writer. Cite le passage, son effet et la correction attendue. Ne réécris pas le message. Réserve examen aux contradictions avérées de cible, de contexte ou de version. Un défaut rédactionnel ne justifie jamais attente.
+Lis l’email comme son destinataire. Vérifie que l’objet donne envie sans tromper, qu’une seule idée mène de l’accroche à l’invitation, et que le deuxième paragraphe relie naturellement le premier au troisième sans rien inventer. Les paragraphes 1, 3 et 4 sont fixes. Si le modèle est incompatible, demande un examen. Sinon, etat ok, accepte=false et corrections brèves limitées à l’objet et au paragraphe 2 en cas de défaut, accepte=true et observations=[] si publiable.

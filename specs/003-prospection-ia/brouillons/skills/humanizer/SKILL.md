@@ -1,0 +1,1 @@
+Humanizer, adaptation française pour l’objet et le deuxième paragraphe. Relis à voix haute. Garde les faits et la voix du métier. Coupe les compliments, le jargon, les transitions plaquées, les contrastes artificiels et les répétitions. Chaque phrase apporte une idée utile. Préserve le sens et les nuances. Rends uniquement la version finale.
