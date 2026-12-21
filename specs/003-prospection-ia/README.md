@@ -18,9 +18,9 @@ Les cinq agents reçoivent les [règles communes](brouillons/commun.md), leur co
 | --- | --- | --- |
 | [Recherche](brouillons/recherche.md) | GPT‑6.2 Sol low | Jusqu’à trois faits avec source et date via TinyFish. Le secteur déclaré peut servir de repli. |
 | [Identification](brouillons/identification.md) | GPT‑6.2 Sol low | Vérification LinkedIn de l’identité, de la fonction et de la civilité. |
-| [Décision](brouillons/decision.md) | GPT‑6.3 Astra medium | Choix de l’axe puis d’un [modèle](brouillons/patterns/) à partir des indications courtes. Sélection d’un fait et justification. |
-| [Writer](brouillons/writer.md) | GPT‑6.2 Sol medium | Un objet de 3 à 8 mots et un paragraphe de 15 à 22 mots à partir du fait retenu et du seul modèle choisi. [Humanizer adapté](brouillons/skills/humanizer/SKILL.md) intervient ici. |
-| [Reviewer](brouillons/reviewer.md) | GPT‑6.3 Astra medium | Lecture du message assemblé, contrôle du fil conducteur, de l’objet et de la fidélité au fait. Deux corrections possibles avant examen humain. |
+| [Décision](brouillons/decision.md) | GPT‑6.3 Astra medium | Choix de l’axe puis d’un [modèle](brouillons/patterns/) à partir des indications courtes. Choix indépendant d’une des cinq lignes directrices de cet axe, formulation d’une intention sectorielle et justification. |
+| [Writer](brouillons/writer.md) | GPT‑6.2 Sol medium | Un objet de 3 à 8 mots et un paragraphe de 15 à 22 mots à partir de l’axe, du code modèle, du secteur, de la ligne directrice, de l’intention et des blocs du modèle choisi. Les faits bruts restent chez le décideur. [Humanizer adapté](brouillons/skills/humanizer/SKILL.md) intervient ici. |
+| [Reviewer](brouillons/reviewer.md) | GPT‑6.3 Astra medium | Lecture du message assemblé, contrôle du fil conducteur, de l’objet et de la portée générale du paragraphe 2. Toute allusion à un fait spécifique de l’entreprise dans ce paragraphe ou dans l’objet est refusée. Deux corrections possibles avant examen humain. |
 
 L’assemblage reprend tels quels les paragraphes 1, 3 et 4. La salutation utilise la civilité uniquement si elle figure avec le nom complet dans la source. À défaut, le nom complet suffit. Si le nom est incomplet, la formule devient « Bonjour, ». La signature est ajoutée séparément.
 

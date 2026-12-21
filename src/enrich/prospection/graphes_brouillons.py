@@ -15,6 +15,7 @@ from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     AXES,
+    LIGNES,
     PREFIXES,
     EntreeBrouillon,
     ExamenCommercial,
@@ -528,13 +529,6 @@ def noeud(nom, d, raw):
                 raise ValueError(TAILLE_INCONNUE)
             identite = lire("identification")
             faits = [x.strip()[:320] for x in recherche["faits"] if x.strip()][:3]
-            if not faits and fiche.get("secteur"):
-                faits = ["Secteur déclaré dans Twenty : " + fiche["secteur"][:140]]
-            if not faits:
-                refuser(
-                    "Examen humain · Aucun fait exploitable pour personnaliser le message."
-                )
-            garder("faits", faits)
             impose = fiche.get("axe_impose")
             req = {
                 "societe": fiche.get("societe"),
@@ -553,11 +547,8 @@ def noeud(nom, d, raw):
             choix = lire("decision")
             ref = lire("catalogue")[choix["pattern"]]
             req = {
-                "axe": choix["axe"],
-                "fait": lire("faits")[choix["indice_fait"]],
-                "societe": fiche.get("societe"),
-                "fonction": lire("identification").get("fonction")
-                or fiche.get("poste"),
+                k: choix[k]
+                for k in ("axe", "pattern", "secteur", "ligne_directrice", "intention")
             }
             if role == "writer":
                 req["modele"] = {k: ref[k] for k in ("objet", "p1", "p3", "p4")}
@@ -565,7 +556,6 @@ def noeud(nom, d, raw):
                     req["version_precedente"] = lire("modifications")
                     req["corrections"] = lire("reviewer")["observations"]
             else:
-                req["pattern"] = choix["pattern"]
                 req["texte"] = lire("writer")
         return sortie(
             EntreeBrouillon(
@@ -599,10 +589,12 @@ def noeud(nom, d, raw):
             if (
                 not v["pattern"].startswith(PREFIXES[v["axe"]])
                 or fiche.get("axe_impose") not in (None, v["axe"])
-                or v["indice_fait"] >= len(lire("faits"))
+                or not v["ligne_directrice"].startswith(LIGNES[v["axe"]])
+                or not v["intention"].strip()
+                or re.search(r"https?://|www\.", v["secteur"] + " " + v["intention"], re.I)
             ):
                 refuser(
-                    "Examen humain · Axe, modèle ou fait incompatible avec le dossier."
+                    "Examen humain · Axe, modèle ou intention sectorielle incompatible."
                 )
             v["angle"] = next(k for k, a in AXES.items() if a == v["axe"])
         if role == "writer":
@@ -687,7 +679,7 @@ def noeud(nom, d, raw):
             "validation",
             {
                 **v,
-                **{k: choix[k] for k in ("pattern", "angle", "axe", "justification")},
+                **choix,
             },
         )
         return sortie("brouillon")

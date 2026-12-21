@@ -41,7 +41,9 @@ class Identification(Ferme):
 class DecisionEditoriale(Ferme):
     axe: Literal["formation", "transformation", "collectif"]
     pattern: str = Field(pattern="^[PMG][1-5]$")
-    indice_fait: int = Field(ge=0)
+    secteur: str = Field(max_length=100)
+    ligne_directrice: str = Field(pattern="^[FTS][1-5]$")
+    intention: str = Field(min_length=1, max_length=280)
     justification: str = Field(min_length=1, max_length=240)
 
 
@@ -87,6 +89,7 @@ RESULTATS = {
 }
 
 AXES = {"petite": "formation", "moyenne": "transformation", "grande": "collectif"}
+LIGNES = {"formation": "F", "transformation": "T", "collectif": "S"}
 PREFIXES = {"formation": "P", "transformation": "M", "collectif": "G"}
 
 

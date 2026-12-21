@@ -204,22 +204,33 @@ def test_parcours_cinq_agents_et_relecture(tmp_path, code):
     )
     assert len(req["patterns"]) == 15 and "privé" not in str(req)
     axe = {"P": "formation", "M": "transformation", "G": "collectif"}[code[0]]
-    sortie("decision", axe=axe, pattern=code, indice_fait=0, justification="Pertinent")
+    # La ligne directrice est choisie indépendamment du numéro du modèle.
+    ligne = {"P": "F", "M": "T", "G": "S"}[code[0]] + str(int(code[1]) % 5 + 1)
+    orientation = dict(
+        axe=axe,
+        pattern=code,
+        secteur="Distribution",
+        ligne_directrice=ligne,
+        intention="Relier la diversité des marchés aux besoins du métier.",
+    )
+    sortie("decision", **orientation, justification="Pertinent")
     script("ouvrir")
     demande = entree("writer")
-    assert demande["fait"] == faits[0] and faits[1] not in str(demande)
+    assert demande == {**orientation, "modele": demande["modele"]}
+    assert all(f not in str(demande) for f in faits + ["Exemple", "Direction"])
     assert "justification" not in demande and "description" not in demande
     ref = lire("catalogue")[code]
-    p2 = "Votre présence sur plusieurs marchés donne une valeur particulière à la connaissance des attentes locales de vos clients."
+    p2 = "Dans la distribution, les attentes des clients peuvent varier considérablement d’un marché local à un autre."
     for i in range(2):
         if i:
             correction = entree("writer")
             assert correction["corrections"] == ["Revoir le lien"]
-            assert demande["modele"] == correction["modele"]
+            assert all(correction[k] == v for k, v in demande.items())
+            assert all(f not in str(correction) for f in faits)
         sortie("writer", objet="Votre expertise du marché", paragraphe_2=p2)
         script("correction")
         revue = entree("reviewer")
-        assert "modele" not in revue and revue["pattern"] == code
+        assert revue == {**orientation, "texte": revue["texte"]}
         assert revue["texte"]["corps"].split("\n\n") == [
             "Bonjour Madame Lina Test,",
             ref["p1"],
@@ -234,17 +245,17 @@ def test_parcours_cinq_agents_et_relecture(tmp_path, code):
     script("validation")
     assert lire("validation")["corps"] == revue["texte"]["corps"]
     assert lire("validation")["pattern"] == code
+    assert lire("validation")["ligne_directrice"] == ligne
 
 
 @pytest.mark.parametrize(
-    "axe,code,indice",
-    [("formation", "M1", 0), ("collectif", "G2", 0), ("formation", "P3", 1)],
+    "axe,code,ligne",
+    [("formation", "M1", "F2"), ("collectif", "G2", "S1"), ("formation", "P3", "T1")],
 )
-def test_decision_incompatible(tmp_path, axe, code, indice):
+def test_decision_incompatible(tmp_path, axe, code, ligne):
     for k, v in {
         "plan": {"parcours_id": "p"},
         "prise": {"id": "c", "axe_impose": "formation"},
-        "faits": ["Fait"],
     }.items():
         (tmp_path / f"{k}.json").write_text(json.dumps(v))
     raw = {
@@ -256,7 +267,9 @@ def test_decision_incompatible(tmp_path, axe, code, indice):
         "resultat": {
             "axe": axe,
             "pattern": code,
-            "indice_fait": indice,
+            "ligne_directrice": ligne,
+            "secteur": "",
+            "intention": "Un enjeu transversal",
             "justification": "Test",
         },
     }
@@ -673,7 +686,10 @@ def test_source_identification_dans_resultat_ou_a_la_racine():
     "role,resultat",
     [
         ("recherche", dict(faits=[], incertitudes=[])),
-        ("decision", dict(axe="formation", pattern="P1", indice_fait=0, justification="ok")),
+        ("decision", dict(
+            axe="formation", pattern="P1", secteur="", ligne_directrice="F4",
+            intention="Développer le discernement", justification="ok",
+        )),
         ("writer", dict(objet="Objet du message", paragraphe_2="Texte")),
         ("reviewer", dict(accepte=True, observations=[])),
     ],
