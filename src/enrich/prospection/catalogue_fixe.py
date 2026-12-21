@@ -4,56 +4,35 @@ import hashlib
 import json
 import subprocess
 
-from pydantic import Field
 
-from .enveloppes import Ferme
 from .ressources_brouillons import PREFIXES
 
 DOSSIER = "specs/003-prospection-ia/selection"
 ACTIF = "selection-active.json"
-VARIANTES = {
-    "P": ["Mécanismes", "Fiabilité", "Transmission"],
-    "M": ["Compétitivité", "Croissance", "Maturité"],
-    "G": ["Contexte", "Singularité", "Esprit critique"],
-}
-
-
-class Choix(Ferme):
-    combinaison: str = Field(pattern=r"^SEC[0-9]{2}-(?:P[1-4]|[MG][1-5])-[ABC]$")
-    justification: str = Field(min_length=1, max_length=240)
 
 
 def catalogue_fixe(repo, commit):
-    def blocs(nom):
-        texte = subprocess.check_output(
-            ["git", "-C", str(repo), "show", f"{commit}:{DOSSIER}/{nom}.txt"],
-            text=True,
-        )
-        return [b.splitlines() for b in texte.strip().split("\n\n")]
-
-    modeles, secteurs, mails = {}, {}, {}
-    for entete, objet, p1, p3, p4 in blocs("modeles"):
-        code, titre = entete.split("|")
-        modeles[code] = {"titre": titre, "objet": objet, "p1": p1, "p3": p3, "p4": p4}
-    for entete, *paragraphes in blocs("secteurs"):
-        cle, nom, alias = entete.split("|")
-        secteurs[cle] = {"nom": nom, "alias": alias.split(",") if alias else []}
-        if len(paragraphes) != 9:
-            raise ValueError(cle)
-        for code in modeles:
-            i = "PMG".index(code[0]) * 3
-            for lettre, p2 in zip("ABC", paragraphes[i : i + 3], strict=True):
-                mails[f"{cle}-{code}-{lettre}"] = p2
-    catalogue = {
-        "modeles": modeles,
-        "secteurs": secteurs,
-        "mails": mails,
-        "variantes": VARIANTES,
-    }
-    revision = hashlib.sha256(
-        json.dumps(catalogue, sort_keys=True).encode()
-    ).hexdigest()
-    return dict(catalogue, revision=revision)
+    texte = subprocess.check_output(
+        ["git", "-C", str(repo), "show", f"{commit}:{DOSSIER}/modeles.txt"], text=True
+    )
+    modeles = {}
+    mails = {}
+    for bloc in texte.strip().split("\n\n"):
+        entete, objet, a, b, c, x, y, z, invitation = bloc.splitlines()
+        code, titre, sujets, methodes = entete.split("|")
+        accroches = dict(zip("ABC", (a,b,c), strict=True))
+        offres = dict(zip("ABC", (x,y,z), strict=True))
+        modeles[code] = {
+            "angles": dict(zip("ABC", sujets.split(","), strict=True)),
+            "methodes": dict(zip("ABC", methodes.split(","), strict=True)),
+            "titre": titre, "objet": objet, "accroches": accroches,
+            "offres": offres, "invitation": invitation,
+        }
+        for i, accroche in accroches.items():
+            for j, offre in offres.items():
+                mails[f"{code}-{i}-{j}"] = [accroche, offre, invitation]
+    revision = hashlib.sha256(texte.encode()).hexdigest()
+    return {"modeles": modeles, "mails": mails, "revision": revision}
 
 
 def valider_selection(catalogue, selection):
@@ -69,25 +48,11 @@ def valider_selection(catalogue, selection):
     return ids
 
 
-def proposer(catalogue, secteur, impose, exclus):
-    noms = catalogue["secteurs"]
-    connus = {
-        k
-        for k, v in noms.items()
-        if (secteur or "").strip().casefold()
-        in {a.casefold() for a in [v["nom"], *v["alias"]]}
-    }
-    options = {}
-    for cle, texte in catalogue["mails"].items():
-        sec, code, _ = cle.split("-")
-        if cle in exclus or (impose and not code.startswith(PREFIXES[impose])):
-            continue
-        if connus and sec not in connus and sec != "SEC00":
-            continue
-        options[cle] = texte
-    if connus and any(not k.startswith("SEC00-") for k in options):
-        options = {k: v for k, v in options.items() if not k.startswith("SEC00-")}
-    return options
+def proposer(catalogue, impose, exclus):
+    return [
+        cle for cle in catalogue["mails"]
+        if cle not in exclus and (not impose or cle.startswith(PREFIXES[impose]))
+    ]
 
 
 def boucle_fixe(g, runtime):
@@ -106,7 +71,7 @@ def boucle_fixe(g, runtime):
         "role_redaction",
         "correction",
     ):
-        raise ValueError("Structure incompatible avec la sélection sectorielle")
+        raise ValueError("Structure incompatible avec la sélection de messages")
     ouvrir.update(name="writer", worker="writer.script@1")
     runtime["nodes"]["writer"] = runtime["nodes"].pop("ouvrir")
     for nom in ("auteur", "entree_writer", "sortie_writer"):

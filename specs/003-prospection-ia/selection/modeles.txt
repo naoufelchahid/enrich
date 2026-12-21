@@ -1,83 +1,139 @@
-P1|Comprendre les mécanismes
+P1|Comprendre les mécanismes|Consommation,Fiabilité,Dossier délicat|Usages prioritaires,Évaluation,Pratique métier
 Consommer l’IA ou la maîtriser ?
 Qu’est-ce qui distingue la consommation de l’IA d’un usage expert ? Savoir comment l’IA construit une réponse et ce qui la rend pertinente.
+On peut consommer des réponses de l’IA tous les jours sans savoir ce qui les rend fiables. Où commence la maîtrise ?
+Si l’IA devait donner un avis sur un dossier délicat, sauriez-vous quelles connaissances et quels outils mettre à sa disposition ?
 J’accompagne vos équipes dans le choix des connaissances, des méthodes métier et des outils à mobiliser. Vous repartez avec une sélection d’usages de l’IA à tester en priorité.
-Je vous propose un appel de 15 minutes pour identifier les compétences à développer en priorité.
+J’accompagne vos équipes pour comprendre comment l’IA construit une réponse. Nous choisissons ensuite un premier usage et les critères qui permettront de le juger.
+J’accompagne vos équipes sur des cas de leur métier. Elles apprennent à choisir les informations à fournir à l’IA et les outils à lui faire utiliser.
+Auriez-vous 15 minutes pour identifier les compétences à développer en priorité ?
 
-P2|Le rôle du contexte
+P2|Le rôle du contexte|Écart de qualité,Information manquante,Règles internes|Sources,Comparaison,Règles métier
 Même question, deux réponses différentes
 Deux personnes posent la même question au même outil d’IA. L’une obtient une réponse banale, l’autre une analyse utile. D’où vient cet écart ?
+Une information que vous jugez évidente peut changer toute la réponse de l’IA. Comment savoir laquelle lui manque ?
+Que répondrait l’IA à votre place si elle connaissait les règles et les contraintes qui orientent vos décisions ?
 J’accompagne vos équipes pour repérer ce qui manque à l’IA et choisir les sources pertinentes. Nous définissons ensemble les informations à fournir à l’IA pour chaque usage retenu.
-Auriez-vous 15 minutes pour échanger sur les bases à maîtriser ?
+J’accompagne vos équipes pour comparer les réponses obtenues avec différentes sources. Elles découvrent ainsi quelles données métier rendent une analyse plus pertinente.
+J’accompagne vos collaborateurs pour identifier les règles de votre métier que l’IA ignore. Nous testons leur influence sur la qualité des réponses.
+Je vous propose un échange de 15 minutes sur les bases à maîtriser.
 
-P3|Transmettre une méthode
+P3|Transmettre une méthode|Expertise,Questions clés,Méthode spécialiste|Répartition des tâches,Test du raisonnement,Contrôles
 Comment transmettre votre savoir-faire à l’IA ?
 Un professionnel expérimenté sait quelles informations chercher et dans quel ordre les examiner. Comment apprendre à l’IA à suivre son raisonnement ?
+Une grande partie de votre savoir-faire tient aux questions que vous vous posez avant de conclure. Comment les transmettre à l’IA ?
+Si vous deviez confier une analyse à l’IA, sauriez-vous lui indiquer la méthode que suivrait votre meilleur spécialiste ?
 J’accompagne vos collaborateurs pour décrire leurs méthodes et tester les réponses de l’IA avec leurs outils métier. Ensemble, nous précisons quelles étapes confier à l’IA et lesquelles garder sous contrôle humain.
-Je vous propose un échange de 15 minutes pour choisir une première compétence à transmettre.
+J’accompagne vos équipes pour rendre leur raisonnement explicite. Nous le testons avec l’IA sur des cas connus afin de voir où le jugement humain reste décisif.
+J’accompagne vos équipes dans le choix d’une première méthode à transmettre à l’IA. Elles apprennent à en préciser les étapes et à contrôler le résultat.
+Je vous propose un échange de 15 minutes pour choisir une première méthode à tester.
 
-P4|Fiabilité des réponses
+P4|Fiabilité des réponses|Estimation,Décimales,Valeur pour décider|Sources,Hypothèses,Vérification
 D’où viennent les chiffres de l’IA ?
 Quand l’IA donne un chiffre précis, comment savoir si elle l’a estimé ou si elle a utilisé un outil de calcul ?
+Une IA vous présente une estimation à deux décimales. Quelles preuves demanderiez-vous avant de vous fier à ce chiffre ?
+Un chiffre peut être exact au regard du calcul et faux pour la décision à prendre. Comment repérer cet écart avec l’IA ?
 J’accompagne vos équipes pour retrouver les sources d’une réponse et vérifier la méthode employée. Nous établissons ensemble les contrôles à effectuer avant de retenir un résultat.
-Auriez-vous 15 minutes pour discuter des vérifications à enseigner en priorité ?
+J’accompagne vos équipes pour distinguer une estimation d’un calcul vérifiable. Nous remontons du résultat aux données et aux hypothèses qui le déterminent.
+J’accompagne vos collaborateurs pour tester les chiffres produits par l’IA sur des cas connus et choisir les outils qui permettent de les vérifier.
+Je vous propose un échange de 15 minutes sur les vérifications à enseigner en priorité.
 
-M1|Différenciation
+M1|Différenciation|Concurrents,Avantage distinctif,Expérience|Connaissances,Accès au savoir,Décisions
 Quand tous vos concurrents auront l’IA
 Si demain vos concurrents disposent des mêmes outils d’IA que vous, sur quoi reposera encore votre avantage concurrentiel ?
-À l’ère de l’IA, la transformation digitale devient indispensable pour rendre ce savoir accessible. Contexte Lab évalue comment vos équipes pourraient l’exploiter dans leurs décisions.
+Le jour où les mêmes outils d’IA équiperont tout votre secteur, que saura faire votre entreprise que les autres auront du mal à reproduire ?
+Vos concurrents peuvent acheter les mêmes outils d’IA que vous. Peuvent-ils aussi acquérir ce que vos équipes ont appris au fil des années ?
+J’accompagne votre transformation digitale pour que l’IA puisse mobiliser les connaissances que vos équipes ont acquises et qui font votre différence.
+J’accompagne votre transformation digitale en repérant les connaissances qui vous distinguent et en évaluant ce qu’il faudrait pour les rendre utiles à vos équipes avec l’IA.
+J’accompagne vos équipes pour identifier les décisions où leur expérience fait la différence. Nous évaluons comment la transformation digitale pourrait mettre ce savoir à leur portée.
 Je vous propose un audit de maturité digitale sans engagement pour repérer les connaissances à valoriser en priorité.
 
-M2|Capacité de croissance
+M2|Capacité de croissance|Capacité,Doublement de la demande,Service|Données et croissance,Charge,Capacités
 Grandir sans alourdir l’organisation
 Quelle croissance pourriez-vous envisager si l’IA permettait à vos équipes d’accompagner davantage de clients avec la même attention ?
-Cette ambition donne une direction à la transformation digitale. Contexte Lab évalue si vos données et vos compétences permettent de soutenir cette croissance.
+Si la demande doublait demain, quelle part de votre activité pourrait grandir sans que les charges augmentent au même rythme ?
+Combien de clients supplémentaires pourriez-vous accompagner sans réduire la qualité de votre service ? L’IA donne une nouvelle portée à cette question.
+J’accompagne votre transformation digitale en évaluant comment l’IA pourrait soutenir votre croissance avec les données et les compétences dont vous disposez déjà.
+J’accompagne votre réflexion sur la croissance en évaluant où l’IA pourrait alléger la charge des équipes tout en préservant la qualité du service.
+J’accompagne votre transformation digitale à partir de vos objectifs de croissance. Nous déterminons quelles capacités renforcer avant de déployer l’IA à plus grande échelle.
 Un audit de maturité digitale sans engagement vous aiderait à identifier le premier obstacle à lever.
 
-M3|Apprentissage collectif
+M3|L’avance du premier projet|Année d’avance,Attente,Premier projet|Prérequis,Enseignements,Investissements
 Le coût d’une année d’attente
 Dans un an, les outils d’IA auront encore évolué. Les entreprises qui commencent aujourd’hui auront aussi une année d’apprentissage derrière elles.
-Engager sa transformation digitale dès maintenant permet d’accumuler cette expérience. Contexte Lab examine les compétences et les données sur lesquelles bâtir un premier projet.
+Attendre une IA plus performante paraît raisonnable. Mais combien d’occasions d’apprendre à l’utiliser dans votre métier laisserez-vous passer entre-temps ?
+Si vous lanciez un premier projet d’IA ce mois-ci, que sauriez-vous dans un an que vos concurrents découvriraient à peine ?
+J’accompagne votre transformation digitale en identifiant les compétences et les données qui permettraient de lancer un premier projet d’IA dès aujourd’hui.
+J’accompagne votre transformation digitale en identifiant un premier projet d’IA assez ciblé pour en tirer des enseignements utiles aux décisions suivantes.
+J’accompagne vos équipes pour évaluer ce qu’elles peuvent déjà expérimenter avec l’IA. Nous choisissons un projet dont les résultats guideront les prochains investissements.
 Je vous propose un audit de maturité digitale sans engagement pour en définir le périmètre.
 
-M4|Évolution des attentes
+M4|Évolution des attentes|Personnalisation,Service attendu,Répétition|Données clients,Moments clés,Continuité
 Qui fixe les attentes de vos clients ?
 Vos clients découvrent parfois ailleurs ce qu’ils attendront demain de vous. Avec l’IA, un service personnalisé peut vite devenir la norme.
-Pour tenir cette promesse, la transformation digitale devient essentielle. Contexte Lab évalue comment vos équipes peuvent mieux exploiter les informations dont elles disposent déjà.
+Un client qui obtient ailleurs une réponse adaptée à ses besoins dès le premier échange s’en souvient. Que demandera-t-il demain à votre entreprise ?
+Quand l’IA permet de tenir compte du parcours de chaque client, combien de fois acceptera-t-il encore de répéter sa demande ?
+J’accompagne votre transformation digitale pour que vos équipes puissent mieux utiliser l’IA et les informations disponibles à chaque échange avec un client.
+J’accompagne votre transformation digitale en repérant les moments où une meilleure utilisation des données avec l’IA rendrait le service plus attentif aux besoins du client.
+J’accompagne vos équipes pour évaluer si l’IA peut les aider à retrouver le contexte d’une demande et à personnaliser leur réponse dès le premier échange.
 Un audit de maturité digitale sans engagement permettrait de cibler les améliorations les plus visibles pour vos clients.
 
-M5|Capacité de transformation
+M5|Capacité de transformation|Moyens,Choix du projet,Ressources|Priorités,Faisabilité,Préparation
 Votre entreprise est-elle prête pour l’IA ?
 À l’ère de l’IA, la transformation digitale s’impose. Comment savoir si votre entreprise a les moyens de réussir celle qu’elle envisage ?
-Contexte Lab confronte vos ambitions à la qualité des données disponibles et aux compétences de vos équipes pour établir un ordre de priorité.
+L’IA multiplie les possibilités de transformation digitale. Sur quels critères choisir le projet que votre entreprise est réellement prête à mener ?
+Si vous deviez engager votre transformation digitale demain, quelles compétences et quelles données pourriez-vous déjà mobiliser pour réussir un projet d’IA ?
+Je confronte vos ambitions à la qualité des données disponibles et aux compétences de vos équipes pour établir un ordre de priorité.
+J’accompagne votre direction pour évaluer les chances de réussite de chaque projet d’IA en fonction des compétences disponibles et de la qualité des données.
+J’accompagne vos équipes pour repérer les conditions de réussite d’un premier projet d’IA. Nous distinguons ce qui est déjà acquis de ce qui reste à préparer.
 Je vous propose un audit de maturité digitale sans engagement pour distinguer les projets accessibles dès aujourd’hui de ceux à préparer.
 
-G1|Contexte métier
+G1|Contexte métier|Terrain,Implicite,Vue partielle|Repères,Connaissances manquantes,Contexte partagé
 Ce que l’IA ignore du terrain
 Le Shadow IA, cet usage individuel de l’IA sans cadre commun, peut produire des réponses convaincantes auxquelles manque une connaissance essentielle du terrain.
-Contexte Lab aide vos équipes à identifier ces repères métier et à les partager pour que l’IA en tienne compte dans ses réponses.
+Que manque-t-il à une réponse qui semble parfaite ? Avec le Shadow IA, usage individuel sans cadre commun, l’outil ignore parfois ce que les équipes tiennent pour évident.
+Deux services connaissent chacun une partie du problème. Avec le Shadow IA, chacun peut consulter l’IA de son côté et obtenir une réponse incomplète.
+J’accompagne vos équipes pour définir les repères métier à partager afin que l’IA en tienne compte dans ses réponses.
+J’accompagne vos équipes pour repérer les connaissances qui manquent le plus souvent à l’IA et décider comment les rendre accessibles aux métiers concernés.
+J’accompagne vos métiers pour confronter les réponses de l’IA à leur expérience. Ensemble, nous définissons le contexte que chaque équipe doit pouvoir retrouver.
 Je vous propose un audit sans engagement pour évaluer le potentiel digital de ces connaissances mises en commun.
 
-G2|Singularité
+G2|Singularité|Signature,Travail reconnaissable,Uniformité|Critères,Qualité,Préservation
 Le risque de se ressembler
 Comment préserver la signature d’une entreprise quand chacun consulte les mêmes modèles que ses concurrents ? Le Shadow IA, usage individuel sans cadre commun, peut effacer cette singularité.
-Contexte Lab accompagne vos équipes dans la définition des repères à préserver quand elles utilisent l’IA ensemble.
+À quoi reconnaîtrait-on encore votre travail sans votre logo ? Le Shadow IA, cet usage individuel de l’IA sans repères communs, peut uniformiser les productions.
+Le Shadow IA laisse chaque collaborateur utiliser l’IA de son côté. À force de retenir les formulations les plus courantes, que devient la singularité de votre entreprise ?
+J’accompagne vos équipes pour définir les critères qui rendent leur travail reconnaissable et les intégrer à leurs usages collectifs de l’IA.
+J’accompagne vos équipes pour mettre des mots sur ce qui distingue leur travail et en faire des critères communs de qualité pour les usages de l’IA.
+J’accompagne vos métiers pour repérer ce que l’IA tend à uniformiser dans leurs productions et choisir les aspects de leur savoir-faire à préserver.
 Un audit sans engagement permettrait de révéler le potentiel digital de ce savoir-faire distinctif.
 
-G3|Diversité des raisonnements
+G3|Diversité des raisonnements|Convergence,Confirmation trompeuse,Consensus|Expérience métier,Indépendance,Décision
 Quand les raisonnements se ressemblent
 Le Shadow IA désigne l’usage individuel de l’IA sans cadre commun. À force de consulter les mêmes modèles, des équipes différentes pourraient privilégier les mêmes raisonnements.
-Contexte Lab structure l’usage collectif de l’IA pour que chaque métier puisse confronter les réponses à sa propre expérience.
+Quand plusieurs avis convergent, on y voit souvent une confirmation. Avec le Shadow IA, chacun a peut-être consulté séparément le même modèle.
+Le Shadow IA, usage individuel sans cadre partagé, peut donner l’impression d’un consensus. Combien de points de vue indépendants ont réellement nourri la décision ?
+J’accompagne vos équipes pour que chaque métier puisse confronter les réponses de l’IA à sa propre expérience avant une décision commune.
+J’accompagne vos équipes pour préserver un regard indépendant sur les analyses de l’IA et organiser la confrontation des avis avant une décision collective.
+J’accompagne vos métiers pour identifier les décisions qui gagnent à réunir plusieurs lectures et définir la place de l’IA dans ces échanges.
 Un audit sans engagement vous permettrait d’évaluer le potentiel digital de cette complémentarité.
 
-G4|Esprit critique
+G4|Esprit critique|Vérification,Confiance,Contradiction|Hypothèses,Biais,Avis divergents
 Une réponse convaincante suffit-elle ?
 Le Shadow IA, l’usage individuel de l’IA sans cadre commun, peut affaiblir un réflexe précieux. Plus une réponse paraît convaincante, moins on pense à la vérifier.
-Contexte Lab aide vos équipes à définir ensemble les hypothèses à vérifier et les décisions qui exigent un regard métier.
+Une réponse bien argumentée donne envie de lui faire confiance. Avec le Shadow IA, chacun décide seul si elle mérite une seconde lecture.
+Le Shadow IA laisse chaque utilisateur juger seul de la qualité des réponses. Qui pense encore à chercher ce qui pourrait les contredire ?
+J’aide vos équipes à définir ensemble les hypothèses à vérifier et les décisions qui exigent un regard métier.
+J’accompagne vos équipes pour reconnaître les biais possibles dans les réponses de l’IA et définir les situations où une vérification indépendante s’impose.
+J’accompagne vos collaborateurs pour tester le raisonnement de l’IA face à des avis divergents. Ensemble, nous fixons les critères qui justifient de revoir une conclusion.
 Je vous propose un audit sans engagement pour évaluer le potentiel digital d’une adoption collective de l’IA.
 
-G5|Productivité collective
+G5|Productivité collective|Performance,Résultats,Charge de relecture|Qualité,Objectifs,Charge collective
 Plus de productivité, pour quel résultat ?
 Le Shadow IA, usage individuel de l’IA sans cadre commun, facilite la production de chacun. Comment savoir si l’entreprise en tire un bénéfice collectif ?
-Contexte Lab accompagne vos équipes pour choisir ensemble les usages de l’IA dont elles pourront mesurer les effets sur la qualité du travail.
+Si chacun produit davantage avec l’IA, comment le constater dans les résultats de l’entreprise ? Le Shadow IA laisse souvent cette question sans réponse collective.
+Le Shadow IA permet à chacun de produire davantage de documents. Que devient la productivité collective si les équipes doivent aussi en relire davantage ?
+J’accompagne vos équipes pour choisir ensemble les usages de l’IA dont elles pourront mesurer les effets sur la qualité du travail.
+J’accompagne votre direction pour relier les usages individuels de l’IA à des objectifs communs et mesurer leur contribution à la productivité de l’entreprise.
+J’accompagne vos équipes pour évaluer ce que l’IA change dans la charge de travail des autres métiers et retenir les usages bénéfiques pour l’ensemble.
 Un audit sans engagement permettrait de révéler le potentiel digital de ces usages partagés.

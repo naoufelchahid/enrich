@@ -10,7 +10,7 @@ from .enveloppes import Ferme, Sortie
 from .outils_brouillons import mission
 
 DOSSIER = "specs/003-prospection-ia/brouillons"
-RoleBrouillon = Literal["recherche", "identification", "decision", "writer", "reviewer"]
+RoleBrouillon = Literal["recherche", "identification", "decision", "reviewer"]
 
 
 class EntreeBrouillon(Ferme):
@@ -39,17 +39,8 @@ class Identification(Ferme):
 
 
 class DecisionEditoriale(Ferme):
-    axe: Literal["formation", "transformation", "collectif"]
-    pattern: str = Field(pattern="^(?:P[1-4]|[MG][1-5])$")
-    secteur: str = Field(max_length=100)
-    ligne_directrice: str = Field(pattern="^[FTS][1-5]$")
-    intention: str = Field(min_length=1, max_length=280)
+    combinaison: str = Field(pattern=r"^(?:P[1-4]|[MG][1-5])-[ABC]-[ABC]$")
     justification: str = Field(min_length=1, max_length=240)
-
-
-class Texte(Ferme):
-    objet: str
-    paragraphe_2: str
 
 
 class Relecture(Ferme):
@@ -84,12 +75,10 @@ RESULTATS = {
     "recherche": Recherche,
     "identification": Identification,
     "decision": DecisionEditoriale,
-    "writer": Texte,
     "reviewer": Relecture,
 }
 
 AXES = {"petite": "formation", "moyenne": "transformation", "grande": "collectif"}
-LIGNES = {"formation": "F", "transformation": "T", "collectif": "S"}
 PREFIXES = {"formation": "P", "transformation": "M", "collectif": "G"}
 
 
@@ -112,39 +101,19 @@ def piece(repo, commit, nom):
     return texte
 
 
-def bibliotheque(repo, commit):
-    catalogue = {}
-    for prefixe in PREFIXES.values():
-        for n in range(1, 5 if prefixe == "P" else 6):
-            code = f"{prefixe}{n}"
-            signal, objet, p1, p3, p4 = piece(repo, commit, f"patterns/{code}").split(
-                "\n\n"
-            )
-            catalogue[code] = {"signal": signal, "objet": objet, "p1": p1, "p3": p3, "p4": p4}
-    return catalogue
-
-
-def instructions_brouillons(repo, approche=None, *, commit=None, fixe=False):
+def instructions_brouillons(repo, approche=None, *, commit=None):
     commit = commit or version(repo)
     commun = piece(repo, commit, "commun")
     instructions = {}
     for role, modele in RESULTATS.items():
-        if fixe and role == "writer":
-            continue
-        if fixe and role == "decision":
-            from .catalogue_fixe import Choix
-            modele = Choix
-        nom = role + "_fixe" if fixe and role in ("decision", "reviewer") else role
         blocs = [
             f"Ressources Enrich du rôle {role}, commit {commit}.",
             commun,
-            piece(repo, commit, nom),
+            piece(repo, commit, role),
         ]
         if role == "recherche" and approche == "inconnue":
             blocs.append(piece(repo, commit, "effectif"))
             modele = RechercheEffectif
-        if role == "writer":
-            blocs.append(piece(repo, commit, "skills/humanizer/SKILL"))
         if role != "recherche":
             blocs.append(mission(role))
         projection = modele.model_json_schema()["properties"]
@@ -171,7 +140,7 @@ class RevueInterrompue(ValueError):
 
 
 def extraire_resultat(
-    raw, parcours_id, role, *, avec_effectif=False, lecture_epuisee=False, fixe=False
+    raw, parcours_id, role, *, avec_effectif=False, lecture_epuisee=False
 ):
     if role == "reviewer":
         enveloppe = SortieBrouillon[dict].model_validate_json(raw)
@@ -184,9 +153,6 @@ def extraire_resultat(
             if role == "recherche" and avec_effectif
             else RESULTATS[role]
         )
-        if fixe and role == "decision":
-            from .catalogue_fixe import Choix
-            modele = Choix
         reponse = SortieBrouillon[modele].model_validate_json(raw)
     if (reponse.parcours_id, reponse.revision, reponse.role) != (parcours_id, 1, role):
         raise ValueError(f"Réponse hors parcours pour {role}")
@@ -206,7 +172,7 @@ def extraire_resultat(
             "avant de reprendre."
         )
     if (
-        role in ("decision", "writer", "recherche", "reviewer")
+        role in ("decision", "recherche", "reviewer")
         and reponse.etat == "examen"
     ):
         raise ExamenCommercial(

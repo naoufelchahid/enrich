@@ -193,8 +193,8 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
                 e.decisions[id] = {
                     k: resultat[k]
                     for k in (
-                        "axe", "pattern", "justification", "secteur",
-                        "ligne_directrice", "intention", "combinaison",
+                        "axe", "pattern", "justification",
+                        "accroche", "offre", "combinaison",
                     )
                     if k in resultat
                 }

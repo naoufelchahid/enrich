@@ -23,13 +23,11 @@ from .linkedin_brouillons import tentatives_epuisees
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
     AXES,
-    LIGNES,
     PREFIXES,
     EntreeBrouillon,
     ExamenCommercial,
     IdentiteAVerifier,
     RevueInterrompue,
-    bibliotheque,
     extraire_resultat,
     instructions_brouillons,
     version,
@@ -114,14 +112,14 @@ def configuration(nom, travail, approche=None):
     g, r = [json.loads((base / f"{k}.json").read_text()) for k in ("graph", "runtime")]
     if nom == "individuelle":
         commit = version(RACINE)
-        fixe = (travail / ACTIF).exists()
-        instructions = instructions_brouillons(RACINE, approche, commit=commit, fixe=fixe)
-        if fixe:
-            catalogue = catalogue_fixe(RACINE, commit)
+        instructions = instructions_brouillons(RACINE, approche, commit=commit)
+        catalogue = catalogue_fixe(RACINE, commit)
+        if (travail / ACTIF).exists():
             ids = valider_selection(catalogue, json.loads((travail / ACTIF).read_text()))
             catalogue["mails"] = {k: catalogue["mails"][k] for k in ids}
         else:
-            catalogue = bibliotheque(RACINE, commit)
+            # L’aperçu ZeroShot est visible avant validation, sans texte autorisé.
+            catalogue["mails"] = {}
         (travail / "catalogue.json").write_text(encoder(catalogue))
         charges = set()
         # Relier le worker natif directement au point de jonction des branches.
@@ -201,8 +199,7 @@ def configuration(nom, travail, approche=None):
                 for v in n.values():
                     adapter(v)
 
-        if fixe:
-            boucle_fixe(g, r)
+        boucle_fixe(g, r)
         adapter(g["root"])
         if charges != instructions.keys():
             raise ValueError("Rôles incomplets dans le graphe brouillons")
@@ -358,7 +355,14 @@ def preparer(settings, ligne, plan, maintenant):
         )
         selection = settings.data_dir / ACTIF
         if selection.exists():
-            (d / ACTIF).write_bytes(selection.read_bytes())
+            contenu = selection.read_bytes()
+            try:
+                valider_selection(catalogue_fixe(RACINE, version(RACINE)), json.loads(contenu))
+            except (ValueError, KeyError, TypeError) as exc:
+                raise RevueInterrompue("Sélection périmée. Validez les messages dans le comparateur.") from exc
+            (d / ACTIF).write_bytes(contenu)
+        elif plan.approche == "segmentation":
+            raise RevueInterrompue("Activez les messages à trois paragraphes dans le comparateur avant de reprendre.")
         pilote = lancer("pilotage", d, "debut")
         if json.loads((d / "prise.json").read_text()) != fiche:
             raise RuntimeError("Passage incomplet")
@@ -408,10 +412,10 @@ def verifier_redaction(objet, corps, approche):
     erreurs = []
     blocs = re.split(r"\n\s*\n", corps.strip().replace("\r\n", "\n"))
     salutation = re.fullmatch(r"Bonjour(?: [^,\r\n]+)?,", blocs[0], re.IGNORECASE)
-    if not salutation or len(blocs) != 5:
+    if not salutation or len(blocs) != 4:
         erreurs.append(
-            "Isolez la salutation puis écrivez quatre paragraphes séparés par une ligne "
-            "vide : accroche, enjeu, accompagnement, invitation."
+            "Isolez la salutation puis écrivez trois paragraphes séparés par une ligne "
+            "vide : accroche, accompagnement, invitation."
         )
     else:
         if approche in ("grande", "transformation") and not re.search(
@@ -421,7 +425,7 @@ def verifier_redaction(objet, corps, approche):
                 "Nommez le Shadow IA dans le premier paragraphe après la salutation, "
                 "expliquez son sens et un coût plausible."
             )
-        invitation = " ".join(blocs[4].casefold().split())
+        invitation = " ".join(blocs[3].casefold().split())
         if approche in ("grande", "transformation"):
             if (
                 "audit sans engagement" not in invitation
@@ -430,7 +434,7 @@ def verifier_redaction(objet, corps, approche):
             ):
                 erreurs.append(
                     "Proposez uniquement un audit sans engagement pour révéler "
-                    "le potentiel digital de l’entreprise au quatrième paragraphe."
+                    "le potentiel digital de l’entreprise au troisième paragraphe."
                 )
         elif approche == "petite":
             if (
@@ -533,7 +537,6 @@ def noeud(nom, d, raw):
     if raw.get("task") != fiche["id"]:
         raise ValueError("Identité")
 
-    fixe = (d / ACTIF).exists()
 
     def refuser(motif):
         garder("validation", {"refus": motif})
@@ -587,56 +590,32 @@ def noeud(nom, d, raw):
                 "faits": faits,
             }
             catalogue = lire("catalogue")
-            if fixe:
-                essais = lire("essais") if (d / "essais.json").exists() else []
-                options = proposer(catalogue, fiche.get("secteur"), impose, essais)
-                if not options:
-                    return refuser("Examen humain · Aucune combinaison approuvée disponible.")
-                garder("options", list(options))
-                codes = sorted({k.split("-")[1] for k in options})
-                req["modeles"] = {k: catalogue["modeles"][k]["titre"] for k in codes}
-                req["secteurs"] = {
-                    k: v["nom"] for k, v in catalogue["secteurs"].items()
-                    if any(c.startswith(k + "-") for c in options)
-                }
-                req["combinaisons"] = list(options)
-                if essais:
-                    req["refus"] = lire("motifs")[-1]
-            else:
-                req["patterns"] = {
-                    code: p["signal"]
-                    for code, p in catalogue.items()
-                    if not impose or code.startswith(PREFIXES[impose])
-                }
-        else:
-            choix = lire("decision")
-            req = {
-                k: choix[k]
-                for k in ("axe", "pattern", "secteur", "ligne_directrice", "intention")
+            essais = lire("essais") if (d / "essais.json").exists() else []
+            options = proposer(catalogue, impose, essais)
+            if not options:
+                return refuser("Examen humain · Aucune autre combinaison approuvée disponible.")
+            garder("options", options)
+            req["combinaisons"] = options
+            req["modeles"] = {
+                code: {k: m[k] for k in ("titre", "angles", "methodes")} for code, m in catalogue["modeles"].items()
+                if any(k.startswith(code + "-") for k in options)
             }
-            if role == "writer":
-                ref = lire("catalogue")[choix["pattern"]]
-                req["modele"] = {k: ref[k] for k in ("objet", "p1", "p3", "p4")}
-                if (d / "reviewer.json").exists():
-                    req["version_precedente"] = lire("modifications")
-                    req["corrections"] = lire("reviewer")["observations"]
-            else:
-                req["texte"] = lire("writer")
+            if essais:
+                req["precedente"] = essais[-1]
+                req["refus"] = lire("motifs")[-1]
+        else:
+            req = {"axe": lire("decision")["axe"], "texte": lire("writer")}
         return sortie(
             EntreeBrouillon(
                 parcours_id=plan["parcours_id"], revision=1, role=role, donnees=req
             ).model_dump()
         )
-    if fixe and nom == "writer":
+    if nom == "writer":
         choix = lire("decision")
         catalogue = lire("catalogue")
         modele = catalogue["modeles"][choix["pattern"]]
-        p2 = catalogue["mails"][choix["combinaison"]]
-        corps = "\n\n".join([
-            salutation(d, fiche, lire("identification")),
-            modele["p1"], p2, modele["p3"], modele["p4"],
-        ])
-        garder("modifications", {"objet": modele["objet"], "paragraphe_2": p2})
+        paragraphes = catalogue["mails"][choix["combinaison"]]
+        corps = "\n\n".join([salutation(d, fiche, lire("identification")), *paragraphes])
         garder("writer", {"objet": modele["objet"], "corps": corps})
         return None
     if nom.startswith("sortie_"):
@@ -647,7 +626,6 @@ def noeud(nom, d, raw):
                 raw["out_" + role],
                 lire("plan")["parcours_id"],
                 role,
-                fixe=fixe,
                 lecture_epuisee=role == "identification" and tentatives_epuisees(d),
             )
             verifier_collecte(d, role)
@@ -665,60 +643,21 @@ def noeud(nom, d, raw):
                 f"Réponse de {role} invalide. Vérifiez le contrat du rôle.",
             )
             raise RevueInterrompue("Réponse invalide") from exc
-        if role == "decision" and fixe:
+        if role == "decision":
             cle = v["combinaison"]
             if cle not in lire("options"):
                 return refuser("Examen humain · Combinaison non autorisée.")
-            sec, code, variante = cle.split("-")
+            code, accroche, offre = cle.split("-")
             axe = next(k for k, prefixe in PREFIXES.items() if prefixe == code[0])
-            catalogue = lire("catalogue")
             v.update(
-                pattern=code, axe=axe, secteur=sec,
-                ligne_directrice=variante,
-                intention=catalogue["variantes"][code[0]]["ABC".index(variante)],
+                pattern=code, axe=axe, accroche=accroche, offre=offre,
                 angle=next(k for k, a in AXES.items() if a == axe),
             )
             essais = lire("essais") if (d / "essais.json").exists() else []
             garder("essais", [*essais, cle])
-        elif role == "decision":
-            if (
-                not v["pattern"].startswith(PREFIXES[v["axe"]])
-                or fiche.get("axe_impose") not in (None, v["axe"])
-                or not v["ligne_directrice"].startswith(LIGNES[v["axe"]])
-                or not v["intention"].strip()
-                or re.search(r"https?://|www\.", v["secteur"] + " " + v["intention"], re.IGNORECASE)
-            ):
-                return refuser(
-                    "Examen humain · Axe, modèle ou intention sectorielle incompatible."
-                )
-            v["angle"] = next(k for k, a in AXES.items() if a == v["axe"])
-        if role == "writer":
-            ref = lire("catalogue")[lire("decision")["pattern"]]
-            modifications = {k: v[k].strip() for k in ("objet", "paragraphe_2")}
-            garder("modifications", modifications)
-            corps = "\n\n".join(
-                [
-                    salutation(d, fiche, lire("identification")),
-                    ref["p1"],
-                    modifications["paragraphe_2"],
-                    ref["p3"],
-                    ref["p4"],
-                ]
-            )
-            garder("writer", {"objet": modifications["objet"], "corps": corps})
-            return None
         if role == "reviewer":
             w = lire("writer")
             erreurs = []
-            p2 = lire("modifications")["paragraphe_2"]
-            if (
-                len(p2.splitlines()) != 1
-                or not 15 <= len(p2.split()) <= 22
-                or "?" in p2
-            ):
-                erreurs.append(
-                    "Limitez le deuxième paragraphe à 15–22 mots sur une ligne sans question."
-                )
             if (
                 len(w["objet"].splitlines()) != 1
                 or not 3 <= len(w["objet"].split()) <= 8
@@ -727,14 +666,14 @@ def noeud(nom, d, raw):
                 erreurs.append(
                     "Objet fidèle de 3 à 8 mots sur une ligne, sans faux préfixe."
                 )
-            if not 70 <= len(w["corps"].split()) <= 100 or w["corps"].count("?") > 2:
-                erreurs.append("Corps de 70 à 100 mots avec deux questions maximum.")
+            if not 40 <= len(w["corps"].split()) <= 100 or w["corps"].count("?") > 2:
+                erreurs.append("Corps de 40 à 100 mots avec deux questions maximum.")
             approche = lire("decision")["angle"]
             if approche != "grande" and re.search(
-                r"\bshadow\s+(?:ai|ia)\b", w["objet"] + " " + p2, re.IGNORECASE
+                r"\bshadow\s+(?:ai|ia)\b", w["objet"] + " " + w["corps"].partition("\n\n")[2], re.IGNORECASE
             ):
                 erreurs.append(
-                    "Retirez le Shadow IA de l’objet et du deuxième paragraphe."
+                    "Retirez le Shadow IA de l’objet et du corps."
                 )
             erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))
             if erreurs or v["observations"]:
@@ -749,22 +688,11 @@ def noeud(nom, d, raw):
             return None
         garder(role, v)
         return sortie(v)
-    if nom == "ouvrir":
-        garder("tour", 0)
-        return None
-    if nom == "auteur":
-        return signal("writer" if lire("tour") % 2 == 0 else "reviewer")
     if nom == "correction":
         if (d / "validation.json").exists():
             return signal("fin")
-        if fixe:
-            fin = lire("reviewer")["accepte"] or len(lire("essais")) >= 3
-            return signal("fin" if fin else "continuer")
-        n = lire("tour") + 1
-        garder("tour", n)
-        if n % 2 == 0 and (lire("reviewer")["accepte"] or n >= 6):
-            return signal("fin")
-        return signal("continuer")
+        fin = lire("reviewer")["accepte"] or len(lire("essais")) >= 3
+        return signal("fin" if fin else "continuer")
     if nom == "validation":
         if (d / "validation.json").exists():
             return sortie("examen")
