@@ -274,3 +274,96 @@ it("limite les compteurs au lot et protège les choix pendant la préparation", 
     vi.unstubAllGlobals();
   }
 });
+
+it("affiche la sélection active, le suivi et les motifs sans déclencher le traitement", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("main");
+  const root = createRoot(host);
+  const etat = {
+    version: 1,
+    actif: true,
+    verrou: false,
+    depotsJour: 7,
+    etape: "Relecture",
+    variantes: {
+      etat: "active",
+      total: 35,
+      petite: 11,
+      moyenne: 12,
+      grande: 12,
+    },
+    options: {
+      approche: "segmentation",
+      choix: ["a"],
+      campagnes: ["c"],
+      jours: [1],
+      plafond: 8,
+      debut: "09:00",
+      fin: "18:00",
+      minutes: 5,
+    },
+    lignes: [
+      { id: "a", nom: "Alice", origine: "c", campagne: "Lot", motif: "" },
+      {
+        id: "b",
+        nom: "B",
+        origine: "c",
+        campagne: "Lot",
+        motif: "Examen humain · Profil inaccessible",
+      },
+      {
+        id: "c",
+        nom: "C",
+        origine: "c",
+        campagne: "Lot",
+        motif: "Contact antérieur",
+      },
+      {
+        id: "d",
+        nom: "D",
+        origine: "c",
+        campagne: "Lot",
+        motif: "Déposé",
+        date: "21/12",
+        decision: {
+          axe: "formation",
+          pattern: "P1",
+          combinaison: "P1-A-B",
+          accroche: "A",
+          offre: "B",
+        },
+      },
+    ],
+  };
+  const post = vi.spyOn(crm, "post").mockResolvedValue(etat);
+  try {
+    await act(async () => root.render(<Pilotage />));
+    for (const texte of [
+      "35 variantes actives",
+      "11 variantes",
+      "7 / 8 dépôts",
+      "Relecture · Alice",
+      "P1-A-B",
+      "À vérifier 1",
+      "Exclus 1",
+      "Déposés 1",
+    ])
+      expect(host.textContent).toContain(texte);
+    const filtre = [...host.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("À vérifier"),
+    )!;
+    await act(async () => filtre.click());
+    expect(host.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(host.querySelector("tbody")?.textContent).toContain(
+      "Profil inaccessible",
+    );
+    expect(post).toHaveBeenLastCalledWith("/s/prospection", {
+      route: "brouillons",
+      donnees: { mode: "lire" },
+    });
+  } finally {
+    await act(async () => root.unmount());
+    post.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});

@@ -290,3 +290,41 @@ def test_segment_entreprise_et_droits(banc):
     assert r["lignes"][0]["segment"] == "petite"
     assert plan("lire")["options"]["segments"] == {"soc": "moyenne"}
     assert plan("lire", droits=set())["options"]["segments"] == {}
+
+
+def test_variantes_et_jalon_du_dossier_courant(tmp_path, monkeypatch):
+    import json
+
+    from enrich.prospection import brouillons as b
+
+    assert b.variantes_actives(tmp_path) == {"etat": "absente"}
+    selection = tmp_path / b.ACTIF
+    selection.write_text('{"ids":["P1-A-A","G2-C-A"],"revision":"r"}')
+    monkeypatch.setattr(
+        b,
+        "catalogue_fixe",
+        lambda *_: {"revision": "r", "mails": {"P1-A-A": [], "G2-C-A": []}},
+    )
+    assert b.variantes_actives(tmp_path) == {
+        "etat": "active",
+        "total": 2,
+        "petite": 1,
+        "moyenne": 0,
+        "grande": 1,
+    }
+    selection.write_text('{"ids":["M1-B-B"],"revision":"r"}')
+    assert b.variantes_actives(tmp_path)["etat"] == "perimee"
+    e = Etat(actif=True, options=Options(choix=["a"], campagnes=["c"]))
+    instant = datetime.now(UTC)
+    dossier = tmp_path / "tmpabc"
+    dossier.mkdir()
+    plan = {
+        "options": e.options.model_dump(mode="json"),
+        "instant": instant.isoformat(),
+        "fiche": {"id": "a"},
+    }
+    (dossier / "plan.json").write_text(json.dumps(plan))
+    (dossier / "writer.json").touch()
+    assert b.etape_observee(tmp_path, e, instant) == "Relecture"
+    e.dernier = instant.timestamp()
+    assert b.etape_observee(tmp_path, e, instant) is None

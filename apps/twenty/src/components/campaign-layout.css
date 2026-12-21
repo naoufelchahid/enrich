@@ -470,3 +470,40 @@
   color: var(--draft-accent);
   font-weight: 600;
 }
+
+.draft-quota {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.draft-quota span,
+.draft-progress small,
+.draft-contacts td small {
+  color: var(--draft-quiet);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.draft-progress small,
+.draft-contacts td small {
+  display: block;
+  max-width: 46ch;
+}
+.draft-progress > div {
+  margin-right: auto;
+}
+.draft-review,
+.draft-quota b {
+  color: light-dark(#904b0b, #ffbf72);
+}
+.draft-done {
+  color: light-dark(#08634d, #77d8af);
+}
+.draft-approach a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.draft-structure {
+  font-weight: 600;
+}

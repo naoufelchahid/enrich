@@ -16,7 +16,14 @@ type Ligne = {
   effectif?: number | null;
   segment?: Segment | null;
   tailleAVerifier?: boolean;
-  decision?: { axe: string; pattern: string; justification: string } | null;
+  decision?: {
+    axe: string;
+    pattern: string;
+    combinaison?: string;
+    accroche?: string;
+    offre?: string;
+    justification: string;
+  } | null;
   segmentTraite?: Segment | null;
   poste: string;
   origine: string;
@@ -56,6 +63,11 @@ type Reglages = {
   minutes: number;
 };
 type Etat = {
+  variantes?:
+    | ({ etat: "active"; total: number } & Record<Segment, number>)
+    | { etat: "absente" | "perimee" | "illisible" };
+  depotsJour?: number;
+  etape?: string | null;
   version: number;
   actif: boolean;
   verrou: boolean;
@@ -90,6 +102,7 @@ const filtres = [
   "Disponibles",
   "Sélectionnés",
   "Déposés",
+  "À vérifier",
   "Exclus",
 ] as const;
 type Filtre = (typeof filtres)[number];
@@ -218,7 +231,7 @@ export function Pilotage({ id }: { id?: string }) {
   }, []);
   useEffect(() => {
     if ((etat?.actif || etat?.verrou) && !busy) {
-      const t = setTimeout(() => void action("lire"), 60000);
+      const t = setTimeout(() => void action("lire"), 20000);
       return () => clearTimeout(t);
     }
   }, [etat, busy]);
@@ -238,12 +251,31 @@ export function Pilotage({ id }: { id?: string }) {
   const selection = new Set(options?.choix);
   const disponibles = visibles.filter((l) => !l.motif && !l.date);
   const prets = disponibles.filter((l) => selection.has(l.id));
+  const examen = (l: Ligne) =>
+    !!l.examen ||
+    l.tailleAVerifier ||
+    l.motif?.startsWith("Examen humain") ||
+    l.motif === "Dépôt à vérifier";
+  const variantes = etat?.variantes;
+  const alerte =
+    variantes && variantes.etat !== "active"
+      ? {
+          absente: "Aucune variante active.",
+          perimee: "La sélection ne correspond plus au catalogue.",
+          illisible: "Impossible de lire la sélection.",
+        }[variantes.etat] + " Vérifiez le comparateur avant de lancer."
+      : "";
+  const courant =
+    etat?.actif && !etat.verrou
+      ? visibles.find((l) => l.id === options?.choix[0])
+      : undefined;
   const listes = {
     Tous: visibles,
     Disponibles: disponibles,
     Sélectionnés: prets,
     Déposés: visibles.filter((l) => l.date),
-    Exclus: visibles.filter((l) => l.motif && !l.date),
+    "À vérifier": visibles.filter((l) => !l.date && examen(l)),
+    Exclus: visibles.filter((l) => l.motif && !l.date && !examen(l)),
   };
   const requete = normaliser(recherche);
   const lignes = listes[filtre].filter(
@@ -265,13 +297,15 @@ export function Pilotage({ id }: { id?: string }) {
     actualisation ||
     !!retrait;
   const invalidite = options ? verifierRythme(options) : "";
-  const aide = !options?.campagnes.length
-    ? "Choisissez une campagne."
-    : !disponibles.length
-      ? "Aucun contact disponible dans cette sélection de campagnes."
-      : !prets.length
-        ? "Cochez au moins un contact disponible."
-        : invalidite;
+  const aide =
+    alerte ||
+    (!options?.campagnes.length
+      ? "Choisissez une campagne."
+      : !disponibles.length
+        ? "Aucun contact disponible dans cette sélection de campagnes."
+        : !prets.length
+          ? "Cochez au moins un contact disponible."
+          : invalidite);
   const segmentDe = (l: Ligne) =>
     (l.entreprise && options?.segments?.[l.entreprise]) || l.segment;
   const inconnus = prets.filter((l) => !segmentDe(l)).length;
@@ -348,7 +382,9 @@ export function Pilotage({ id }: { id?: string }) {
               : etat.verrou
                 ? "Vérification du dépôt"
                 : etat?.actif
-                  ? "En cours"
+                  ? etat.etape
+                    ? "En traitement"
+                    : "En attente"
                   : "À l’arrêt"}
         </strong>
         <span>
@@ -356,7 +392,7 @@ export function Pilotage({ id }: { id?: string }) {
         </span>
         <span>Aucun envoi ni invitation LinkedIn.</span>
       </div>
-      {busy && (
+      {busy && !etat?.actif && !etat?.verrou && (
         <p role="status">
           <span aria-hidden="true" className="ev-loading ev-loading-spinner" />
           Chargement…
@@ -401,7 +437,16 @@ export function Pilotage({ id }: { id?: string }) {
                 </fieldset>
               </div>
               <fieldset className="draft-approach">
-                <legend>Axe commercial par entreprise</legend>
+                <legend>
+                  Axe commercial par entreprise
+                  {variantes?.etat === "active" &&
+                    " · " + variantes.total + " variantes actives"}
+                </legend>
+                {alerte && (
+                  <p role="alert" className="draft-warning">
+                    {alerte}
+                  </p>
+                )}
                 {etat.actif && options.approche !== "segmentation" ? (
                   <span>
                     Ancienne approche en cours. Segmentation au prochain
@@ -419,14 +464,29 @@ export function Pilotage({ id }: { id?: string }) {
                           <b>
                             {prets.filter((l) => segmentDe(l) === k).length}{" "}
                             sélectionné(s)
+                            {variantes?.etat === "active" &&
+                              " · " + variantes[k] + " variantes"}
                           </b>
                         </section>
                       ))}
                     </div>
                     <small>
-                      En mode Auto, l’effectif suggère un axe. Le modèle choisit
-                      l’axe et le message selon les faits recueillis. Une
-                      sélection manuelle impose l’axe à toute l’entreprise.
+                      En mode Auto, l’effectif guide le choix de l’axe. Un choix
+                      manuel s’applique à toute l’entreprise.
+                    </small>
+                    <small>
+                      Le modèle choisit une variante approuvée. Seule la
+                      salutation est personnalisée.{" "}
+                      <a
+                        href="http://127.0.0.1:18747/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Ouvrir le comparateur
+                      </a>
+                    </small>
+                    <small className="draft-structure">
+                      Accroche → Accompagnement → Invitation
                     </small>
                     {inconnus > 0 && (
                       <small role="status">
@@ -554,12 +614,33 @@ export function Pilotage({ id }: { id?: string }) {
               {etat.incident}
             </p>
           )}
+          {!id && etat.depotsJour !== undefined && (
+            <div className="draft-quota">
+              <strong>
+                {etat.depotsJour} / {etat.options.plafond} dépôts aujourd’hui
+              </strong>
+              <span>Toutes campagnes · Casablanca</span>
+              {etat.depotsJour >= etat.options.plafond && (
+                <b>Plafond atteint</b>
+              )}
+            </div>
+          )}
           {(etat.actif || etat.verrou) && (
             <div className="draft-progress">
-              <strong>{prets.length} en attente</strong>
-              {etat.prochain && (
-                <span>Prochain dossier au plus tôt le {etat.prochain}</span>
-              )}
+              <div role="status">
+                <strong>
+                  {etat.verrou
+                    ? "Dépôt à vérifier"
+                    : etat.etape || "En attente"}
+                  {courant && " · " + courant.nom}
+                </strong>
+                <small>
+                  {prets.length} dossier(s) restant(s)
+                  {etat.prochain &&
+                    " · Prochain dossier au plus tôt le " + etat.prochain}
+                  {etat.etape && " · Dernière étape observée"}
+                </small>
+              </div>
               <button
                 className="ev-btn ev-btn-primary"
                 disabled={busy}
@@ -761,8 +842,15 @@ export function Pilotage({ id }: { id?: string }) {
                           l.decision ? (
                             <details>
                               <summary>
-                                {l.decision.pattern} · {l.decision.axe}
+                                {l.decision.combinaison || l.decision.pattern} ·{" "}
+                                {l.decision.axe}
                               </summary>
+                              {l.decision.accroche && l.decision.offre && (
+                                <small>
+                                  Accroche {l.decision.accroche} · Offre{" "}
+                                  {l.decision.offre}
+                                </small>
+                              )}
                               {l.decision.justification}
                             </details>
                           ) : l.segmentTraite ? (
@@ -798,12 +886,31 @@ export function Pilotage({ id }: { id?: string }) {
                         )}
                       </td>
                       <td id={"statut-" + l.id}>
-                        {l.date
-                          ? "Déjà déposé"
-                          : l.motif ||
-                            (selection.has(l.id)
-                              ? "Sélectionné"
-                              : "Disponible")}
+                        {l.date ? (
+                          <>
+                            <b className="draft-done">Déposé</b>
+                            <small>{l.date}</small>
+                          </>
+                        ) : l.motif ? (
+                          <>
+                            <b className={examen(l) ? "draft-review" : ""}>
+                              {examen(l) ? "À vérifier" : "Exclu"}
+                            </b>
+                            <small>
+                              {l.motif.replace(/^Examen humain · /, "")}
+                            </small>
+                          </>
+                        ) : courant?.id === l.id ? (
+                          etat.etape || "Prochain dossier"
+                        ) : selection.has(l.id) ? (
+                          etat.actif ? (
+                            "En attente"
+                          ) : (
+                            "Sélectionné"
+                          )
+                        ) : (
+                          "Disponible"
+                        )}
                       </td>
                     </tr>
                   ))}

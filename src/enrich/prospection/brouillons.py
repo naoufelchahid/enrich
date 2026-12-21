@@ -3,6 +3,8 @@
 import json
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
+from pathlib import Path
+from subprocess import CalledProcessError
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -10,6 +12,7 @@ from pydantic import Field, model_validator
 
 from enrich.crm import Twenty, email_key
 
+from .catalogue_fixe import ACTIF, catalogue_fixe, valider_selection
 from .enveloppes import Ferme
 from .journal import Conflit, opposition
 from .plan import Plage, Plan, creneau
@@ -260,6 +263,65 @@ def afficher(t):
     return t.astimezone(ZONE).strftime("%d/%m/%Y à %H:%M:%S")
 
 
+def variantes_actives(dossier):
+    try:
+        selection = json.loads((dossier / ACTIF).read_text())
+    except FileNotFoundError:
+        return {"etat": "absente"}
+    except (OSError, ValueError):
+        return {"etat": "illisible"}
+    try:
+        ids = valider_selection(
+            catalogue_fixe(Path(__file__).resolve().parents[3], "HEAD"), selection
+        )
+    except (OSError, CalledProcessError):
+        return {"etat": "illisible"}
+    except (ValueError, KeyError, TypeError):
+        return {"etat": "perimee"}
+    return {
+        "etat": "active",
+        "total": len(ids),
+        **{
+            taille: sum(cle.startswith(prefixe) for cle in ids)
+            for taille, prefixe in (("petite", "P"), ("moyenne", "M"), ("grande", "G"))
+        },
+    }
+
+
+def etape_observee(dossier, e, maintenant):
+    """Dernier jalon du dossier courant, sans exposer ses données de travail."""
+    seuil = max(
+        e.dernier or 0, max(e.dates.values(), default=0), maintenant.timestamp() - 3600
+    )
+    jalons = {
+        "prise.json": "Recherche et identification",
+        "options.json": "Choix de la variante",
+        "decision.json": "Assemblage",
+        "writer.json": "Relecture",
+        "validation.json": "Contrôle final",
+    }
+    for chemin in dossier.glob("tmp*/plan.json"):
+        try:
+            if chemin.stat().st_mtime <= seuil:
+                continue
+            plan = json.loads(chemin.read_text())
+            if (
+                plan["options"] != e.options.model_dump(mode="json")
+                or plan["fiche"]["id"] != e.options.choix[0]
+                or datetime.fromisoformat(plan["instant"]).timestamp() <= seuil
+            ):
+                continue
+            fichiers = [
+                (f.stat().st_mtime_ns, jalons[f.name])
+                for f in chemin.parent.iterdir()
+                if f.name in jalons
+            ]
+            return max(fichiers, default=(0, "Pilotage"))[1]
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
 def piloter(db, settings, cmd, droits, lot):
     espace = settings.workspace_id
     e = lire(db, espace)
@@ -355,14 +417,29 @@ def piloter(db, settings, cmd, droits, lot):
     if not e.actif and not e.en_cours:
         opts["approche"] = "segmentation"
     opts["choix"] = [p for p in e.options.choix if p in eligibles]
+    maintenant = datetime.now(UTC)
+    jour = maintenant.astimezone(ZONE).date()
+    etape = None
+    if (
+        e.actif
+        and not e.en_cours
+        and e.options.choix
+        and e.options.choix[0] in eligibles
+    ):
+        etape = etape_observee(settings.data_dir, e, maintenant)
     return {
+        "variantes": variantes_actives(settings.data_dir),
+        "depotsJour": sum(
+            datetime.fromtimestamp(t, ZONE).date() == jour for t in e.dates.values()
+        ),
+        "etape": etape,
         "version": e.version,
         "actif": e.actif,
         "verrou": bool(e.en_cours),
         "options": opts,
         "lignes": lignes,
         "incident": e.incident,
-        "prochain": afficher(prochaine(e, datetime.now(UTC)))
-        if e.actif and not e.en_cours
+        "prochain": afficher(prochaine(e, maintenant))
+        if e.actif and not e.en_cours and not etape
         else "",
     }
