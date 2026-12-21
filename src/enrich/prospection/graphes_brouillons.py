@@ -14,22 +14,26 @@ from .brouillons import TAILLE_INCONNUE, segmenter
 from .journal import encoder
 from .outils_brouillons import CollecteInterrompue, serveur, verifier_collecte
 from .ressources_brouillons import (
-    ANGLES,
-    CTA,
+    AXES,
+    PREFIXES,
     EntreeBrouillon,
+    ExamenCommercial,
     IdentiteAVerifier,
     RevueInterrompue,
+    bibliotheque,
     extraire_resultat,
     instructions_brouillons,
+    version,
 )
 from .traces_outils import noter, publier
 
 RACINE = Path(__file__).resolve().parents[3]
 
 
-def joindre_avant_persona(racine, runtime):
-    """Promouvoir les deux lectures avant de lancer la synthèse du contact."""
-    collecte, consolidation = racine["children"][:2]
+def joindre_decision(g, runtime):
+    """Joindre les deux lectures directement à l'entrée du décideur."""
+    racine = g["root"]
+    collecte, consolidation, suite = racine["children"]
     contact = next(b for b in collecte["branches"] if b["name"] == "contact")
     collecte["promotedStatePaths"] = [["recherche_valide"], ["identification_valide"]]
     sequence = contact
@@ -37,34 +41,65 @@ def joindre_avant_persona(racine, runtime):
         if sequence["children"][0]["name"] != role:
             raise ValueError("Structure de la branche contact incompatible")
         sequence["promotedStatePaths"] = [["identification_valide"]]
+        sequence["children"][1]["promotedStatePaths"] = [["identification_valide"]]
         sequence = sequence["children"][1]["otherwise"]
     signal = sequence["children"][0]
-    analyse = next(b for b in signal["branches"] if b["name"] == "analyse")
-    # Le dernier contrôle de sortie conserve un terminus local sans invitation.
     fin = next(b for b in signal["branches"] if b["name"] == "invitation")
     fin.update(name="fin_identification", worker="fin_identification.script@1")
-    runtime["nodes"]["fin_identification"] = runtime["nodes"].pop("invitation")
+    nodes = runtime["nodes"]
+    nodes["fin_identification"] = nodes.pop("invitation")
     sequence["children"] = [fin]
     sequence["promotedStatePaths"] = []
-    entree = analyse["children"][0]
-    entree["input"]["fields"]["recherche_valide"] = consolidation["input"]["fields"][
-        "recherche_valide"
-    ]
-    entree["inputBindings"].append(
-        next(
-            b
-            for b in consolidation["inputBindings"]
-            if b["target"] == ["recherche_valide"]
-        )
-    )
-    racine["children"].insert(1, analyse)
+    for nom in ("consolider", "arbitrer", "appliquer"):
+        if suite["name"] != nom + "_check":
+            raise ValueError("Structure avant décision incompatible")
+        suite = suite["otherwise"]["children"]
+        if nom != "appliquer":
+            suite = suite[1]
+    entree = suite[0]
+    entree["input"] = consolidation["input"]
+    entree["inputBindings"] = consolidation["inputBindings"]
+    racine["children"] = [collecte, *suite]
+    for nom in (
+        "entree_persona",
+        "persona",
+        "sortie_persona",
+        "fin_analyse",
+        "consolider",
+        "arbitrer",
+        "appliquer",
+    ):
+        del nodes[nom]
+
+    # Seuls les identifiants structurels du graphe de base sont renommés.
+    def adapter(obj):
+        if isinstance(obj, str):
+            return obj.replace("persona_valide", "identification_valide").replace(
+                "angle", "decision"
+            )
+        if isinstance(obj, list):
+            return [adapter(x) for x in obj]
+        if isinstance(obj, dict):
+            if obj.get("kind") == "record":
+                for cle in ("in_persona", "out_persona", "plan", "cible", "dossier"):
+                    obj["fields"].pop(cle, None)
+            if obj.get("name") == "ouvrir" and "inputBindings" in obj:
+                obj["inputBindings"] = [
+                    b for b in obj["inputBindings"] if b["target"] != ["dossier"]
+                ]
+            return {adapter(k): adapter(v) for k, v in obj.items()}
+        return obj
+
+    return adapter(g), adapter(runtime)
 
 
 def configuration(nom, travail, approche=None):
     base = RACINE / "graphs" / ("prospection-" + nom)
     g, r = [json.loads((base / f"{k}.json").read_text()) for k in ("graph", "runtime")]
     if nom == "individuelle":
-        instructions = instructions_brouillons(RACINE, approche)
+        commit = version(RACINE)
+        instructions = instructions_brouillons(RACINE, approche, commit=commit)
+        (travail / "catalogue.json").write_text(encoder(bibliotheque(RACINE, commit)))
         charges = set()
         # Relier le worker natif directement au point de jonction des branches.
         branche = next(
@@ -76,7 +111,7 @@ def configuration(nom, travail, approche=None):
         etape["inputBindings"][0]["value"]["path"] = ["recherche_valide"]
         etape["writeBindings"][0]["target"] = ["recherche_valide"]
         branche["children"] = [etape]
-        joindre_avant_persona(g["root"], r)
+        g, r = joindre_decision(g, r)
         g["initialInput"]["fields"]["identification_valide"] = {
             "type": {"kind": "string"},
             "required": True,
@@ -86,6 +121,14 @@ def configuration(nom, travail, approche=None):
         r["nodes"]["recherche"] = json.loads(
             (base / "brouillons/recherche.json").read_text()
         )
+
+        for role in ("recherche", "identification", "decision", "writer", "reviewer"):
+            r["nodes"][role].update(
+                model="gpt-6.3-astra"
+                if role in ("decision", "reviewer")
+                else "gpt-6.2-sol",
+                effort="low" if role in ("recherche", "identification") else "medium",
+            )
 
         # Terminer après la revue. Aucun nœud Sender dans le graphe déployé.
         def adapter(n):
@@ -191,7 +234,9 @@ def entree_entreprise(fiche, parcours, maintenant):
             "donnees": {
                 "date_reference": maintenant.isoformat(),
                 "fiche": {
-                    k: fiche.get(k)
+                    k: (fiche.get(k) or "")[:450]
+                    if k == "description"
+                    else fiche.get(k)
                     for k in ("societe", "site", "secteur", "description")
                 },
             },
@@ -243,6 +288,13 @@ def preparer(settings, ligne, plan, maintenant):
         approche = segment_fiche(ligne, plan)
         if plan.approche == "segmentation":
             fiche["effectif"] = ligne.get("effectif")
+            fiche["nom_complet"] = bool(
+                all(
+                    (ligne.get("identite") or {}).get(k)
+                    for k in ("firstName", "lastName")
+                )
+            )
+            fiche["axe_impose"] = AXES.get(plan.segments.get(ligne.get("entreprise")))
             fiche["secteur"] = ligne.get("secteur_entreprise") or fiche["secteur"]
         parcours = uuid4().hex
         (d / "plan.json").write_text(
@@ -270,15 +322,16 @@ def preparer(settings, ligne, plan, maintenant):
                 },
             )
         except (subprocess.SubprocessError, RuntimeError):
+            if (d / "examen_commercial.json").exists():
+                return {
+                    "refus": json.loads((d / "examen_commercial.json").read_text()),
+                    "runs": [pilote],
+                }
             if (d / "taille_inconnue.json").exists():
                 return {"refus": TAILLE_INCONNUE, "runs": [pilote]}
             examen = d / "identite_a_verifier.json"
             if examen.exists():
                 return {"refus": json.loads(examen.read_text()), "runs": [pilote]}
-            if (d / "angle_incompatible.json").exists():
-                raise RevueInterrompue(
-                    "Angle incompatible avec l’approche choisie. Aucun dépôt pour ce contact."
-                ) from None
             incident = d / "revue_interrompue.json"
             if incident.exists():
                 raise RevueInterrompue(json.loads(incident.read_text())) from None
@@ -363,6 +416,28 @@ def verifier_redaction(objet, corps, approche):
     return erreurs
 
 
+def salutation(d, fiche, identification):
+    """N'accepter une civilité que si elle figure avec le nom dans la lecture LinkedIn."""
+    nom = " ".join((fiche.get("nom") or "").split())
+    if not nom or not fiche.get("nom_complet") or any(c in nom for c in ",<>@"):
+        return "Bonjour,"
+    titre = identification.get("civilite")
+    preuve = " ".join((identification.get("preuve_civilite") or "").split()).casefold()
+    profil = d / "get_person_profile.json"
+    if titre and preuve and profil.exists():
+        lecture = json.loads(profil.read_text())["resultat"]
+        contenu = " ".join(lecture.get("contenu", "").split()).casefold()
+        if (
+            lecture.get("etat") == "ok"
+            and preuve in contenu
+            and re.search(
+                r"\b" + re.escape(f"{titre} {nom}".casefold()) + r"\b", preuve
+            )
+        ):
+            return f"Bonjour {titre} {nom},"
+    return f"Bonjour {nom},"
+
+
 def noeud(nom, d, raw):
     def lire(k):
         return json.loads((d / (k + ".json")).read_text())
@@ -414,46 +489,84 @@ def noeud(nom, d, raw):
     if raw.get("task") != fiche["id"]:
         raise ValueError("Identité")
 
-    def profil():
-        plan = lire("plan")
-        if (d / "segment.json").exists():
-            return lire("segment")
-        return plan.get("profil", plan.get("options", {}).get("approche"))
+    def refuser(motif):
+        garder("examen_commercial", motif)
+        raise ExamenCommercial(motif)
 
     if nom.startswith("entree_"):
         role = nom[7:]
         noter(d, role, "entree")
         plan = lire("plan")
-        req = {"fiche": fiche, "date_reference": plan["instant"]}
-        if role not in ("identification", "persona"):
-            fiche.pop("linkedin", None)
-        if role == "persona":
-            req["identification"] = lire("identification")
+        if role == "identification":
+            req = {
+                "fiche": {
+                    k: fiche.get(k) for k in ("nom", "linkedin", "societe", "poste")
+                },
+                "date": plan["instant"],
+            }
+        elif role == "decision":
             inconnu = plan.get("profil") == "inconnue"
-            req["recherche"] = extraire_resultat(
-                raw["recherche_valide"],
-                plan["parcours_id"],
-                "recherche",
-                avec_effectif=inconnu,
+            try:
+                recherche = extraire_resultat(
+                    raw["recherche_valide"],
+                    plan["parcours_id"],
+                    "recherche",
+                    avec_effectif=inconnu,
+                )
+            except ExamenCommercial as exc:
+                refuser(str(exc))
+            except RevueInterrompue as exc:
+                garder("revue_interrompue", str(exc))
+                raise
+            taille = (
+                segment_recherche(recherche)
+                if inconnu
+                else segmenter(fiche.get("effectif"))
             )
-            if inconnu:
-                segment = segment_recherche(req["recherche"])
-                if not segment:
-                    garder("taille_inconnue", True)
-                    raise ValueError(TAILLE_INCONNUE)
-                garder("segment", segment)
-        if role in ("persona", "angle", "writer", "reviewer") and profil() in CTA:
-            req["segment"] = profil()
-        if role in ("angle", "writer", "reviewer"):
-            req["dossier"] = lire("dossier")
-        if role in ("writer", "reviewer"):
-            req["decision"] = lire("decision")
-        if role == "reviewer" or (role == "writer" and (d / "writer.json").exists()):
-            req["texte"] = lire("writer")
-        if role == "writer" and (d / "reviewer.json").exists():
-            req["corrections"] = lire("reviewer")
-        if role in ("writer", "reviewer"):
-            req["version"] = lire("tour") // 2 + 1
+            if inconnu and not taille:
+                garder("taille_inconnue", True)
+                raise ValueError(TAILLE_INCONNUE)
+            identite = lire("identification")
+            faits = [x.strip()[:320] for x in recherche["faits"] if x.strip()][:3]
+            if not faits and fiche.get("secteur"):
+                faits = ["Secteur déclaré dans Twenty : " + fiche["secteur"][:140]]
+            if not faits:
+                refuser(
+                    "Examen humain · Aucun fait exploitable pour personnaliser le message."
+                )
+            garder("faits", faits)
+            impose = fiche.get("axe_impose")
+            req = {
+                "societe": fiche.get("societe"),
+                "fonction": identite.get("fonction") or fiche.get("poste"),
+                "secteur": fiche.get("secteur"),
+                "taille": taille,
+                "axe_impose": impose,
+                "faits": faits,
+                "patterns": {
+                    code: p["signal"]
+                    for code, p in lire("catalogue").items()
+                    if not impose or code.startswith(PREFIXES[impose])
+                },
+            }
+        else:
+            choix = lire("decision")
+            ref = lire("catalogue")[choix["pattern"]]
+            req = {
+                "axe": choix["axe"],
+                "fait": lire("faits")[choix["indice_fait"]],
+                "societe": fiche.get("societe"),
+                "fonction": lire("identification").get("fonction")
+                or fiche.get("poste"),
+            }
+            if role == "writer":
+                req["modele"] = {k: ref[k] for k in ("objet", "p1", "p3", "p4")}
+                if (d / "reviewer.json").exists():
+                    req["version_precedente"] = lire("modifications")
+                    req["corrections"] = lire("reviewer")["observations"]
+            else:
+                req["pattern"] = choix["pattern"]
+                req["texte"] = lire("writer")
         return sortie(
             EntreeBrouillon(
                 parcours_id=plan["parcours_id"], revision=1, role=role, donnees=req
@@ -463,49 +576,81 @@ def noeud(nom, d, raw):
         role = nom[7:]
         noter(d, role, "sortie")
         try:
+            v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
             verifier_collecte(d, role)
         except CollecteInterrompue:
             garder("collecte_interrompue", role)
             raise
-        try:
-            v = extraire_resultat(raw["out_" + role], lire("plan")["parcours_id"], role)
         except IdentiteAVerifier as exc:
             garder("identite_a_verifier", str(exc))
             raise
+        except ExamenCommercial as exc:
+            refuser(str(exc))
         except RevueInterrompue as exc:
             garder("revue_interrompue", str(exc))
             raise
-        if not isinstance(v, dict) or not v:
-            raise ValueError(role)
-        if role == "angle":
-            approche = profil()
-            if approche is not None and (
-                v["angle"] not in ANGLES[approche]
-                or (approche in CTA and v["cta"] != CTA[approche])
+        except ValueError as exc:
+            garder(
+                "revue_interrompue",
+                f"Réponse de {role} invalide. Vérifiez le contrat du rôle.",
+            )
+            raise RevueInterrompue("Réponse invalide") from exc
+        if role == "decision":
+            if (
+                not v["pattern"].startswith(PREFIXES[v["axe"]])
+                or fiche.get("axe_impose") not in (None, v["axe"])
+                or v["indice_fait"] >= len(lire("faits"))
             ):
-                garder("angle_incompatible", True)
-                raise ValueError("Angle incompatible avec le plan")
+                refuser(
+                    "Examen humain · Axe, modèle ou fait incompatible avec le dossier."
+                )
+            v["angle"] = next(k for k, a in AXES.items() if a == v["axe"])
         if role == "writer":
-            v = {k: v[k].strip() for k in ("objet", "corps")}
-            garder("writer", v)
+            ref = lire("catalogue")[lire("decision")["pattern"]]
+            modifications = {k: v[k].strip() for k in ("objet", "paragraphe_2")}
+            garder("modifications", modifications)
+            corps = "\n\n".join(
+                [
+                    salutation(d, fiche, lire("identification")),
+                    ref["p1"],
+                    modifications["paragraphe_2"],
+                    ref["p3"],
+                    ref["p4"],
+                ]
+            )
+            garder("writer", {"objet": modifications["objet"], "corps": corps})
             return None
         if role == "reviewer":
             w = lire("writer")
             erreurs = []
+            p2 = lire("modifications")["paragraphe_2"]
+            if (
+                len(p2.splitlines()) != 1
+                or not 15 <= len(p2.split()) <= 22
+                or "?" in p2
+            ):
+                erreurs.append(
+                    "Limitez le deuxième paragraphe à 15–22 mots sur une ligne sans question."
+                )
             if (
                 len(w["objet"].splitlines()) != 1
-                or not 3 <= len(w["objet"].split()) <= 9
+                or not 3 <= len(w["objet"].split()) <= 8
+                or re.match(r"^(?:re|tr|fw|fwd)\s*:", w["objet"], re.IGNORECASE)
             ):
-                erreurs.append("Objet sur une ligne de 3 à 9 mots.")
+                erreurs.append(
+                    "Objet fidèle de 3 à 8 mots sur une ligne, sans faux préfixe."
+                )
             if not 70 <= len(w["corps"].split()) <= 100 or w["corps"].count("?") > 2:
                 erreurs.append("Corps de 70 à 100 mots avec deux questions maximum.")
-            contenu = (w["objet"] + " " + w["corps"]).casefold()
-            operationnel = lire("decision")["angle"] not in ("transformation", "grande")
-            if operationnel and re.search(r"\bshadow\s+(?:ai|ia)\b", contenu):
-                erreurs.append("Retirer le Shadow IA de ce message.")
-            approche = profil()
+            approche = lire("decision")["angle"]
+            if approche != "grande" and re.search(
+                r"\bshadow\s+(?:ai|ia)\b", w["objet"] + " " + p2, re.IGNORECASE
+            ):
+                erreurs.append(
+                    "Retirez le Shadow IA de l’objet et du deuxième paragraphe."
+                )
             erreurs.extend(verifier_redaction(w["objet"], w["corps"], approche))
-            if erreurs:
+            if erreurs or v["observations"]:
                 v = {"accepte": False, "observations": v["observations"] + erreurs}
             if not v["accepte"]:
                 historique = lire("motifs") if (d / "motifs.json").exists() else []
@@ -517,25 +662,7 @@ def noeud(nom, d, raw):
             return None
         garder(role, v)
         return sortie(v)
-    if nom == "consolider":
-        dossier = {
-            "identification": lire("identification"),
-            "persona": lire("persona"),
-            "recherche": extraire_resultat(
-                raw["recherche_valide"],
-                lire("plan")["parcours_id"],
-                "recherche",
-                avec_effectif=lire("plan").get("profil") == "inconnue",
-            ),
-        }
-        garder("dossier", dossier)
-        return sortie(dossier)
-    if nom == "arbitrer":
-        return sortie(fiche["id"])
-    if nom == "appliquer":
-        return sortie(lire("dossier"))
     if nom == "ouvrir":
-        garder("decision", lire("angle"))
         garder("tour", 0)
         return None
     if nom == "auteur":
@@ -555,7 +682,14 @@ def noeud(nom, d, raw):
                 "examen": {**lire("writer"), "motifs": lire("motifs")},
             }
         )
-        garder("validation", {**v, "angle": lire("decision")["angle"]})
+        choix = lire("decision")
+        garder(
+            "validation",
+            {
+                **v,
+                **{k: choix[k] for k in ("pattern", "angle", "axe", "justification")},
+            },
+        )
         return sortie("brouillon")
     raise ValueError(nom)
 

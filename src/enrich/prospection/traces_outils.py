@@ -10,7 +10,7 @@ from .capacites import OUTILS
 
 
 def outils_brouillons(role):
-    if role == "angle":
+    if role in ("angle", "decision"):
         return set()
     return OUTILS["persona" if role == "identification" else role]
 
@@ -95,7 +95,6 @@ def publier(dossier, parcours, fiche):
         linkedin = []
     alternatives = {
         "identification": linkedin,
-        "persona": linkedin,
     }
     trace = {"recherche": lecture_native(dossier, parcours)}
     for role, choix in alternatives.items():

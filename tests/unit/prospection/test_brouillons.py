@@ -207,8 +207,7 @@ def test_graphes_brouillons_uniquement(tmp_path):
     assert {k for k, v in r["nodes"].items() if v["kind"] == "agent"} == {
         "recherche",
         "identification",
-        "persona",
-        "angle",
+        "decision",
         "writer",
         "reviewer",
     }

@@ -10,7 +10,7 @@ import pytest
 
 from enrich.zeroshot import verifier_noeuds
 
-PREUVES = Path("specs/003-prospection-ia/preuves")
+PREUVES = Path("archives/2026-12-21/specs/003-prospection-ia/preuves")
 AGENTS = {
     "recherche",
     "identification",

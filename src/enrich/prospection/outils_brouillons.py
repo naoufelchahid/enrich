@@ -8,10 +8,9 @@ from .capacites import OUTILS
 from .journal import encoder
 from .traces_outils import noter, outils_brouillons
 
-LECTURE_PERSONA = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses. Les deux étapes partagent la même lecture."""
+LECTURE_IDENTIFICATION = """Vérifie le profil via get_person_profile (experience) si le lien Twenty existe, sinon search_people puis get_person_profile sur une correspondance unique. N’ouvre aucun profil ambigu. Compare le nom et l’employeur actuel. Une lecture indisponible reste une inconnue. Cite la source consultée, distingue toujours les hypothèses."""
 MISSIONS = {
-    "identification": LECTURE_PERSONA,
-    "persona": LECTURE_PERSONA,
+    "identification": LECTURE_IDENTIFICATION,
 }
 
 
@@ -20,7 +19,7 @@ class CollecteInterrompue(RuntimeError):
 
 
 def verifier_collecte(travail, role):
-    if role == "persona":
+    if role == "identification":
         fiche = json.loads((travail / "prise.json").read_text())
         if (
             fiche.get("nom")
@@ -39,9 +38,7 @@ def mission(role):
         return ""
     if role not in MISSIONS:
         return "Aucun outil autorisé."
-    return MISSIONS[role] + (
-        " Ne déduis jamais un refus des permissions affichées. Ne signale que des erreurs réellement reçues après appel."
-    )
+    return MISSIONS[role]
 
 
 def serveur(role, travail):
@@ -79,7 +76,7 @@ def creer(role, travail):
             return resultat
 
     serveur_mcp = ServeurTrace("enrich")
-    if role in ("identification", "persona"):
+    if role == "identification":
         from .linkedin_brouillons import LinkedIn
 
         service = LinkedIn(travail, fiche)

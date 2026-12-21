@@ -25,12 +25,12 @@ if [[ ${1:-} == --sender || ${1:-} == --collecte || ${1:-} == --collecte-linkedi
   extra+=(--setenv RECETTE_SOURCE "${1##*-}" --ro-bind "$root/graphs/prospection-individuelle" /graphe --ro-bind "$root/graphs/prospection-pilotage" /pilotage
     --ro-bind "$root/src/enrich" /libp/enrich --ro-bind "$root/evaluation/prospection" /libp/evaluation/prospection
     --ro-bind "$root/.venv/lib/python3.12/site-packages" /deps
-    --ro-bind "$root/specs/003-prospection-ia/prompts" /ressources/prompts
-    --ro-bind "$root/specs/003-prospection-ia/skills" /ressources/skills
+    --ro-bind "$root/archives/2026-12-21/specs/003-prospection-ia/prompts" /ressources/prompts
+    --ro-bind "$root/archives/2026-12-21/specs/003-prospection-ia/skills" /ressources/skills
     --ro-bind "$fixture/python-banc" /tools/python3)
 fi
 if [[ ${1:-} == --sender ]]; then
-  python3 - "$root/specs/003-prospection-ia/evaluation/cas-deepeval.json" >"$work/catalogue.json" <<'PYTHON'
+  python3 - "$root/archives/2026-12-21/specs/003-prospection-ia/evaluation/cas-deepeval.json" >"$work/catalogue.json" <<'PYTHON'
 import json,sys
 cases = [c["additional_metadata"] for c in json.load(open(sys.argv[1]))]
 print(json.dumps([{"additional_metadata":{k:c[k] for k in ("id","role","fixture","allowed_tools","mock_tools")}} for c in cases if c["role"]=="sender"]))

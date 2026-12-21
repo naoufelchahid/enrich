@@ -189,6 +189,10 @@ def passage(store, settings, horloge=lambda: datetime.now(UTC)):
             return
         if resultat:
             e.traces[id] = resultat["runs"]
+            if "pattern" in resultat:
+                e.decisions[id] = {
+                    k: resultat[k] for k in ("axe", "pattern", "justification")
+                }
             if "angle" in resultat:
                 e.angles[id] = resultat["angle"]
         refus = refus or motif(db, e, l)

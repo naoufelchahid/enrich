@@ -5,7 +5,7 @@ from pathlib import Path
 
 CATALOGUE = (
     Path(__file__).resolve().parents[2]
-    / "specs/003-prospection-ia/evaluation/cas-deepeval.json"
+    / "archives/2026-12-21/specs/003-prospection-ia/evaluation/cas-deepeval.json"
 )
 
 

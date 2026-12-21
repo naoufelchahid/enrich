@@ -104,6 +104,7 @@ class Etat(Ferme):
     empreintes: dict[str, str] = Field(default_factory=dict)
     dernier: float | None = None
     traces: dict[str, list[str]] = Field(default_factory=dict)
+    decisions: dict[str, dict[str, str]] = Field(default_factory=dict)
     angles: dict[str, str] = Field(default_factory=dict)
 
 
@@ -283,6 +284,7 @@ def piloter(db, settings, cmd, droits, lot):
             segmentTraite=e.angles.get(id)
             if e.angles.get(id) in ("petite", "moyenne", "grande")
             else None,
+            decision=e.decisions.get(id),
             tailleAVerifier=e.refus.get(id) == TAILLE_INCONNUE,
         )
         ligne["motif"] = motif(db, e, l)

@@ -8,7 +8,7 @@ from enrich.prospection.classement import classer_angles
 
 def test_egalite():
     choisir = runpy.run_path(
-        "specs/003-prospection-ia/skills/enrich-angle/scripts/score.py"
+        "archives/2026-12-21/specs/003-prospection-ia/skills/enrich-angle/scripts/score.py"
     )["choisir"]
     candidats = [
         {"angle": a, "tache": a, "appui": 2, "lien": 2, "hypotheses": []}

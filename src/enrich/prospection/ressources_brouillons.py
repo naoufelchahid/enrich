@@ -1,21 +1,16 @@
-"""Ressources de confiance des six nœuds actifs du parcours brouillon."""
+"""Contrats et ressources versionnées du parcours de rédaction de brouillons."""
 
 import json
 import subprocess
-from functools import lru_cache
-from hashlib import sha256
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import Field
 
-from .brouillons import Segment
 from .enveloppes import Ferme, Sortie
 from .outils_brouillons import mission
 
-DOSSIER = "specs/003-prospection-ia"
-RoleBrouillon = Literal[
-    "recherche", "identification", "persona", "angle", "writer", "reviewer"
-]
+DOSSIER = "specs/003-prospection-ia/brouillons"
+RoleBrouillon = Literal["recherche", "identification", "decision", "writer", "reviewer"]
 
 
 class EntreeBrouillon(Ferme):
@@ -38,38 +33,20 @@ class RechercheEffectif(Recherche):
 
 class Identification(Ferme):
     fonction: str | None
-    limites: str
-
-
-class Persona(Ferme):
-    responsabilites: list[str]
-    ambitions: list[str]
-    enjeux: list[str]
-    motivations: list[str]
-    objections: list[str]
-    sensibilite: list[str]
-    hypotheses: list[str]
-    inconnues: list[str]
+    civilite: Literal["Madame", "Monsieur"] | None = None
+    preuve_civilite: str | None = None
 
 
 class DecisionEditoriale(Ferme):
-    angle: Literal["transformation", "ventes", "charges"] | Segment
-    enjeu: str = Field(min_length=1)
-    emotion: str = Field(min_length=1)
-    mecanisme: str = Field(min_length=1)
-    idee: str = Field(min_length=1)
-    idee_directrice: str = Field(pattern=r"\S")
-    fil_conducteur: str = Field(pattern=r"\S")
-    progression_argumentative: list[Annotated[str, Field(pattern=r"\S")]] = Field(
-        min_length=4, max_length=4
-    )
-    cta: Literal["appel", "audit"]
-    justification: str = Field(min_length=1)
+    axe: Literal["formation", "transformation", "collectif"]
+    pattern: str = Field(pattern="^[PMG][1-5]$")
+    indice_fait: int = Field(ge=0)
+    justification: str = Field(min_length=1, max_length=240)
 
 
 class Texte(Ferme):
     objet: str
-    corps: str
+    paragraphe_2: str
 
 
 class Relecture(Ferme):
@@ -84,95 +61,76 @@ class SortieBrouillon[T: Ferme](Sortie[T]):
 RESULTATS = {
     "recherche": Recherche,
     "identification": Identification,
-    "persona": Persona,
-    "angle": DecisionEditoriale,
+    "decision": DecisionEditoriale,
     "writer": Texte,
     "reviewer": Relecture,
 }
 
-
-# Les projections sont dérivées des contrats validés, y compris les énumérations.
-FORMATS = {
-    role: typ.model_json_schema()["properties"] for role, typ in RESULTATS.items()
-}
+AXES = {"petite": "formation", "moyenne": "transformation", "grande": "collectif"}
+PREFIXES = {"formation": "P", "transformation": "M", "collectif": "G"}
 
 
-CTA = {"petite": "appel", "moyenne": "audit", "grande": "audit"}
-ANGLES = {
-    **{k: (k,) for k in CTA},
-    "inconnue": tuple(CTA),
-    "transformation": ("transformation",),
-    "operationnelle": ("charges", "ventes"),
-}
+def version(repo):
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "--verify", "HEAD^{commit}"], text=True
+    ).strip()
 
 
-def instructions_brouillons(repo, approche: str | None = None):
-    """Résout HEAD une seule fois, même si le dépôt évolue pendant le parcours."""
-
-    def git(*args):
-        return subprocess.check_output(["git", "-C", str(repo), *args])
-
-    commit = git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-
-    @lru_cache
-    def piece(path):
-        chemin = f"{DOSSIER}/{path}"
-        blob = git("cat-file", "blob", f"{commit}:{chemin}")
-        texte = blob.decode()
-        if not texte.strip():
-            raise ValueError(f"Ressource vide : {chemin}")
-        return f"{chemin} sha256={sha256(blob).hexdigest()}\n{texte}"
-
-    if approche is not None and approche not in ANGLES:
-        raise ValueError("Approche inconnue")
-    instructions = {}
-    for role, projection in FORMATS.items():
-        ressources = [
-            piece("brouillons/commun.md"),
-            piece(f"brouillons/{role}.md"),
-            piece(f"brouillons/skills/enrich-{role}/SKILL.md"),
-        ]
-        if role in {"angle", "writer", "reviewer"}:
-            ressources.append(piece("brouillons/profil-commercial.md"))
-        if approche in CTA or approche == "inconnue":
-            if role == "recherche" and approche == "inconnue":
-                ressources.append(piece("brouillons/segments/effectif.md"))
-                projection = RechercheEffectif.model_json_schema()["properties"]
-            if role in ("persona", "angle", "writer", "reviewer"):
-                ressources.append(
-                    "Applique exclusivement le segment indiqué par donnees.segment. La taille oriente l’offre, sans prouver une maturité, un budget ou un usage de l’IA."
-                )
-                for segment in CTA if approche == "inconnue" else [approche]:
-                    ressources.append(
-                        f"Uniquement pour segment = {segment}\n"
-                        + piece(f"brouillons/segments/{segment}.md")
-                    )
-        else:
-            if role in {"angle", "writer", "reviewer"}:
-                profil = f"{approche}/profil" if approche else "compatibilite"
-                ressources.append(piece(f"brouillons/approches/{profil}.md"))
-            if approche:
-                ressources.append(piece(f"brouillons/approches/{approche}/{role}.md"))
-        if approche and role == "angle":
-            projection = {
-                **projection,
-                "angle": {"type": "string", "enum": ANGLES[approche]},
-            }
-            if approche in CTA or approche == "transformation":
-                projection["cta"] = {
-                    **projection["cta"],
-                    "enum": [CTA.get(approche, "audit")],
-                }
-        instructions[role] = "\n\n".join(
-            [
-                f"Ressources Enrich du rôle {role}, commit {commit}. Le skill est fourni intégralement ci-dessous.",
-                *ressources,
-                mission(role),
-                "Pour etat ok, toutes les propriétés suivantes de resultat sont obligatoires, sans champ supplémentaire. Schéma JSON des propriétés : "
-                + json.dumps(projection, ensure_ascii=False),
-            ]
+def piece(repo, commit, nom):
+    texte = (
+        subprocess.check_output(
+            ["git", "-C", str(repo), "cat-file", "blob", f"{commit}:{DOSSIER}/{nom}.md"]
         )
+        .decode()
+        .strip()
+    )
+    if not texte:
+        raise ValueError(f"Ressource vide : {nom}")
+    return texte
+
+
+def bibliotheque(repo, commit):
+    catalogue = {}
+    for prefixe in PREFIXES.values():
+        for n in range(1, 6):
+            code = f"{prefixe}{n}"
+            signal, objet, p1, p3, p4 = piece(repo, commit, f"patterns/{code}").split(
+                "\n\n"
+            )
+            catalogue[code] = {"signal": signal, "objet": objet, "p1": p1, "p3": p3, "p4": p4}
+    return catalogue
+
+
+def instructions_brouillons(repo, approche=None, *, commit=None):
+    commit = commit or version(repo)
+    commun = piece(repo, commit, "commun")
+    instructions = {}
+    for role, modele in RESULTATS.items():
+        blocs = [
+            f"Ressources Enrich du rôle {role}, commit {commit}.",
+            commun,
+            piece(repo, commit, role),
+        ]
+        if role == "recherche" and approche == "inconnue":
+            blocs.append(piece(repo, commit, "effectif"))
+            modele = RechercheEffectif
+        if role == "writer":
+            blocs.append(piece(repo, commit, "skills/humanizer/SKILL"))
+        if role != "recherche":
+            blocs.append(mission(role))
+        projection = modele.model_json_schema()["properties"]
+        for champ in projection.values():
+            champ.pop("title", None)
+        blocs.append(
+            "Champs de resultat si ok, aucun autre champ. "
+            + json.dumps(projection, ensure_ascii=False, separators=(",", ":"))
+        )
+        instructions[role] = "\n".join(blocs)
     return instructions
+
+
+class ExamenCommercial(ValueError):
+    """Aucun texte sûr pour cette fiche."""
 
 
 class IdentiteAVerifier(ValueError):
@@ -208,9 +166,20 @@ def extraire_resultat(raw, parcours_id, role, *, avec_effectif=False):
             f"Identification · {reponse.etat} · Vérifiez la lecture du profil "
             "avant de reprendre."
         )
+    if (
+        role in ("decision", "writer", "recherche", "reviewer")
+        and reponse.etat == "examen"
+    ):
+        raise ExamenCommercial(
+            f"Examen humain · {role} · Vérifiez les faits et la pertinence du modèle."
+        )
     if role == "reviewer" and reponse.etat != "ok":
         motif = " ".join(reponse.motif.split())[:400]
         raise RevueInterrompue(f"Relecture · {reponse.etat} · {motif}")
+    if reponse.etat in ("attente", "panne"):
+        raise RevueInterrompue(
+            f"{role} · {reponse.etat} · Vérifiez la disponibilité du service avant de reprendre."
+        )
     if reponse.etat != "ok" or not reponse.resultat:
         raise ValueError(f"Arrêt de {role} : {reponse.etat}")
     return reponse.resultat.model_dump()

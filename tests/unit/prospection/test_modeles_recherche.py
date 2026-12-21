@@ -15,7 +15,7 @@ from evaluation.prospection.catalogue import charger
 
 
 def exemple(role):
-    texte = Path(f"specs/003-prospection-ia/prompts/{role}.md").read_text()
+    texte = Path(f"archives/2026-12-21/specs/003-prospection-ia/prompts/{role}.md").read_text()
     return json.loads(re.findall(r"```json\s*(.*?)```", texte, re.DOTALL)[-1])
 
 

@@ -38,7 +38,7 @@ def test_linkedin_lecture_seule(dossier, monkeypatch):
         }
 
     monkeypatch.setattr(li, "lire_linkedin", lecture)
-    for role in ("identification", "persona"):
+    for role in ("identification", "identification"):
         assert {t.name for t in asyncio.run(creer(role, dossier).list_tools())} == {
             "get_person_profile",
             "search_people",
@@ -73,8 +73,8 @@ def test_lien_twenty(dossier):
     [
         ("recherche", set()),
         ("identification", {"search_people", "get_person_profile"}),
-        ("persona", {"search_people", "get_person_profile"}),
-        ("angle", set()),
+        ("persona", set()),
+        ("decision", set()),
         ("writer", set()),
         ("reviewer", set()),
         ("sender", set()),
