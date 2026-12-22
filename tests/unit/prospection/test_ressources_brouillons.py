@@ -595,7 +595,9 @@ def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu)
 
     catalogue = catalogue_fixe(RACINE, "HEAD")
     (tmp_path / ACTIF).write_text(
-        json.dumps({"revision": catalogue["revision"], "ids": ["M1-A-B"]})
+        json.dumps(
+            {"revision": catalogue["revision"], "ids": ["P1-A-A", "M1-A-B", "G2-A-A"]}
+        )
     )
     configuration("individuelle", tmp_path, "inconnue")
     plan = {"parcours_id": "p", "instant": "2026-12-21", "profil": "inconnue"}
@@ -612,7 +614,7 @@ def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu)
         "etat": "ok",
         "motif": None,
         "resultat": {
-            "faits": ["Effectif déclaré"],
+            "faits": ["Effectif déclaré"] if bas else [],
             "incertitudes": [],
             "effectif_min": bas,
             "effectif_max": haut,
@@ -620,16 +622,12 @@ def test_recherche_effectif_avant_decision(tmp_path, bas, haut, source, attendu)
         },
     }
     raw = {"task": "c", "recherche_valide": json.dumps(r)}
-    if not attendu:
-        fin = executer_noeud("entree_decision", tmp_path, raw)
-        assert fin["signals"]["decision"] == "examen"
-        assert (
-            "Effectif"
-            in json.loads((tmp_path / "validation.json").read_text())["refus"]
-        )
-    else:
-        entree = noeud("entree_decision", tmp_path, raw)
-        assert json.loads(entree["valeur"])["donnees"]["taille"] == attendu
+    fin = executer_noeud("entree_decision", tmp_path, raw)
+    assert fin["signals"]["decision"] == "continuer"
+    donnees = json.loads(fin["output"]["valeur"])["donnees"]
+    assert donnees["taille"] == attendu
+    assert set(donnees["combinaisons"]) == {"P1-A-A", "M1-A-B", "G2-A-A"}
+    assert not (tmp_path / "validation.json").exists()
 
 
 def test_invitations_par_segment():

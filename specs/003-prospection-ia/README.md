@@ -10,7 +10,7 @@ Dans Twenty, choisissez une campagne et cochez les contacts. En mode Auto, la ta
 | 50 à 249 | Maturité et transformation digitale | M1 à M5 |
 | 250 et plus | Shadow IA et adoption collective | G1 à G5 |
 
-Sans effectif exploitable ni choix manuel, la [recherche d’effectif](brouillons/effectif.md) complète la recherche habituelle. Une taille encore indéterminée nécessite une vérification. La répartition des modèles n’est soumise à aucun quota de diversité.
+Sans effectif exploitable ni choix manuel, la [recherche d’effectif](brouillons/effectif.md) complète la recherche habituelle. Si la taille reste indéterminée, le décideur reçoit une taille nulle et choisit la variante selon la fonction, le secteur et les faits disponibles. La répartition des modèles n’est soumise à aucun quota de diversité.
 
 ## Comparer et activer les mails figés
 

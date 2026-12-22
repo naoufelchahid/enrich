@@ -24,7 +24,6 @@ type Ligne = {
   entreprise?: string;
   effectif?: number | null;
   segment?: Segment | null;
-  tailleAVerifier?: boolean;
   decision?: {
     axe: string;
     pattern: string;
@@ -285,7 +284,6 @@ export function Pilotage({ id }: { id?: string }) {
   const prets = disponibles.filter((l) => selection.has(l.id));
   const examen = (l: Ligne) =>
     !!l.examen ||
-    l.tailleAVerifier ||
     l.motif?.startsWith("Examen humain") ||
     l.motif === "Dépôt à vérifier";
   const variantes = etat?.variantes;
@@ -532,8 +530,10 @@ export function Pilotage({ id }: { id?: string }) {
                     </small>
                     {inconnus > 0 && (
                       <small role="status">
-                        Effectif à rechercher pour {inconnus} contact(s). Sans
-                        source fiable, la fiche passe en examen humain.
+                        Effectif inconnu pour {inconnus} contact(s). Si la
+                        recherche ne précise pas la taille, le modèle choisit
+                        l’axe selon la fonction, le secteur et les faits
+                        disponibles.
                       </small>
                     )}
                   </>
@@ -889,7 +889,7 @@ export function Pilotage({ id }: { id?: string }) {
                         </td>
                         <td>
                           {l.date ||
-                          (l.motif && !l.tailleAVerifier) ||
+                          l.motif ||
                           !l.entreprise ||
                           id ||
                           (etat.actif &&
@@ -929,7 +929,7 @@ export function Pilotage({ id }: { id?: string }) {
                                 Auto ·{" "}
                                 {l.segment
                                   ? segments[l.segment].label
-                                  : "À rechercher"}
+                                  : "Choix du modèle"}
                               </option>
                               {tailles.map((k) => (
                                 <option key={k} value={k}>
@@ -952,9 +952,7 @@ export function Pilotage({ id }: { id?: string }) {
                                 {examen(l) ? "À vérifier" : "Exclu"}
                               </b>
                               <small>
-                                {l.tailleAVerifier
-                                  ? "Effectif non vérifié. Relancez la recherche ou choisissez un segment à l’arrêt."
-                                  : l.motif.replace(/^Examen humain · /, "")}
+                                {l.motif.replace(/^Examen humain · /, "")}
                               </small>
                               {(l.reprogrammable || l.examen) && (
                                 <button

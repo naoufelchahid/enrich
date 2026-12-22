@@ -340,6 +340,7 @@ it("affiche la sélection active, le suivi et les motifs sans déclencher le tra
     await act(async () => root.render(<Pilotage />));
     for (const texte of [
       "35 variantes actives",
+      "le modèle choisit l’axe selon la fonction",
       "11 variantes",
       "7 / 8 dépôts",
       "Relecture · Alice",

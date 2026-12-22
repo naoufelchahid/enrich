@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from .brouillons import TAILLE_INCONNUE, segmenter
+from .brouillons import segmenter
 from .catalogue_fixe import (
     ACTIF,
     boucle_fixe,
@@ -589,8 +589,6 @@ def noeud(nom, d, raw):
                 if inconnu
                 else segmenter(fiche.get("effectif"))
             )
-            if inconnu and not taille:
-                return refuser(TAILLE_INCONNUE)
             identite = lire("identification")
             faits = [x.strip()[:320] for x in recherche["faits"] if x.strip()][:3]
             impose = fiche.get("axe_impose")

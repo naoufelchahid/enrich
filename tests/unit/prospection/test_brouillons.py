@@ -470,3 +470,18 @@ def test_validation_humaine_differee(
     tick(600)
     assert appels == ([] if perime else [versions[0]["corps"]])
     assert ("date" in plan("lire")["lignes"][0]) is not perime
+
+
+def test_ancien_refus_effectif_redevient_disponible_sans_relance(banc, monkeypatch):
+    from enrich.prospection.brouillons import TAILLE_INCONNUE
+
+    plan, tick, appels = banc
+    monkeypatch.setattr(
+        depot, "preparer", lambda *_: {"refus": TAILLE_INCONNUE, "runs": ["p", "i"]}
+    )
+    plan("demarrer", selection=["0", "1"])
+    tick(0)
+    r = plan("lire")
+    assert r["options"]["choix"] == ["1"]
+    assert not r["lignes"][0]["motif"] and not r["lignes"][0].get("reprogrammable")
+    assert not appels

@@ -25,6 +25,7 @@ ZONE = ZoneInfo("Africa/Casablanca")
 
 Approche = Literal["transformation", "operationnelle", "segmentation"]
 Segment = Literal["petite", "moyenne", "grande"]
+# Ancien motif conservé pour reconnaître les plans antérieurs au routage automatique.
 TAILLE_INCONNUE = "Examen humain · Effectif non vérifié. Choisissez un segment et enregistrez le plan."
 
 
@@ -262,7 +263,7 @@ def motif(db, e, l, *, ignorer_refus=False):
         return "Déposé"
     if p == e.en_cours:
         return "Dépôt à vérifier"
-    if not ignorer_refus and p in e.refus:
+    if not ignorer_refus and p in e.refus and e.refus[p] != TAILLE_INCONNUE:
         return e.refus[p]
     if l["motif"]:
         return l["motif"]
@@ -465,10 +466,9 @@ def piloter(db, settings, cmd, droits, lot):
             if e.angles.get(id) in ("petite", "moyenne", "grande")
             else None,
             decision=e.decisions.get(id),
-            tailleAVerifier=e.refus.get(id) == TAILLE_INCONNUE,
         )
         ligne["motif"] = motif(db, e, l)
-        if e.refus.get(id, "").startswith("Examen humain") and not motif(
+        if ligne["motif"].startswith("Examen humain") and not motif(
             db, e, l, ignorer_refus=True
         ):
             ligne["reprogrammable"] = (
@@ -478,7 +478,7 @@ def piloter(db, settings, cmd, droits, lot):
         if id in e.approbations:
             ligne["approuvee"] = e.approbations[id]
         if (
-            e.refus.get(id, "").startswith("Examen humain")
+            ligne["motif"].startswith("Examen humain")
             and id in e.examens
             and e.examens[id].empreinte
             in (
@@ -513,17 +513,9 @@ def piloter(db, settings, cmd, droits, lot):
             }
             if not set(o.segments) <= autorisees:
                 raise Conflit("Segment hors campagne")
-            for ligne in lignes:
-                if (
-                    ligne["origine"] in o.campagnes
-                    and ligne["tailleAVerifier"]
-                    and (ligne["entreprise"] in o.segments or ligne["segment"])
-                ):
-                    del e.refus[ligne["id"]]
-                    ligne["tailleAVerifier"] = False
-                    ligne["motif"] = motif(
-                        db, e, next(l for l in lot if l["id"] == ligne["id"])
-                    )
+            for contact in o.choix:
+                if e.refus.get(contact) == TAILLE_INCONNUE:
+                    del e.refus[contact]
             fiches = {
                 l["id"]: l
                 for l in lot
